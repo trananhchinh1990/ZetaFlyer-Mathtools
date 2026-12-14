@@ -1,4 +1,4 @@
-# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-14 (14d)
+# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-15 (15a)
 
 File quy tắc DUY NHẤT (riêng quy tắc vẽ lại hình: `QUY_TAC_VE_HINH.md`; hình minh họa toán 2D/3D: `QUY_TAC_G0.md`). Đổi quy tắc → sửa thẳng file đó, xóa dòng cũ; không thêm lớp "ưu tiên hơn". Lệnh: `RUNBOOK.md`;
 - gặp lỗi: `python3 tra_loi.py "<dòng lỗi>"` (bảng `LOI_HAY_GAP.md` trong zip). Bẫy kỹ thuật: `CACHE_CONVERTER_MTEF.md`.
