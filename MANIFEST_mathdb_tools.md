@@ -1,4 +1,4 @@
-# mathdb_tools_2026-12-14b
+# mathdb_tools_2026-12-14c
 
 > **Bản chuẩn: repo GitHub `trananhchinh1990/ZetaFlyer-Mathtools`, nhánh `main`. Khi gửi zip: luôn CẢ BỘ, không bao giờ zip chỉ gồm file cập nhật** (SKILL mục 0).
 
@@ -16,6 +16,8 @@ Zip (chỉ khi người dùng yêu cầu hoặc không push được): `git arch
 
 ## Nhật ký (chi tiết: `CHANGELOG.md`)
 
+14c (2026-12-14): khoa_chuan.py (khóa chuẩn bằng git: ca xóa/sửa, chuẩn ghi lại, khóa miễn mới, hằng số đổi -> người dùng duyệt; kiemthu tự gọi);
+  so_mien.py (sổ miễn trừ, onepass in `SỔ MIỄN`); tầng 3 chặn đầu ra onepass phình (hoiquy/<ca>/dong_in.json); sync_check kiểm tiêu đề README; SKILL mục 0 (A3-gọn).
 14b (2026-12-14): project chỉ giữ bản sao SKILL (+ SYNC_STATE, REVIEW_*); RUNBOOK, QUY_TAC_VE_HINH, QUY_TAC_G0, CACHE_CONVERTER_MTEF chỉ ở repo (bỏ bản sao trùng trên project); sync_check đối chiếu project 1/1. Không đổi kết quả chuyển đổi.
 
 14a (2026-12-14): công cụ chuyển lên repo GitHub (bản chuẩn); đầu phiên clone, sửa xong commit + push, zip chỉ khi được yêu cầu; sync_check đọc phiên bản từ MANIFEST, `--prev` nhận commit git, `--commit` ghi mã commit vào SYNC_STATE. Không đổi kết quả chuyển đổi.

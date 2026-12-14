@@ -1,4 +1,4 @@
-# RUNBOOK — 2026-12-14 (14b)
+# RUNBOOK — 2026-12-14 (14c)
 
 Quy tắc: SKILL. File này chỉ nói lệnh nào, theo thứ tự nào. Model chạy công cụ: thẻ `VIEC_MODEL.md` (2 trang) trước.
 
@@ -172,6 +172,7 @@ Sau pack: `python3 tools/logcheck.py OUT/<gói>` — phải `0 lỗi` (Missing c
 
 ## 5a. Đồng bộ project (mỗi lần đổi quy tắc / vá công cụ — SKILL mục 0; project chỉ có bản sao SKILL)
 ```
+# trước: kiemthu in `KHÓA CHUẨN … CẦN NGƯỜI DÙNG DUYỆT` -> hỏi người dùng, được duyệt mới push (SKILL mục 0)
 git -C tools add -A && git -C tools commit -m "<ngày><chữ>: <tóm tắt>" && git -C tools push origin main
 python3 tools/sync_check.py --prev <commit lúc clone> --commit $(git -C tools rev-parse --short HEAD) --state SYNC_STATE_project.md
 ```

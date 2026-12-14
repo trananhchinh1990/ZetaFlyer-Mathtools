@@ -353,9 +353,13 @@ def main():
                 if s in ('KHÁC', 'LỖI'): bad += 1
     if '3' in tangs and thieu: print('Loại tài liệu CHƯA có ca đầy đủ (tầng 3): ' + ', '.join(thieu) + ' — chưa kiểm từ đầu tới cuối cho loại này')
     print('KIỂM THỬ:', 'ĐẠT' if not bad else f'{bad} ca KHÁC/LỖI')
+    try:   # [14c] khóa chuẩn: ca bị xóa/sửa, chuẩn ghi lại, khóa miễn mới, hằng số đổi so với bản đã push -> người dùng duyệt
+        import khoa_chuan; _o, _k = khoa_chuan.dong(os.environ.get('MATHDB_CLONE')); print('\n'.join(_o))
+    except Exception as e: _k = 0; print(f'KHÓA CHUẨN: không so được ({e})')
     if bad:
         print('MODEL_CAN_LAM: xem diff; ngoài ý muốn -> sửa bản vá; thay đổi cố ý + người dùng duyệt -> kiemthu.py --cap-nhat TÊN, ghi lý do vào MANIFEST')
         sys.exit(1)
+    if _k == 2: sys.exit(2)   # [14c] 5 tầng ĐẠT nhưng còn mục chờ người dùng duyệt -> chưa push
 
 
 if __name__ == '__main__': main()

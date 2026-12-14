@@ -393,6 +393,9 @@ def step_hinh_pack(a, cd, out, name, v2, ck_keep):
         print('\n'.join(l for l in o_.split('\n') if l.startswith('sosanh')))
     o = run([sys.executable, T / 'review_draft.py', v2, '--cfg', cd, '--code', name], must=False)   # [31i] REVIEW nháp + TÓM TẮT
     print('\n'.join(l for l in o.split('\n') if l.startswith(('TÓM TẮT', 'REVIEW nháp'))))
+    try:   # [14c] sổ miễn: mọi cửa kiểm bị miễn trong CFG của gói (1 dòng; báo cáo cuối chép nguyên dòng này)
+        import so_mien; print(so_mien.dong(cd))
+    except Exception as e: print(f'SỔ MIỄN: không đếm được ({e})')
     try:
         _cho = json.loads((v2 / 'QA' / 'source_fixes.json').read_text(encoding='utf-8')).get('nhom2_cho_duyet', [])
     except Exception:

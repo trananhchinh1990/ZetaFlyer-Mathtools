@@ -67,12 +67,18 @@ def main():
     rows, todo = [], []
     for f, pp in DOCS:
         b = (H / f).read_bytes(); rows.append((f, pp, sha(b), b.decode('utf-8').count('\n') + 1))
-    for f in ('SKILL_LATEX_MATH_DATABASE_WORD_MATHTYPE_V3_2.md', 'RUNBOOK.md'):
+    for f in ('SKILL_LATEX_MATH_DATABASE_WORD_MATHTYPE_V3_2.md', 'RUNBOOK.md', 'README.md'):   # [14c] + README
         first = (H / f).read_text(encoding='utf-8').split('\n', 1)[0]
         if f'({ver})' not in first: todo.append(f'tiêu đề {f} chưa ghi ({ver}): {first[:70]}')
     if TEN not in man.split('\n', 1)[0]: todo.append(f'MANIFEST dòng đầu chưa là {TEN}')
     if not re.search(r'(?m)^' + re.escape(ver) + r'\b', man): todo.append(f'MANIFEST chưa có dòng nhật ký "{ver}: …"')
     todo += kiem_du_lieu()
+    if a.prev and a.commit:   # [14c] khóa chuẩn: mục cần duyệt phải có `Người dùng duyệt:` trong commit prev..commit
+        try:
+            import khoa_chuan; _m, _ = khoa_chuan.kiem(a.prev, a.commit)
+            if _m and not khoa_chuan.da_duyet(a.prev, a.commit):
+                todo.append(f'KHÓA CHUẨN: {len(_m)} mục cần duyệt nhưng commit {a.prev}..{a.commit} chưa có dòng `Người dùng duyệt:` (python3 khoa_chuan.py --prev {a.prev} --den {a.commit})')
+        except Exception: pass
     changed = []
     if a.prev:
         prev = read_prev(a.prev)

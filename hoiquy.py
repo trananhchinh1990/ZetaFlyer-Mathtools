@@ -35,6 +35,10 @@ def snapshot(zp, prefix):
             'n_records': main.count('\\begin{ex}')}, main
 
 
+def _dem(r):   # [14c] số dòng onepass in ra, bỏ dòng deps_check (đổi theo môi trường, không theo tool)
+    return sum(1 for l in (r.stdout + r.stderr).splitlines() if not l.startswith('deps_check'))
+
+
 def run_case(ca, src, cap):
     d = H / ca; meta = json.loads((d / 'ca.json').read_text(encoding='utf-8'))
     src = src or (d / 'nguon')
@@ -44,16 +48,19 @@ def run_case(ca, src, cap):
     shutil.copytree(d / 'cfg', w / 'cfg'); (w / 'out').mkdir()
     base = [sys.executable, str(T / 'onepass.py'), str(docx), str(pdf), str(w / 'out'), '--code', meta['code'],
             '--dir', str(w / 'cfg'), '--prefix', meta['prefix']]
-    r = subprocess.run(base, capture_output=True, text=True)
+    r = subprocess.run(base, capture_output=True, text=True); n_in = _dem(r)   # [14c] số dòng onepass in ra (≈ token model đọc)
     zp = w / 'out' / (meta['prefix'] + '_V2.zip')
     if r.returncode == 2 and not zp.exists() and (d / 'CHECKLIST.yaml').exists():          # dừng chờ duyệt hình -> dùng checklist đã duyệt
         q = w / 'out' / (meta['prefix'] + '_V2') / 'QA' / 'figflow'; q.mkdir(parents=True, exist_ok=True)
         shutil.copy(d / 'CHECKLIST.yaml', q / 'CHECKLIST.yaml')
-        r = subprocess.run(base + ['--hinh'], capture_output=True, text=True)
+        r = subprocess.run(base + ['--hinh'], capture_output=True, text=True); n_in += _dem(r)
     zp = w / 'out' / (meta['prefix'] + '_V2.zip')
     if r.returncode not in (0, 2, 3) or not zp.exists():   # [10a] 2 = gói xong, chờ người dùng (nhóm 2/hình để ảnh); 3 = gói xong, còn lint
         return 'LỖI', 'onepass thoát %d:\n%s' % (r.returncode, (r.stdout + r.stderr)[-1500:])
     snap, main = snapshot(zp, meta['prefix'])
+    dp = d / 'dong_in.json'                                  # [14c] chặn đầu ra phình: tăng quá max(3 dòng, 10%) -> KHÁC
+    if cap or not dp.exists(): dp.write_text(json.dumps({'onepass_dong': n_in}), encoding='utf-8'); n_ref = n_in
+    else: n_ref = json.loads(dp.read_text(encoding='utf-8'))['onepass_dong']
     cp = d / 'chuan.json'
     if cap or not cp.exists():
         cp.write_text(json.dumps(snap, ensure_ascii=False, indent=1), encoding='utf-8')
@@ -70,6 +77,7 @@ def run_case(ca, src, cap):
     for k in sorted(set(ref['answers']) | set(snap['answers'])):
         if ref['answers'].get(k) != snap['answers'].get(k):
             diffs.append(f"đáp án {k}: chuẩn {ref['answers'].get(k)!r} → mới {snap['answers'].get(k)!r}")
+    if n_in > n_ref + max(3, n_ref // 10): diffs.append(f'đầu ra onepass dài hơn chuẩn: {n_ref} -> {n_in} dòng (token model đọc tăng)')
     shutil.rmtree(w, ignore_errors=True)
     return ('KHỚP', f"{snap['n_records']} record, {len(snap['figs'])} hình") if not diffs else ('KHÁC', '\n'.join(diffs))
 

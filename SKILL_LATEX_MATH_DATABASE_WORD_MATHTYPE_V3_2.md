@@ -1,4 +1,4 @@
-# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-14 (14b)
+# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-14 (14c)
 
 File quy tắc DUY NHẤT (riêng quy tắc vẽ lại hình: `QUY_TAC_VE_HINH.md`; hình minh họa toán 2D/3D: `QUY_TAC_G0.md`). Đổi quy tắc → sửa thẳng file đó, xóa dòng cũ; không thêm lớp "ưu tiên hơn". Lệnh: `RUNBOOK.md`;
 - gặp lỗi: `python3 tra_loi.py "<dòng lỗi>"` (bảng `LOI_HAY_GAP.md` trong zip). Bẫy kỹ thuật: `CACHE_CONVERTER_MTEF.md`.
@@ -22,6 +22,11 @@ File quy tắc DUY NHẤT (riêng quy tắc vẽ lại hình: `QUY_TAC_VE_HINH.m
 - **Kiểm thử 5 tầng**, nằm sẵn trong zip: tầng 1 `kiemthu/nho/` (một câu docx cắt nhỏ → walk + format_fix; ca hàm), tầng 2 `kiemthu/hinh/` (spec + ảnh → TikZ), tầng 3 `hoiquy/` (mỗi LOẠI tài liệu — `de_thi`, `ly_thuyet`, `bai_tap` — đúng 1 đề đầy đủ; ca mới cùng loại thay ca cũ), tầng 4 biên dịch thử `mathdb.sty`, tầng 5 kịch bản model cấp thấp trên ca 4_4 (`kichban.py`: mã thoát từng bước, không traceback, `LỆNH TIẾP` không chứa `duyet`, khuôn mẫu không ghi sẵn `qa_da_bao`).
   - Tầng 1, 2 không giới hạn số ca (~20–40 KB/ca, máy bỏ ca trùng).
   - **Vá công cụ → `python3 kiemthu.py`** phải ĐẠT (thay đổi cố ý + người dùng duyệt → `--cap-nhat TÊN`, ghi lý do vào MANIFEST); cuối câu trả lời ghi `Kiểm thử: tầng 1 a/a, tầng 2 b/b, tầng 3 c/c, tầng 4 d/d, tầng 5 e/e` và loại tài liệu chưa có ca đầy đủ.
+  - `kiemthu` in thêm dòng `KHÓA CHUẨN` (`khoa_chuan.py`, so với commit lúc clone): ca bị xóa/sửa, chuẩn ghi lại, khóa miễn mới, hằng số đổi
+    → kiemthu thoát mã 2; hỏi người dùng (lý do một dòng mỗi mục) TRƯỚC khi push; thân commit ghi `Người dùng duyệt: <lời>` (thiếu → sync_check báo chưa đồng bộ);
+    không duyệt → hoàn lại. Cuối trả lời chép dòng `KHÓA CHUẨN`. Làm bằng zip (không có git) → báo cáo ghi rõ `KHÓA CHUẨN: không chạy (không có git)`.
+  - Thêm luật, mẫu, cửa chặn hoặc khóa miễn mới → trước khi push nhờ một agent MỚI (không thấy quá trình làm) rà thiết kế trên diff (A3-gọn); sửa lỗi thường không cần.
+  - Khóa miễn mới phải khai vào `so_mien.MIEN`; báo cáo giao gói chép dòng `SỔ MIỄN: …` của onepass.
   - **Mỗi đề chuyển xong → `python3 taomau.py tudong --docx SRC --goi OUT/<tên>_V2 --ma <mã>`** (máy chọn câu có sửa nguồn/cờ lạ/nhãn nổi, câu đầu mỗi loại, mọi hình loại 6).
   - Có ca mới → tăng chữ phiên bản công cụ (chỉ thêm `kiemthu/` + dòng MANIFEST), commit + push.
   - Loại tài liệu chưa có ca đầy đủ → thêm bằng `hoiquy.py --them` (chọn đề ngắn nhất của loại đó).

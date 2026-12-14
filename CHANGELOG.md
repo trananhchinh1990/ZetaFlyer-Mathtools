@@ -1,5 +1,13 @@
 # CHANGELOG — mathdb_tools
 
+## 14c (2026-12-14)
+- Người dùng duyệt lý luận xây dựng tool, cho thực hiện cải tiến (kho mẩu đã duyệt để lần chuyển đề tới).
+- khoa_chuan.py (mới): so công cụ (kể cả chưa commit) với commit lúc clone (`origin/main` hoặc `--prev`); liệt kê ca kiểm thử bị XÓA/SỬA (gồm ghi lại chuẩn), khóa miễn MỚI trong so_mien.MIEN, hằng số VIẾT HOA đổi giá trị -> `CẦN NGƯỜI DÙNG DUYỆT`, mã 2. kiemthu.py in dòng `KHÓA CHUẨN` cuối cùng (biến môi trường `MATHDB_CLONE` = commit lúc clone, tùy chọn).
+- so_mien.py (mới): danh mục 19 khóa miễn (bo_qua, nen_xam, fallback, nhan_cho_phep, giu_goc, ignore, …), đếm trong CFG gói; onepass in `SỔ MIỄN: N (…)` sau TÓM TẮT.
+- hoiquy.py: ghi số dòng onepass in ra vào `hoiquy/<ca>/dong_in.json` (4_4: 44, 3B: 30; không tính dòng deps_check); tăng quá max(3, 10%) -> KHÁC (chặn token model đọc tăng).
+- Rà thiết kế độc lập (A3-gọn) tìm 11 lỗ; đã vá: kiemthu thoát mã 2 khi còn mục chờ duyệt; sync_check `--prev A --commit B` báo CHƯA ĐỒNG BỘ nếu có mục cần duyệt mà commit thiếu `Người dùng duyệt:`; khoa_chuan bắt thêm khóa miễn BỊ BỎ, hằng số thụt lề/bị bỏ, file .py bị xóa, sửa công cụ kiểm (khoa_chuan, so_mien, kiemthu, hoiquy, kichban, taomau); so_mien thêm `skip_edge_check`, `fig_allow` (FIG_ALLOW trong spec), báo yaml lỗi thay vì bỏ qua; hoiquy đếm cả stderr, bỏ dòng `deps_check` (đổi theo môi trường). Người dùng duyệt 2 mục khóa chuẩn (sửa hoiquy.py, kiemthu.py) kèm 2 chỗ vá: bỏ đếm deps_check, SKILL ghi rõ làm bằng zip thì khóa chuẩn không chạy. Còn hở (chấp nhận, ghi lại): đổi logic kiểu `<`→`<=` hay bỏ lời gọi kiểm chỉ bắt được qua ca kiểm thử + rà thiết kế.
+- sync_check: tiêu đề README phải ghi phiên bản (README đứng ở 10c từ lâu không ai bắt). SKILL mục 0: quy trình khóa chuẩn, A3-gọn, sổ miễn. RUNBOOK 5a.
+
 ## 14b (2026-12-14)
 - Người dùng chốt: bỏ 4 bản sao trùng trên project (CACHE_CONVERTER_MTEF, converter/QUY_TAC_VE_HINH, converter/QUY_TAC_G0, converter/RUNBOOK), chỉ giữ bản sao SKILL. sync_check: `DOCS` (tài liệu có bản sao trên project) chỉ còn SKILL -> SYNC_STATE 1 dòng, "project trùng repo 1/1". SKILL mục 0/11/12, RUNBOOK 5a, MANIFEST sửa theo.
 
