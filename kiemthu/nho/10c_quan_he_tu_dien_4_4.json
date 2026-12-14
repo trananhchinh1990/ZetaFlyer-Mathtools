@@ -1,0 +1,79 @@
+{
+ "ham": "quan_he",
+ "vao": "Cho~tứ~diện~\\(ABCD\\).~Đặt~\\(\\vec{AB}=\\vec{a}\\),~gọi~\\(G\\)~là~trọng~tâm~của~tam~giác \\(BCD\\). {\\centering \\textbf{Lời~giải}\\par} Gọi~\\(M\\)~là~trung~điểm~\\(BC\\).",
+ "ra": {
+  "qh": [
+   "M trung_diem B C",
+   "G trong_tam B C D"
+  ],
+  "dung": [
+   {
+    "ten": "M",
+    "trung_diem": [
+     "B",
+     "C"
+    ]
+   },
+   {
+    "ten": "G",
+    "trong_tam": [
+     "B",
+     "C",
+     "D"
+    ]
+   }
+  ],
+  "khung": {
+   "goc": "B",
+   "e1": [
+    "B",
+    "C",
+    1
+   ],
+   "e2": [
+    "B",
+    "D",
+    1
+   ],
+   "e3": [
+    "B",
+    "A",
+    1
+   ]
+  },
+  "diem": [
+   [
+    "B",
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    "C",
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   [
+    "D",
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   [
+    "A",
+    [
+     0,
+     0,
+     1
+    ]
+   ]
+  ]
+ }
+}

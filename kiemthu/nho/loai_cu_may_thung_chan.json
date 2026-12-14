@@ -1,0 +1,16 @@
+{
+ "ham": "loai_cu",
+ "vao": {
+  "f": "FIG009",
+  "plan": {
+   "cat": "11",
+   "may": {
+    "kieu": "thung"
+   }
+  }
+ },
+ "ra": [
+  "CHAN",
+  "FIG009: LOẠI CŨ — đường 11:may:thung đã gỡ dần (thay bằng `cat: dung, mau_hinh: tron_xoay`). Đổi figplan thành `cat: dung, mau_hinh: tron_xoay` rồi khai CFG/dung.yaml (`dung.py goi_y GOI --cfg CFG` in khung), hoặc giữ đường cũ có lý do: figplan `giu_loai_cu: \"…\"` (vd. đề không cho hàm, mẫu không dựng được)"
+ ]
+}

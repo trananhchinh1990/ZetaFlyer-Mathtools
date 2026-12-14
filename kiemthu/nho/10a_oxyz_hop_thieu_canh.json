@@ -1,0 +1,48 @@
+{
+ "ham": "oxyz",
+ "vao": {
+  "f": "FIG904",
+  "de": "Trong không gian với hệ tọa độ \\(Oxyz\\) cho hình hộp \\(ABCD\\text{.}A'B'C'D'\\). Biết \\(A\\left( 2\\text{;}\\,4\\text{;}\\,0 \\right)\\), \\(B\\left( 4\\text{;}\\,0\\text{;}\\,0 \\right)\\), \\(C\\left( -1\\text{;}\\,4\\text{;}\\,-7 \\right)\\) và \\(D'\\left( 6\\text{;}\\,8\\text{;}\\,10 \\right)\\). Tìm tọa độ điểm \\(B'\\). \\textit{\\textbf{Đáp án:}}\\(B'\\left( 13\\text{;}\\,0\\text{;}\\,17 \\right)\\)",
+  "khai": {
+   "mau_hinh": "oxyz",
+   "diem": {
+    "A": [
+     2,
+     4,
+     0
+    ],
+    "B": [
+     4,
+     0,
+     0
+    ],
+    "C": [
+     -1,
+     4,
+     -7
+    ],
+    "D": {
+     "hbh": [
+      "A",
+      "B",
+      "C"
+     ]
+    },
+    "D'": [
+     6,
+     8,
+     10
+    ]
+   },
+   "canh": [
+    "A-B",
+    "B-C",
+    "C-D",
+    "D-A",
+    "D-D'"
+   ],
+   "truc": false
+  }
+ },
+ "ra": "CHAN dung: FIG904: THIẾU ĐỈNH/CẠNH của khối trong đề: đỉnh [\"A'\", \"B'\", \"C'\"] cạnh [\"A'-B'\", \"B'-C'\", \"C'-D'\", \"D'-A'\", \"A-A'\", \"B-B'\", \"C-C'\"] — thêm vào dung.yaml (`python3 tools/khoi_de.py thu \"<đề>\"` in khung đủ), hoặc `bo_khoi: \"lý do\"` nếu gốc chỉ vẽ một phần"
+}

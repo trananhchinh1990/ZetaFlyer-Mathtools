@@ -1,0 +1,13 @@
+{
+ "ham": "taylint",
+ "vao": {
+  "tex": "\\node at (1,1){$\\vec{u}$};\\node at (2,2){$\\mdbv{u}$};\\node at (3,3){$\\mdbv{AB}$};"
+ },
+ "ra": [
+  [
+   "VEC_DAI_1_CHU",
+   "\\vec{u}",
+   "vectơ một chữ cái: dùng \\mdbv{u} (mũi tên ngắn)"
+  ]
+ ]
+}

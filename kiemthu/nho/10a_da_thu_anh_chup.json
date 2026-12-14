@@ -1,0 +1,12 @@
+{
+ "ham": "da_thu",
+ "vao": {
+  "f": "FIG001",
+  "plan": {
+   "cat": 11,
+   "fallback": "imgprint",
+   "khong_yeu_to_toan": true
+  }
+ },
+ "ra": null
+}

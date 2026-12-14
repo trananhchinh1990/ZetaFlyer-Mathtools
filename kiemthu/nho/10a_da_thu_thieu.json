@@ -1,0 +1,12 @@
+{
+ "ham": "da_thu",
+ "vao": {
+  "f": "FIG001",
+  "plan": {
+   "cat": 11,
+   "fallback": "imgprint",
+   "ly_do": "het ngan sach"
+  }
+ },
+ "ra": "FIG001: để ảnh (fallback imgprint) phải khai `da_thu: \"<đường đã thử: g0_dan/dung/tay> — <dòng CHẶN cuối cùng>\"` (chưa thử vẽ thì đổi `cat` theo dòng lenh/goi_y); hình để ảnh sẽ thành mục CHỜ NGƯỜI DÙNG"
+}

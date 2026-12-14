@@ -1,0 +1,14 @@
+{
+ "ham": "taylint",
+ "vao": {
+  "tex": "\\draw[mdb canh] (0,0)--(1,1);",
+  "goc_co_mau": true
+ },
+ "ra": [
+  [
+   "MAU_GOC",
+   "màu",
+   "hình gốc có màu nhưng bản vẽ tay không dùng màu nào"
+  ]
+ ]
+}

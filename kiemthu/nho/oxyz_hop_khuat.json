@@ -1,0 +1,82 @@
+{
+ "ham": "oxyz",
+ "vao": {
+  "f": "FIG902",
+  "khai": {
+   "mau_hinh": "oxyz",
+   "diem": {
+    "O": [
+     0,
+     0,
+     0
+    ],
+    "A": [
+     2,
+     0,
+     0
+    ],
+    "C": [
+     0,
+     3,
+     0
+    ],
+    "B": [
+     2,
+     3,
+     0
+    ],
+    "D": [
+     0,
+     0,
+     "1{,}5"
+    ],
+    "E": [
+     2,
+     0,
+     1.5
+    ],
+    "F": [
+     2,
+     3,
+     1.5
+    ],
+    "G": [
+     0,
+     3,
+     1.5
+    ]
+   },
+   "canh": [
+    "O-A",
+    "A-B",
+    "B-C",
+    "C-O",
+    "D-E",
+    "E-F",
+    "F-G",
+    "G-D",
+    "O-D",
+    "A-E",
+    "B-F",
+    "C-G"
+   ],
+   "khoi": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "truc": false,
+   "huong_truc": {
+    "x": "duoi_trai",
+    "y": "phai",
+    "z": "len"
+   }
+  }
+ },
+ "ra": "% FIG902 | dựng theo ĐỀ (dung.py, QUY_TAC G20) | oxyz 8 điểm\n\\begin{tikzpicture}[mdb,x=1cm,y=1cm]\n\\draw[mdb phu] (0.839,0.839) -- (0.000,0.000);\n\\draw[mdb canh] (0.000,0.000) -- (3.561,0.000);\n\\draw[mdb canh] (3.561,0.000) -- (4.400,0.839);\n\\draw[mdb phu] (4.400,0.839) -- (0.839,0.839);\n\\draw[mdb canh] (0.839,2.620) -- (0.000,1.780);\n\\draw[mdb canh] (0.000,1.780) -- (3.561,1.780);\n\\draw[mdb canh] (3.561,1.780) -- (4.400,2.620);\n\\draw[mdb canh] (4.400,2.620) -- (0.839,2.620);\n\\draw[mdb phu] (0.839,0.839) -- (0.839,2.620);\n\\draw[mdb canh] (0.000,0.000) -- (0.000,1.780);\n\\draw[mdb canh] (3.561,0.000) -- (3.561,1.780);\n\\draw[mdb canh] (4.400,0.839) -- (4.400,2.620);\n\\node[inner sep=0pt] at (1.050,0.600) {$O$};\n\\node[inner sep=0pt] at (0.000,-0.239) {$A$};\n\\node[inner sep=0pt] at (4.610,0.600) {$C$};\n\\node[inner sep=0pt] at (3.561,-0.239) {$B$};\n\\node[inner sep=0pt] at (1.050,2.381) {$D$};\n\\node[inner sep=0pt] at (0.210,1.541) {$E$};\n\\node[inner sep=0pt] at (3.771,1.541) {$F$};\n\\node[inner sep=0pt] at (4.610,2.381) {$G$};\n\\end{tikzpicture}%\n"
+}

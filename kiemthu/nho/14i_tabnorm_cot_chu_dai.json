@@ -1,0 +1,6 @@
+{
+ "kieu": "ham",
+ "ham": "tabnorm",
+ "vao": "\\begin{longtable}{|p{\\dimexpr 0.06\\linewidth-2\\tabcolsep-1pt\\relax}|p{\\dimexpr 0.75\\linewidth-2\\tabcolsep-1pt\\relax}|p{\\dimexpr 0.11\\linewidth-2\\tabcolsep-1pt\\relax}|p{\\dimexpr 0.08\\linewidth-2\\tabcolsep-1pt\\relax}|}\n\\hline\n1 & Giải chi tiết & Đúng & Sai \\\\ \\hline\n\\textbf{a)}~ & Xác suất của biến cố \\(A\\) là: \\(P\\left( A \\right)=\\frac{25}{40}\\). &  & {\\centering S\\par} \\\\ \\hline\n\\textbf{c)}~ & Khi đó, số học sinh vừa tham gia câu lạc bộ tiếng Anh vừa tham gia câu lạc bộ Toán là 12:\\par \\(P\\left( C \\right)=\\frac{1}{10}\\). & {\\centering Đ\\par} &  \\\\ \\hline\n\\end{longtable}",
+ "ra": "\\mdtabbegin\n\\begin{tabularx}{\\linewidth}{|l|>{\\raggedright\\arraybackslash}X|c|c|}\n\\hline\n1 & Giải chi tiết & Đúng & Sai \\\\ \\hline\n\\textbf{a)}~ & Xác suất của biến cố \\(A\\) là: \\(P\\left( A \\right)=\\frac{25}{40}\\). &  & S \\\\ \\hline\n\\textbf{c)}~ & Khi đó, số học sinh vừa tham gia câu lạc bộ tiếng Anh vừa tham gia câu lạc bộ Toán là 12:\\par \\(P\\left( C \\right)=\\frac{1}{10}\\). & Đ &  \\\\ \\hline\n\\end{tabularx}\n\\mdtabend"
+}

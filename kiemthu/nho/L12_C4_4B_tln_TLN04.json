@@ -1,0 +1,8 @@
+{
+ "kieu": "ham",
+ "ham": "tln_answer",
+ "vao": "\\textbf{Đáp~số:~}\\(2\\)\\leavevmode\\newline Ta~có:~\\(\\int_{0}^{m} \\left( 3x^{2}-2x+1 \\right)\\mathrm{d}x=\\left. \\left( x^{3}-x^{2}+x \\right) \\right|_{0}^{m}=m^{3}-m^{2}+m\\).",
+ "ra": "2\\leavevmode\\newlineTacó:\\int_{0}^{m}(3x^{2}-2x+1)\\mathrm{d}x=.(x^{3}-x^{2}+x)|_{0}^{m}=m^{3}-m^{2}+m",
+ "loai": "de_thi",
+ "hash": "b2a3d69f0ddf21b6"
+}

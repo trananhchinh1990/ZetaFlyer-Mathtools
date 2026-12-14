@@ -1,0 +1,7 @@
+{
+ "kieu": "ham",
+ "ham": "hinhdang",
+ "mo_ta": "[25d] hinhdang.chi_phi: A ngoài viền trên gốc nhưng trong viền trên hình mới, đường ABC lệch hướng, đảo trái/phải",
+ "vao": "{\"goc\": {\"A\": [-300, 40], \"B\": [-150, 30], \"C\": [140, 10], \"O\": [0, 0]}, \"moi\": {\"A\": [-20, 120], \"B\": [50, 80], \"C\": [180, 0], \"O\": [0, 0]}, \"vong_goc\": [0, 0, 200], \"vong_moi\": [0, 0, 180], \"tren_net\": [[\"A\", \"B\"], [\"B\", \"C\"], [\"A\", \"C\"]]}",
+ "ra": "5.2554 | hướng AB: gốc -4°, mới -30° (lệch 26°) ; hướng AC: gốc -4°, mới -31° (lệch 27°) ; hướng AO: gốc -8°, mới -81° (lệch 73°) ; hướng BC: gốc -4°, mới -32° (lệch 28°) ; hướng BO: gốc -11°, mới -122° (lệch 111°) ; B và O: đảo trái/phải so với gốc ; điểm A: gốc ở ngoài viền cầu, mới ở trong"
+}

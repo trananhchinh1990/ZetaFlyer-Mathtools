@@ -1,0 +1,11 @@
+{
+ "ham": "taylint",
+ "vao": "\\draw[mdb truc] (-2,0)--(6,0);\\node[fill=white,inner sep=2.5pt] at (0.12,1.6){$S_{1}$};\\node[fill=white,inner sep=1.4pt,font=\\scriptsize] at (2,-3){$S_{2}$};",
+ "ra": [
+  [
+   "NEN_TRANG_TO",
+   "$S_{1}$",
+   "đệm 2.5pt > 1,5pt"
+  ]
+ ]
+}

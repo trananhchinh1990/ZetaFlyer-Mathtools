@@ -1,0 +1,12 @@
+{
+ "kieu": "ham",
+ "ham": "pacheck",
+ "vao": {
+  "question_type": "trac_nghiem_4pa",
+  "answer": "D",
+  "stem_tex": "Phương trình của \\(\\Delta\\) là \\textbf{A.}~\\(\\left\\{ \\begin{array}{l}x=2t \\\\ y=\\frac{177}{98}+3t \\\\ z=-6t-\\frac{17}{49}\\end{array} \\right.\\). \\textbf{B.}~\\(\\left\\{ \\begin{array}{l}x=1+2t \\\\ y=2+3t \\\\ z=2-3t\\end{array} \\right.\\). \\textbf{C.}~\\(\\left\\{ \\begin{array}{l}x=1+t \\\\ y=2 \\\\ z=t\\end{array} \\right.\\). \\textbf{D.}~\\(\\frac{x-1}{2}=\\frac{y}{1}=\\frac{z}{3}\\).",
+  "solution_tex": "Vậy \\(\\frac{x+1}{4}=\\frac{y+1}{2}=\\frac{z+3}{6}\\)."
+ },
+ "ra": "KHOP",
+ "loai": "bai_tap"
+}

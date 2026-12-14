@@ -1,0 +1,8 @@
+{
+ "ham": "ma_thoat",
+ "vao": "CON_VIEC: lint=0 pa=0 nhom2=0 anh=0",
+ "ra": [
+  0,
+  "MODEL_CAN_LAM: hoàn thiện V2/QA/REVIEW_DRAFT.md (chỗ TODO, ghi chú toán học) -> project_write claude/REVIEW_<mã>_TOAN_HOC.md; giao zip + dòng TÓM TẮT + danh sách A# + mục nhóm 2"
+ ]
+}

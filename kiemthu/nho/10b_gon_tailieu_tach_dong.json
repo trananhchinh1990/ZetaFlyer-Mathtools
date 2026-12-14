@@ -1,0 +1,14 @@
+{
+ "ham": "gon_tailieu",
+ "vao": "3. Máy đo cỡ in và phân loại từng hình theo câu dẫn ngay trước hình. Máy đo cỡ in và phân loại từng hình theo câu dẫn ngay trước hình. Máy đo cỡ in và phân loại từng hình theo câu dẫn ngay trước hình. Máy đo cỡ in và phân loại từng hình theo câu dẫn ngay trước hình. Model điền `cat` (không đo pixel; không viết Python). Model điền `cat` (không đo pixel; không viết Python). Model điền `cat` (không đo pixel; không viết Python). Bảng giữ nguyên:\n| a | b |\n```\nlệnh dài xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n```",
+ "ra": [
+  "3. Máy đo cỡ in và phân loại từng hình theo câu dẫn ngay trước hình.",
+  "   - Máy đo cỡ in và phân loại từng hình theo câu dẫn ngay trước hình.",
+  "   - Máy đo cỡ in và phân loại từng hình theo câu dẫn ngay trước hình.",
+  "   - Máy đo cỡ in và phân loại từng hình theo câu dẫn ngay trước hình. Model điền `cat` (không đo pixel; không viết Python). Model điền `cat` (không đo pixel; không viết Python). Model điền `cat` (không đo pixel; không viết Python). Bảng giữ nguyên:",
+  "| a | b |",
+  "```",
+  "lệnh dài xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "```"
+ ]
+}

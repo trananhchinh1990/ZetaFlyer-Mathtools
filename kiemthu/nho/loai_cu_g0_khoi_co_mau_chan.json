@@ -1,0 +1,19 @@
+{
+ "ham": "loai_cu",
+ "vao": {
+  "f": "FIG003",
+  "plan": {
+   "cat": "sgk",
+   "g0": "khoi"
+  },
+  "dx": {
+   "kieu": "dung",
+   "mau": "khoi_dd",
+   "tu_khoa": true
+  }
+ },
+ "ra": [
+  "CHAN",
+  "FIG003: LOẠI CŨ — hình có mẫu dựng theo đề `khoi_dd` mà đang đi đường sgk:g0:khoi (ngoài mẫu). Đổi figplan thành `cat: dung, mau_hinh: khoi_dd` rồi khai CFG/dung.yaml (`dung.py goi_y GOI --cfg CFG` in khung), hoặc giữ đường cũ có lý do: figplan `giu_loai_cu: \"…\"` (vd. đề không cho hàm, mẫu không dựng được)"
+ ]
+}

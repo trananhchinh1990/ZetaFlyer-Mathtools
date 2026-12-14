@@ -1,0 +1,18 @@
+{
+ "ham": "loai_cu",
+ "vao": {
+  "f": "FIG002",
+  "plan": {
+   "cat": 6
+  },
+  "dx": {
+   "kieu": "dung",
+   "mau": "do_thi",
+   "tu_khoa": true
+  }
+ },
+ "ra": [
+  "",
+  ""
+ ]
+}

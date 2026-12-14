@@ -1,0 +1,19 @@
+{
+ "ham": "loai_cu",
+ "vao": {
+  "f": "FIG001",
+  "plan": {
+   "cat": "sgk",
+   "script": "sgk_X.py"
+  },
+  "dx": {
+   "kieu": "dung",
+   "mau": "do_thi",
+   "tu_khoa": true
+  }
+ },
+ "ra": [
+  "CHAN",
+  "FIG001: LOẠI CŨ — hình có mẫu dựng theo đề `do_thi` mà đang đi đường sgk (ngoài mẫu). Đổi figplan thành `cat: dung, mau_hinh: do_thi` rồi khai CFG/dung.yaml (`dung.py goi_y GOI --cfg CFG` in khung), hoặc giữ đường cũ có lý do: figplan `giu_loai_cu: \"…\"` (vd. đề không cho hàm, mẫu không dựng được)"
+ ]
+}

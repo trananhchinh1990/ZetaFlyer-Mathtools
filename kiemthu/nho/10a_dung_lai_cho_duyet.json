@@ -1,0 +1,12 @@
+{
+ "ham": "dung_lai",
+ "vao": {
+  "lenh": "python3 figflow.py duyet PKG FIG001 --cfg CFG --nguoi-dung \"<lời người dùng>\"",
+  "ma": 2
+ },
+ "ra": [
+  2,
+  "LỆNH TIẾP: (không có — DỪNG, báo người dùng, chờ trả lời)",
+  "LỆNH_NGƯỜI_DÙNG (chỉ chạy SAU KHI người dùng trả lời, thay <lời người dùng>): python3 figflow.py duyet PKG FIG001 --cfg CFG --nguoi-dung \"<lời người dùng>\""
+ ]
+}

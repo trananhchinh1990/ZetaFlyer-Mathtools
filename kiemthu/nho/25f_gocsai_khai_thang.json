@@ -1,0 +1,7 @@
+{
+ "kieu": "ham",
+ "ham": "gocsai",
+ "mo_ta": "[25f] khai tay goc_sai (figplan/dung.yaml) thắng dòng máy; khai không bắt đầu \"Hình gốc\" thì thêm nhãn \"Hình gốc sai toán\"",
+ "vao": "{\"qa\": [\"F QA GỐC KHÁC ĐỀ: x\"], \"khai\": \"AN phải bằng 3AM\"}",
+ "ra": "[\"Hình gốc sai toán: AN phải bằng 3AM\"]"
+}

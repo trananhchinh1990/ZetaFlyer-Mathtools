@@ -1,0 +1,104 @@
+{
+ "ham": "quan_he",
+ "vao": "Cho lăng trụ \\(ABC.A'B'C'\\). Gọi \\(I\\) là trung điểm của cạnh \\(A'B'\\), \\(K\\) là hình chiếu của \\(A\\) lên mặt phẳng \\((A'B'C')\\).",
+ "ra": {
+  "qh": [
+   "I trung_diem A' B'",
+   "K chan A mp A' B' C'",
+   "A A' song_song B B'",
+   "A A' song_song C C'"
+  ],
+  "dung": [
+   {
+    "ten": "I",
+    "trung_diem": [
+     "A'",
+     "B'"
+    ]
+   },
+   {
+    "mp": "mp_ApBpCp",
+    "qua": [
+     "A'",
+     "B'",
+     "C'"
+    ]
+   },
+   {
+    "ten": "K",
+    "chan_mp": [
+     "A",
+     "mp_ApBpCp"
+    ]
+   }
+  ],
+  "khung": {
+   "goc": "A",
+   "e1": [
+    "A",
+    "B",
+    1
+   ],
+   "e2": [
+    "A",
+    "C",
+    1
+   ],
+   "e3": [
+    "A",
+    "A'",
+    1
+   ]
+  },
+  "diem": [
+   [
+    "A",
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    "B",
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   [
+    "C",
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   [
+    "A'",
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    "B'",
+    [
+     1,
+     0,
+     1
+    ]
+   ],
+   [
+    "C'",
+    [
+     0,
+     1,
+     1
+    ]
+   ]
+  ]
+ }
+}

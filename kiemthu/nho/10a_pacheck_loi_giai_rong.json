@@ -1,0 +1,10 @@
+{
+ "ham": "pacheck",
+ "vao": {
+  "question_type": "trac_nghiem_4pa",
+  "answer": "B",
+  "stem_tex": "Tọa độ hình chiếu của \\(A\\) trên \\(Oy\\) là\\n\\n\\textbf{A.} \\(\\left( 1;0;0 \\right)\\text{.}\\)\\quad \\underline{\\textbf{B}}\\textbf{.} \\(\\left( 0;2;0 \\right)\\text{.}\\)\\quad \\textbf{C.} \\(\\left( 0;0;3 \\right)\\text{.}\\)\\quad \\textbf{D.} \\(\\left( 0;2;3 \\right)\\text{.}\\)",
+  "solution_tex": "{\\centering \\textbf{Lời~giải}\\par}"
+ },
+ "ra": "BO_QUA"
+}

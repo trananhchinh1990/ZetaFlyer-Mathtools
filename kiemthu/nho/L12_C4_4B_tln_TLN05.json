@@ -1,0 +1,8 @@
+{
+ "kieu": "ham",
+ "ham": "tln_answer",
+ "vao": "\\textbf{Đáp~số:~}\\(3\\)\\leavevmode\\newline Ta~có:~Theo~định~nghĩa~tích~phân~ta~có~\\(I=\\int_{0}^{1} \\left( 4x-2m^{2} \\right)\\mathrm{d}x=\\left. \\left( 2x^{2}-2m^{2}x \\right) \\right|_{0}^{1}=-2m^{2}+2\\).",
+ "ra": "3\\leavevmode\\newlineTacó:TheođịnhnghĩatíchphântacóI=\\int_{0}^{1}(4x-2m^{2})\\mathrm{d}x=.(2x^{2}-2m^{2}x)|_{0}^{1}=-2m^{2}+2",
+ "loai": "de_thi",
+ "hash": "76e0331301cce540"
+}

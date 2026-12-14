@@ -1,0 +1,8 @@
+{
+ "kieu": "ham",
+ "ham": "unicode_math",
+ "vao": "Diện tích đáy: \\(S_{đ}=\\pi r^{2}\\); sai số \\(δ_{a}=\\frac{\\Delta _{a}}{\\left| a \\right|}\\); tập rỗng \\(∅\\), biến cố ∅; \\(S_{\\text{đáy}}\\) giữ; \\(\\mathrm{d}x\\) giữ",
+ "ra": "Diện tích đáy: \\(S_{\\text{đ}}=\\pi r^{2}\\); sai số \\(\\delta _{a}=\\frac{\\Delta _{a}}{\\left| a \\right|}\\); tập rỗng \\(\\varnothing \\), biến cố \\(\\varnothing\\); \\(S_{\\text{đáy}}\\) giữ; \\(\\mathrm{d}x\\) giữ",
+ "loai": "ly_thuyet",
+ "hash": "24d1cfd8625ea934"
+}

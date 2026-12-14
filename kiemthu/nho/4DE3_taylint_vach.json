@@ -1,0 +1,16 @@
+{
+ "ham": "taylint",
+ "vao": "\\draw[mdb truc] (-1,0)--(4.9,0);\\draw[mdb truc] (0,-4.7)--(0,5.4);\\node[below=4.5pt] at (2,0){$2$};\\node[above=4.5pt] at (4,0){$4$};\\node[anchor=east] at (-0.5,-1){$-1$};\\node[anchor=east] at (-0.5,2){$2$};\\draw (2,-0.07)--(2,0.07);",
+ "ra": [
+  [
+   "THIEU_VACH",
+   "Oy",
+   "không có vạch chia tại $-1$ $2$"
+  ],
+  [
+   "CO_CHU_TO",
+   "trục",
+   "4 nhãn số mà chưa đặt cỡ chữ nhỏ"
+  ]
+ ]
+}

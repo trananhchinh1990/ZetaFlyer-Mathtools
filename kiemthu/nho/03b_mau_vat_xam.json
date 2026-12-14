@@ -1,0 +1,7 @@
+{
+ "kieu": "ham",
+ "ham": "mau_vat",
+ "mo_ta": "[03b] vật xám/đen trên nền trắng: không có màu -> icon giữ xám (None), khoi_dd giữ mdb xam",
+ "vao": "{\"W\": 120, \"H\": 80, \"nen\": [255, 255, 255], \"vat\": [90, 90, 90], \"hop\": [40, 20, 80, 60], \"at\": [60, 40], \"size\": 40}",
+ "ra": "{\"icon\": null, \"khoi_dd\": \"mdb xam\", \"to_mau\": \"\\\\definecolor{mdbi0}{HTML}{D22828}\\\\fill[mdbi0!56] (0,0); \\\\fill[mdbi0!88!black] (1,1);\"}"
+}

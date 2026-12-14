@@ -1,0 +1,13 @@
+{
+ "ham": "da_thu",
+ "vao": {
+  "f": "FIG001",
+  "plan": {
+   "cat": 11,
+   "fallback": "imgprint",
+   "ly_do": "x",
+   "da_thu": "g0_dan FIG001 — CHẶN g0check quan hệ sai 3 lần"
+  }
+ },
+ "ra": null
+}

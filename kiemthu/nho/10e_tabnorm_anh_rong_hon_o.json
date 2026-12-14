@@ -1,0 +1,8 @@
+{
+ "kieu": "ham",
+ "ham": "tabnorm",
+ "vao": "\\usepackage[paperwidth=21.00cm,paperheight=29.70cm,top=1.50cm,bottom=1.50cm,left=1.50cm,right=1.50cm]{geometry}\n\\begin{document}\n\\begin{longtable}{|p{\\dimexpr 0.0551\\linewidth-2\\tabcolsep-1pt\\relax}|p{\\dimexpr 0.4172\\linewidth-2\\tabcolsep-1pt\\relax}|p{\\dimexpr 0.5277\\linewidth-2\\tabcolsep-1pt\\relax}|}\n\\hline\n{\\centering \\textbf{1}\\par} & Tập số thực & {\\centering \\includegraphics[width=264.0pt,valign=t]{media/fig/FIG030.png}\\par} \\\\ \\hline\n{\\centering \\textbf{2}\\par} & Khoảng & {\\centering \\includegraphics[width=120.0pt,valign=t]{media/fig/FIG031.png}\\(\\Delta >0\\)\\par} \\\\ \\hline\n\\end{longtable}\n\\end{document}\n",
+ "ra": "\\usepackage[paperwidth=21.00cm,paperheight=29.70cm,top=1.50cm,bottom=1.50cm,left=1.50cm,right=1.50cm]{geometry}\n\\begin{document}\n\\begingroup\\setlength{\\extrarowheight}{4pt}\\renewcommand{\\arraystretch}{1.3}\\begin{longtable}{|p{\\dimexpr 0.0551\\linewidth-2\\tabcolsep-1pt\\relax}|p{\\dimexpr 0.4172\\linewidth-2\\tabcolsep-1pt\\relax}|p{\\dimexpr 0.5277\\linewidth-2\\tabcolsep-1pt\\relax}|}\n\\hline\n{\\centering \\textbf{1}\\par} & Tập số thực & {\\centering \\raisebox{-\\height}{\\includegraphics[width=264.0pt,max width=\\linewidth,valign=t]{media/fig/FIG030.png}}\\par} \\\\ \\hline\n{\\centering \\textbf{2}\\par} & Khoảng & {\\centering \\raisebox{-\\height}{\\includegraphics[width=120.0pt,valign=t]{media/fig/FIG031.png}}\\par \\(\\Delta >0\\)\\par} \\\\ \\hline\n\\end{longtable}\\endgroup\n\\end{document}\n",
+ "loai": "ly_thuyet",
+ "hash": "1ef9baf3f8a240d5"
+}

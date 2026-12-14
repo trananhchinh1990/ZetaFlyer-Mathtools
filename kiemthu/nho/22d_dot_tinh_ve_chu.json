@@ -1,0 +1,7 @@
+{
+ "kieu": "ham",
+ "ham": "dot_mul",
+ "vao": "\\(a-2b+c=0-2\\text{.}1-1=-3\\)",
+ "ra": "\\(a-2b+c=0-2\\cdot 1-1=-3\\)",
+ "loai": "bai_tap"
+}

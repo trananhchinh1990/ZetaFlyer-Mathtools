@@ -1,0 +1,47 @@
+\textbf{Câu~3.}\quad Trong~các~mệnh~đề~sau,~chỉ~ra~mệnh~đề~đúng,~mệnh~đề~sai.
+
+a)~\(\int_{0}^{2} \left( 3x^{2}-2e^{x} \right)\mathrm{d}x=6-2e^{2}\).
+
+b)~Nước~chảy~từ~đáy~của~một~bồn~chứa~với~tốc~độ~\(k\left( t \right)=250-6t\)~(lít/phút),~trong~đó~\(0\le t\le 45\).~Lượng~nước~chảy~ra~khỏi~bồn~chứa~trong~\(10\)~phút~đầu~tiên~bằng~\(2200\)~(lít).~~
+
+c)~\(\int_{\frac{\pi }{6}}^{\frac{\pi }{4}} \left( \tan ^{2}x-\cot ^{2}x \right)\mathrm{d}x=a-\frac{b}{c}\sqrt{3}\)~với~\(a\text{,}\quad b\text{,}\quad c\in \mathbb{N}\text{,}\quad c\ne 0\)~và~\(\frac{b}{c}\)~tối~giản~thì~\(a+b+c=9\).~~
+
+d)~\(\int_{0}^{\frac{\pi }{3}} \left| \cos ^{2}x-\sin x\cos x \right|\mathrm{d}x=a+b\pi -c\sqrt{3}\)~với~\(a\text{,}\quad b\text{,}\quad c\in \mathbb{Q}\)~thì~\(a-c+b=\frac{5}{6}\).~~
+
+{\centering \textbf{Lời~giải}\par}
+
+
+
+a).~\textbf{SAI}
+
+\(\int_{0}^{2} \left( 3x^{2}-2e^{x} \right)\mathrm{d}x=3\int_{0}^{2} x^{2}\mathrm{d}x-2\int_{0}^{2} e^{x}\mathrm{d}x=\left. x^{3} \right|_{0}^{2}-\left. 2e^{x} \right|_{0}^{2}=8-\left( 2e^{2}-2 \right)=10-2e^{2}\).
+
+b).~\textbf{ĐÚNG}
+
+Lượng~nước~chảy~ra~khỏi~bồn~chứa~trong~\(10\)~phút~đầu~tiên~là
+
+\(V=\int_{0}^{10} k\left( t \right)\mathrm{d}t=\int_{0}^{10} \left( 250-6t \right)\mathrm{d}t=\left. \left( 250t-3t^{2} \right) \right|_{0}^{10}=2200\)~(lít).
+
+c).~\textbf{ĐÚNG}
+
+Ta~có~\(\int_{\frac{\pi }{6}}^{\frac{\pi }{4}} \left( \tan ^{2}x-\cot ^{2}x \right)\mathrm{d}x=\int_{\frac{\pi }{6}}^{\frac{\pi }{4}} \left( \frac{1}{\cos ^{2}x}-1-\frac{1}{\sin ^{2}x}+1 \right)\mathrm{d}x=\int_{\frac{\pi }{6}}^{\frac{\pi }{4}} \left( \frac{1}{\cos ^{2}x}-\frac{1}{\sin ^{2}x} \right)\mathrm{d}x\)
+
+\(=\left. \left( \tan x+\cot x \right) \right|_{\frac{\pi }{6}}^{\frac{\pi }{4}}=2-\left( \frac{1}{\sqrt{3}}+\sqrt{3} \right)=2-\frac{4}{3}\sqrt{3}\).~Do~đó~\(a+b+c=9\).~
+
+d).~\textbf{SAI}
+
+\(\int_{0}^{\frac{\pi }{3}} \left| \cos ^{2}x-\sin x\cos x \right|\mathrm{d}x=\int_{0}^{\frac{\pi }{3}} \left( \left| \cos x \right|\cdot \left| \cos x-\sin x \right| \right)\mathrm{d}x\)
+
+Ta~có~\(\cos x>0\)~với~mọi~\(x\in \left[ 0\text{;}\frac{\pi }{3} \right]\)~và~phương~trình~\(\cos x-\sin x=0\)~có~nghiệm~\(x=\frac{\pi }{4}\)~trên~đoạn~\(\left[ 0\text{;}\frac{\pi }{3} \right]\).
+
+Do~đó~\(\int_{0}^{\frac{\pi }{3}} \left( \left| \cos x \right|\cdot \left| \cos x-\sin x \right| \right)\mathrm{d}x=\int_{0}^{\frac{\pi }{4}} \left[ \cos x\cdot \left( \cos x-\sin x \right) \right]\mathrm{d}x-\int_{\frac{\pi }{4}}^{\frac{\pi }{3}} \left[ \cos x\cdot \left( \cos x-\sin x \right) \right]\mathrm{d}x\)
+
+\(=\int_{0}^{\frac{\pi }{4}} \left( \cos ^{2}x-\sin x\cos x \right)\mathrm{d}x-\int_{\frac{\pi }{4}}^{\frac{\pi }{3}} \left( \cos ^{2}x-\sin x\cos x \right)\mathrm{d}x\)
+
+\(=\frac{1}{2}\int_{0}^{\frac{\pi }{4}} \left( 1+\cos 2x-\sin 2x \right)\mathrm{d}x-\frac{1}{2}\int_{\frac{\pi }{4}}^{\frac{\pi }{3}} \left( \left( 1+\cos 2x-\sin 2x \right) \right)\mathrm{d}x\)
+
+\(=\left. \frac{1}{2}\left( x+\frac{1}{2}\sin 2x+\frac{1}{2}\cos 2x \right) \right|_{0}^{\frac{\pi }{4}}-\left. \frac{1}{2}\left( x+\frac{1}{2}\sin 2x+\frac{1}{2}\cos 2x \right) \right|_{\frac{\pi }{4}}^{\frac{\pi }{3}}\)
+
+\(=\frac{\pi }{8}+\frac{1}{4}-\left[ \frac{\pi }{6}+\frac{\sqrt{3}}{8}-\frac{1}{8}-\left( \frac{\pi }{8}+\frac{1}{4} \right) \right]=\frac{\pi }{8}+\frac{1}{4}-\frac{\pi }{6}-\frac{\sqrt{3}}{8}+\frac{3}{8}+\frac{\pi }{8}=\frac{5}{8}+\frac{\pi }{12}-\frac{\sqrt{3}}{8}\)
+
+Do~đó~\(a=\frac{5}{8}\text{,}\quad b=\frac{1}{12}\text{,}\quad c=\frac{1}{8}\Rightarrow a-c+b=\frac{1}{2}-\frac{1}{12}=\frac{5}{12}\).

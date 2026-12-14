@@ -1,0 +1,8 @@
+{
+ "kieu": "ham",
+ "ham": "tln_answer",
+ "vao": "\\textbf{Đáp~số:~}\\(-1\\)\\leavevmode\\newline Ta~có~\\(\\int_{1}^{3} f\\left( x \\right)\\mathrm{d}x=\\int_{1}^{2} f\\left( x \\right)\\mathrm{d}x+\\int_{2}^{3} f\\left( x \\right)\\mathrm{d}x=-2+1=-1\\).",
+ "ra": "-1\\leavevmode\\newlineTacó\\int_{1}^{3}f(x)\\mathrm{d}x=\\int_{1}^{2}f(x)\\mathrm{d}x+\\int_{2}^{3}f(x)\\mathrm{d}x=-2+1=-1",
+ "loai": "de_thi",
+ "hash": "f07799aab26d6391"
+}

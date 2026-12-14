@@ -1,0 +1,8 @@
+{
+ "kieu": "ham",
+ "ham": "tln_answer",
+ "vao": "\\textbf{Đáp~số:~}\\(-5\\)\\leavevmode\\newline Ta~có:~\\(\\int_{-2}^{4} f\\left( t \\right)\\mathrm{d}t=\\int_{-2}^{4} f\\left( x \\right)\\mathrm{d}x\\),~\\(\\int_{2}^{4} f\\left( y \\right)\\mathrm{d}y=\\int_{2}^{4} f\\left( x \\right)\\mathrm{d}x\\).",
+ "ra": "-5\\leavevmode\\newlineTacó:\\int_{-2}^{4}f(t)\\mathrm{d}t=\\int_{-2}^{4}f(x)\\mathrm{d}x,\\int_{2}^{4}f(y)\\mathrm{d}y=\\int_{2}^{4}f(x)\\mathrm{d}x",
+ "loai": "de_thi",
+ "hash": "65bf8ce256d058b8"
+}

@@ -1,0 +1,7 @@
+{
+ "kieu": "ham",
+ "ham": "mau_vat",
+ "mo_ta": "[03b] vật đỏ trên nền trời xanh: icon + khoi_dd lấy màu đỏ, gray!NN -> sắc độ đỏ (giữ thứ tự đậm nhạt)",
+ "vao": "{\"W\": 120, \"H\": 80, \"nen\": [170, 215, 235], \"vat\": [210, 40, 40], \"hop\": [40, 20, 80, 60], \"at\": [60, 40], \"size\": 40}",
+ "ra": "{\"icon\": \"#d22828\", \"khoi_dd\": \"fill={rgb,255:red,210;green,40;blue,40}\", \"to_mau\": \"\\\\definecolor{mdbi0}{HTML}{D22828}\\\\fill[mdbi0!56] (0,0); \\\\fill[mdbi0!88!black] (1,1);\"}"
+}

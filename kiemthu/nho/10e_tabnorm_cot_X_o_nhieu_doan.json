@@ -1,0 +1,8 @@
+{
+ "kieu": "ham",
+ "ham": "tabnorm",
+ "vao": "\\begin{tabular}{|p{8cm}|p{8cm}|}\n\\hline\n\\(\\sqrt{A}+B\\)~liên~hợp~\\(\\sqrt{A}-B\\) với chú thích đủ dài để thành cột xuống dòng X trong bảng\\par \\(\\sqrt[3]{A}-B\\)~liên~hợp~\\(\\sqrt[3]{A^{2}}+\\sqrt[3]{A}\\cdot B+B^{2}\\) & \\(A+\\sqrt{B}\\)~liên~hợp~\\(A-\\sqrt{B}\\)\\par \\(\\sqrt[3]{A}+B\\)~liên~hợp~\\(\\sqrt[3]{A^{2}}-\\sqrt[3]{A}\\cdot B+B^{2}\\)\\par \\(A+\\sqrt[3]{B}\\)~liên~hợp~\\(A^{2}-A\\cdot \\sqrt[3]{B}+\\sqrt[3]{B^{2}}\\) \\\\ \\hline\n\\end{tabular}\n",
+ "ra": "\\mdtabbegin\n\\begin{tabularx}{\\linewidth}{|>{\\raggedright\\arraybackslash}X|>{\\raggedright\\arraybackslash}X|}\n\\hline\n\\(\\sqrt{A}+B\\)~liên~hợp~\\(\\sqrt{A}-B\\) với chú thích đủ dài để thành cột xuống dòng X trong bảng\\par \\(\\sqrt[3]{A}-B\\)~liên~hợp~\\(\\sqrt[3]{A^{2}}+\\sqrt[3]{A}\\cdot B+B^{2}\\) & \\(A+\\sqrt{B}\\)~liên~hợp~\\(A-\\sqrt{B}\\)\\par \\(\\sqrt[3]{A}+B\\)~liên~hợp~\\(\\sqrt[3]{A^{2}}-\\sqrt[3]{A}\\cdot B+B^{2}\\)\\par \\(A+\\sqrt[3]{B}\\)~liên~hợp~\\(A^{2}-A\\cdot \\sqrt[3]{B}+\\sqrt[3]{B^{2}}\\) \\\\ \\hline\n\\end{tabularx}\n\\mdtabend\n",
+ "loai": "ly_thuyet",
+ "hash": "d5195bc4b7adce28"
+}

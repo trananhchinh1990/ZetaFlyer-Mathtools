@@ -1,0 +1,92 @@
+{
+ "ham": "quan_he",
+ "vao": "Cho hình chóp \\(S.ABCD\\) có đáy là hình vuông, \\(SA\\perp \\left( ABCD \\right)\\). Gọi \\(H\\) là hình chiếu của \\(A\\) lên \\(SB\\), \\(M\\) thuộc cạnh \\(SC\\).",
+ "ra": {
+  "qh": [
+   "H chan A S B",
+   "M thuoc S C",
+   "S A vuong mp A B C",
+   "A B song_song D C",
+   "A D song_song B C",
+   "A B vuong A D",
+   "A B bang A D"
+  ],
+  "dung": [
+   {
+    "ten": "H",
+    "chan_dt": [
+     "A",
+     "S",
+     "B"
+    ]
+   },
+   {
+    "ten": "M",
+    "tren_dt": [
+     "S",
+     "C"
+    ]
+   }
+  ],
+  "khung": {
+   "goc": "A",
+   "e1": [
+    "A",
+    "B",
+    1
+   ],
+   "e2": [
+    "A",
+    "D",
+    1
+   ],
+   "e3": [
+    "A",
+    "S",
+    1
+   ]
+  },
+  "diem": [
+   [
+    "A",
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    "B",
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   [
+    "D",
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   [
+    "S",
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    "C",
+    [
+     1,
+     1,
+     0
+    ]
+   ]
+  ]
+ }
+}

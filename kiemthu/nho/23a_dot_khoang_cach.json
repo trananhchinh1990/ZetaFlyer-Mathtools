@@ -1,0 +1,7 @@
+{
+ "kieu": "ham",
+ "ham": "dot_mul",
+ "vao": "\\(d=\\frac{\\left| 2\\text{.}1+0+2\\text{.}1+5 \\right|}{\\sqrt{2^{2}+1^{2}+2^{2}}}=3\\)",
+ "ra": "\\(d=\\frac{\\left| 2\\cdot 1+0+2\\cdot 1+5 \\right|}{\\sqrt{2^{2}+1^{2}+2^{2}}}=3\\)",
+ "loai": "bai_tap"
+}

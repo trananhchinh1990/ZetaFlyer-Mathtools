@@ -1,0 +1,12 @@
+{
+ "kieu": "ham",
+ "ham": "pacheck",
+ "vao": {
+  "question_type": "trac_nghiem_4pa",
+  "answer": "C",
+  "stem_tex": "Hỏi? \\textbf{A.}~\\(x+y-z=0\\). \\underline{\\textbf{B}}\\textbf{.~}\\(2x-y=0\\). \\textbf{C.~}\\(x-z+1=0\\);\\(y=1\\). \\textbf{D.}~\\(y=0\\).",
+  "solution_tex": "Ta được \\(x-z+1=0\\) và \\(y=1\\)."
+ },
+ "ra": "KHOP",
+ "loai": "bai_tap"
+}

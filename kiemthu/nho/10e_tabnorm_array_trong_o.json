@@ -1,0 +1,8 @@
+{
+ "kieu": "ham",
+ "ham": "tabnorm",
+ "vao": "\\begin{tabular}{|l|c|c|}\n\\hline\nGiới hạn & a & b \\\\ \\hline\n\\(\\lim_{x\\to -\\infty}x^{k}=\\left\\{ \\begin{array}{l}+\\infty ;k=2l \\\\ -\\infty ;k=2l+1\\end{array} \\right.\\) & c & d \\\\ \\hline\n\\end{tabular}\n",
+ "ra": "\\mdtabbegin\n\\begin{tabular}{|l|c|c|}\n\\hline\nGiới hạn & a & b \\\\ \\hline\n\\(\\lim_{x\\to -\\infty}x^{k}=\\left\\{ \\begin{array}{l}+\\infty ;k=2l \\\\ -\\infty ;k=2l+1\\end{array} \\right.\\) & c & d \\\\ \\hline\n\\end{tabular}\n\\mdtabend\n",
+ "loai": "ly_thuyet",
+ "hash": "0ea83ea8853aff29"
+}

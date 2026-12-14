@@ -1,0 +1,19 @@
+{
+ "ham": "khoi_de",
+ "vao": {
+  "de": "Cho hình chóp \\(S.ABC\\) có \\(S(0;0;2)\\), \\(A(1;0;0)\\), \\(B(0;1;0)\\). Gọi \\(C\\left( a;b;c \\right)\\)."
+ },
+ "ra": [
+  "mau_hinh: oxyz          # [10a] MÁY ĐÃ ĐIỀN từ đề: kiểm lại; dòng ghi TÍNH TỪ LỜI GIẢI thì điền (cú pháp đủ: đầu oxyz.py)",
+  "  diem:",
+  "    \"S\": [0, 0, 2]   # đề",
+  "    \"A\": [1, 0, 0]   # đề",
+  "    \"B\": [0, 1, 0]   # đề",
+  "    \"C\": [… , …, …]   # TÍNH TỪ LỜI GIẢI (đề không cho tọa độ)",
+  "  canh: [\"A-B\", \"B-C\", \"C-A\", \"S-A\", \"S-B\", \"S-C\"]   # đủ cạnh của khối trong đề",
+  "  khoi: [\"S\", \"A\", \"B\", \"C\"]   # máy tự vẽ nét khuất",
+  "  vecto: []",
+  "  huong_truc: {x: duoi_trai, y: phai, z: len}   # nhìn gốc",
+  "  # khối trong đề: chop SABC — thiếu đỉnh/cạnh nào oxyz sẽ CHẶN (miễn: bo_khoi: \"lý do\")"
+ ]
+}

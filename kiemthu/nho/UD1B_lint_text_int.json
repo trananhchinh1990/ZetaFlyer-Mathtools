@@ -1,0 +1,10 @@
+{
+ "ham": "lint_math",
+ "vao": "\\(S=\\int_{0}^{1} \\text{(x}^{3}\\text{+1)d}x\\) và \\(T=\\int -\\frac{30}{x}=C\\) và \\(\\int_0^1 (2-x) d x=1\\)",
+ "ra": [
+  "lint_text_in_math",
+  "lint_text_in_math",
+  "lint_int_no_d",
+  "lint_int_no_d"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "ham": "khoi_de",
+ "vao": {
+  "de": "Trong không gian với hệ tọa độ \\(Oxyz\\) cho hình hộp \\(ABCD\\text{.}A'B'C'D'\\). Biết \\(A\\left( 2\\text{;}\\,4\\text{;}\\,0 \\right)\\), \\(B\\left( 4\\text{;}\\,0\\text{;}\\,0 \\right)\\), \\(C\\left( -1\\text{;}\\,4\\text{;}\\,-7 \\right)\\) và \\(D'\\left( 6\\text{;}\\,8\\text{;}\\,10 \\right)\\). Tìm tọa độ điểm \\(B'\\). \\textit{\\textbf{Đáp án:}}\\(B'\\left( 13\\text{;}\\,0\\text{;}\\,17 \\right)\\)"
+ },
+ "ra": [
+  "mau_hinh: oxyz          # [10a] MÁY ĐÃ ĐIỀN từ đề: kiểm lại; dòng ghi TÍNH TỪ LỜI GIẢI thì điền (cú pháp đủ: đầu oxyz.py)",
+  "  diem:",
+  "    \"A\": [2, 4, 0]   # đề",
+  "    \"B\": [4, 0, 0]   # đề",
+  "    \"C\": [-1, 4, -7]   # đề",
+  "    \"D'\": [6, 8, 10]   # đề",
+  "    \"D\": [-3, 8, -7]   # máy suy từ hình hộp (kiểm)",
+  "    \"A'\": [11, 4, 17]   # máy suy từ hình hộp (kiểm)",
+  "    \"B'\": [13, 0, 17]   # máy suy từ hình hộp (kiểm)",
+  "    \"C'\": [8, 4, 10]   # máy suy từ hình hộp (kiểm)",
+  "  canh: [\"A-B\", \"B-C\", \"C-D\", \"D-A\", \"A'-B'\", \"B'-C'\", \"C'-D'\", \"D'-A'\", \"A-A'\", \"B-B'\", \"C-C'\", \"D-D'\"]   # đủ cạnh của khối trong đề",
+  "  khoi: [\"A\", \"B\", \"C\", \"D\", \"A'\", \"B'\", \"C'\", \"D'\"]   # máy tự vẽ nét khuất",
+  "  vecto: []",
+  "  huong_truc: {x: duoi_trai, y: phai, z: len}   # nhìn gốc",
+  "  # khối trong đề: hop ABCDA'B'C'D' — thiếu đỉnh/cạnh nào oxyz sẽ CHẶN (miễn: bo_khoi: \"lý do\")"
+ ]
+}

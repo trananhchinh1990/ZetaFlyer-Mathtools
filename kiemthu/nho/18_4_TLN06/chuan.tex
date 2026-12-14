@@ -1,0 +1,19 @@
+\textbf{Câu~6.}\quad Trong~một~cuộc~thi,~thí~sinh~được~phép~thi~3~lần.~Xác~suất~lần~đầu~vượt~qua~kì~thi~là~\(0\text{,}9\).~Nếu~trượt~lần~đầu~thì~xác~suất~vượt~qua~kì~thi~lần~hai~là~\(0\text{,}7\).~Nếu~trượt~cả~hai~lần~thì~xác~suất~vượt~qua~kì~thi~ở~lần~ba~là~\(0\text{,}3\).~Tính~xác~suất~để~thí~sinh~thi~đậu.~(Kết~quả~làm~tròn~đến~hàng~phần~trăm)
+
+{\centering \textbf{Lời~giải}\par}
+
+\textbf{Đáp~số~}\(0\text{,}98\).
+
+Gọi~\(A_{i}\)~là~biến~cố:~“Thí~sinh~thi~đậu~lần~thứ~\(i\)”~\(\left( i=1\text{,}2\text{,}3 \right)\)
+
+Gọi~\textit{B}~là~biến~cố:~“Thí~sinh~thi~đậu”
+
+Ta~có:~\(B=A_{1}\cup \overline{A_{1}}A_{2}\cup \overline{A_{1}}\overline{A_{2}}A_{3}\)
+
+Suy~ra~\(P\left( B \right)=P\left( A_{1} \right)+P\left( \overline{A_{1}}A_{2} \right)+P\left( \overline{A_{1}}\overline{A_{2}}A_{3} \right)\)
+
+Trong~đó:~\(\left\{ \begin{array}{l}P\left( A_{1} \right)=0\text{,}9 \\ P\left( \overline{A_{1}}A_{2} \right)=P\left( \overline{A_{1}} \right)\cdot P\left( A_{2}\text{|}\overline{A_{1}} \right)=\left( 1-P\left( A_{1} \right) \right)\cdot P\left( A_{2}\text{|}\overline{A_{1}} \right)=0\text{,}1\cdot 0\text{,}7=0\text{,}07 \\ P\left( \overline{A_{1}}\overline{A_{2}}A_{3} \right)=P\left( \overline{A_{1}} \right)\cdot P\left( \overline{A_{2}}\text{|}\overline{A_{1}} \right)\cdot P\left( A_{3}\text{|}\overline{A_{1}}\overline{A_{2}} \right)=\left( 1-P\left( A_{1} \right) \right)\cdot \left( 1-P\left( A_{2}\text{|}\overline{A_{1}} \right) \right)\cdot P\left( A_{3}\text{|}\overline{A_{1}}\overline{A_{2}} \right)=0\text{,}1\cdot 0\text{,}3\cdot 0\text{,}3\end{array} \right.\)
+
+Vậy~\(P\left( B \right)=P\left( A_{1} \right)+P\left( \overline{A_{1}}A_{2} \right)+P\left( \overline{A_{1}}\overline{A_{2}}A_{3} \right)=0\text{,}9+0\text{,}1\cdot 0\text{,}7+0\text{,}1\cdot 0\text{,}3\cdot 0\text{,}3=0\text{,}979\approx 0\text{,}98\)
+
+{\centering ~\textbf{HẾT}~\par}

@@ -1,0 +1,27 @@
+\textbf{Câu~23.}\quad \textbf{[Mức~độ~3]}~Có~hai~hộp~đựng~phiếu~thi,~mỗi~phiếu~ghi~một~câu~hỏi.~Hộp~thứ~nhất~có~15~phiếu~và~hộp~thứ~hai~có~9~phiếu.~Bạn~Bình~đi~thi~chỉ~thuộc~10~câu~ở~hộp~thứ~nhất~và~8~câu~ở~hộp~thứ~hai.~Thầy~giáo~rút~ngẫu~nhiên~ra~1~phiếu~từ~hộp~thứ~nhất~bỏ~vào~hộp~thứ~hai,~sau~đó~cho~ban~Bình~rút~ngẫu~nhiên~ra~1~phiếu~từ~hộp~thứ~hai.~Tính~xác~suất~để~bạn~Bình~trả~lời~được~câu~hỏi~trong~phiếu~?
+
+Đáp~án:~\(\frac{13}{15}\).
+
+{\centering \textbf{Lời~giải}\par}
+
+Gọi~\(E_{1}\)~là~biến~cố~thầy~giáo~rút~1~câu~thuộc~từ~hộp~1~bỏ~vào~hộp~2.~
+
+Khi~đó~hộp~2~có10~câu~trong~đó~9~câu~thuộc~và~1~câu~không~thuộc.
+
+Gọi~\(E_{2}\)~là~biến~cố~thầy~giáo~rút~1~câu~không~thuộc~từ~hộp~1~bỏ~vào~hộp~2.~
+
+Khi~đó~hộp~2~có~10~câu~trong~đó~có~8~câu~thuộc~và~2~câu~không~thuộc.
+
+\(E_{1}\text{,}E_{2}\) tạo~thành~một~nhóm~biến~cố~đầy~đủ.~
+
+Gọi~B~là~biến~cố~bạn~Bình~rút~được~một~câu~thuộc~bài
+
+Khi~đó~\(B=\left( E_{1}\cap B \right)\cup (E_{2}\cap B)\)
+
+\(=>P\left( B \right)=P\left( E_{1} \right)P\left( B\text{|}E_{1} \right)+P\left( E_{2} \right)P\left( B\text{|}E_{2} \right)\)
+
+\(P\left( E_{1} \right)=\frac{C_{10}^{1}}{C_{15}^{1}}=\frac{2}{3}\)\quad \quad \quad \quad \(P\left( E_{2} \right)=\frac{C_{5}^{1}}{C_{15}^{1}}=\frac{1}{3}\)
+
+\(P\left( B\text{|}E_{1} \right)=\frac{C_{9}^{1}}{C_{10}^{1}}=\frac{9}{10}\)\quad \quad \quad \(P\left( B\text{|}E_{2} \right)=\frac{C_{8}^{1}}{C_{10}^{1}}=\frac{4}{5}\)
+
+\(P\left( B \right)=\frac{2}{3}\cdot \frac{9}{10}+\frac{1}{3}\cdot \frac{4}{5}=\frac{13}{15}\)

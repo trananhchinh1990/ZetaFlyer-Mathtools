@@ -1,0 +1,19 @@
+{
+ "ham": "loai_cu",
+ "vao": {
+  "f": "FIG001",
+  "plan": {
+   "cat": "sgk"
+  },
+  "dx": {
+   "kieu": "dung",
+   "mau": "do_thi",
+   "tu_khoa": true
+  },
+  "duyet": true
+ },
+ "ra": [
+  "QA",
+  "FIG001 QA hình có mẫu dựng theo đề `do_thi` mà đang đi đường sgk (ngoài mẫu); hình đã duyệt ở gói giao nên giữ — lần sửa hình tới chuyển sang `cat: dung, mau_hinh: do_thi`"
+ ]
+}

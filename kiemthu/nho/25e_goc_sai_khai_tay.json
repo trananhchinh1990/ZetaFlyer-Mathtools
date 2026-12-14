@@ -1,0 +1,7 @@
+{
+ "kieu": "ham",
+ "ham": "goc_sai",
+ "mo_ta": "[25e] khai goc_sai trong dung.yaml thắng QA; không lệch -> rỗng",
+ "vao": "{\"cfg\": {\"goc_sai\": \"A nằm sau mặt cầu\"}, \"qa\": []}",
+ "ra": "{\"goc_sai\": \"A nằm sau mặt cầu\"}"
+}

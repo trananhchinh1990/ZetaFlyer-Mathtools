@@ -1,0 +1,8 @@
+{
+ "kieu": "ham",
+ "ham": "tabnorm",
+ "vao": "\\noindent\\begin{tabular}{@{}p{\\dimexpr 0.5\\linewidth-2\\tabcolsep\\relax}p{\\dimexpr 0.5\\linewidth-2\\tabcolsep\\relax}@{}}\n\\hline\n\\includegraphics[width=100pt,valign=t]{fig/FIG003.png} & \\textbf{Dấu}\\par \\begin{tabular}{|c|c|}\n\\hline\n & I \\\\ \\hline\n\\(\\sin \\alpha\\) & + \\\\ \\hline\n\\end{tabular} \\\\ \\hline\n\\end{tabular}\n",
+ "ra": "\\begingroup\\setlength{\\extrarowheight}{4pt}\\renewcommand{\\arraystretch}{1.3}\\noindent\\begin{tabular}{@{}p{\\dimexpr 0.5\\linewidth-2\\tabcolsep\\relax}p{\\dimexpr 0.5\\linewidth-2\\tabcolsep\\relax}@{}}\n\\hline\n\\raisebox{-\\height}{\\includegraphics[width=100pt,valign=t]{fig/FIG003.png}} & \\textbf{Dấu}\\par \\begin{tabular}{|c|c|}\n\\hline\n & I \\\\ \\hline\n\\(\\sin \\alpha\\) & + \\\\ \\hline\n\\end{tabular} \\\\ \\hline\n\\end{tabular}\\endgroup\n",
+ "loai": "ly_thuyet",
+ "hash": "e60e681e06b8f059"
+}

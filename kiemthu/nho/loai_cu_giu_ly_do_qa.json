@@ -1,0 +1,19 @@
+{
+ "ham": "loai_cu",
+ "vao": {
+  "f": "FIG001",
+  "plan": {
+   "cat": "sgk",
+   "giu_loai_cu": "đồ thị phác, đề không cho hàm"
+  },
+  "dx": {
+   "kieu": "dung",
+   "mau": "do_thi",
+   "tu_khoa": true
+  }
+ },
+ "ra": [
+  "QA",
+  "FIG001 QA giữ đường cũ sgk: đồ thị phác, đề không cho hàm — (hình có mẫu dựng theo đề `do_thi` mà đang đi đường sgk (ngoài mẫu))"
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "ham": "cfg_yaml",
+ "vao": "# figflow plan — `cat: 11\n  fallback: imgprint` -> x\nFIG001:\n  cat: 11\n",
+ "ra": [
+  1,
+  "LỖI CÚ PHÁP YAML: TMP/figplan.yaml dòng 3 cột 1 — expected '<document start>', but found '<block mapping start>'",
+  "MODEL_CAN_LAM: sửa figplan.yaml quanh dòng 3 cột 1 (thụt lề 2 dấu cách; chuỗi có `:` `#` `{` đặt trong nháy; không để mẩu dòng sót sau tìm-thay); rồi chạy lại lệnh vừa chạy"
+ ]
+}
