@@ -1,0 +1,20 @@
+\resizebox{309.0pt}{!}{\begin{tikzpicture}[>=Stealth,line width=0.6pt]
+\def\a{1.6}\def\b{0.95}\def\xo{0.7}
+\draw[line width=0.9pt] (0,0) ellipse ({\a} and {\b});
+\draw[->] (-\a-0.3,0)--(\a+0.9,0) node[above]{$x$};
+\pgfmathsetmacro{\ym}{\b*sqrt(1-\xo*\xo/(\a*\a))}
+\draw (\xo,\ym)--(\xo,-\ym);
+\foreach \p in {{(-\a,0)},{(\a,0)},{(\xo,\ym)},{(\xo,-\ym)},{(0,0)}}{\fill \p circle(0.04);}
+\node[above] at (\xo,\ym){$M$}; \node[below] at (\xo,-\ym){$N$};
+\node[above left] at (0,0){$O$}; \node[below left] at (\xo,0){$x$};
+\begin{scope}[xshift=4.8cm,yshift=-0.2cm]
+\def\R{1.15}
+\draw (0,0) circle(\R);
+\pgfmathsetmacro{\h}{\R/sqrt(2)}
+\fill[gray!35] (-\h,\h)--(\h,\h) arc(45:135:\R)--cycle;
+\draw (-\h,\h)--(\h,\h) (-\h,\h)--(0,0)--(\h,\h);
+\foreach \p in {{(-\h,\h)},{(\h,\h)},{(0,0)}}{\fill \p circle(0.04);}
+\node[above left] at (-\h,\h){$N$}; \node[above right] at (\h,\h){$M$}; \node[below=2pt] at (0,0){$I$};
+\node at (0.66,0.2){$R$};
+\end{scope}
+\end{tikzpicture}}%

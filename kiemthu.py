@@ -1,0 +1,361 @@
+#!/usr/bin/env python3
+"""kiemthu.py — [31l] BỘ KIỂM THỬ CHUNG, 5 tầng (tầng 4: biên dịch thử mathdb.sty; tầng 5 [10c]: kịch bản model cấp thấp, kichban.py). Chạy sau MỖI lần vá công cụ (SKILL mục 0).
+
+  Tầng 1  kiemthu/nho/   ca nhỏ: câu docx cắt nhỏ -> walk + format_fix; ca hàm (đáp án TLN, tiêu đề "Lời giải")   — ~0,1 s/ca
+  Tầng 2  kiemthu/hinh/  ca hình: spec đã nắn + ảnh gốc -> geo_tikz build; ca `dung` (gói nhỏ -> dung.py goi_y/ve)  — 0,1–60 s/ca (nêm, mặt cầu nặng nhất)
+  Tầng 3  hoiquy/        ca đầy đủ: MỖI LOẠI tài liệu 1 đề (de_thi, ly_thuyet, …) chạy onepass từ đầu tới cuối   — ~45 s/ca
+[25g] Tầng 1, 2 chạy SONG SONG theo số lõi (`--jobs N`, mặc định = số lõi; `--jobs 1` tuần tự). Đo 25f, máy 2 lõi:
+  tầng 1+2 tuần tự 327 s -> song song ~180 s; máy 8 lõi nhanh hơn nữa. Cache khớp hình (bo_dem.py) TẮT khi kiểm thử
+  (MATHDB_KHOP_DEM=0) để luôn kiểm đường tính thật; `--dem` bật (chỉ khi lặp lại nhanh lúc đang vá, không dùng cho lần chốt).
+Tầng 1, 2 không giới hạn số ca (máy bỏ ca trùng; mỗi đề chuyển xong góp thêm ca bằng `taomau.py tudong`).
+[24b] Dữ liệu gọn: tầng 1 ảnh giữ chỗ, tầng 2 file trùng ở kiemthu/chung/ (`_chung.json`) — `taomau.py gon` trước khi đóng zip.
+
+Dùng:  python3 kiemthu.py [--tang 1,2,3] [--ca TÊN,…] [--jobs N]   # mặc định cả 5 tầng
+       python3 kiemthu.py --cap-nhat TÊN[,TÊN]                  # thay đổi CỐ Ý, người dùng đã duyệt: ghi lại chuẩn của ca đó
+Mã thoát: 0 = mọi ca KHỚP · 1 = có ca KHÁC/LỖI (in diff ngắn + MODEL_CAN_LAM).
+Loại tài liệu chưa có ca tầng 3 -> in rõ "chưa có ca đầy đủ" (không coi là đạt cho loại đó).
+"""
+import argparse, difflib, json, os, pathlib, shutil, subprocess, sys, tempfile
+
+T = pathlib.Path(__file__).resolve().parent
+K = T / 'kiemthu'
+sys.path.insert(0, str(T))
+LOAI = ['de_thi', 'ly_thuyet', 'bai_tap']
+
+
+def _tln(v):
+    import mathdb_convert as M
+    return M.tln_answer(v)
+
+
+def _sol(v):
+    import mathdb_convert as M
+    return bool(M.SOL_LINE.match(v))
+
+
+def _dot(v):
+    import format_fix; return format_fix.dot_mul(v)[0]
+def _hinhdang(v):   # [25d] so hình dạng: lệch hướng / đảo vị trí / trong-ngoài viền
+    import hinhdang, json; d = json.loads(v); c, l = hinhdang.chi_phi(d['moi'], d['goc'], d.get('vong_moi'), d.get('vong_goc'), None, None, {frozenset(x) for x in d.get('tren_net', [])})
+    return f'{c:.4f} | ' + ' ; '.join(hinhdang.chu(x) for x in l)
+
+
+def _gocsai(v):   # [25f] lý do "hình gốc vẽ không đúng" cho MỌI đường vẽ (khai tay thắng; KHÁC GỐC / HƯỚNG NHÌN KHÁC GỐC không tính)
+    import gocsai, json; d = json.loads(v); return json.dumps(gocsai.ly_do(d.get('qa', []), d.get('khai')), ensure_ascii=False)
+
+
+def _goc_sai(v):   # [25e] lời nhắc "hình gốc vẽ không đúng" cho PDF so sánh: khai tay ưu tiên, không có thì lấy từ QA HÌNH DẠNG
+    import dung, json; d = json.loads(v); return json.dumps(dung.goc_sai(d.get('cfg', {}), d.get('qa', [])), ensure_ascii=False)
+
+
+def _uni(v):   # [10e] format_fix.unicode_math: ∅, chữ Hy Lạp Unicode, chữ Việt trong công thức -> lệnh / \text{}
+    import format_fix; return format_fix.unicode_math(v)
+
+
+def _tabnorm(v):   # [14i] tabnorm.normalize: bảng có ô chữ dài -> tabularx (cột X), không tách \par thành hàng
+    import tabnorm; return tabnorm.normalize(v)[0]
+def _compact(v):
+    import v3_compact; log = []; return v3_compact.rules_record(v, log, 'X')
+def _lint(v):
+    import v3_compact; o = []; v3_compact.lint_math('X', v, o); return [x['ma'] for x in o]
+def _muot(v):
+    import nhancheck; return [list(x) for x in nhancheck.muot(v['tex'], v['U'])]
+def _eq(v):
+    import eqcheck; return [[ok, a, b] for ok, a, b, _, _ in eqcheck.check_chain(eqcheck.clean(v))]
+def _sgk(v):   # [06l] sgk_tikz: mã TikZ + cấu trúc của một hình nhỏ (không nhan_doi)
+    import os, sgk_tikz as K, math
+    os.environ['MATHDB_CFG'] = tempfile.mkdtemp(prefix='kt_sgk_')
+    g = {'K': K, 'math': math}; exec(v, g); H = g['H']
+    return {'tex': H.tex('T'), 'V': [[k, [[round(a, 4), round(b, 4)] for a, b in ps]] for k, ps in H.cau_truc()]}
+def _loai_cu(v):   # [12h] loai_hinh.danh_gia: đường vẽ cũ -> CHẶN / QA
+    import loai_hinh; return list(loai_hinh.danh_gia(v['f'], v['plan'], v.get('dx'), v.get('duyet', False)))
+def _oxyz(v):
+    """[13f] mẫu oxyz: TikZ dựng từ đề (không ảnh gốc) hoặc dòng CHẶN khi tọa độ khác đề"""
+    import dung, oxyz, pathlib as _p
+    dung.QA.clear()
+    try: return oxyz.ve(dung, _p.Path('/nonexistent'), v['f'], v['khai'], {}, ('c', None, v.get('de', '')))
+    except SystemExit as e: return 'CHAN ' + str(e)
+
+
+def _mkfix_gon(v):   # [23c] mkfix tìm chuỗi chép từ review_view (dạng gọn) -> chuỗi thô
+    import mkfix; h = mkfix.tim_gon(v['dong'], 0, len(v['dong']), v['tu'], v.get('thanh', '')); return h[1] if h else None
+def _lint_ngat(v):   # [23c] lint ngắt dòng Word giữa hai đoạn -> mã lint
+    import v3_compact; o = []; v3_compact.lint('X', v, o); return [x['ma'] for x in o if x['ma'] in ('lint_word_linebreak', 'lint_thieu_dau_cau')]
+def _pacheck(v):   # [22d] so phương án A–D với lời giải: record -> [KHOP|KHAC|BO_QUA]
+    import pacheck; return pacheck.check_record(v)[0]
+
+
+def _taylint(v):
+    import taylint
+    if isinstance(v, dict): return [list(e) for e in taylint.check(v['tex'], None, v.get('goc_co_mau', False))]   # [23b] ca có cờ gốc có màu
+    return [list(e) for e in taylint.check(v)]
+
+
+def _mau_vat(v):   # [03b] màu vật cho icon / màu tô khoi_dd: ảnh giả lập nền + khối màu -> màu đo được
+    import json, numpy as np, scene_icons as SI, khoi_dd as KD
+    d = json.loads(v); a = np.full((d['H'], d['W'], 3), d['nen'], np.uint8); x0, y0, x1, y1 = d['hop']; a[y0:y1, x0:x1] = d['vat']
+    SI.ANH['a'] = a; m = np.zeros(a.shape[:2], np.uint8); m[y0 + 2:y1 - 2, x0 + 2:x1 - 2] = 1
+    return json.dumps({'icon': SI.mau_vat(d['at'], d['size']), 'khoi_dd': KD._mau_to(a, m, 'mdb xam'), 'to_mau': SI.to_mau(r'\fill[gray!35] (0,0); \fill[gray!70] (1,1);', '#d22828', 0)}, ensure_ascii=False)
+
+
+def _pdf_nguon(v):   # [09a] nguồn chỉ có PDF: quet -> v1 -> kiem (PDF nhỏ tự sinh, bắt chữ số chép sai)
+    import pdf_nguon; return pdf_nguon.selftest(in_kq=False)
+
+
+def _khoi_de(v):   # [10a] đề -> khung dung.yaml oxyz điền sẵn (tọa độ, khối, đỉnh suy được)
+    import khoi_de; return khoi_de.khung_oxyz(v.get('de', ''), v.get('dap_an', ''))[0].split('\n')
+def _ma_thoat(v):   # [10a] onepass: CON_VIEC -> mã thoát + dòng in
+    import onepass; onepass.BASE = 'LENH'; m, d = onepass.ma_thoat(v); return [m] + d
+def _dung_lai(v):   # [10a] onepass.stop mã 2 (chờ người dùng): LỆNH TIẾP để trống, lệnh duyệt sang LỆNH_NGƯỜI_DÙNG
+    r = subprocess.run([sys.executable, '-c', 'import onepass; onepass.BASE = "LENH"; onepass.stop("m", "t", %r, code=%d)' % (v['lenh'], v['ma'])],
+                       capture_output=True, text=True, cwd=str(T)); return [r.returncode] + [l for l in r.stdout.split('\n') if l.startswith('LỆNH')]
+def _da_thu(v):   # [10a] figflow gate: để ảnh phải khai da_thu
+    import figflow; return figflow.thieu_da_thu(v['f'], v['plan'], v.get('da_giao', ()))
+def _cfg_yaml(v):   # [10a] YAML CFG sai cú pháp -> dòng LỖI CÚ PHÁP YAML (không traceback)
+    td = pathlib.Path(tempfile.mkdtemp(prefix='kt_y_')); (td / 'figplan.yaml').write_text(v, encoding='utf-8')
+    r = subprocess.run([sys.executable, '-c', 'import cfg_yaml, sys; print(cfg_yaml.doc(sys.argv[1]))', str(td / 'figplan.yaml')], capture_output=True, text=True, cwd=str(T))
+    shutil.rmtree(td, ignore_errors=True); return [r.returncode] + [l.replace(str(td), 'TMP') for l in r.stdout.split('\n') if l.startswith(('LỖI', 'MODEL', '{'))]
+def _duyet_khoa(v):   # [10a] figflow duyet không có --nguoi-dung -> từ chối
+    r = subprocess.run([sys.executable, str(T / 'figflow.py'), 'duyet', '/nonexistent', 'all', '--cfg', '/nonexistent'] + v, capture_output=True, text=True)
+    return [r.returncode, (r.stdout + r.stderr).strip().split('\n')[-1][:80]]
+
+
+def _gon_tl(v):   # [10b] tài liệu quy tắc: bỏ dấu lịch sử + tách dòng dài, không đổi chữ
+    import gon_tailieu as g; return g.sua_text(v).split('\n')
+
+
+def _quan_he(v):   # [10c] đề -> quan_he_kiem + phép dựng điểm + khung affine g0
+    import khoi_de; qh, dg = khoi_de.quan_he(v); kg = khoi_de.khung_g0(v)
+    return {'qh': qh, 'dung': dg, 'khung': kg[0] if kg else None, 'diem': [[q, c] for q, c in kg[1]] if kg else None}
+def _bao_loi(v):   # [10c] công cụ gặp đường dẫn sai -> LỖI + MODEL_CAN_LAM, mã 1, không traceback
+    r = subprocess.run([sys.executable, str(T / (v + '.py')), '/khong/co', 'FIG001'], capture_output=True, text=True)
+    o = r.stdout + r.stderr
+    return [r.returncode, 'Traceback' in o, any(l.startswith('MODEL_CAN_LAM') for l in o.splitlines())]
+
+
+HAM = {'quan_he': _quan_he, 'bao_loi': _bao_loi, 'gon_tailieu': _gon_tl, 'khoi_de': _khoi_de, 'ma_thoat': _ma_thoat, 'dung_lai': _dung_lai, 'da_thu': _da_thu, 'cfg_yaml': _cfg_yaml, 'duyet_khoa': _duyet_khoa, 'mau_vat': _mau_vat, 'gocsai': _gocsai, 'goc_sai': _goc_sai, 'hinhdang': _hinhdang, 'tabnorm': _tabnorm, 'taylint': _taylint, 'oxyz': _oxyz, 'loai_cu': _loai_cu, 'sgk': _sgk, 'tln_answer': _tln, 'sol_line': _sol, 'dot_mul': _dot, 'compact': _compact, 'lint_math': _lint, 'muot': _muot, 'eqcheck': _eq, 'pacheck': _pacheck, 'mkfix_gon': _mkfix_gon, 'lint_ngat': _lint_ngat, 'pdf_nguon': _pdf_nguon, 'unicode_math': _uni}   # [23c] mkfix_gon, lint_ngat   # [22d] pacheck   # [06k] muot, eqcheck   # [06j] dot_mul, compact, lint_math
+
+
+def build_fig(d, f):
+    td = pathlib.Path(tempfile.mkdtemp(prefix='kt_'))
+    r = subprocess.run([sys.executable, str(T / 'geo_tikz.py'), 'build', str(d / 'spec.yaml'), '--fig', f, '--out', str(td),
+                        '--engine', 'py'], capture_output=True, text=True)
+    p = td / 'tikz' / f'{f}.tex'
+    if not p.exists(): raise RuntimeError('geo_tikz build lỗi: ' + (r.stdout + r.stderr)[-500:])
+    out = p.read_text(encoding='utf-8'); shutil.rmtree(td, ignore_errors=True)
+    return out
+
+
+def run_cautruc(d, f):
+    import cautruc
+    td = pathlib.Path(tempfile.mkdtemp(prefix='kt_ct_')); (td / 'media' / 'fig').mkdir(parents=True)
+    shutil.copy(d / f'{f}.png', td / 'media' / 'fig' / f'{f}.png'); w = td / 'w'; w.mkdir()
+    shutil.copy(d / f'{f}_cautruc.json', w / f'{f}_cautruc.json')
+    r = cautruc.check(td, f, w, json.loads((d / 'ca.json').read_text(encoding='utf-8')).get('chu_vung') or [])
+    shutil.rmtree(td, ignore_errors=True)
+    return {'loi': r['loi'], 'qa': r['qa']}
+
+
+def run_g0(d, f):
+    """[06p] ca G0: ảnh gốc + fig/F.tex + mô hình 3D + map -> g0check (quan hệ 3D, nét/chấm lấy từ mô hình, nhãn/chấm/màu so khung gốc)"""
+    import g0check
+    ca = json.loads((d / 'ca.json').read_text(encoding='utf-8'))
+    td = pathlib.Path(tempfile.mkdtemp(prefix='kt_g0_')); (td / 'media' / 'fig').mkdir(parents=True); (td / 'fig').mkdir()
+    shutil.copy(d / f'{f}.png', td / 'media' / 'fig' / f'{f}.png'); shutil.copy(d / f'{f}.tex', td / 'fig' / f'{f}.tex')
+    shutil.copy(T / 'mathdb.sty', td); (td / 'main.tex').write_text('\\documentclass{article}\n\\usepackage{mathdb}\n\\begin{document}\n\\end{document}\n', encoding='utf-8')
+    w = td / 'w'; w.mkdir()
+    for k in ('mohinh', 'cautruc'):
+        if (d / f'{f}_{k}.json').exists(): shutil.copy(d / f'{f}_{k}.json', w / f'{f}_{k}.json')
+    r = g0check.check(td, f, w, ca['v'])
+    shutil.rmtree(td, ignore_errors=True)
+    return {'loi': r['loi'], 'qa': r['qa']}
+
+
+def run_kiemke(d, f):
+    """[07i] ca KIỂM KÊ: ảnh gốc + fig/F.tex (đúng hoặc bị xóa nhãn/nét) + map -> kiemke.kiem (mực gốc chưa có trong bản vẽ)"""
+    import kiemke
+    td = pathlib.Path(tempfile.mkdtemp(prefix='kt_kk_')); (td / 'media' / 'fig').mkdir(parents=True); (td / 'fig').mkdir()
+    shutil.copy(d / f'{f}.png', td / 'media' / 'fig' / f'{f}.png'); shutil.copy(d / f'{f}.tex', td / 'fig' / f'{f}.tex')
+    shutil.copy(T / 'mathdb.sty', td); (td / 'main.tex').write_text('\\documentclass{article}\n\\usepackage{mathdb}\n\\begin{document}\n\\end{document}\n', encoding='utf-8')
+    w = td / 'w'; w.mkdir(); shutil.copy(d / f'{f}_cautruc.json', w / f'{f}_cautruc.json')
+    r = kiemke.kiem(td, f, w); shutil.rmtree(td, ignore_errors=True)
+    return {'loi': r['loi'], 'qa': r['qa']}
+
+
+def diff(a, b, n=12):
+    return '\n'.join(list(difflib.unified_diff(a.split('\n'), b.split('\n'), 'chuẩn', 'mới', n=0, lineterm=''))[:n])
+
+
+def tang1(only, cap):
+    import taomau
+    res = []
+    for p in sorted((K / 'nho').iterdir()) if (K / 'nho').exists() else []:
+        name = p.stem if p.suffix == '.json' else p.name
+        if only and name not in only: continue
+        try:
+            if p.suffix == '.json':
+                c = json.loads(p.read_text(encoding='utf-8')); got = HAM[c['ham']](c['vao'])
+                if name in cap: c['ra'] = got; p.write_text(json.dumps(c, ensure_ascii=False, indent=1), encoding='utf-8'); res.append((name, 'GHI CHUẨN', '')); continue
+                res.append((name, 'KHỚP', '') if got == c['ra'] else (name, 'KHÁC', f"chuẩn {c['ra']!r} → mới {got!r}"))
+            elif (p / 'mau.zip').exists():
+                got = taomau.run_doan(taomau.ghep(p)); ref = (p / 'chuan.tex').read_text(encoding='utf-8')
+                if name in cap: (p / 'chuan.tex').write_text(got, encoding='utf-8'); res.append((name, 'GHI CHUẨN', '')); continue
+                res.append((name, 'KHỚP', '') if got == ref else (name, 'KHÁC', diff(ref, got)))
+        except Exception as e:
+            res.append((name, 'LỖI', str(e)[:400]))
+    return res
+
+
+def run_g0spec(d, f):
+    """[11b] ca g0_spec: ảnh gốc + file khai YAML -> g0_spec.py dựng fig/F.tex (model không viết Python); so TikZ sinh ra"""
+    td = pathlib.Path(tempfile.mkdtemp(prefix='kt_spec_')); (td / 'media' / 'fig').mkdir(parents=True); (td / 'CFG' / 'g0').mkdir(parents=True)
+    shutil.copy(d / f'{f}.png', td / 'media' / 'fig' / f'{f}.png'); shutil.copy(d / 'khai.yaml', td / 'CFG' / 'g0' / f'{f}.yaml')
+    (td / 'CFG' / 'figplan.yaml').write_text(f'{f}: {{cat: sgk, g0: khoi, spec: g0/{f}.yaml}}\n', encoding='utf-8')
+    r = subprocess.run([sys.executable, str(T / 'g0_spec.py'), str(td), f], capture_output=True, text=True, env=dict(os.environ, MATHDB_CFG=str(td / 'CFG')))
+    out = (td / 'fig' / f'{f}.tex').read_text(encoding='utf-8') if (td / 'fig' / f'{f}.tex').exists() else 'LỖI: ' + (r.stdout + r.stderr)[-600:]
+    shutil.rmtree(td, ignore_errors=True)
+    return {'tex': [l for l in out.split('\n') if not l.startswith('%')], 'lien_dut': [l.strip() for l in r.stdout.split('\n') if ' khe)' in l]}
+
+
+def run_dung(d, ca):
+    """[12c] ca dung.py: gói nhỏ (main.tex + media/fig + cfg/) -> `dung.py goi_y|ve` -> {mã thoát, dòng in (bỏ đường dẫn tạm), fig/F.tex, figplan, dung.yaml}"""
+    td = pathlib.Path(tempfile.mkdtemp(prefix='kt_dung_')); shutil.copytree(d / 'goi', td, dirs_exist_ok=True); shutil.copy(T / 'mathdb.sty', td)
+    (td / 'cfg').mkdir(exist_ok=True)   # [16a] zip không giữ thư mục rỗng: ca goi_y không có cfg/ sẵn
+    cmd = [sys.executable, str(T / 'dung.py'), ca.get('lenh', 've'), str(td), '--cfg', str(td / 'cfg')] + ([ca['fig']] if ca.get('lenh', 've') == 've' and ca.get('fig') else [])
+    r = subprocess.run(cmd, capture_output=True, text=True); out = {'ma_thoat': r.returncode, 'in': [l.replace(str(td), 'GOI').rstrip() for l in (r.stdout + r.stderr).split('\n') if l.strip()]}
+    for f in (ca.get('fig') or '').split(','):
+        if f and (td / 'fig' / f'{f}.tex').exists(): out[f] = (td / 'fig' / f'{f}.tex').read_text(encoding='utf-8').split('\n')
+    for k in ('figplan.yaml', 'dung.yaml'):
+        if ca.get('lenh') == 'goi_y' and (td / 'cfg' / k).exists(): out[k] = (td / 'cfg' / k).read_text(encoding='utf-8').replace(str(td), 'GOI').split('\n')   # [10a] dòng lenh có đường dẫn tạm
+    shutil.rmtree(td, ignore_errors=True)
+    return out
+
+
+class chung_vao:
+    """[24b] ca tầng 2 có `_chung.json`: chép file dùng chung (kiemthu/chung/) vào ca trước khi chạy, xóa sau khi chạy."""
+    def __init__(self, d): self.d, self.da = d, []
+    def __enter__(self):
+        jp = self.d / '_chung.json'
+        if jp.exists():
+            for rel, ten in json.loads(jp.read_text(encoding='utf-8')).items():
+                q = self.d / rel; src = K / 'chung' / ten
+                if not src.exists(): raise RuntimeError(f'thiếu file dùng chung kiemthu/chung/{ten} (zip đóng thiếu?)')
+                if not q.exists(): q.parent.mkdir(parents=True, exist_ok=True); shutil.copy(src, q); self.da.append(q)
+        return self.d
+    def __exit__(self, *e):
+        for q in self.da: q.unlink(missing_ok=True)
+
+
+def tang2(only, cap):
+    res = []
+    for d in sorted(p for p in (K / 'hinh').iterdir() if p.is_dir()) if (K / 'hinh').exists() else []:
+        if only and d.name not in only: continue
+        try:
+          with chung_vao(d):
+            ca = json.loads((d / 'ca.json').read_text(encoding='utf-8')); f = ca.get('fig')
+            if ca.get('loai') == 'g0':        # [06p] cửa chặn G0
+                got = json.dumps(run_g0(d, f), ensure_ascii=False, indent=1); ref = (d / 'chuan.json').read_text(encoding='utf-8') if (d / 'chuan.json').exists() else ''
+                if d.name in cap: (d / 'chuan.json').write_text(got, encoding='utf-8'); res.append((d.name, 'GHI CHUẨN', '')); continue
+                res.append((d.name, 'KHỚP', '') if got == ref else (d.name, 'KHÁC', diff(ref, got))); continue
+            if ca.get('loai') == 'dung':      # [12c] dựng theo đề (dung.py goi_y / ve)
+                got = json.dumps(run_dung(d, ca), ensure_ascii=False, indent=1); ref = (d / 'chuan.json').read_text(encoding='utf-8') if (d / 'chuan.json').exists() else ''
+                if d.name in cap: (d / 'chuan.json').write_text(got, encoding='utf-8'); res.append((d.name, 'GHI CHUẨN', '')); continue
+                res.append((d.name, 'KHỚP', '') if got == ref else (d.name, 'KHÁC', diff(ref, got))); continue
+            if ca.get('loai') == 'g0_spec':   # [11b] file khai YAML -> TikZ
+                got = json.dumps(run_g0spec(d, f), ensure_ascii=False, indent=1); ref = (d / 'chuan.json').read_text(encoding='utf-8') if (d / 'chuan.json').exists() else ''
+                if d.name in cap: (d / 'chuan.json').write_text(got, encoding='utf-8'); res.append((d.name, 'GHI CHUẨN', '')); continue
+                res.append((d.name, 'KHỚP', '') if got == ref else (d.name, 'KHÁC', diff(ref, got))); continue
+            if ca.get('loai') == 'kiemke':    # [07i] kiểm kê mực gốc chưa có trong bản vẽ
+                got = json.dumps(run_kiemke(d, f), ensure_ascii=False, indent=1); ref = (d / 'chuan.json').read_text(encoding='utf-8') if (d / 'chuan.json').exists() else ''
+                if d.name in cap: (d / 'chuan.json').write_text(got, encoding='utf-8'); res.append((d.name, 'GHI CHUẨN', '')); continue
+                res.append((d.name, 'KHỚP', '') if got == ref else (d.name, 'KHÁC', diff(ref, got))); continue
+            if ca.get('loai') == 'cautruc':   # [06l] so cấu trúc: ảnh gốc + cấu trúc bản mới -> danh sách LỖI/QA
+                got = json.dumps(run_cautruc(d, f), ensure_ascii=False, indent=1); ref = (d / 'chuan.json').read_text(encoding='utf-8') if (d / 'chuan.json').exists() else ''
+                if d.name in cap: (d / 'chuan.json').write_text(got, encoding='utf-8'); res.append((d.name, 'GHI CHUẨN', '')); continue
+                res.append((d.name, 'KHỚP', '') if got == ref else (d.name, 'KHÁC', diff(ref, got))); continue
+            got = build_fig(d, f); ref = (d / 'chuan.tex').read_text(encoding='utf-8')
+            if d.name in cap: (d / 'chuan.tex').write_text(got, encoding='utf-8'); res.append((d.name, 'GHI CHUẨN', '')); continue
+            res.append((d.name, 'KHỚP', '') if got == ref else (d.name, 'KHÁC', diff(ref, got)))
+        except Exception as e:
+            res.append((d.name, 'LỖI', str(e)[:400]))
+    return res
+
+
+def tang3(only, cap):
+    import hoiquy
+    res, co = [], set()
+    for d in sorted(p for p in hoiquy.H.iterdir() if (p / 'ca.json').exists()):
+        co.add(json.loads((d / 'ca.json').read_text(encoding='utf-8')).get('loai', '?'))
+        if only and d.name not in only: continue
+        st, msg = hoiquy.run_case(d.name, None, d.name in cap)
+        res.append((d.name, st, '' if st in ('KHỚP', 'GHI CHUẨN') else msg))
+    return res, [l for l in LOAI if l not in co]
+
+
+def tang4(only, cap):
+    """[31q] mathdb.sty: cong thuc ngan DAU DOAN + dau cham khong duoc roi xuong hang rieng (loi 31p)."""
+    r = []
+    with tempfile.TemporaryDirectory() as d:
+        d = pathlib.Path(d); shutil.copy(pathlib.Path(__file__).resolve().parent / 'mathdb.sty', d / 'mathdb.sty')
+        (d / 'a.tex').write_text('\\documentclass[12pt]{article}\\usepackage{amsmath,fontspec}\\usepackage{mathdb}\\begin{document}\n'
+            'Ta c\u00f3:\n\n\\(h\'(x)=4x^3-6x\\).\n\n\\(F\\left( x \\right)\\) li\u00ean t\u1ee5c t\u1ea1i \\(x=2\\).\n\\end{document}\n', encoding='utf-8')
+        subprocess.run(['xelatex', '-interaction=nonstopmode', 'a.tex'], cwd=d, capture_output=True)
+        txt = subprocess.run(['pdftotext', '-layout', 'a.pdf', '-'], cwd=d, capture_output=True, text=True).stdout
+        lone = [l for l in txt.splitlines() if l.strip() == '.']
+        two = 'F' in txt and '. ' not in txt
+        r.append(('sty_dau_cham_dau_doan', 'KHỚP' if not lone else 'KHÁC', '' if not lone else f'{len(lone)} hàng chỉ có dấu "."'))
+        mid = [l for l in txt.splitlines() if l.strip().startswith('F') and 'liên' not in l and 'x' in l and len(l.strip()) < 12]
+        r.append(('sty_cong_thuc_dau_doan_khong_tach', 'KHỚP' if not mid else 'KHÁC', '' if not mid else 'công thức đầu đoạn đứng riêng một hàng'))
+    return r
+
+
+def tang5(only, cap):
+    """[10c] kịch bản model cấp thấp (kichban.py) trên hoiquy/4_4"""
+    import kichban; return kichban.main()
+
+
+def _mot(args):
+    t, name, cap = args
+    return (tang1 if t == '1' else tang2)({name}, cap)
+
+
+def song_song(t, only, cap, jobs):
+    """[25g] tầng 1/2 theo từng ca, mỗi ca một tiến trình con (ca độc lập: thư mục tạm riêng); ca nặng chạy trước để cân tải"""
+    from concurrent.futures import ProcessPoolExecutor
+    if t == '1': names = sorted({p.stem if p.suffix == '.json' else p.name for p in (K / 'nho').iterdir()}) if (K / 'nho').exists() else []
+    else: names = sorted(p.name for p in (K / 'hinh').iterdir() if p.is_dir()) if (K / 'hinh').exists() else []
+    if only: names = [n for n in names if n in only]
+    if t == '2': names.sort(key=lambda n: (0 if n.startswith('dung_') else 1 if '_g0_' in n else 2, n))
+    with ProcessPoolExecutor(max_workers=jobs) as ex:
+        res = [r for rs in ex.map(_mot, [(t, n, cap) for n in names], chunksize=8 if t == '1' else 1) for r in rs]
+    return sorted(res, key=lambda r: r[0])
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('--tang', default='1,2,3,4,5'); ap.add_argument('--ca'); ap.add_argument('--cap-nhat')
+    ap.add_argument('--jobs', type=int, default=os.cpu_count() or 1); ap.add_argument('--dem', action='store_true')
+    a = ap.parse_args()
+    if not a.dem: os.environ['MATHDB_KHOP_DEM'] = '0'          # [25g] kiểm đường tính thật, không lấy kết quả khớp từ cache
+    import deps_check                                           # [13e] thiếu gói/chương trình -> dừng, không báo nhầm thành ca KHÁC/LỖI (P2: 6 ca do thiếu sympy)
+    if deps_check.main(): sys.exit('KIỂM THỬ: DỪNG — môi trường thiếu (xem dòng trên), cài rồi chạy lại')
+    only = set(a.ca.split(',')) if a.ca else set(); cap = set(a.cap_nhat.split(',')) if a.cap_nhat else set()
+    if cap: only |= cap
+    tangs = a.tang.split(','); bad = 0; thieu = []
+    for t, fn in (('1', tang1), ('2', tang2), ('3', tang3), ('4', tang4), ('5', tang5)):
+        if t not in tangs: continue
+        r = song_song(t, only, cap, a.jobs) if t in ('1', '2') and a.jobs > 1 else fn(only, cap)
+        if t == '3': r, thieu = r
+        ok = sum(1 for _, s, _ in r if s in ('KHỚP', 'GHI CHUẨN'))
+        print(f'Tầng {t}: {ok}/{len(r)} KHỚP')
+        for name, s, m in r:
+            if s not in ('KHỚP',):
+                print(f'  [{s}] {name}' + ('\n    ' + m.replace('\n', '\n    ') if m else ''))
+                if s in ('KHÁC', 'LỖI'): bad += 1
+    if '3' in tangs and thieu: print('Loại tài liệu CHƯA có ca đầy đủ (tầng 3): ' + ', '.join(thieu) + ' — chưa kiểm từ đầu tới cuối cho loại này')
+    print('KIỂM THỬ:', 'ĐẠT' if not bad else f'{bad} ca KHÁC/LỖI')
+    if bad:
+        print('MODEL_CAN_LAM: xem diff; ngoài ý muốn -> sửa bản vá; thay đổi cố ý + người dùng duyệt -> kiemthu.py --cap-nhat TÊN, ghi lý do vào MANIFEST')
+        sys.exit(1)
+
+
+if __name__ == '__main__': main()

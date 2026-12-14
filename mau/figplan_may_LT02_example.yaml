@@ -1,0 +1,120 @@
+# [12h] ĐƯỜNG CŨ (loai_hinh.py: 11:may:*) — chỉ để chạy lại gói đã giao. Hình mới: `cat: dung` + CFG/dung.yaml (mau_hinh: khoi_td / tron_xoay), mẫu mau/dung_LT02_example.yaml.
+FIG001:
+  cat: sgk
+  qa_da_bao: true
+  quan_he: parabol y=x^2-4x+4 và tiếp tuyến y=4x-12 tại (4;4) (cắt Ox tại (3;0));
+    miền gạch giới hạn bởi parabol, Ox, tiếp tuyến
+  script: sgk_LT02.py
+FIG002:
+  cat: sgk
+  qa_da_bao: true
+  nhan_cho_phep:
+    $2$: 'như gốc: nhãn 2 nằm sát nơi đồ thị cắt Ox (x=2) và đường lưới'
+  quan_he: y=7-4x^3 trên [0;1] (theo đề Câu 16), y=4-x^2 trên [1;3]; nối tại (1;3);
+    lưới GeoGebra, miền tô xám giữa đồ thị và Ox
+  script: sgk_LT02.py
+FIG003:
+  cat: sgk
+  qa_da_bao: true
+  nhan_cho_phep:
+    $O$: 'như gốc: O sát giao điểm đường cong-trục, không còn chỗ trống khác'
+    $1$: 'như gốc: nhãn 1 nằm cạnh nét đứt x=1'
+  quan_he: miền gạch sọc giới hạn bởi đường cong, y=-x và y=x-2 (cắt nhau tại (1;-1));
+    điểm (3;1)
+  script: sgk_LT02.py
+FIG004:
+  cat: bo
+  ly_do: ảnh công thức 2cos x − √3 = 0 (không phải hình); đã thay bằng công thức LaTeX
+    qua fixes.yaml F1
+FIG005:
+  cat: '11'
+  may:
+    kieu: thiet_dien
+    a: 3
+    b: 2
+    td: deu
+    nhan:
+      $y$:
+      - 143
+      - 101
+      $x$:
+      - 107
+      - 155
+  nhan_cho_phep:
+    $x$: như gốc
+    $y$: như gốc
+  qa_da_bao: true
+FIG006:
+  cat: '11'
+  may:
+    kieu: thiet_dien
+    a: 3
+    b: 2
+    nhu: FIG007
+    bo_nhan:
+    - $A$
+    - $B$
+    - $C$
+    - $-3$
+    - $3$
+  nhan_cho_phep:
+    $0$: 'như gốc: nhãn sát nét'
+    $y$: 'như gốc: nhãn sát nét'
+    $x$: 'như gốc: nhãn sát nét'
+  qa_da_bao: true
+FIG007:
+  cat: '11'
+  may:
+    kieu: thiet_dien
+    a: 3
+    b: 2
+    td: deu
+    nhan:
+      $0$:
+      - 333
+      - 308
+      $x$:
+      - 641
+      - 308
+      $y$:
+      - 493
+      - 59
+      $A$:
+      - 384
+      - 362
+      $B$:
+      - 483
+      - 226
+      $C$:
+      - 449
+      - 107
+      $-3$:
+      - 117
+      - 318
+      $3$:
+      - 595
+      - 325
+  nhan_cho_phep:
+    $0$: 'như gốc: nhãn sát nét'
+    $y$: 'như gốc: nhãn sát nét'
+    $B$: 'như gốc: nhãn sát nét'
+    $C$: 'như gốc: nhãn sát nét'
+    $x$: 'như gốc: nhãn sát nét'
+    $A$: 'như gốc: nhãn sát nét'
+  qa_da_bao: true
+FIG008:
+  cat: '11'
+  script: vec_LT02.py
+  quan_he_mien: 'minh họa bình hoa cam: không có quan hệ toán cần kiểm; màu/nét trace
+    từ gốc'
+  qa_da_bao: true
+FIG009:
+  cat: '11'
+  may:
+    kieu: thung
+  qa_da_bao: true
+FIG010:
+  cat: sgk
+  qa_da_bao: true
+  quan_he: nửa elip x^2/25+y^2/9=1 (a=5, b=3); vạch x=-4, x=4
+  script: sgk_LT02.py

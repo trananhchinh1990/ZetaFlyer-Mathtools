@@ -1,0 +1,29 @@
+\resizebox{245.5pt}{!}{\begin{tikzpicture}[>=Stealth,line width=0.6pt]
+\def\h{0.95}
+% mat day: nua truoc net lien, nua sau (bi vom che) net dut
+\draw[line width=1.4pt,domain=180:360,samples=50,variable=\t] plot({3*cos(\t)-0.72*sin(\t)},{0.9*sin(\t)});
+\draw[line width=1.0pt,dash pattern=on 4pt off 3pt,domain=0:180,samples=50,variable=\t] plot({3*cos(\t)-0.72*sin(\t)},{0.9*sin(\t)});
+% duong vien cua vom
+\draw[line width=1.0pt] plot[smooth] coordinates {(-3.085,0.210) (-3.081,0.277) (-3.068,0.344) (-3.047,0.410) (-3.018,0.474) (-2.980,0.537) (-2.934,0.599) (-2.880,0.659) (-2.818,0.717) (-2.749,0.774) (-2.672,0.828) (-2.587,0.880) (-2.496,0.929) (-2.398,0.976) (-2.293,1.020) (-2.182,1.062) (-2.064,1.100) (-1.942,1.136) (-1.813,1.168) (-1.680,1.198) (-1.543,1.224) (-1.401,1.246) (-1.255,1.265) (-1.106,1.281) (-0.953,1.293) (-0.799,1.302) (-0.641,1.307) (-0.483,1.309) (-0.322,1.307) (-0.161,1.301) (-0.000,1.292) (0.161,1.279) (0.322,1.263) (0.483,1.243) (0.641,1.220) (0.799,1.193) (0.953,1.164) (1.106,1.131) (1.255,1.095) (1.401,1.056) (1.543,1.014) (1.680,0.969) (1.813,0.922) (1.942,0.872) (2.064,0.819) (2.182,0.765) (2.293,0.708) (2.398,0.650) (2.496,0.589) (2.587,0.527) (2.672,0.464) (2.749,0.399) (2.818,0.333) (2.880,0.267) (2.934,0.199) (2.980,0.131) (3.018,0.063) (3.047,-0.005) (3.068,-0.074) (3.081,-0.142) (3.085,-0.210)};
+% hai lat cat thiet dien vuong goc Ox: cung tren vom (net lien), day MN tren mat day bi vom che (net dut)
+\foreach \xk/\fl in {-1.2/0,1.2/1}{
+ \pgfmathsetmacro{\q}{sqrt(1-\xk*\xk/9)}
+ \pgfmathsetmacro{\ym}{1.8*\q}
+ \pgfmathsetmacro{\hq}{\h*\q}
+ \ifnum\fl=1
+  \fill[gray!30,domain=-90:90,samples=40,variable=\s]
+   plot({\xk-0.4*\ym*sin(\s)},{0.5*\ym*sin(\s)+\hq*cos(\s)}) -- cycle;
+ \fi
+ \draw[line width=0.8pt,domain=-90:90,samples=40,variable=\s]
+   plot({\xk-0.4*\ym*sin(\s)},{0.5*\ym*sin(\s)+\hq*cos(\s)});
+ \draw[line width=0.8pt,dash pattern=on 3pt off 2pt] ({\xk+0.4*\ym},{-0.5*\ym})--({\xk-0.4*\ym},{0.5*\ym});
+}
+% truc toa do: doan trong vom (bi che) net dut, doan ngoai vom net lien
+\draw[dash pattern=on 3pt off 2pt,line width=0.9pt] (0,0)--(3,0);
+\draw[->,line width=0.9pt] (3,0)--(4.0,0) node[above]{$x$};
+\draw[dash pattern=on 3pt off 2pt,line width=0.9pt] (0,0)--(-0.72,0.9);
+\draw[->,line width=0.9pt] (-0.72,0.9)--(-1.5,1.9) node[left]{$y$};
+\draw[dash pattern=on 3pt off 2pt,line width=0.9pt] (0,0)--(0,0.95);
+\draw[->,line width=0.9pt] (0,0.95)--(0,2.6) node[left]{$z$};
+\fill (0,0) circle(0.05) node[below left]{$O$};
+\end{tikzpicture}}%

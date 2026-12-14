@@ -1,0 +1,118 @@
+image_dir: ../OUT/L12_C2_4_1_V2/media/fig
+figures:
+  FIG001:
+    image: FIG001.png
+    width_cm: 3.65
+    points:
+      A: [136.0, 18.8]
+      B: [26.5, 128.5]
+      C: [91.8, 186.1]
+      D: [220.7, 124.4]
+    solid: [A-B, A-C, A-D, B-C, C-D]
+    dashed: [B-D]
+    dots: all
+    labels:
+      A: [120.1, 16.8]
+      B: [13.3, 116.1]
+      C: [72.9, 192.6]
+      D: [229.2, 139.0]
+  FIG002:
+    image: FIG002.png
+    width_cm: 7.6
+    ignore: [[0, 0, 849, 4]]
+    points:
+      S: [353.3, 127.4]
+      A: [285.7, 496.8]
+      B: [737.7, 490.7]
+      C: [555.7, 678.3]
+      D: [103.7, 684.3]
+      O: [420.7, 587.5]
+    solid: [S-D, S-C, S-B, D-C, C-B]
+    dashed: [S-A, S-O, A-B, A-D, A-O, O-C, D-O, O-B]
+    dots: all
+    labels:
+      S: [332, 75]
+      A: [236, 475]
+      B: [785, 493]
+      O: [410, 641]
+      D: [55, 713]
+      C: [573, 731]
+  FIG004:
+    image: FIG004.png
+    width_cm: 10.6
+    points:
+      B: [88.7, 189.8]
+      C: [611.8, 189.8]
+      A: [237.2, 39.9]
+      D: [762.0, 39.8]
+      "B'": [162.0, 640.1]
+      "C'": [687.0, 639.7]
+      "A'": [312.0, 490.0]
+      "D'": [836.9, 490.1]
+      M: {on: [C, A], px: [370.6, 93.1]}
+      N: {on: [D, C'], px: [732.5, 274.3]}
+    solid: [A-D, A-M-C, A-B, D-C, B-M, B-C, B-C', B-B', C-C', D-N-C', D-D', D'-C', C'-B']
+    dashed: [A-A', M-N, B-D', A'-D', A'-B']
+    dots: all
+    labels:
+      A: [251.0, 16.7]
+      D: [775.5, 15.9]
+      M: [386.4, 70.0]
+      B: [70.4, 168.2]
+      C: [645.3, 196.3]
+      N: [754.0, 304.2]
+      "A'": [330, 466]
+      "D'": [883.5, 459.8]
+      "B'": [120.2, 646.1]
+      "C'": [726.5, 655.3]
+  FIG005:
+    image: FIG005.png
+    width_cm: 8.5
+    points:
+      A: [69.0, 57.5]
+      D: [520.5, 57.5]
+      B: [68.6, 508.7]
+      C: [520.5, 509.0]
+      M: {mid: [A, B], px: [68.6, 283.3]}
+    solid: [A-D, A-M-B, D-C, B-C, M-C]
+    dots: all
+    labels:
+      A: [52.2, 42.8]
+      D: [534.9, 41.0]
+      M: [47.9, 282.3]
+      B: [51.1, 524.1]
+      C: [534.0, 523.4]
+  FIG006:
+    image: FIG006.png
+    width_cm: 8.2
+    points:
+      O: [192.0, 195.5]
+      X1: [110.0, 250.0]
+      Y1: [382.0, 195.5]
+      XY: [300.0, 250.0]
+      Z1: [192.0, 86.0]
+      XZ: [110.0, 138.5]
+      YZ: [382.0, 86.0]
+      XYZ: [300.0, 138.5]
+      Zt: [192.5, 7.5]
+      Yt: [464.5, 195.0]
+      Xt: [28.0, 305.0]
+      P: [243.0, 171.0]
+      Q: [243.0, 215.5]
+    solid: [X1-XY, XY-Y1, X1-XZ, XY-XYZ, XZ-XYZ, XZ-Z1, XYZ-YZ, Z1-YZ, YZ-Y1]
+    dashed: [O-Y1, O-Z1, O-X1]
+    vectors: [Z1->Zt, Y1->Yt, X1->Xt]
+    lines:
+      - {from: XZ, to: P, style: very thick}
+      - {from: P, to: Q, style: 'very thick,gray'}
+    dots: none
+    no_label: [X1, Y1, XY, Z1, XZ, YZ, XYZ, Zt, Yt, Xt, P, Q]
+    labels:
+      O: [172.0, 187.0]
+    texts:
+      - {at: [72.0, 196.0], text: '3 m'}
+      - {at: [210.0, 273.0], text: '8 m'}
+      - {at: [381.0, 230.0], text: '6 m'}
+      - {at: [27.0, 282.0], text: '$x$'}
+      - {at: [450.0, 172.0], text: '$y$'}
+      - {at: [212.0, 17.0], text: '$z$'}

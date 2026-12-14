@@ -1,0 +1,98 @@
+# Mẫu scene_icons (L12_C3_3_1_1: FIG003, 007, 009, 010, 015, 016). Quy tắc: QUY_TAC_VE_HINH.md mục 4.6
+# Tọa độ = pixel ảnh gốc (gốc trên-trái, y hướng xuống), đo trên ảnh gốc có lưới.
+FIG003:   # ảnh gốc 643x159: trái = ảnh máy bay; phải = A->B->C + hình máy bay đen
+  width_pt: 482.2
+  panels:
+    - px: true
+      items:
+        - grad: {box: [8,5,327,152], top: "blue!30!cyan!35", bottom: "white"}
+        - icon: {name: cloud, at: [60,150], size_px: 110}
+        - icon: {name: cloud, at: [165,152], size_px: 130}
+        - icon: {name: cloud, at: [265,150], size_px: 110}
+        - icon: {name: plane, at: [168,80], size_px: 195, orig_heading: 13}
+        - icon: {name: plane, at: [391,128], size_px: 88, heading_px: [[381,87],[620,28]], orig_heading: 4}
+        - varrow: {a: [381,87], b: [537,49], style: "line width=1.6pt,black"}
+        - varrow: {a: [537,49], b: [620,28], style: "line width=1.6pt,black"}
+        - point: {at: [381,87], label: A, pos: above left}
+        - point: {at: [537,39], label: B, dot: false}
+        - point: {at: [619,18], label: C, dot: false}
+
+FIG007:   # ảnh gốc 323x235: O(89,94); z, y, x; w, v xuất phát (140,177)
+  width_pt: 242.5
+  vec_len: free     # w, v chỉ minh họa hướng (đề không cho độ dài) -> R9b được kéo ≤ 8%
+  panels:
+    - px: true
+      items:
+        - grad: {box: [5,96,323,228], top: "cyan!65!blue!55", bottom: "cyan!22"}
+        - icon: {name: boat, at: [88,95], size_px: 62}
+        - icon: {name: submarine, at: [120,160], size_px: 46, heading_px: [[140,177],[226,217]], orig_heading: 152}
+        - varrow: {a: [89,94], b: [89,8], style: "line width=1.0pt,orange!90!yellow", label: z, label_at: [98,14]}
+        - varrow: {a: [89,94], b: [315,93], style: "line width=1.0pt,orange!90!yellow", label: y, label_at: [312,105]}
+        - varrow: {a: [89,94], b: [6,198], style: "line width=1.0pt,orange!90!yellow", label: x, label_at: [20,190]}
+        - varrow: {a: icon, b: [165,160], style: "line width=1.6pt,red!70,PD", label: "$\\vec{w}$", label_at: [160,148]}
+        - varrow: {a: icon, b: [240,216], style: "line width=1.6pt,red!70", label: "$\\vec{v}$", label_at: [185,205]}
+        - point: {at: [75,102], label: O, dot: false}
+
+FIG009:   # ảnh gốc 279x250: O(152,78); f, a
+  width_pt: 209.2
+  panels:
+    - px: true
+      items:
+        - grad: {box: [5,80,272,240], top: "cyan!65!blue!55", bottom: "cyan!22"}
+        - icon: {name: boat, at: [153,81], size_px: 80}
+        - icon: {name: submarine, at: [178,163], size_px: 50, heading_px: [[178,163],[252,238]], orig_heading: 146}
+        - varrow: {a: [152,78], b: [152,3], style: "line width=1.0pt,orange!90!yellow"}
+        - seg: {a: [152,240], b: [152,80], style: "line width=1.0pt,orange!90!yellow"}
+        - varrow: {a: [152,78], b: [268,78], style: "line width=1.0pt,orange!90!yellow", label: y, label_at: [262,96]}
+        - varrow: {a: [152,78], b: [5,175], style: "line width=1.0pt,orange!90!yellow", label: x, label_at: [30,180]}
+        - varrow: {a: icon, b: [252,238], style: "line width=1.6pt,blue!70!black", label: "$\\vec{a}$", label_at: [203,212]}
+        - varrow: {a: icon, b: [231,190], style: "line width=1.6pt,red!70,PD", label: "$\\vec{f}$", label_at: [238,178]}
+        - point: {at: [163,90], label: O, dot: false}
+
+FIG010:   # ảnh gốc 295x201: drone (205,66); F lên-trái, d xuống-trái
+  width_pt: 221.4
+  panels:
+    - px: true
+      items:
+        - grad: {box: [0,0,295,150], top: "blue!25!cyan!35", bottom: "white"}
+        - icon: {name: cloud, at: [40,95], size_px: 120}
+        - icon: {name: cloud, at: [255,40], size_px: 90}
+        - quad: {pts: [[0,150],[40,138],[100,146],[170,134],[235,144],[295,128],[295,160],[0,160]], style: "draw=none", fill: "green!35!black!45"}
+        - grad: {box: [0,155,295,201], top: "green!50!lime!45", bottom: "green!60!black!35"}
+        - icon: {name: drone_box, at: [205,73], size_px: 90}
+        - varrow: {a: [205,66], b: [140,24], style: "line width=1.6pt,red!70", label: "$\\vec{F}$", label_at: [130,45]}
+        - varrow: {a: [205,66], b: [30,178], style: "line width=1.6pt,red!70", label: "$\\vec{d}$", label_at: [72,170]}
+
+FIG016:   # ảnh gốc 232x195: O(121,127); z lên, x sang trái, y xuống-phải
+  width_pt: 173.9
+  panels:
+    - px: true
+      items:
+        - grad: {box: [0,0,232,82], top: "blue!12!cyan!18", bottom: "white"}
+        - grad: {box: [0,82,232,195], top: "cyan!60!blue!55", bottom: "blue!55!cyan!65"}
+        - icon: {name: rig, at: [127,127], size_px: 48}
+        - icon: {name: boat, at: [156,130], size_px: 22}
+        - varrow: {a: [121,127], b: [121,36], style: "line width=1.0pt,red!75!black", label: z, label_at: [129,36]}
+        - varrow: {a: [121,127], b: [11,127], style: "line width=1.0pt,red!75!black", label: x, label_at: [18,117]}
+        - varrow: {a: [121,127], b: [214,181], style: "line width=1.0pt,red!75!black", label: y, label_at: [219,176]}
+        - point: {at: [121,127], label: O, pos: below left}
+
+FIG015:   # ảnh gốc 240x159: ba drone A(60,119), B(96,64), C(201,91); mũi tên tới A (từ C) và tới C (từ B) như gốc
+  width_pt: 180.0
+  panels:
+    - px: true
+      items:
+        - grad: {box: [5,2,236,140], top: "cyan!35", bottom: "white"}
+        - icon: {name: cloud, at: [30,141], size_px: 55}
+        - icon: {name: cloud, at: [130,141], size_px: 60}
+        - icon: {name: cloud, at: [215,141], size_px: 50}
+        - quad: {pts: [[5,143],[236,143],[236,154],[5,154]], style: "draw=none", fill: "gray!55"}
+        - icon: {name: drone_box, at: [58,95], size_px: 44}
+        - icon: {name: drone_box, at: [94,40], size_px: 44}
+        - icon: {name: drone_box, at: [199,67], size_px: 44}
+        - seg: {a: [96,64], b: [60,119], style: "line width=1.6pt,red!70"}
+        - varrow: {a: [96,64], b: [201,91], style: "line width=1.6pt,red!70"}
+        - varrow: {a: [201,91], b: [60,119], style: "line width=1.6pt,red!70"}
+        - point: {at: [60,119], label: A}
+        - point: {at: [96,64], label: B}
+        - point: {at: [201,91], label: C}

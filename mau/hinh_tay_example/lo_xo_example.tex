@@ -1,0 +1,13 @@
+\resizebox{157.2pt}{!}{\begin{tikzpicture}[>=Stealth,line width=0.6pt]
+\draw (0,0)--(0,2.6);
+\draw[->] (0,0)--(5.6,0) node[below=3pt]{$x$};
+\draw (0,1.0)--(0.4,1.0);
+\draw[line width=0.9pt] (0.4,1.0)--(0.6,1.0)
+ \foreach \i in {0,...,6}{ --++(0.12,0.24)--++(0.12,-0.48)--++(0.12,0.24)}
+ --(3.55,1.0);
+\draw[fill=gray!30] (3.55,0)rectangle(4.2,1.9);
+\draw (2.0,-0.08)--(2.0,0.08); \node[below=3pt] at (2.0,-0.05){$0$};
+\draw (3.9,-0.08)--(3.9,0.08); \node[below=3pt] at (3.9,-0.05){$x$};
+\draw (3.9,2.15)--(3.9,2.45); \draw[->] (3.9,2.3)--(4.9,2.3);
+\node[above] at (4.6,2.5){$f(x)=kx$};
+\end{tikzpicture}}%

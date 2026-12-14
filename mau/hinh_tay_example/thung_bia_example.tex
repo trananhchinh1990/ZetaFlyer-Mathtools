@@ -1,0 +1,14 @@
+\resizebox{118.4pt}{!}{\begin{tikzpicture}[>=Stealth,line width=0.6pt,x=0.11cm,y=0.085cm]
+\def\r#1{(20-(#1)*(#1)/180)}
+\draw[line width=0.9pt] plot[domain=-30:30,samples=40,variable=\t]({\r{\t}},{\t});
+\draw[line width=0.9pt] plot[domain=-30:30,samples=40,variable=\t]({-\r{\t}},{\t});
+\draw[line width=0.9pt] (0,30) ellipse (15 and 4.5);
+\draw[line width=0.9pt] (-20,0) arc(180:360:20 and 6);
+\draw[dashed] (-20,0) arc(180:0:20 and 6);
+\draw[line width=0.9pt] (-15,-30) arc(180:360:15 and 4.5);
+\draw[dashed] (-15,-30) arc(180:0:15 and 4.5);
+\draw[dashed] (-15,30)--(-15,-30) (15,30)--(15,-30);
+\draw[<->] (-15,30)--(15,30); \node[above,fill=white,inner sep=0.6pt] at (0,30.4){\small 30 cm};
+\draw[<->,dashed] (-20,0)--(20,0); \node[above right] at (3,0.2){\small 40 cm};
+\draw[<->,dashed] (0,30)--(0,-30); \node[rotate=90,fill=white,inner sep=1pt] at (0,-15){\small 60 cm};
+\end{tikzpicture}}%

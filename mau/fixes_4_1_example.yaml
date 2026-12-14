@@ -1,0 +1,107 @@
+# Sửa lỗi nguồn CHẮC CHẮN (tính lại bằng Python, kết luận/đáp án không đổi). old/new nguyên văn từ main.tex bước 1.
+fixes:
+  - code: A1
+    desc: |-
+      Chính tả: "chỈ" → "chỉ" (PHẦN I)
+    old: |-
+      chỈ~chọn
+    new: |-
+      chỉ~chọn
+  - code: A2
+    desc: |-
+      Câu 2 (Phần I): "đát" → "đất"
+    old: |-
+      trái~đát~tác
+    new: |-
+      trái~đất~tác
+  - code: A3
+    desc: |-
+      Câu 2 (Phần I): ký hiệu lực P viết nhầm thành p trong công thức (đề đặt P)
+    old: |-
+      \(\vec{p}=m\,\vec{g}\)
+    new: |-
+      \(\vec{P}=m\,\vec{g}\)
+  - code: A4
+    desc: |-
+      Câu 2 (Phần I), lời giải: |p| → |P| (cùng lý do A3)
+    old: |-
+      \left| \vec{p} \right|=m
+    new: |-
+      \left| \vec{P} \right|=m
+  - code: A5
+    desc: |-
+      Câu 2 (Phần I), phương án B: thừa dấu chấm "1029 N . ."
+    old: |-
+      \(1029N\text{.}\)\textbf{.}
+    new: |-
+      \(1029N\)\textbf{.}
+  - code: A6
+    desc: |-
+      Câu 11 (Phần I), lời giải: \vec{O} → \vec{0}
+    old: |-
+      \vec{OA}+\vec{OC}=\vec{O}\)
+    new: |-
+      \vec{OA}+\vec{OC}=\vec{0}\)
+  - code: A7
+    desc: |-
+      Câu 12 (Phần I): "đơn bị" → "đơn vị"
+    old: |-
+      đơn~bị~là
+    new: |-
+      đơn~vị~là
+  - code: A8
+    desc: |-
+      Câu 12 (Phần I), ý d: tam giác đều SAC có SO = (√3/2)·SA nên SA = 2SO/√3 = 25√3/3 (nguồn viết SA = (√3/2)SO = 25√3/4); ý d (25√3/6) vẫn Sai
+    old: |-
+      \({SAC}: S A=\frac{\sqrt{3}}{2} S O=\frac{25 \sqrt{3}}{4}\)
+    new: |-
+      \({SAC}: S O=\frac{\sqrt{3}}{2} S A\Rightarrow S A=\frac{2}{\sqrt{3}} S O=\frac{25 \sqrt{3}}{3}\)
+  - code: A9
+    desc: |-
+      Câu 12 (Phần I), ý d: kết luận 25√3/4 → 25√3/3 (theo A8)
+    old: |-
+      \frac{25\sqrt{3}}{4}\text{ }N\text{.}
+    new: |-
+      \frac{25\sqrt{3}}{3}\text{ }N\text{.}
+  - code: A10
+    desc: |-
+      Câu 2 (Phần II), ý d: CD = (-4; 1; 4) khi m = -1 (nguồn ghi -1 ở tọa độ y); AB ≠ kCD vẫn đúng, ý d vẫn Sai
+    old: |-
+      \vec{CD}=(-4\text{;}-1\text{;}4)
+    new: |-
+      \vec{CD}=(-4\text{;}1\text{;}4)
+  - code: A11
+    desc: |-
+      Câu 4 (Phần III): chính tả "xuông", "chối", "nhên"
+    old: |-
+      bụi~rơi~xuông~người~mình
+    new: |-
+      bụi~rơi~xuống~người~mình
+  - code: A12
+    desc: |-
+      Câu 4 (Phần III): "chối quét nhà" → "chổi quét nhà"
+    old: |-
+      kéo~chối~quét~nhà
+    new: |-
+      kéo~chổi~quét~nhà
+  - code: A13
+    desc: |-
+      Câu 4 (Phần III): "mạng nhên" → "mạng nhện"
+    old: |-
+      mạng~nhên
+    new: |-
+      mạng~nhện
+  - code: A14
+    desc: |-
+      Câu 4 (Phần III): dấu thập phân 5.22 → 5,22 (đáp án)
+    old: |-
+      \(5\text{.}22(m)\)
+    new: |-
+      \(5\text{,}22(m)\)
+  - code: A15
+    desc: |-
+      Câu 4 (Phần III), lời giải: 5.22 → 5,22
+    old: |-
+      \approx 5\text{.}22(m)
+    new: |-
+      \approx 5\text{,}22(m)

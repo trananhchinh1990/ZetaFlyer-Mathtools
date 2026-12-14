@@ -1,0 +1,77 @@
+# MẪU 31d — L12_C2_4_3: loại 6 (gồm FIG007 có elip), loại 11 FIG009
+FIG001:
+  cat: 6
+  qa_da_bao: true
+  rules: regularize_rules_4_3.py
+  spec: geo_spec_4_3.yaml
+  cau: TN1
+FIG002:
+  cat: 6
+  qa_da_bao: true
+  rules: regularize_rules_4_3.py
+  spec: geo_spec_4_3.yaml
+  cau: TN2
+FIG003:
+  cat: 6
+  qa_da_bao: true
+  rules: regularize_rules_4_3.py
+  spec: geo_spec_4_3.yaml
+  cau: TN3
+FIG004:
+  cat: 6
+  qa_da_bao: true
+  rules: regularize_rules_4_3.py
+  spec: geo_spec_4_3.yaml
+  cau: TN4
+FIG005:
+  cat: 6
+  qa_da_bao: true
+  rules: regularize_rules_4_3.py
+  spec: geo_spec_4_3.yaml
+  cau: DS1
+FIG006:
+  cat: 6
+  qa_da_bao: true
+  rules: regularize_rules_4_3.py
+  spec: geo_spec_4_3.yaml
+  cau: DS4
+  ignore_ly_do: chữ tọa độ dài (Q(2;5;4)…) máy kiểm nét không che hết; chỉ che chữ
+FIG007:
+  cat: 6
+  cau: TLN2
+  qa_da_bao: true
+  rules: regularize_rules_4_3.py
+  spec: geo_spec_4_3.yaml
+  ignore_ly_do: chỉ chữ nhãn vectơ F1, F2, F3, P (phông ảnh gốc khác LaTeX)
+FIG008:
+  cat: 6
+  qa_da_bao: true
+  rules: regularize_rules_4_3.py
+  spec: geo_spec_4_3.yaml
+  cau: TLN2
+FIG009:
+  cat: 11
+  cau: TLN5
+  qa_da_bao: true
+  quan_he: bốn cột, camera K0→K1, sân
+  script: redraw_4_3.py
+  bo_vung:
+  - - 0
+    - 0
+    - 671
+    - 303
+  bo_vung_ly_do: nét xanh mảnh/nhạt của ảnh gốc (độ sáng > ngưỡng nét đậm) máy so
+    nét không đọc; chữ nhãn khác phông; kiểm bằng mắt qua SO_SANH (như REVIEW 4.0B
+    FIG009/010)
+FIG010:
+  cat: 6
+  qa_da_bao: true
+  rules: regularize_rules_4_3.py
+  spec: geo_spec_4_3.yaml
+  cau: TLN5
+FIG011:
+  cat: 6
+  qa_da_bao: true
+  rules: regularize_rules_4_3.py
+  spec: geo_spec_4_3.yaml
+  cau: TLN6

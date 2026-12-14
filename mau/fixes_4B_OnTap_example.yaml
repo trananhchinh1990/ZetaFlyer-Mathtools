@@ -1,0 +1,136 @@
+# Sửa lỗi nguồn CHẮC CHẮN (máy tính lại, kết luận không đổi). old/new nguyên văn từ main.tex bước 1 (còn ~ và \text{,}).
+fixes:
+  - code: A1
+    desc: |-
+      TN03 bảng: "Só ngày" → "Số ngày" (chính tả)
+    old: |-
+      Só~ngày & \(6\)
+    new: |-
+      Số~ngày & \(6\)
+  - code: A2
+    desc: |-
+      TN03 lời giải: bỏ dấu ";" thừa trước ∈ ("x_{17} ; ∈[35;40)")
+    old: |-
+      x_{17} ; \in[35 ; 40)
+    new: |-
+      x_{17} \in[35 ; 40)
+  - code: A3
+    desc: |-
+      TN10 lời giải: hệ số nhóm cuối là 5 (nguồn ghi 6; n=40, phương sai ≈ 36,1 vẫn đúng)
+    old: |-
+      +6\left( 172\text{,}5-161\text{,}6 \right)^{2}}{40}
+    new: |-
+      +5\left( 172\text{,}5-161\text{,}6 \right)^{2}}{40}
+  - code: A4
+    desc: |-
+      TN12 nhận xét 3: "mã̃u" (dấu ngã thừa) → "mẫu"
+    old: |-
+      mã̃u~số~liệu~càng
+    new: |-
+      mẫu~số~liệu~càng
+  - code: A5
+    desc: |-
+      DS1 lời giải b: "Tứ phân vị thứ nhất Q_3" → "thứ ba" (đoạn tính Q3)
+    old: |-
+      Tứ~phân~vị~thứ~nhất~\(Q_{3}\)~là~\(x_{23}\)
+    new: |-
+      Tứ~phân~vị~thứ~ba~\(Q_{3}\)~là~\(x_{23}\)
+  - code: A6
+    desc: |-
+      DS2 bảng: tần số tích lũy nhóm [35;37) là 10+13 = 23 (nguồn ghi 26)
+    old: |-
+      {\centering \(13\)\par} & {\centering \(26\)\par}
+    new: |-
+      {\centering \(13\)\par} & {\centering \(23\)\par}
+  - code: A7
+    desc: |-
+      DS2 bảng: tần số tích lũy nhóm [37;39] là 23+7 = 30 = n (nguồn ghi 33)
+    old: |-
+      {\centering \(7\)\par} & {\centering \(33\)\par}
+    new: |-
+      {\centering \(7\)\par} & {\centering \(30\)\par}
+  - code: A8
+    desc: |-
+      DS3 lời giải d: (59 − 54,5)² (nguồn ghi 54,4; x̄ = 54,5, phương sai 4,35 vẫn đúng)
+    old: |-
+      5\text{.(}59-54\text{,}4)^{2}
+    new: |-
+      5\text{.(}59-54\text{,}5)^{2}
+  - code: A9
+    desc: |-
+      DS4 lời giải b, c: "cở mẫu" → "cỡ mẫu" (2 chỗ)
+    count: 2
+    old: |-
+      Ta~có~cở~mẫu
+    new: |-
+      Ta~có~cỡ~mẫu
+  - code: A10
+    desc: |-
+      TLN1 đề: "Tìm k hoảng biến thiên" → "Tìm khoảng biến thiên"
+    old: |-
+      Tìm~k~hoảng~biến~thiên
+    new: |-
+      Tìm~khoảng~biến~thiên
+  - code: A12
+    desc: |-
+      TN09: đưa dòng cuối của đề ("Phương sai … là:" và phương án A–D) lên trước "Lời giải" (chỉ đổi vị trí)
+    old: |-
+      {\centering \textbf{Lời~giải}\par}
+
+      \textbf{Chọn~B}
+
+      Phương~sai~của~mẫu~số~liệu~ghép~nhóm~trên~là:
+
+      \textbf{A.~}\(53\text{,}2\).\quad \underline{\textbf{B}}\underline{\textbf{.}}\textbf{~}\(46\text{,}1\).\quad \textbf{C}\textbf{.~}\(30\).\quad \textbf{D}\textbf{.~}\(11\).
+    new: |-
+      Phương~sai~của~mẫu~số~liệu~ghép~nhóm~trên~là:
+
+      \textbf{A.~}\(53\text{,}2\).\quad \underline{\textbf{B}}\underline{\textbf{.}}\textbf{~}\(46\text{,}1\).\quad \textbf{C}\textbf{.~}\(30\).\quad \textbf{D}\textbf{.~}\(11\).
+
+      {\centering \textbf{Lời~giải}\par}
+
+      \textbf{Chọn~B}
+  - code: A13
+    desc: |-
+      DS1 lời giải a: dãy sắp xếp "…28, 28, 29" → "…28, 29, 29" (khớp dữ liệu đề: 28 một lần, 29 hai lần)
+    old: |-
+      \(26\) & \(26\) & \(28\) & \(28\) & \(29\) \\
+    new: |-
+      \(26\) & \(26\) & \(28\) & \(29\) & \(29\) \\
+  - code: A14
+    desc: |-
+      DS3 lời giải b: trung vị là (x_50 + x_51)/2 (nguồn ghi x_3; n = 100)
+    old: |-
+      \(x_{3}\in [54\text{;}56)\)
+    new: |-
+      \(\frac{x_{50}+x_{51}}{2}\in [54\text{;}56)\)
+  - code: A15
+    desc: |-
+      DS4 đề ý c: bổ sung giá trị còn thiếu "8,75" (= 27,5 − 18,75)
+    old: |-
+      buổi~sáng~của~bạn~Chi~là~
+    new: |-
+      buổi~sáng~của~bạn~Chi~là~\(8\text{,}75\)
+  - code: A16
+    desc: |-
+      DS4 lời giải c: ΔQ = 27,5 − 18,75 = 8,75 (nguồn ghi 28,75)
+    old: |-
+      \Delta _{Q}=Q_{3}-Q_{1}=28\text{,}75
+    new: |-
+      \Delta _{Q}=Q_{3}-Q_{1}=8\text{,}75
+  - code: A17
+    desc: |-
+      DS5 lời giải c: s²_A ≈ 34,41 (nguồn 35,83 do dùng x̄ làm tròn 161,52; x̄ chính xác 161,5244)
+    old: |-
+      \left( 161\text{,}52 \right)^{2}\approx 35\text{,}83
+    new: |-
+      \left( 161\text{,}5244 \right)^{2}\approx 34\text{,}41
+  - code: A18
+    desc: |-
+      DS5 lời giải d: S_A = √34,41 ≈ 5,87 (nguồn 5,99)
+    old: |-
+      \sqrt{35\text{,}83}\approx 5\text{,}99
+    new: |-
+      \sqrt{34\text{,}41}\approx 5\text{,}87
+figure_corrections:
+  FIG002: "A11: Bảng 18, nhóm cuối [60;75) → [60;65) (giá trị đại diện 62,5; ảnh gốc ghi nhầm)"

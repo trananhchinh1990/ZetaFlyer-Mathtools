@@ -1,0 +1,29 @@
+# [06k] nhancheck: dời nhãn (px ảnh gốc, y xuống), mỗi nhãn ≤ 1 chiều cao chữ; tay.Hinh tự áp dụng khi chạy script
+FIG001:
+- doi: [2.3, 0.7]
+  nhan: $x$
+  tai: [8.92, 0.0]
+FIG003:
+- doi: [0.7, 1.7]
+  nhan: $5$
+  tai: [0.0, 5.0]
+FIG005:
+- doi: [0.3, 0.0]
+  nhan: $x$
+  tai: [6.46, 0.0]
+FIG016:
+- doi: [0.0, -0.3]
+  nhan: $(x_0;\,p_0)$
+  tai: [4.2117, 2.0024]
+FIG017:
+- doi: [1.0, 0.0]
+  nhan: $(4;4)$
+  tai: [4.0, 4.0]
+FIG018:
+- doi: [1.0, 2.3]
+  nhan: $-2$
+  tai: [0.0, -2.0]
+FIG020:
+- doi: [1.3, -2.3]
+  nhan: $A$
+  tai: [4.4004, 5.6988]

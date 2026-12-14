@@ -1,0 +1,483 @@
+# Sửa lỗi nguồn CHẮC CHẮN (tính lại bằng Python, kết luận/đáp án không đổi). old/new nguyên văn từ main.tex bước 1.
+fixes:
+  - code: A1
+    desc: |-
+      Chính tả: "bẳng/bẩng" → "bằng" (Bài 17, 21)
+    count: 3
+    old: |-
+      bẳng
+    new: |-
+      bằng
+  - code: A2
+    desc: |-
+      Chính tả: "bẩng" → "bằng" (Bài 17)
+    old: |-
+      bẩng
+    new: |-
+      bằng
+  - code: A3
+    desc: |-
+      Bài 21: "đế phát sóng" → "để phát sóng"
+    old: |-
+      bóng~đế~phát
+    new: |-
+      bóng~để~phát
+  - code: A4
+    desc: |-
+      Bài 21: "di động đế luôn" → "để luôn"
+    old: |-
+      động~đế~luôn
+    new: |-
+      động~để~luôn
+  - code: A5
+    desc: |-
+      Bài 21: "đế gữ̛ camera" → "để giữ camera"
+    old: |-
+      cột~đế~gữ̛~camera
+    new: |-
+      cột~để~giữ~camera
+  - code: A6
+    desc: |-
+      Bài 21: "gẳn" → "gắn"
+    old: |-
+      cáp~gẳn~vào
+    new: |-
+      cáp~gắn~vào
+  - code: A7
+    desc: |-
+      Bài 21: "bới" → "bởi" (Bài 23)
+    old: |-
+      xác~định~bới~
+    new: |-
+      xác~định~bởi~
+  - code: A8
+    desc: |-
+      Câu 29: "cẩu lông" → "cầu lông"
+    count: 2
+    old: |-
+      sân~cẩu~lông
+    new: |-
+      sân~cầu~lông
+  - code: A9
+    desc: |-
+      Câu 29: "chiểu rộng" → "chiều rộng"
+    old: |-
+      Vì~chiểu~rộng
+    new: |-
+      Vì~chiều~rộng
+  - code: A10
+    desc: |-
+      Câu 29: "chiểu dài" → "chiều dài"
+    old: |-
+      nửa~chiểu~dài
+    new: |-
+      nửa~chiều~dài
+  - code: A11
+    desc: |-
+      Ví dụ 11: "hê" → "hệ"
+    old: |-
+      lập~hê~tọa~độ
+    new: |-
+      lập~hệ~tọa~độ
+  - code: A12
+    desc: |-
+      Ví dụ 11: "lưư, măt" → "lưu, mặt"
+    old: |-
+      không~lưư,~măt~phẳng
+    new: |-
+      không~lưu,~mặt~phẳng
+  - code: A13
+    desc: |-
+      Ví dụ 11: "vể" → "về"
+    old: |-
+      hướng~vể~phía~tây
+    new: |-
+      hướng~về~phía~tây
+  - code: A14
+    desc: |-
+      Ví dụ 11: "đồ cao" → "độ cao"
+    old: |-
+      đạt~đồ~cao
+    new: |-
+      đạt~độ~cao
+  - code: A15
+    desc: |-
+      Ví dụ 11: "Xác đinh" → "Xác định"
+    old: |-
+      Xác~đinh
+    new: |-
+      Xác~định
+  - code: A16
+    desc: |-
+      Ví dụ 11: "biểu diến … chuyên" → "biểu diễn … chuyển"
+    old: |-
+      biểu~diến~độ~dịch~chuyên~của
+    new: |-
+      biểu~diễn~độ~dịch~chuyển~của
+  - code: A17
+    desc: |-
+      Ví dụ 11: "nứa giờ" → "nửa giờ"
+    old: |-
+      trong~nứa~giờ
+    new: |-
+      trong~nửa~giờ
+  - code: A18
+    desc: |-
+      Bài 6: "Có thế lập" → "Có thể lập"
+    old: |-
+      d)~Có~thế~lập
+    new: |-
+      d)~Có~thể~lập
+  - code: A19
+    desc: |-
+      Bài 13: "tía đối" → "tia đối"
+    old: |-
+      trên~tía~đối
+    new: |-
+      trên~tia~đối
+  - code: A20
+    desc: |-
+      Bài 14: "Ví" → "Vì"
+    old: |-
+      Ví~\(OA'B'B\)
+    new: |-
+      Vì~\(OA'B'B\)
+  - code: A21
+    desc: |-
+      Bài 15: "vî" → "vì"
+    old: |-
+      vî~\(OABC
+    new: |-
+      vì~\(OABC
+  - code: A22
+    desc: |-
+      Bài 16: "Tim" → "Tìm"
+    old: |-
+      Tim~toạ~độ~các~đỉnh
+    new: |-
+      Tìm~toạ~độ~các~đỉnh
+  - code: A23
+    desc: |-
+      Bài 19: "Vi" → "Vì"
+    old: |-
+      Vi~\(ABCD\)~là~hình~thoi
+    new: |-
+      Vì~\(ABCD\)~là~hình~thoi
+  - code: A24
+    desc: |-
+      Bài 19: "vectơo" → "vectơ"
+    old: |-
+      Các~vectơo~
+    new: |-
+      Các~vectơ~
+  - code: A25
+    desc: |-
+      Lý thuyết mục II.2: "vectơ ả" → vectơ \(\vec{a}\)
+    old: |-
+      cho~vectơ~ả~tuỳ~ý
+    new: |-
+      cho~vectơ~\(\overrightarrow{a}\)~tuỳ~ý
+  - code: A26
+    desc: |-
+      Lý thuyết mục II.2: "vectơ a" gõ chữ → công thức
+    old: |-
+      của~vectơ~a~đối~với
+    new: |-
+      của~vectơ~\(\overrightarrow{a}\)~đối~với
+  - code: A27
+    desc: |-
+      Ví dụ 5: \overline{OD'} → \vec{OD'} (ký hiệu vectơ)
+    old: |-
+      \(\overline{OD'}\)
+    new: |-
+      \(\vec{OD'}\)
+  - code: A28
+    desc: |-
+      Bài 15: nhãn "Gọi tọa độ điểm C là (…)" gõ lộn dấu ngoặc
+    old: |-
+      điếm~Clà~(~\(\left. x_{C}\text{;}y_{C}\text{;}z_{C} \right)\)
+    new: |-
+      điểm~\(C\)~là~\(\left( x_{C}\text{;}y_{C}\text{;}z_{C} \right)\)
+  - code: A29
+    desc: |-
+      Bài 16 đề: tên hình hộp ABCD.A'B'C'D' bị vỡ
+    old: |-
+      \(ABCD.A'B'\)~\(\text{ }'C'D'\)
+    new: |-
+      \(ABCD.A'B'C'D'\)
+  - code: A30
+    desc: |-
+      Bài 16 lời giải: ABCD.A'B'C'D' mất dấu phẩy trên
+    old: |-
+      \(ABCD\).A~B~\(CD'\)
+    new: |-
+      \(ABCD.A'B'C'D'\)
+  - code: A31
+    desc: |-
+      Bài 16: tọa độ A' gõ lộn (thiếu dấu phẩy trên)
+    old: |-
+      là~(~\(\left. x_{A\text{;}}\text{;}y_{A'\text{;}}z_{A} \right)\)
+    new: |-
+      là~\(\left( x_{A'}\text{;}y_{A'}\text{;}z_{A'} \right)\)
+  - code: A32
+    desc: |-
+      Bài 16: x_{λ'} (lỗi font MathType, bản in là x_{A'})
+    count: 2
+    old: |-
+      _{\lambda '}
+    new: |-
+      _{A'}
+  - code: A33
+    desc: |-
+      Bài 16: Suy ra A → A'
+    old: |-
+      Suy~ra~A~\(\left( 2\text{;}1\text{;}2 \right)\)
+    new: |-
+      Suy~ra~\(A'\left( 2\text{;}1\text{;}2 \right)\)
+  - code: A34
+    desc: |-
+      Bài 16: tọa độ B' thiếu dấu phẩy trên
+    old: |-
+      điếm~\(B'\)~là~\(\left( x_{B}\text{;}y_{B}\text{;}z_{B} \right)\)
+    new: |-
+      điểm~\(B'\)~là~\(\left( x_{B'}\text{;}y_{B'}\text{;}z_{B'} \right)\)
+  - code: A35
+    desc: |-
+      Bài 16: z_B = 3 → z_{B'} = 3
+    old: |-
+      \\z_{B}=3\end{array}
+    new: |-
+      \\z_{B'}=3\end{array}
+  - code: A36
+    desc: |-
+      Bài 16: Suy ra B → B'
+    old: |-
+      Suy~ra~\(B\left( 3\text{;}2\text{;}3 \right)\)
+    new: |-
+      Suy~ra~\(B'\left( 3\text{;}2\text{;}3 \right)\)
+  - code: A37
+    desc: |-
+      Bài 16: tọa độ C' gõ lộn
+    old: |-
+      điểm~C'là~(~\(x_{C\text{;}}\text{;}y_{C'\text{;}}z_{C'}\)~)
+    new: |-
+      điểm~\(C'\)~là~\(\left( x_{C'}\text{;}y_{C'}\text{;}z_{C'} \right)\)
+  - code: A38
+    desc: |-
+      Bài 16: z_{B'} → z_{C'} trong vectơ CC'
+    old: |-
+      y_{C'}-6\text{;}z_{B'}-\left( -4 \right)
+    new: |-
+      y_{C'}-6\text{;}z_{C'}-\left( -4 \right)
+  - code: A39
+    desc: |-
+      Bài 16: z_C = 3 → z_{C'} = 3
+    old: |-
+      \\z_{C}=3\end{array}
+    new: |-
+      \\z_{C'}=3\end{array}
+  - code: A40
+    desc: |-
+      Bài 16: Suy ra C → C'
+    old: |-
+      Suy~ra~C~\(\left( 3\text{;}1\text{;}3 \right)\)
+    new: |-
+      Suy~ra~\(C'\left( 3\text{;}1\text{;}3 \right)\)
+  - code: A41
+    desc: |-
+      Bài 16: kết luận A, B, C → A', B', C'
+    old: |-
+      \text{,}A\left( 2\text{;}1\text{;}2 \right)\text{,}B\left( 3\text{;}2\text{;}3 \right)\text{,}C\left( 3\text{;}1\text{;}3 \right)
+    new: |-
+      \text{,}A'\left( 2\text{;}1\text{;}2 \right)\text{,}B'\left( 3\text{;}2\text{;}3 \right)\text{,}C'\left( 3\text{;}1\text{;}3 \right)
+  - code: A42
+    desc: |-
+      Bài 17: ba trục Ox, Oy, Oz (thiếu chữ z)
+    old: |-
+      \(\text{Ox}\text{,}\text{Oy}\text{,}O\)
+    new: |-
+      \(\text{Ox}\text{,}\text{Oy}\text{,}\text{Oz}\)
+  - code: A43
+    desc: |-
+      Bài 19: OA ngược hướng với j (OC cùng hướng j; kết quả OA=-4j không đổi)
+    old: |-
+      vi~\(\vec{OA}\)~và~\(\overrightarrow{j}\)~cùng~hướng~và~\(\text{OA}=4\)
+    new: |-
+      vì~\(\vec{OA}\)~và~\(\overrightarrow{j}\)~ngược~hướng~và~\(\text{OA}=4\)
+  - code: A44
+    desc: |-
+      Bài 19: AC=2·OA=8 (nguồn ghi 20A)
+    old: |-
+      Có~\(AC=20A=8\)
+    new: |-
+      Có~\(AC=2OA=8\)
+  - code: A45
+    desc: |-
+      Bài 21: K' (thiếu dấu phẩy trên): giao hai đường chéo
+    old: |-
+      Gọi~\(K\)~'là~giao
+    new: |-
+      Gọi~\(K'\)~là~giao
+  - code: A46
+    desc: |-
+      Bài 21: "V_1" → "Vì"
+    old: |-
+      \(V_{1}K_{0}M=
+    new: |-
+      Vì~\(K_{0}M=
+  - code: A47
+    desc: |-
+      Bài 21: các điểm K', K0, K1, K thẳng hàng
+    old: |-
+      các~điếm~\(K\)~'~\(K_{0}\text{,}K_{1}\text{,}K\)
+    new: |-
+      các~điểm~\(K'\text{,}K_{0}\text{,}K_{1}\text{,}K\)
+  - code: A48
+    desc: |-
+      Bài 21: Ko, K1 gõ chữ → công thức
+    old: |-
+      các~điểm~\(K'\),~Ko,~K1,~K~có
+    new: |-
+      các~điểm~\(K'\text{,}K_{0}\text{,}K_{1}\text{,}K\)~có
+  - code: A49
+    desc: |-
+      Bài 21: KK' = OQ (K' là điểm trên đỉnh cột)
+    old: |-
+      nên~\(KK=OQ\)
+    new: |-
+      nên~\(KK'=OQ\)
+  - code: A50
+    desc: |-
+      Bài 21: hình chữ nhật MNPQ (nguồn ghi MMPQ)
+    old: |-
+      hình~chữ~nhật~MMPQ
+    new: |-
+      hình~chữ~nhật~\(MNPQ\)
+  - code: A51
+    desc: |-
+      Bài 21: \overline{K'Q} → \vec{K'Q}
+    old: |-
+      \(\overline{K'Q}=
+    new: |-
+      \(\vec{K'Q}=
+  - code: A52
+    desc: |-
+      Bài 23: OC = 37,16 nên tọa độ z của M là 37,16 (nguồn ghi 27,16; hai chỗ)
+    count: 2
+    old: |-
+      27\text{,}16
+    new: |-
+      37\text{,}16
+  - code: A53
+    desc: |-
+      Câu 6: hình chiếu của K(4;-1;3) lên (Oxz) là (4;0;3) (nguồn thừa dấu trừ ở đáp án D; ba chỗ)
+    count: 3
+    old: |-
+      \left( 4\text{;}0\text{;}-3 \right)
+    new: |-
+      \left( 4\text{;}0\text{;}3 \right)
+  - code: A54
+    desc: |-
+      Câu 17b: hình chiếu của D trên Ox có tọa độ (-1;0;0), bỏ nhãn C trùng đỉnh C (hai chỗ)
+    count: 2
+    old: |-
+      có~tọa~độ~là~\(C\left( -1\text{;}0\text{;}0 \right)\)
+    new: |-
+      có~tọa~độ~là~\(\left( -1\text{;}0\text{;}0 \right)\)
+  - code: A55
+    desc: |-
+      Câu 22: C(1;2;-1) (nguồn ghi C(;1;2;-1), dấu chấm phẩy lạc; hai chỗ)
+    count: 2
+    old: |-
+      C\left( \text{;}1\text{;}2\text{;}-1 \right)
+    new: |-
+      C\left( 1\text{;}2\text{;}-1 \right)
+  - code: A56
+    desc: |-
+      Câu 24: chỉ có một điểm A (nguồn ghi 'cho 2 điểm'; hai chỗ)
+    count: 2
+    old: |-
+      cho~2~điểm~~\(A\left( 10
+    new: |-
+      cho~điểm~\(A\left( 10
+  - code: A57
+    desc: |-
+      Câu 30: 18c = 300 (nguồn ghi 18c = -300, c = 50/3 vẫn đúng)
+    old: |-
+      \(18c=-300\)
+    new: |-
+      \(18c=300\)
+  - code: A58
+    desc: |-
+      Chính tả: "điếm" → "điểm" (Bài 1–5, 7, 16, 18, 19, 21, 23, Ví dụ 6, 11, Câu 30)
+    count: 20
+    old: |-
+      điếm
+    new: |-
+      điểm
+  - code: A59
+    desc: |-
+      Chính tả: "Điếm" → "Điểm" (Ví dụ 6)
+    old: |-
+      Điếm
+    new: |-
+      Điểm
+  - code: A60
+    desc: |-
+      Bài 6: lời giải "Cả 4 câu đều đúng" sai ở c) (c đúng chỉ khi a, b, c có độ dài 1) → a), b), d) đúng; c) sai (chọn A)
+    old: |-
+      Cả~4~Câu~đều~đúng.
+    new: |-
+      Các~mệnh~đề~a),~b),~d)~đúng;~mệnh~đề~c)~sai~vì~chỉ~lập~được~hệ~tọa~độ~có~\(\overrightarrow{i}=\overrightarrow{a}\text{,}\overrightarrow{j}=\overrightarrow{b}\text{,}\overrightarrow{k}=\overrightarrow{c}\)~khi~\(\left| \overrightarrow{a} \right|=\left| \overrightarrow{b} \right|=\left| \overrightarrow{c} \right|=1\).
+  - code: A61
+    desc: |-
+      Bài 15: OA=CB suy ra C=B−A=(−1;2;1) (nguồn sai dấu) → tính lại C, O', A', B' (chọn A)
+    old: |-
+      x_{C}=x_{A}-x_{B}=1\\y_{C}=y_{A}-y_{B}=-2\\z_{C}=z_{A}-z_{B}=-1\end{array}\Rightarrow C\left( 1\text{;}-2\text{;}-1 \right)
+    new: |-
+      x_{C}=x_{B}-x_{A}=-1\\y_{C}=y_{B}-y_{A}=2\\z_{C}=z_{B}-z_{A}=1\end{array}\Rightarrow C\left( -1\text{;}2\text{;}1 \right)
+  - code: A62
+    desc: |-
+      Bài 15: OA=CB suy ra C=B−A=(−1;2;1) (nguồn sai dấu) → tính lại C, O', A', B' (chọn A)
+    old: |-
+      x_{O'}=x_{C'}-x_{C}=1\\y_{O'}=y_{C'}-y_{C}=-1\Rightarrow O'\left( 1\text{;}-1\text{;}7 \right)\\z_{O'}=z_{C'}-z_{C}=7
+    new: |-
+      x_{O'}=x_{C'}-x_{C}=3\\y_{O'}=y_{C'}-y_{C}=-5\Rightarrow O'\left( 3\text{;}-5\text{;}5 \right)\\z_{O'}=z_{C'}-z_{C}=5
+  - code: A63
+    desc: |-
+      Bài 15: OA=CB suy ra C=B−A=(−1;2;1) (nguồn sai dấu) → tính lại C, O', A', B' (chọn A)
+    old: |-
+      x_{A'}-x_{A}=x_{C'}-x_{C}=1\\y_{A'}-y_{A}=y_{C'}-y_{C}=-1\\z_{A'}-z_{A}=z_{C'}-z_{C}=7\end{array}\Rightarrow \left\{ \begin{array}{c}x_{A'}=2\\y_{A'}=0\\z_{A'}=6\end{array}\Rightarrow A'\left( 2\text{;}0\text{;}6 \right)
+    new: |-
+      x_{A'}-x_{A}=x_{C'}-x_{C}=3\\y_{A'}-y_{A}=y_{C'}-y_{C}=-5\\z_{A'}-z_{A}=z_{C'}-z_{C}=5\end{array}\Rightarrow \left\{ \begin{array}{c}x_{A'}=4\\y_{A'}=-4\\z_{A'}=4\end{array}\Rightarrow A'\left( 4\text{;}-4\text{;}4 \right)
+  - code: A64
+    desc: |-
+      Bài 15: OA=CB suy ra C=B−A=(−1;2;1) (nguồn sai dấu) → tính lại C, O', A', B' (chọn A)
+    old: |-
+      \left( x_{C'}-x_{C} \right)=1\\y_{B'}-y_{B}=\left( y_{C'}-y_{C} \right)=-1\\z_{B'}-z_{B}=\left( z_{C'}-z_{C} \right)=7\end{array}\Rightarrow \left\{ \begin{array}{c}x_{B'}=1\\y_{B'}=2\\z_{B'}=7
+    new: |-
+      \left( x_{C'}-x_{C} \right)=3\\y_{B'}-y_{B}=\left( y_{C'}-y_{C} \right)=-5\\z_{B'}-z_{B}=\left( z_{C'}-z_{C} \right)=5\end{array}\Rightarrow \left\{ \begin{array}{c}x_{B'}=3\\y_{B'}=-2\\z_{B'}=5
+  - code: A65
+    desc: |-
+      Câu 18 Đúng/Sai: D=−B=(1;−1;−2), M=(−2;3;7) nên c) Sai, d) Sai (chọn A)
+    old: |-
+      c)~Đúng.
+
+      Ta~có:~\(\vec{AD}=\vec{BC}\Rightarrow D\left( 1\text{;}-1\text{;}2 \right)\).~
+
+      d)~Đúng.
+
+      Ta~có:~\(\vec{AM}=\vec{DQ}\Rightarrow M\left( -2\text{;}3\text{;}3 \right)\).~
+    new: |-
+      c)~Sai.
+
+      Ta~có:~\(\vec{AD}=\vec{BC}\Rightarrow D\left( 1\text{;}-1\text{;}-2 \right)\).~
+
+      d)~Sai.
+
+      Ta~có:~\(\vec{AM}=\vec{DQ}\Rightarrow M\left( -2\text{;}3\text{;}7 \right)\).~
+regex:
+  - code: D1
+    desc: "Bỏ phần ĐỀ không lời giải (Câu 1–29, trùng Câu phần PHÁT TRIỂN có lời giải); người dùng duyệt 2026-10-24"
+    pattern: '(?s)\{\\centering \\textbf\{CÂU~TRẮC~NGHIỆM~NHIỀU~LỰA~CHỌN\}\\par\}.*?(?=\{\\centering \\textbf\{\\textbf\{PHẦN~PHÁT~TRIỂN)'
+    repl: ''

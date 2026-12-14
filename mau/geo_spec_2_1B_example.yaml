@@ -1,0 +1,631 @@
+image_dir: anh
+figures:
+  FIG001:
+    title: 'Hệ trục Oxyz và vectơ đơn vị i, j, k'
+    width_cm: 6.68
+    points:
+      O: [108, 118]
+      Zt: [108, 3]
+      Yt: [224, 118]
+      Yl: [13, 118]
+      Xt: [14, 188]
+      Xd: [204, 46.5]
+      Zd: [108, 190]
+      Kt: [108, 72]
+      Jt: [145, 118]
+      It: [72, 144.8]
+    solid: []
+    dashed: [O-Xd, O-Yl, O-Zd]
+    vectors:
+      - O->Zt
+      - O->Yt
+      - O->Xt
+      - {from: O, to: Kt, style: 'semithick,red!80!black'}
+      - {from: O, to: Jt, style: 'semithick,red!80!black'}
+      - {from: O, to: It, style: 'semithick,red!80!black'}
+    ignore: [[116,66,130,72],[127,123,140,129]]
+    dots: none
+    no_label: [O, Zt, Yt, Yl, Xt, Xd, Zd, Kt, Jt, It]
+    texts:
+      - {at: [120, 14], text: '$z$'}
+      - {at: [222, 133], text: '$y$'}
+      - {at: [6, 176], text: '$x$'}
+      - {at: [96, 105], text: '$O$'}
+      - {at: [122, 79], text: '$\overrightarrow{k}$'}
+      - {at: [130, 139], text: '$\overrightarrow{j}$'}
+      - {at: [91, 151], text: '$\overrightarrow{i}$'}
+  FIG002:
+    title: 'Hình lập phương, hệ trục gốc B'''
+    width_cm: 5.09
+    line_width: thick
+    points:
+      B: [79.2, 16.1]
+      C: [186.4, 15.4]
+      A: [26, 42.8]
+      D: [133.1, 43]
+      "A'": [25.3, 150.8]
+      "D'": [132.5, 150.4]
+      "C'": [186, 123.6]
+      "B'": [79.5, 123.5]
+    solid: [B-C, B-A, C-D, A-D, C-C', D-D', A-A', A'-D', D'-C']
+    dashed: []
+    vectors:
+      - {from: "B'", to: B, dashed: true, style: 'semithick,red!80!black'}
+      - {from: "B'", to: "C'", dashed: true, style: 'semithick,red!80!black'}
+      - {from: "B'", to: "A'", dashed: true, style: 'semithick,red!80!black'}
+    dots: none
+    labels:
+      B: [76, 8]
+      C: [193, 8]
+      A: [17, 48]
+      D: [142, 48]
+      "C'": [195, 120]
+      "A'": [16, 154]
+      "B'": [71, 120]
+      "D'": [139, 157]
+
+  FIG003:
+    title: 'Hình hộp chữ nhật, hệ trục gốc C (VD2)'
+    width_cm: 8.38
+    line_width: thick
+    points:
+      C: [96.7, 156]
+      D: [244, 156]
+      B: [55, 197.3]
+      A: [202.3, 197.3]
+      "C'": [96.7, 50.7]
+      "D'": [244, 50.7]
+      "B'": [55, 90.7]
+      "A'": [202.3, 90.7]
+      Zt: [96.7, 5]
+      Yt: [283, 156]
+      Xt: [18.3, 233.3]
+      Kt: [96.7, 118]
+      Jt: [143.3, 156]
+      It: [85, 167]
+    solid: [A-B, A-A', B-B', A'-B', C'-D', C'-B', D'-A', D-D', A-D, B-B', "C'-Zt"]
+    dashed: [C-C', C-D, C-B]
+    vectors:
+      - "B->Xt"
+      - D->Yt
+      - {from: C, to: "A'", dashed: true, style: 'semithick,blue!60'}
+      - {from: C, to: Kt, style: 'semithick,red!80!black'}
+      - {from: C, to: Jt, style: 'semithick,red!80!black'}
+      - {from: C, to: It, style: 'semithick,red!80!black'}
+    dots: none
+    no_label: [Zt, Yt, Xt, Kt, Jt, It]
+    labels:
+      C: [110, 132]
+      D: [258, 143]
+      B: [43, 189]
+      A: [212, 205]
+      "C'": [76, 39]
+      "D'": [255, 36]
+      "B'": [40, 83]
+      "A'": [212, 86]
+    texts:
+      - {at: [110, 13], text: '$z$'}
+      - {at: [275, 170], text: '$y$'}
+      - {at: [9, 228], text: '$x$'}
+      - {at: [82, 147], text: '$O$'}
+      - {at: [84, 115], text: '$\overrightarrow{k}$'}
+      - {at: [138, 173], text: '$\overrightarrow{j}$'}
+      - {at: [72, 174], text: '$\overrightarrow{i}$'}
+  FIG004:
+    title: 'Hình hộp chữ nhật OADB.CFME (VD3)'
+    width_cm: 6.67
+    line_width: thick
+    points:
+      O: [79, 124.3]
+      B: [197, 124.3]
+      A: [45.3, 157.7]
+      D: [163.7, 157.7]
+      C: [79, 40]
+      E: [197, 40]
+      F: [45.3, 73.3]
+      M: [163.7, 73.3]
+      Zt: [79, 5]
+      Yt: [228, 124.3]
+      Xt: [16.7, 186.7]
+      Kt: [79, 95]
+      Jt: [107, 124.3]
+      It: [66, 138]
+    solid: [C-E, C-F, E-M, E-B, F-M, F-A, M-D, A-D, D-B, "C-Zt"]
+    dashed: [O-C, O-B, O-A]
+    vectors:
+      - "A->Xt"
+      - B->Yt
+      - {from: O, to: M, dashed: true, style: 'semithick,blue!60'}
+      - {from: O, to: Kt, style: 'semithick,red!80!black'}
+      - {from: O, to: Jt, style: 'semithick,red!80!black'}
+      - {from: O, to: It, style: 'semithick,red!80!black'}
+    dots: none
+    no_label: [Zt, Yt, Xt, Kt, Jt, It, O]
+    labels:
+      C: [69, 35]
+      E: [206, 33]
+      F: [37, 71]
+      M: [158, 63]
+      B: [206, 114]
+      A: [37, 153]
+      D: [163, 168]
+    texts:
+      - {at: [90, 9], text: '$z$'}
+      - {at: [223, 137], text: '$y$'}
+      - {at: [9, 183], text: '$x$'}
+      - {at: [68, 118], text: '$O$'}
+      - {at: [69, 92], text: '$\overrightarrow{k}$'}
+      - {at: [77, 143], text: '$\overrightarrow{i}$'}
+      - {at: [114, 141], text: '$\overrightarrow{j}$'}
+  FIG006:
+    title: 'Hình hộp chữ nhật, A'' trùng gốc O (VD5)'
+    width_cm: 5.84
+    line_width: thick
+    points:
+      O: [101.7, 141.7]
+      A: [101.7, 40.7]
+      B: [241, 40.7]
+      D: [62, 80]
+      C: [201.3, 80]
+      "D'": [62, 180.3]
+      "C'": [201.3, 180.3]
+      "B'": [241, 141.7]
+      Zt: [101.7, 4]
+      Yt: [277, 141.7]
+      Xt: [23.7, 220]
+      Kt: [101.7, 106]
+      Jt: [134, 141.7]
+      It: [81.3, 165]
+    solid: [A-B, A-D, B-C, D-C, D-D', C-C', "D'-C'", "C'-B'", B-B', "A-Zt"]
+    dashed: [O-A, O-B', "O-D'"]
+    vectors:
+      - "D'->Xt"
+      - "B'->Yt"
+      - {from: O, to: C, dashed: true, style: 'semithick,blue!60'}
+      - {from: O, to: Kt, style: 'semithick,red!80!black'}
+      - {from: O, to: Jt, style: 'semithick,red!80!black'}
+      - {from: O, to: It, style: 'semithick,red!80!black'}
+    dots: none
+    no_label: [O, Zt, Yt, Xt, Kt, Jt, It]
+    labels:
+      A: [90, 35]
+      B: [254, 35]
+      D: [45, 66]
+      C: [195, 64]
+      "D'": [50, 176]
+      "C'": [215, 184]
+      "B'": [254, 130]
+    texts:
+      - {at: [111, 12], text: '$z$'}
+      - {at: [270, 155], text: '$y$'}
+      - {at: [15, 211], text: '$x$'}
+      - {at: [122, 158], text: '$A''\equiv O$'}
+      - {at: [85, 113], text: '$\overrightarrow{k}$'}
+      - {at: [87, 140], text: '$\overrightarrow{i}$'}
+      - {at: [135, 132], text: '$\overrightarrow{j}$'}
+  FIG013:
+    title: 'Hình hộp chữ nhật, A trùng gốc O (Bài 14)'
+    width_cm: 6.89
+    line_width: thick
+    points:
+      A: [92.3, 127.7]
+      B: [213.3, 127.7]
+      D: [58.7, 161.7]
+      C: [179, 161.7]
+      "A'": [92.3, 40.7]
+      "B'": [213.3, 40.7]
+      "D'": [58.7, 74]
+      "C'": [179, 74]
+      Zt: [92.3, 8]
+      Yt: [243, 127.7]
+      Xt: [25, 197]
+      Kt: [92.3, 96.7]
+      Jt: [134, 127.7]
+      It: [79.3, 143.3]
+    solid: [A'-B', "A'-D'", "B'-C'", "D'-C'", B'-B, C'-C, D'-D, D-C, B-C, "A'-Zt"]
+    dashed: [A-A', A-B, A-D]
+    vectors:
+      - "D->Xt"
+      - B->Yt
+      - {from: A, to: "C'", dashed: true, style: 'semithick,blue!60'}
+      - {from: A, to: Kt, style: 'semithick,red!80!black'}
+      - {from: A, to: Jt, style: 'semithick,red!80!black'}
+      - {from: A, to: It, style: 'semithick,red!80!black'}
+    dots: none
+    no_label: [A, Zt, Yt, Xt, Kt, Jt, It]
+    labels:
+      "A'": [81, 36]
+      "B'": [225, 36]
+      "D'": [50, 69]
+      "C'": [191, 79]
+      B: [224, 118]
+      D: [46, 158]
+      C: [190, 166]
+    texts:
+      - {at: [101, 16], text: '$z$'}
+      - {at: [239, 141], text: '$y$'}
+      - {at: [10, 185], text: '$x$'}
+      - {at: [119, 143], text: '$A\equiv O$'}
+      - {at: [79, 104], text: '$\overrightarrow{k}$'}
+      - {at: [75, 127], text: '$\overrightarrow{i}$'}
+      - {at: [121, 138], text: '$\overrightarrow{j}$'}
+  FIG008:
+    title: 'Lăng trụ tam giác ABC.A''B''C'' có tọa độ (VD10)'
+    width_cm: 4.43
+    line_width: thick
+    points:
+      B: [128.3, 28.3]
+      A: [72.3, 56]
+      C: [198.7, 56]
+      "A'": [59, 140]
+      "C'": [185.3, 140]
+      "B'": [111.5, 114]
+    solid: [A-B, B-C, A-C, "A'-C'", C-C']
+    dashed: [B-B', "A'-B'", "B'-C'"]
+    vectors:
+      - {from: A, to: "A'", style: 'semithick,red!80!black'}
+    dots: none
+    no_label: [A, B, C, "A'", "C'", "B'"]
+    texts:
+      - {at: [42, 44], text: '$A(1;0;2)$'}
+      - {at: [143, 18], text: '$B(3;2;5)$'}
+      - {at: [232, 47], text: '$C(7;-3;9)$'}
+      - {at: [38, 153], text: "$A'(5;0;1)$"}
+      - {at: [103, 108], text: "$B'$"}
+      - {at: [196, 150], text: "$C'$"}
+  FIG009:
+    title: 'Hình hộp ABCD.A''B''C''D'''
+    width_cm: 5.59
+    line_width: thick
+    points:
+      "D'": [69.8, 18.5]
+      "C'": [193.5, 18.5]
+      "A'": [16.8, 64.5]
+      "B'": [138.5, 65.8]
+      D: [70.3, 129.5]
+      C: [193.3, 129.5]
+      A: [16.8, 176.5]
+      B: [138.5, 177]
+    solid: ["A'-B'", "A'-A", "B'-B", A-B, "B'-C'", B-C, "C'-C", "D'-C'", "A'-D'"]
+    dashed: ["D'-D", D-C, D-A]
+    dots: none
+    labels:
+      "D'": [67, 12]
+      "C'": [199, 12]
+      "A'": [8, 60]
+      "B'": [135, 59]
+      D: [62, 125]
+      C: [201, 134]
+      A: [14, 184]
+      B: [142, 184]
+  FIG014:
+    title: 'Hình hộp OABC.O''A''B''C'' (Bài 15)'
+    width_cm: 7.19
+    line_width: thick
+    points:
+      "O'": [98.5, 32.5]
+      "C'": [342, 32.5]
+      "A'": [33.5, 112.5]
+      "B'": [277.5, 112.5]
+      O: [99.5, 245]
+      C: [342, 245]
+      A: [33.5, 325.5]
+      B: [277.5, 325.5]
+    solid: ["O'-C'", "O'-A'", "C'-B'", "A'-B'", "A'-A", "B'-B", "C'-C", A-B, B-C]
+    dashed: ["O'-O", O-C, O-A]
+    dots: none
+    labels:
+      "O'": [101, 14]
+      "C'": [354, 14]
+      "A'": [26, 97]
+      "B'": [272, 88]
+      O: [124, 223]
+      C: [357, 241]
+      A: [11, 326]
+      B: [293, 330]
+  FIG016:
+    title: 'Tứ diện SABC, hệ trục gốc B (Bài 17)'
+    width_cm: 6.96
+    line_width: thick
+    points:
+      B: [84.7, 160]
+      S: [28.3, 19.2]
+      A: [27.8, 102.5]
+      C: [197.5, 103.3]
+      E: [84.2, 69]
+      Zt: [84.7, 18.3]
+      Yt: [6.7, 83.3]
+      Xt: [226.7, 89.2]
+    solid: [S-A, S-B, S-C, A-B, B-C]
+    dashed: [A-C, S-E]
+    vectors:
+      - B->Zt
+      - B->Yt
+      - B->Xt
+    right_angles: [[S, A, C], [S, E, Zt], [Zt, B, C], [A, B, Zt]]
+    ignore: [[84, 138, 98, 153]]
+    dots: none
+    no_label: [E, Zt, Yt, Xt]
+    labels:
+      S: [26, 12]
+      A: [21, 111]
+      B: [89, 168]
+      C: [208, 109]
+    texts:
+      - {at: [14, 73], text: '$y$'}
+      - {at: [212, 87], text: '$x$'}
+      - {at: [92, 27], text: '$z$'}
+  FIG017:
+    title: 'Tứ diện SABC, hệ trục gốc B, vectơ i, j, k (Bài 17 lời giải)'
+    width_cm: 6.62
+    line_width: thick
+    points:
+      B: [42.4, 167.6]
+      A: [214.4, 167]
+      S: [214.4, 53.6]
+      E: [42, 53.6]
+      C: [99, 244.4]
+      Zt: [42, 7]
+      Yt: [273, 167]
+      Xt: [132, 290]
+      Kt: [42, 125]
+      Jt: [93, 167.3]
+      It: [69, 203.6]
+    solid: [B-S, C-S, S-A, A-C, B-C]
+    dashed: [E-S, B-A]
+    vectors:
+      - B->Zt
+      - A->Yt
+      - C->Xt
+      - B->Kt
+      - {from: B, to: Jt, dashed: true}
+      - B->It
+    dots: [E, S, A, B, C]
+    no_label: [Zt, Yt, Xt, Kt, Jt, It]
+    labels:
+      E: [27, 54]
+      S: [220, 46]
+      B: [32, 172]
+      A: [224, 176]
+      C: [97, 254]
+    texts:
+      - {at: [26, 12], text: '$z$'}
+      - {at: [274, 151], text: '$y$'}
+      - {at: [113, 292], text: '$x$'}
+      - {at: [31, 136], text: '$\overrightarrow{k}$'}
+      - {at: [92, 182], text: '$\overrightarrow{j}$'}
+      - {at: [52, 205], text: '$\overrightarrow{i}$'}
+  FIG018:
+    title: 'Hình chóp S.ABC, hệ trục gốc O (Bài 18)'
+    width_cm: 7.24
+    line_width: thick
+    points:
+      S: [34.2, 23.3]
+      A: [35, 110]
+      B: [91.7, 166.7]
+      C: [204.2, 109.7]
+      O: [147.5, 138.3]
+      Hz: [147.5, 48.3]
+      Zt: [147.8, 17.5]
+      Yt: [5.8, 101.7]
+      Xt: [234, 95]
+    solid: [S-A, S-B, S-C, A-B, B-O-C]
+    dashed: [A-C, S-Hz, A-O]
+    vectors:
+      - O->Zt
+      - O->Yt
+      - O->Xt
+    right_angles: [[S, A, C], [S, Hz, Zt], [A, O, Zt]]
+    ignore: [[137, 46, 144, 58]]
+    dots: none
+    no_label: [Hz, Zt, Yt, Xt]
+    labels:
+      S: [34, 16]
+      A: [27, 117]
+      B: [92, 174]
+      C: [211, 116]
+      O: [152, 147]
+    texts:
+      - {at: [155, 25], text: '$z$'}
+      - {at: [16, 92], text: '$y$'}
+      - {at: [221, 92], text: '$x$'}
+  FIG019:
+    title: 'Hình chóp S.ABC, hệ trục gốc O, vectơ đơn vị (Bài 18 lời giải)'
+    width_cm: 8.22
+    line_width: thick
+    points:
+      S: [42, 17.6]
+      A: [42, 143]
+      B: [126, 227]
+      C: [290, 143]
+      O: [207.4, 185]
+      H: [207.4, 60]
+      Zt: [207.4, 17]
+      Yt: [1, 134.4]
+      Xt: [328, 125.6]
+      E: [128, 166]
+      I: [284, 148]
+    solid: [S-A, S-B, S-C, A-B, B-O-C]
+    dashed: [A-C, S-H, A-E]
+    vectors:
+      - O->Zt
+      - O->Yt
+      - O->Xt
+      - O->H
+      - {from: O, to: E, dashed: true}
+      - O->I
+    right_angles: [[S, A, C], [S, H, Zt], [A, O, Zt], [Zt, O, C]]
+    dots: none
+    no_label: [Zt, Yt, Xt, E, I]
+    labels:
+      S: [36, 8]
+      H: [221, 62]
+      A: [33, 156]
+      C: [298, 155]
+      B: [125, 238]
+      O: [211, 196]
+    texts:
+      - {at: [222, 29], text: '$z$'}
+      - {at: [15, 118], text: '$y$'}
+      - {at: [306, 126], text: '$x$'}
+      - {at: [123, 179], text: '$E$'}
+  FIG020:
+    title: 'Hình chóp S.ABCD đáy hình thoi, hệ trục gốc O (Bài 19)'
+    width_cm: 8.10
+    line_width: thick
+    points:
+      S: [191.3, 31.3]
+      B: [46.3, 243.8]
+      C: [253.8, 243.8]
+      D: [338.8, 160]
+      A: [128.8, 160]
+      O: [192.5, 201.3]
+      M: {mid: [S, C], px: [223.8, 138]}
+      Kt: [192, 166]
+      It: [160, 212.5]
+      Jt: [211, 214]
+    solid: [S-B, S-C, S-D, B-C, C-D]
+    dashed: [S-A, S-O, A-B, A-D, B-O-D, A-O-C]
+    vectors:
+      - A->M
+      - O->Kt
+      - O->It
+      - O->Jt
+    right_angles: [[S, O, D]]
+    dots: [M]
+    no_label: [Kt, It, Jt]
+    labels:
+      S: [189, 22]
+      M: [236, 137]
+      A: [119, 157]
+      D: [349, 162]
+      B: [35, 247]
+      C: [267, 249]
+      O: [187, 215]
+    texts:
+      - {at: [204, 176], text: '$\overrightarrow{k}$'}
+      - {at: [161, 226], text: '$\overrightarrow{i}$'}
+      - {at: [204, 227], text: '$\overrightarrow{j}$'}
+  FIG021:
+    title: 'Bốn cột M, N, P, Q và camera K0 (Bài 21)'
+    width_cm: 11.00
+    points:
+      O: [97, 105.5]
+      Q: [97.5, 44.5]
+      Zt: [97.5, 11]
+      Yt: [367.5, 105.5]
+      P: [338, 44.5]
+      Py: [338, 105.5]
+      M: [33.8, 108]
+      Mf: [33.3, 169]
+      N: [273.8, 108.8]
+      Nf: [273.8, 169.3]
+      Xt: [19.5, 183.8]
+      K0: [185.5, 86.8]
+      K1: [185.5, 124.5]
+      A: [279.5, 133.8]
+      Pl1: [115, 118]
+      Pl2: [310.5, 118]
+      Pl3: [260.5, 173]
+      Pl4: [63.8, 173]
+    solid: [O-Q, P-Py, M-Mf, N-Nf, M-K0-P, Q-K0-N, "Pl1-Pl2", "Pl2-Pl3", "Pl3-Pl4", "Pl4-Pl1"]
+    dashed: [Q-K1, P-K1, M-K1, N-K1]
+    vectors:
+      - O->Zt
+      - O->Yt
+      - O->Xt
+    dots: [Q, P, Py, M, Mf, N, Nf, K0, K1, A]
+    no_label: [Zt, Yt, Xt, Pl1, Pl2, Pl3, Pl4, Py, Mf, Nf]
+    labels:
+      O: [97, 112]
+      K0: [185, 77]
+      K1: [185, 140]
+      A: [292, 134]
+    texts:
+      - {at: [89, 15], text: '$z$'}
+      - {at: [362, 92], text: '$y$'}
+      - {at: [28, 185], text: '$x$'}
+      - {at: [135, 30], text: '$Q(0;0;30)$'}
+      - {at: [338, 28], text: '$P(0;120;30)$'}
+      - {at: [42, 88], text: '$M(90;0;30)$'}
+      - {at: [325, 112], text: '$N(90;120;30)$'}
+  FIG022:
+    title: 'Hình hộp chữ nhật MNPQ.M1N1P1O với camera K0 (Bài 21 lời giải)'
+    width_cm: 6.84
+    points:
+      Q: [73.4, 25.6]
+      P: [246.4, 25.6]
+      M: [30, 112.4]
+      N: [203, 112.4]
+      O: [73.2, 155.6]
+      P1: [246.4, 155.6]
+      M1: [30, 242.4]
+      N1: [203, 242.4]
+      "K'": [138, 68.8]
+      K0: [138, 121.4]
+      K1: [138, 165.4]
+      K: [138, 199.2]
+      W1: [51, 199.6]
+      W2: [159.6, 155.6]
+    solid: [Q-P, Q-M, Q-N, M-P, M-N, N-P, M-M1, N-N1, M1-N1, N-K1, P-P1, P1-N1]
+    dashed: [Q-O, O-W2-P1, O-W1-M1, Q-K0, Q-K1, M-K0, M-K1, N-K0, P-K0, P-K1, "K'-K0-K1-K", K-W1, K-W2]
+    dots: all
+    labels:
+      Q: [71, 12]
+      P: [250, 11.6]
+      "K'": [141, 58]
+      M: [16, 112]
+      N: [216, 112.6]
+      K0: [130, 130]
+      O: [82, 165.6]
+      P1: [261, 156]
+      K1: [125, 176]
+      K: [139, 220]
+      M1: [13.6, 246]
+      N1: [214, 252]
+    no_label: [W1, W2]
+  FIG034:
+    title: 'Giá đỡ ba chân, lực F1, F2, F3 (Câu 30)'
+    width_cm: 6.42
+    points:
+      O: [133, 172.4]
+      Zt: [133, 7]
+      E: [133, 57]
+      Yt: [235, 172.4]
+      Yl: [55, 172.4]
+      Xt: [55, 237]
+      Xu: [181, 134.4]
+      A1: [174, 172.4]
+      A2: [98.4, 187]
+      A3: [148, 145.6]
+      T1: [152, 111]
+      T2: [118, 113]
+      T3: [143, 113.6]
+      Pl1: [100, 133.6]
+      Pl2: [258.4, 133.6]
+      Pl3: [164, 216.6]
+      Pl4: [4.4, 216.6]
+    solid: ["Pl1-Pl2", "Pl2-Pl3", "Pl3-Pl4", "Pl4-Pl1", "T1-A1", "T2-A2", "T3-A3", "Yl-O", "O-Xu"]
+    dashed: []
+    vectors:
+      - O->Zt
+      - O->Yt
+      - O->Xt
+      - {from: E, to: T1, style: 'semithick,red!70!black'}
+      - {from: E, to: T2, style: 'semithick,red!70!black'}
+      - {from: E, to: T3, style: 'semithick,red!70!black'}
+    dots: none
+    no_label: [Zt, Yt, Yl, Xt, Xu, E, T1, T2, T3, Pl1, Pl2, Pl3, Pl4, O, A1, A2, A3]
+    texts:
+      - {at: [124, 8], text: '$z$'}
+      - {at: [229, 182], text: '$y$'}
+      - {at: [68, 238], text: '$x$'}
+      - {at: [168, 65], text: '$E(0;0;6)$'}
+      - {at: [136, 181], text: '$O$'}
+      - {at: [181, 187], text: '$A_{1}$'}
+      - {at: [92, 197], text: '$A_{2}$'}
+      - {at: [141, 154], text: '$A_{3}$'}
+      - {at: [163, 118], text: '$\overrightarrow{F_{1}}$', style: 'fill=white,inner sep=0.5pt'}
+      - {at: [106, 118], text: '$\overrightarrow{F_{2}}$', style: 'fill=white,inner sep=0.5pt'}
+      - {at: [135, 128], text: '$\overrightarrow{F_{3}}$', style: 'fill=white,inner sep=0.5pt'}
+    ignore: [[100, 28, 158, 56], [88, 142, 180, 202], [100, 88, 130, 114], [150, 82, 166, 108]]

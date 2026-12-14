@@ -1,0 +1,142 @@
+# Sửa lỗi nguồn CHẮC CHẮN (máy tính lại, kết luận không đổi). old/new nguyên văn từ main.tex bước 1 (còn ~ và \text{,}).
+fixes:
+  - code: A1
+    desc: |-
+      DS01 lời giải b: "2.67.5" → "2.67,5" (dấu thập phân)
+    old: |-
+      2\text{.}67\text{.}5}{40}
+    new: |-
+      2\text{.}67\text{,}5}{40}
+  - code: A2
+    desc: |-
+      DS01 lời giải c: Q1 = 45 + 6/11·5 = 47,727… làm tròn 47,7 (nguồn 47,8)
+    old: |-
+      \approx 47\text{,}8\)(km/h)
+    new: |-
+      \approx 47\text{,}7\)(km/h)
+  - code: A3
+    desc: |-
+      DS01 lời giải c, kết luận: Q1 = 47,7 (khớp đề)
+    old: |-
+      \(Q_{1}=47\text{,}8(km
+    new: |-
+      \(Q_{1}=47\text{,}7(km
+  - code: A4
+    desc: |-
+      DS04 lời giải B: R = 175 - 150 = 25 (nguồn ghi 175 - 50)
+    old: |-
+      R=175-50=25\)
+    new: |-
+      R=175-150=25\)
+  - code: A5
+    desc: |-
+      DS05 bảng đáp án: ô thứ tư là d) (nguồn ghi c))
+    old: |-
+      & \textbf{c)~Đúng} \\ \hline
+    new: |-
+      & \textbf{d)~Đúng} \\ \hline
+  - code: A6
+    desc: |-
+      DS05 lời giải: y_88..y_98 thuộc [25;28) (nguồn ghi [25;30))
+    old: |-
+      y_{98} \in[25 ; 30) ; y_{99}
+    new: |-
+      y_{98} \in[25 ; 28) ; y_{99}
+  - code: A7
+    desc: |-
+      TLN02 lời giải: đoạn tính Q3 là "tứ phân vị thứ ba" (nguồn ghi "thứ nhất")
+    old: |-
+      nên~nhóm~chứa~tứ~phân~vị~thứ~nhất~là~nhóm~\([4;6)\)
+    new: |-
+      nên~nhóm~chứa~tứ~phân~vị~thứ~ba~là~nhóm~\([4;6)\)
+  - code: A8
+    desc: |-
+      TLN03 lời giải: "giá trị đại diện" (nguồn ghi "giá tri")
+    old: |-
+      giá~tri~đại~diện
+    new: |-
+      giá~trị~đại~diện
+  - code: A9
+    desc: |-
+      TLN05 lời giải: trung bình cổ phiếu B = 6274/50 = 125,48 (nguồn 125,28)
+    old: |-
+      21\text{.}129}{50}=125\text{,}28
+    new: |-
+      21\text{.}129}{50}=125\text{,}48
+  - code: A10
+    desc: |-
+      TLN05 lời giải: phương sai B trừ 125,48² (nguồn 125,28²); kết quả 12,4096 giữ nguyên
+    old: |-
+      21\text{.}129^{2} \right)-\left( 125\text{,}28 \right)^{2}=12\text{,}4096
+    new: |-
+      21\text{.}129^{2} \right)-\left( 125\text{,}48 \right)^{2}=12\text{,}4096
+  - code: A11
+    desc: |-
+      TN11: nguồn thiếu đáp án; lời giải kết luận "khoảng tứ phân vị" → gạch chân B
+    old: |-
+      \textbf{B.}\textbf{~}Khoảng~tứ~phân~vị.\quad \textbf{C.}Phương~sai.
+    new: |-
+      \underline{\textbf{B.}}\textbf{~}Khoảng~tứ~phân~vị.\quad \textbf{C.}Phương~sai.
+  - code: A12
+    desc: |-
+      TN12: nguồn thiếu đáp án; lời giải kết luận "phương sai và độ lệch chuẩn", chỉ D có trong phương án → gạch chân D
+    old: |-
+      Trung~vị.\quad \textbf{D.}\textbf{~}Độ~lệch~chuẩn.
+    new: |-
+      Trung~vị.\quad \underline{\textbf{D.}}\textbf{~}Độ~lệch~chuẩn.
+  - code: A13
+    desc: |-
+      DS01 lời giải b: bỏ ký tự lạc "S" và "*" (dấu vết soạn thảo)
+    old: |-
+      b)\textbf{S~}*Số~trung~bình~
+    new: |-
+      b)~Số~trung~bình~
+  - code: A14
+    desc: |-
+      DS01 lời giải c: bỏ "*" lạc
+    old: |-
+      c)*Số~phần~tử~của~mẫu~là~\(n=40\Rightarrow
+    new: |-
+      c)~Số~phần~tử~của~mẫu~là~\(n=40\Rightarrow
+  - code: A15
+    desc: |-
+      DS01 lời giải c: bỏ "*" lạc
+    old: |-
+      *Số~phần~tử~của~mẫu~là~\(n=40\).
+    new: |-
+      Số~phần~tử~của~mẫu~là~\(n=40\).
+  - code: A16
+    desc: |-
+      DS04 lời giải C: dùng trung bình chính xác 1797,5/11; phương sai tổ 2 ≈ 49,17 (nguồn 48,88 do làm tròn trung bình trước)
+    old: |-
+      -\left( 163\text{,}41 \right)^{2}\approx 48\text{,}88
+    new: |-
+      -\left( \frac{1797\text{,}5}{11} \right)^{2}\approx 49\text{,}17
+  - code: A17
+    desc: |-
+      DS04 lời giải C: 49,17 khác 48,88 nêu trong đề nên ý C sai
+    old: |-
+      Do~đó~\textbf{C~đúng}.
+    new: |-
+      Do~đó~\textbf{C~sai}.
+  - code: A18
+    desc: |-
+      DS04 lời giải D: s2 = √49,17 ≈ 7,01
+    old: |-
+      \sqrt{48\text{.}88}\approx 6\text{,}99
+    new: |-
+      \sqrt{49\text{,}17}\approx 7\text{,}01
+  - code: A19
+    desc: |-
+      DS04 lời giải D: phương sai tổ 1 ≈ 61,16 (trung bình chính xác 1782,5/11)
+    old: |-
+      -\left( 162\text{.}05 \right)^{2}\approx 59\text{,}68
+    new: |-
+      -\left( \frac{1782\text{,}5}{11} \right)^{2}\approx 61\text{,}16
+  - code: A20
+    desc: |-
+      DS04 lời giải D: s1 = √61,16 ≈ 7,82 (kết luận s1 > s2, D sai, không đổi)
+    old: |-
+      \sqrt{59\text{,}68}\approx 7\text{,}73
+    new: |-
+      \sqrt{61\text{,}16}\approx 7\text{,}82

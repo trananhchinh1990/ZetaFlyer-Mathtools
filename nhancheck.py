@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+r"""nhancheck.py — [06k] kiểm NHÃN của hình vẽ lại: nhãn bị nét đè / chạm nét, hai nhãn dính nhau (QUY_TAC mục 5:
+"nhãn không đè nét, không chồng nhau"). Máy kiểm thay mắt, chạy được với model yếu.
+
+  python3 nhancheck.py GOI FIG001[,FIG002…] [--out THU_MUC]     (mặc định GOI/QA/figflow/work/FIG/)
+
+Cách làm: biên dịch fig/F.tex 2 lần — (1) chỉ NÉT (chữ trong node ẩn), (2) chỉ CHỮ (nét/tô ẩn) — ở độ phân giải ×3 ảnh gốc;
+mỗi mảnh chữ gán về node gần nhất (toạ độ `\node at (…)` / `(…) node`). Lỗi:
+  - NHÃN ĐÈ NÉT: chữ của một node (nới 1 px) chạm nét > max(3 px, 2% số px của chữ);
+  - NHÃN DÍNH NHAU: chữ của hai node khác nhau (nới 1 px) chạm nhau.
+Ảnh minh họa: THU_MUC/F_nhan.png (đỏ = chữ chạm nét, cam = hai nhãn dính, xanh = chữ, xám = nét).
+Mã thoát 0; in `LỖI` từng nhãn. figflow (loại 11) CHẶN khi còn lỗi, trừ khi figplan `nhan_cho_phep: {"chuỗi nhãn": "lý do"}`.
+"""
+import re, sys, shutil, subprocess, pathlib, argparse
+
+K = 3          # độ phân giải = K × ảnh gốc
+CACH_NET = 0.30   # chữ phải cách nét ≥ 30% chiều cao chữ (≈ 0,7 mm ở cỡ \\small — 15% nhìn vẫn như dính, người dùng nhận xét 2026-11-06)
+LAP = 0.80        # [06k] lấp khe giữa các ký tự (≤ 0,45 chiều cao chữ): nét chui qua KHE giữa hai chữ của một nhãn ("y|= cos x") cũng là đè
+TRAN = 0.6       # [06k] tổng độ dời một nhãn ≤ TRAN × chiều cao chữ; xa hơn -> sửa vị trí/cỡ trong script (máy không tự đẩy nhãn đi xa)
+CACH_NHAN = 0.50  # hai nhãn khác nhau cách nhau ≥ nửa chiều cao chữ (khoảng cách giữa hai từ ≈ 0,3 — ít hơn trông như dính: "−1O")
+NODE = re.compile(r'\\node(?:\[[^\]]*\])?\s*(?:\([\w.-]*\)\s*)?at\s*\(\s*([^,(){}]+?)\s*,\s*([^(){}]+?)\s*\)\s*\{(.*?)\};|'   # [14c] cả node có tên `(r1p1) at`, tọa độ biến \\foreach (`(\\t,-0.07)`)
+                  r'\(\s*(-?[\d.]+)pt\s*,\s*(-?[\d.]+)pt\s*\)\s*node(?:\[[^\]]*\])?\s*\{(.*?)\}\s*(?:;|--|\()', re.S)   # [06l] cả tọa độ không đơn vị (sgk_tikz: x=…cm)
+
+
+def _U(pkg, f):
+    from PIL import Image
+    W = Image.open(next((pkg / 'media' / 'fig').glob(f'{f}.*'))).size[0]
+    m = re.search(r'rectangle \(([\d.]+)pt', (pkg / 'fig' / f'{f}.tex').read_text(encoding='utf-8'))
+    return float(m.group(1)) / W if m else (1.25 if 'mdb' in (pkg / 'fig' / f'{f}.tex').read_text(encoding='utf-8')[:400] else 1.0)
+
+
+def norm(t): return re.sub(r'[{}\s]', '', t)
+
+
+def sh(cmd, cwd):
+    p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=180)
+    return p.returncode, p.stdout + p.stderr
+
+
+def preamble(pkg):
+    pre = (pkg / 'main.tex').read_text(encoding='utf-8').split('\\begin{document}')[0].split('\n')
+    keep = [l for l in pre if not l.startswith('%[') and not l.startswith('\\documentclass')
+            and not re.search(r'fancy|geometry|pagestyle|setlength|titleformat', l)]
+    if not any('{tikz}' in l for l in keep): keep.append('\\usepackage{tikz}\\usetikzlibrary{arrows.meta,calc}')
+    return '\n'.join(keep)
+
+
+def render(pkg, f, td, mode, W, H, color=False):
+    style = {'net': r'\tikzset{every node/.append style={text opacity=0}}',
+             'chu': r'\tikzset{every path/.append style={draw opacity=0,fill opacity=0},every node/.append style={text opacity=1}}'}[mode]
+    (td / f'{mode}.tex').write_text('\\documentclass[border=0pt]{standalone}\n' + preamble(pkg) +
+                                    '\n\\begin{document}' + style + '\\input{fig/%s}\\end{document}\n' % (f + ('_mau' if color else '')), encoding='utf-8')
+    rc, o = sh(['xelatex', '-interaction=nonstopmode', f'{mode}.tex'], td)
+    if not (td / f'{mode}.pdf').exists(): raise RuntimeError('biên dịch lỗi: ' + o[-300:])
+    sh(['pdftoppm', '-r', '900', '-scale-to-x', str(W * K), '-scale-to-y', str(H * K), '-png', '-singlefile', f'{mode}.pdf', mode], td)
+    import numpy as np
+    from PIL import Image
+    im = Image.open(td / f'{mode}.png').convert('RGB').resize((W * K, H * K))
+    if color: return np.array(im)
+    return np.array(im.convert('L')) < 160
+
+
+def check(pkg, f, out=None, cho_phep=None):
+    """-> list[dict(nhan, loai, px)] ; ghi ảnh out/F_nhan.png"""
+    import numpy as np, cv2
+    from PIL import Image
+    pkg = pathlib.Path(pkg); cho_phep = cho_phep or {}
+    tex = (pkg / 'fig' / f'{f}.tex').read_text(encoding='utf-8')
+    og = next((pkg / 'media' / 'fig').glob(f'{f}.*'))   # [11f] ảnh gốc có thể là .jpeg
+    W, H = Image.open(og).size
+    out = pathlib.Path(out or pkg / 'QA' / 'figflow' / 'work' / f); out.mkdir(parents=True, exist_ok=True)
+    td = out / 'nhan'; shutil.rmtree(td, ignore_errors=True); td.mkdir()
+    for d in ('fig', 'media'): shutil.copytree(pkg / d, td / d)
+    shutil.copy(pkg / 'mathdb.sty' if (pkg / 'mathdb.sty').exists() else pathlib.Path(__file__).with_name('mathdb.sty'), td)
+    nodes, spans = [], []
+    for m in NODE.finditer(tex):
+        g = (1, 2, 3) if m.group(1) else (4, 5, 6)
+        x, y, t = m.group(g[0]), m.group(g[1]), m.group(g[2])
+        txt = re.sub(r'\\(?:small|footnotesize|scriptsize|normalsize|large|tiny|bfseries|itshape)\b|\\fontsize\{[^}]*\}\{[^}]*\}\\selectfont', '', t).strip()
+        if not txt.strip('{} '): continue
+        def _f(v):
+            try: return float(re.sub(r'pt$', '', v.strip()))
+            except ValueError: return 0.0   # [14c] tọa độ biến (\\foreach): vẫn tô màu để thấy chữ; chỉ gợi ý dời là không chính xác
+        nodes.append((_f(x), _f(y), txt)); spans.append(m.start(g[2]))
+    if not nodes: return []
+    # mỗi node một màu (sắc độ khác nhau, xen kẽ để hai node liền nhau khác xa màu) -> biết chắc mảnh chữ thuộc node nào
+    import colorsys
+    N = len(nodes); order = [(i * 7) % max(N, 1) for i in range(N)] if N % 7 else list(range(N))
+    hues = {i: (order[i] / N) * 0.9 for i in range(N)}
+    col = {i: '%02X%02X%02X' % tuple(int(255 * c) for c in colorsys.hsv_to_rgb(hues[i], 1, 0.85)) for i in range(N)}
+    t2 = tex
+    for i in sorted(range(N), key=lambda k: -spans[k]):
+        t2 = t2[:spans[i]] + '\\color[HTML]{%s}' % col[i] + t2[spans[i]:]
+    (td / 'fig' / f'{f}_mau.tex').write_text(t2, encoding='utf-8')
+    if 'KHUNG = ảnh gốc' not in tex:   # [06l] hình kiểu SGK (sgk_tikz): khung là chính hình, không theo cỡ ảnh gốc -> 1 "px" = 1,25 pt
+        render(pkg, f, td, 'net', 10, 10)
+        o_ = sh(['pdfinfo', 'net.pdf'], td)[1]; m_ = re.search(r'Page size:\s*([\d.]+) x ([\d.]+)', o_)
+        W, H = max(10, round(float(m_.group(1)) / 1.25)), max(10, round(float(m_.group(2)) / 1.25))
+    net = render(pkg, f, td, 'net', W, H); rgb = render(pkg, f, td, 'chu', W, H, color=True)
+    o = sh(['pdfinfo', 'chu.pdf'], td)[1]; m = re.search(r'Page size:\s*([\d.]+) x ([\d.]+)', o)
+    sx = W * K / float(m.group(1)); sy = H * K / float(m.group(2))
+    Upt = float(m.group(1)) / W                                   # pt trên 1 px ảnh gốc (tay.Hinh: U)
+    if 'KHUNG = ảnh gốc' in tex: goc = [(round(x / Upt, 1), round(-y / Upt, 1)) for x, y, _ in nodes]   # tâm node theo px ảnh gốc (khóa nhan_doi.yaml)
+    else: goc = [(round(x, 4), round(y, 4)) for x, y, _ in nodes]       # [06l] sgk_tikz: khóa = tọa độ toán của điểm neo; dời tính theo 1 px = 1,25 pt
+    nodes = [(x * sx, -y * sy, t) for x, y, t in nodes]
+    f32 = rgb.astype(np.float32) / 255
+    mx, mn = f32.max(2), f32.min(2); sat = (mx - mn) / np.maximum(mx, 1e-6)
+    chu = (sat > 0.35) & (mx < 0.97)
+    hue = np.zeros(chu.shape, np.float32)
+    hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV_FULL); hue = hsv[..., 0].astype(np.float32) / 256
+    hv = np.array([hues[i] for i in range(N)])
+    dist = np.abs(hue[..., None] - hv[None, None, :]); dist = np.minimum(dist, 1 - dist)
+    idx = dist.argmin(2)
+    masks = [chu & (idx == i) for i in range(N)]
+    if not chu.any(): return []
+    ker = np.ones((3, 3), np.uint8)
+    errs = []
+    vis = np.full(chu.shape + (3,), 255, np.uint8); vis[net] = (170, 170, 170); vis[chu] = (60, 110, 230)
+    hs = []
+    for mk in masks:
+        ys = np.nonzero(mk.any(1))[0]; hs.append((ys.max() - ys.min() + 1) if len(ys) else 0)
+    hmed = float(np.median([h for h in hs if h])) if any(hs) else 10.0   # cỡ chữ điển hình (chiều cao chữ số) của hình
+    def grow(mk, r): return cv2.dilate(mk.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))) > 0
+    rn = max(1, int(round(CACH_NET * hmed))); rl = max(1, int(round(CACH_NHAN * hmed / 2)))
+    grown = [grow(mk, rl) if mk.any() else mk for mk in masks]
+    def _khoi(mk, h):   # cả cụm chữ của nhãn thành một khối; khe lấp theo cỡ chữ CỦA NHÃN ĐÓ (nhãn to có khe to)
+        r_ = max(1, int(round(LAP * min(h, 2.5 * hmed) / 2)))
+        return cv2.morphologyEx(mk.astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r_ + 1, 2 * r_ + 1))) > 0
+    khoi = [_khoi(mk, hs[i]) if mk.any() else mk for i, mk in enumerate(masks)]
+    for i, (a, b, txt) in enumerate(nodes):
+        mk = masks[i]
+        if not mk.any(): continue
+        hit = grow(khoi[i], rn) & net & ~mk
+        c = int(hit.sum())
+        if c > max(3, 0.002 * mk.sum()):   # [06k] gần như tuyệt đối: một vạch mảnh xuyên qua nhãn to cũng là lỗi
+            errs.append({'nhan': txt, 'loai': 'NHÃN ĐÈ NÉT', 'px': c, '_i': i}); vis[grow(hit, 1)] = (230, 0, 0)
+        for j in range(i + 1, len(nodes)):
+            if not masks[j].any(): continue
+            h2 = grown[i] & grown[j]
+            if h2.sum() > 2:
+                errs.append({'nhan': f'{txt} + {nodes[j][2]}', 'loai': 'NHÃN DÍNH NHAU', 'px': int(h2.sum()), '_i': j, '_j': i}); vis[h2] = (255, 140, 0)
+    # [06k] gợi ý dời: dịch nhỏ nhất (px ảnh gốc) để chữ cách nét ≥ CACH_NET và cách nhãn khác ≥ CACH_NHAN; ghi được vào cfg/nhan_doi.yaml
+    Hh, Ww = net.shape
+    def search(i, Rmax):
+        oth = np.zeros_like(chu)
+        for j in range(len(nodes)):
+            if j != i: oth |= masks[j]
+        forb = grow(net, rn) | grow(oth, 2 * rl)
+        mk = khoi[i]; edge = mk & ~(cv2.erode(mk.astype(np.uint8), ker) > 0)
+        ys, xs = np.nonzero(edge)
+        for r in range(1, Rmax + 1):
+            na = max(8, int(2 * np.pi * r / 2))
+            for k in range(na):
+                t = 2 * np.pi * k / na; dx, dy = int(round(r * np.cos(t))), int(round(r * np.sin(t)))
+                X, Y = xs + dx, ys + dy
+                if X.min() < 0 or Y.min() < 0 or X.max() >= Ww or Y.max() >= Hh: continue
+                if not forb[Y, X].any(): return (dx, dy)
+        return None
+    for e in errs:
+        cands = [e['_i']] + ([e['_j']] if e.get('_j') is not None else [])
+        best = None
+        for Rm in (int(0.5 * hmed), int(TRAN * hmed)):      # [06k] chỉ dời GẦN (≤ TRAN × chiều cao chữ): nhãn phải ở cạnh vật nó ghi
+            sols = [(i, search(i, Rm)) for i in cands]; sols = [(i, d) for i, d in sols if d]
+            if sols: best = min(sols, key=lambda z: z[1][0] ** 2 + z[1][1] ** 2); break
+        if best:
+            i, d = best; e['tai'] = list(goc[i]); e['ten'] = nodes[i][2]; e['doi'] = [round(d[0] / K, 1), round(d[1] / K, 1)]
+            e['tran'] = round(TRAN * hmed / K, 1)
+        else:
+            e['tai'] = list(goc[e['_i']]); e['ten'] = nodes[e['_i']][2]; e['doi'] = None
+        if 'KHUNG = ảnh gốc' not in tex: e['sgk'] = True
+    Image.fromarray(vis).save(out / f'{f}_nhan.png')
+    keep = [e for e in errs if not any(norm(k) in norm(e['nhan']) for k in cho_phep)]
+    return keep
+
+
+def muot(tex, U=None):
+    """[06k] đường cong MẤP MÔ: nét \\draw có ≥ 12 đỉnh mà tại một đỉnh giữa hai đoạn NGẮN (< 8 px ảnh gốc) hướng gãy > 18°
+    (đường trơn lấy mẫu dày chỉ đổi hướng vài độ mỗi đỉnh). Góc của đoạn dài (cạnh thẳng, trục) không tính.
+    -> list[(chỉ số nét, số chỗ gãy, góc lớn nhất)]"""
+    import math
+    m = re.search(r'rectangle \(([\d.]+)pt', tex)
+    sc = re.search(r'tikzpicture\}\[[^\]]*\bx=([\d.]+)cm,y=([\d.]+)cm', tex)        # [06l] sgk_tikz: tọa độ toán -> pt
+    kx, ky = (float(sc.group(1)) * 28.4528, float(sc.group(2)) * 28.4528) if sc else (1.0, 1.0)
+    if sc and U is None: U = 1.25
+    out = []
+    for k, d in enumerate(re.finditer(r'\\draw(?:\[[^\]]*\])?\s*((?:\(\s*-?[\d.]+(?:pt)?\s*,\s*-?[\d.]+(?:pt)?\s*\)\s*--\s*){11,}\(\s*-?[\d.]+(?:pt)?\s*,\s*-?[\d.]+(?:pt)?\s*\))', tex)):
+        P = [(float(a) * kx, float(b) * ky) for a, b in re.findall(r'\(\s*(-?[\d.]+)(?:pt)?\s*,\s*(-?[\d.]+)(?:pt)?\s*\)', d.group(1))]
+        u = U or 1.0
+        gay, gmax = 0, 0.0
+        for i in range(1, len(P) - 1):
+            a, b, c = P[i - 1], P[i], P[i + 1]
+            l1, l2 = math.dist(a, b) / u, math.dist(b, c) / u
+            if l1 < 1e-6 or l2 < 1e-6 or l1 > 8 or l2 > 8: continue
+            t = abs(math.degrees(math.atan2(c[1] - b[1], c[0] - b[0]) - math.atan2(b[1] - a[1], b[0] - a[0])))
+            t = min(t, 360 - t)
+            if t > 18: gay += 1; gmax = max(gmax, t)
+        if gay: out.append((k, gay, round(gmax))); continue
+        # [06k] LƯỢN SÓNG: hai điểm uốn cách nhau < 45 px (theo cung) — đường phác/quét bị gợn (đường cong toán học hiếm khi đổi chiều uốn liên tiếp gần thế)
+        if len(P) >= 30:
+            tr, sa = [], [0.0]
+            for i in range(1, len(P) - 1):
+                a, b, c = P[i - 1], P[i], P[i + 1]
+                t = math.atan2(c[1] - b[1], c[0] - b[0]) - math.atan2(b[1] - a[1], b[0] - a[0])
+                t = (t + math.pi) % (2 * math.pi) - math.pi; tr.append(t); sa.append(sa[-1] + math.dist(a, b) / u)
+            w = 4; sm = [sum(tr[max(0, i - w):i + w + 1]) / len(tr[max(0, i - w):i + w + 1]) for i in range(len(tr))]
+            thr = math.radians(0.6); sg = [(i, 1 if v > thr else -1) for i, v in enumerate(sm) if abs(v) > thr]
+            inf = [sa[sg[j][0]] for j in range(1, len(sg)) if sg[j][1] != sg[j - 1][1]]
+            gan = [round(b_ - a_) for a_, b_ in zip(inf, inf[1:]) if b_ - a_ < 45]
+            if gan: out.append((k, len(gan), 'lượn'))
+    return out
+
+
+def ghi_doi(cfg, f, errs, doi=None):
+    """[06k] cộng gợi ý dời vào CFG/nhan_doi.yaml; tổng dời của một nhãn vượt trần -> KHÔNG ghi (trả về nhãn cần sửa tay)"""
+    import yaml
+    fp = pathlib.Path(cfg) / 'nhan_doi.yaml'
+    if doi is None: doi = (yaml.safe_load(fp.read_text(encoding='utf-8')) or {}) if fp.exists() else {}
+    tay_ = []; n = 0
+    for x in errs:
+        g = x.get('doi')
+        if not g: tay_.append(x); continue
+        lst = doi.setdefault(f, []); key = norm(x.get('ten') or x['nhan'])
+        tl = 2e-3 if x.get('sgk') else 2                      # [06l] khóa sgk = tọa độ toán (chính xác)
+        old_ = next((d for d in lst if d['nhan'] == key and abs(d['tai'][0] - x['tai'][0]) < tl and abs(d['tai'][1] - x['tai'][1]) < tl), None)
+        tot = [round((old_['doi'][0] if old_ else 0) + g[0], 1), round((old_['doi'][1] if old_ else 0) + g[1], 1)]
+        if (tot[0] ** 2 + tot[1] ** 2) ** 0.5 > x.get('tran', 99): tay_.append(x); continue
+        if old_: old_['doi'] = tot
+        else: lst.append({'nhan': key, 'tai': x['tai'], 'doi': tot})
+        n += 1
+    if n:
+        fp.write_text('# [06k] nhancheck: dời nhãn (px ảnh gốc, y xuống), mỗi nhãn ≤ 1 chiều cao chữ; tay.Hinh tự áp dụng khi chạy script\n'
+                      + yaml.safe_dump(doi, allow_unicode=True, sort_keys=True, default_flow_style=None), encoding='utf-8')
+    return n, tay_
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('pkg'); ap.add_argument('figs'); ap.add_argument('--out')
+    ap.add_argument('--ghi', metavar='CFG', help='ghi gợi ý dời vào CFG/nhan_doi.yaml (tay.Hinh tự áp dụng khi chạy lại script)')
+    ap.add_argument('--cho-phep', metavar='CFG', help='đọc CFG/figplan.yaml nhan_cho_phep')
+    a = ap.parse_args()
+    import yaml
+    plan = {}
+    if a.cho_phep and (pathlib.Path(a.cho_phep) / 'figplan.yaml').exists():
+        plan = yaml.safe_load((pathlib.Path(a.cho_phep) / 'figplan.yaml').read_text(encoding='utf-8')) or {}
+    doi = {}
+    if a.ghi and (pathlib.Path(a.ghi) / 'nhan_doi.yaml').exists():
+        doi = yaml.safe_load((pathlib.Path(a.ghi) / 'nhan_doi.yaml').read_text(encoding='utf-8')) or {}
+    tot = 0
+    for f in a.figs.split(','):
+        try:
+            e = check(a.pkg, f, a.out and pathlib.Path(a.out) / f, ((plan.get(f) or {}).get('nhan_cho_phep') or {}))
+        except Exception as ex:
+            print(f'{f}: không kiểm được ({ex})'); continue
+        tot += len(e)
+        print(f'{f}: ' + ('ĐẠT' if not e else f'{len(e)} LỖI'))
+        for x in e:
+            g = x.get('doi')
+            print(f"   LỖI {x['loai']}: {x['nhan']} ({x['px']} px)" + (f" -> gợi ý dời {g} px ảnh gốc (nhãn tại {x.get('tai')})" if g else ' -> không tìm được chỗ trống gần: dời tay / đổi cỡ chữ'))
+        if a.ghi and e:
+            n, tay_ = ghi_doi(a.ghi, f, e, doi)
+            if n: print(f'   -> ghi {n} gợi ý dời vào {a.ghi}/nhan_doi.yaml')
+            for x in tay_: print(f"   -> SỬA TAY trong script: {x['nhan']} (dời quá xa / không có chỗ trống gần)")
+        tex = (pathlib.Path(a.pkg) / 'fig' / f'{f}.tex').read_text(encoding='utf-8')
+        for k, n, g in muot(tex, _U(pathlib.Path(a.pkg), f)):
+            tot += 1; print(f'   LỖI MẤP MÔ: nét \\draw thứ {k + 1} ' + (f'gãy {n} chỗ (tới {g}°)' if g != 'lượn' else f'lượn sóng ({n} cặp điểm uốn sát nhau)') + ' -> tay.tron(..., lech=2–3) cho điểm bám, hoặc vẽ từ hàm')
+    print(f'nhancheck: {tot} lỗi')
+
+
+if __name__ == '__main__':
+    import bao_loi  # noqa: F401  [10c] lỗi chưa bắt -> LỖI + MODEL_CAN_LAM (không traceback)
+    main()

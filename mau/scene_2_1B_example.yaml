@@ -1,0 +1,125 @@
+# scene_tikz spec mẫu — L12_C2_2_1B_V3 (bố cục theo ảnh gốc, số liệu theo đề). Chạy: python3 tools/scene_tikz.py scene.yaml GOI/fig
+FIG010:   # Ví dụ 11: O = trung tâm kiểm soát không lưu; Ox tây, Oy nam, Oz lên trời; máy bay bay về phía nam
+  width_pt: 224
+  panels:
+    - px: true
+      items:
+        - polyline: {pts: [[5,150],[20,150],[20,140],[34,140],[34,150],[75,150],[75,138],[95,138],[95,146],[120,146],[120,136],[140,136],[140,147],[175,147],[175,141],[200,141],[200,148],[240,148],[240,139],[262,139],[262,147],[295,147]], style: "thin,gray"}
+        - seg: {a: [5,205], b: [295,205], style: "thin,gray"}
+        - tower: {at: [54.3,205], h: 4.6, w: 0.62, cab: 1.0}
+        - plane: {at: [150,104], size: 1.0}
+        - arrow: {a: [54.3,183], b: [54.3,16], label: z}
+        - arrow: {a: [54.3,183], b: [281.7,183], label: y}
+        - arrow: {a: [54.3,183], b: [17.3,233.3], label: x}
+        - point: {at: [54.3,183], label: O}
+
+FIG011:   # Bài 9 (đề): căn phòng như ảnh gốc, O = góc trên bên phải của tường sau
+  width_pt: 152
+  panels:
+    - px: true
+      items: &room
+        - rect: {o: [3,3], u: [195,0], v: [0,192], style: "thin,gray"}
+        - polyline: {pts: [[3,28],[161,28],[161,158],[3,158]], style: semithick}
+        - seg: {a: [161,28], b: [198,4], style: semithick}
+        - seg: {a: [161,158], b: [198,186], style: semithick}
+        - quad: {pts: [[170,36],[194,20],[194,160],[170,148]], style: thin}
+        - seg: {a: [182,28], b: [182,154], style: thin}
+        - seg: {a: [170,80], b: [194,72], style: thin}
+        - seg: {a: [170,115], b: [194,113], style: thin}
+        - rect: {o: [77,48], u: [50,0], v: [0,70], inner: 0.07, style: semithick}
+        - rect: {o: [18,60], u: [40,0], v: [0,98], style: thin}
+        - rect: {o: [23,66], u: [30,0], v: [0,86], style: "very thin"}
+        - seg: {a: [52,110], b: [52,116], style: thick}
+        - rect: {o: [97,146], u: [50,0], v: [0,4], style: thin}
+        - seg: {a: [99,150], b: [99,165], style: thin}
+        - seg: {a: [145,150], b: [145,165], style: thin}
+        - seg: {a: [99,160], b: [145,160], style: "very thin"}
+        - rect: {o: [102,143], u: [13,0], v: [0,3], style: "very thin"}
+        - rect: {o: [135,134], u: [5,0], v: [0,12], style: thin}
+        - seg: {a: [137.5,128], b: [137.5,134], style: thin}
+        - oval: {at: [107,16], rx: 4, ry: 1.3}
+        - oval: {at: [15,15], rx: 4, ry: 1.3}
+        - point: {at: [161,28], label: O}
+
+FIG012:   # Bài 9 (lời giải): cùng căn phòng + trục; khung tranh trong (Oxy), trần nhà trùng (Oxz)
+  width_pt: 137
+  panels:
+    - px: true
+      items:
+        - rect: {o: [3,3], u: [195,0], v: [0,192], style: "thin,gray"}
+        - polyline: {pts: [[3,28],[161,28],[161,158],[3,158]], style: "thin,gray"}
+        - seg: {a: [161,158], b: [198,186], style: "thin,gray"}
+        - quad: {pts: [[170,36],[194,20],[194,160],[170,148]], style: "thin,gray"}
+        - seg: {a: [182,28], b: [182,154], style: "thin,gray"}
+        - rect: {o: [77,48], u: [50,0], v: [0,70], inner: 0.07, style: "thin,gray"}
+        - rect: {o: [18,60], u: [40,0], v: [0,98], style: "thin,gray"}
+        - rect: {o: [97,146], u: [50,0], v: [0,4], style: "thin,gray"}
+        - seg: {a: [99,150], b: [99,165], style: "thin,gray"}
+        - seg: {a: [145,150], b: [145,165], style: "thin,gray"}
+        - rect: {o: [135,134], u: [5,0], v: [0,12], style: "thin,gray"}
+        - arrow: {a: [161,28], b: [10,28], label: x}
+        - arrow: {a: [161,28], b: [161,168], label: y}
+        - arrow: {a: [161,28], b: [196,5], label: z}
+        - point: {at: [161,28], label: O}
+
+FIG007:   # Ví dụ 6: đèn N cách sàn 2 m, cách hai tường 1 m và 1,5 m => N(1; 1,5; 2)
+  width_pt: 331
+  gap: 1.2
+  panels:
+    - proj: {x: [-0.625, -0.5], y: [1.575, 0], z: [0, 0.94]}      # hướng trục như hình trái của ảnh gốc
+      items:
+        - grid: {o: [0,0,0], u: [0,1.9,0], v: [0,0,3.4], n: [4, 7]}   # tường (Oyz)
+        - grid: {o: [0,0,0], u: [2.6,0,0], v: [0,0,3.4], n: [5, 7]}   # tường (Oxz)
+        - seg: {a: [1,1.5,2], b: [1,0,2]}
+        - seg: {a: [1,1.5,2], b: [0,1.5,2]}
+        - seg: {a: [1,1.5,2], b: [1,1.5,0]}
+        - axes: {len: {x: 3.0, y: 2.0, z: 3.6}}
+        - unitvec: {len: 0.6}
+        - point: {at: [1,1.5,2], label: N, dot: false}
+        - point: {at: [0,0,0], label: O, dot: false}
+    - proj: {x: [-0.64, -0.24], y: [1.3, 0], z: [0, 1.0]}        # hình phải: phòng có ghế, bàn, thảm
+      items:
+        - rug: {o: [1.3,-0.5,0], u: [0,3.0,0], v: [1.1,0,0]}
+        - armchair: {at: [1.5,0.45,0], size: 1.0}
+        - sidetable: {at: [1.2,2.15,0], size: 0.85}
+        - seg: {a: [1,1.5,2], b: [1,0,2], style: "thick,dashed"}
+        - seg: {a: [1,1.5,2], b: [0,1.5,2], style: "thick,dashed"}
+        - seg: {a: [1,1.5,2], b: [1,1.5,0], style: "thick,dashed"}
+        - dim: {from: [1,0,2], to: [1,1.5,2], text: "1,5 m", side: above, style: "dashed"}
+        - dim: {from: [0,1.5,2], to: [1,1.5,2], text: "1 m", side: above right, style: "dashed"}
+        - dim: {from: [1,1.5,0], to: [1,1.5,2], text: "2 m", side: right, style: "dashed"}
+
+FIG033:   # Câu 29: sân 13,40 m x 6,10 m, trụ lưới AB = 1,55 m; A(6,1; 6,7; 0)
+  width_pt: 260
+  panels:
+    - proj: {x: [0.42, -0.36], y: [1, 0.2], z: [0, 1]}
+      items:
+        - court: {L: 13.4, W: 6.1, net_h: 1.55}
+        - axes: {len: {x: 7.6, y: 15.2, z: 3.2}}
+        - dim: {from: [7.0,0,0], to: [7.0,13.4,0], text: "13,40 m", side: below right}
+        - dim: {from: [0,-1.2,0], to: [6.1,-1.2,0], text: "6,10 m", side: left}
+        - dim: {from: [6.1,7.4,0], to: [6.1,7.4,1.55], text: "1,55 m", side: right}
+        - point: {at: [6.1,6.7,0], label: A}
+        - point: {at: [6.1,6.7,1.55], label: B}
+        - point: {at: [0,0,0], label: O}
+
+FIG023:   # Bài 22: OA = 10 m, OB = 15 m, góc (OB, Oy) = 30°  =>  B(7,5; 12,99; 0)
+  width_pt: 223
+  panels:
+    - proj: {x: [-0.5, -0.42], y: [1, 0], z: [0, 1]}
+      items:
+        - crane: {at: [0,0,0], h: 10.8, jib: 4.5, w: 0.6}
+        - car: {at: [7.5,12.99,0], size: 2.4}
+        - axes: {len: {x: 11, y: 17, z: 13}}
+        - seg: {a: [0,0,10], b: [7.5,12.99,0], style: thick}
+        - seg: {a: [0,0,0], b: [7.5,12.99,0], style: thin}
+        - seg: {a: [7.5,0,0], b: [7.5,12.99,0], style: thin}
+        - seg: {a: [0,12.99,0], b: [7.5,12.99,0], style: thin}
+        - dim: {from: [0,-2.2,0], to: [0,-2.2,10], text: "10 m", side: left}
+        - angle: {at: [0,0,0], a: [0,5,0], b: [7.5,12.99,0], text: "$30^\\circ$", r: 3.4}
+        - point: {at: [0,0,10], label: A}
+        - point: {at: [7.5,12.99,0], label: B}
+        - point: {at: [0,12.99,0], label: H}
+        - point: {at: [7.5,0,0], label: K}
+        - point: {at: [0,0,0], label: O}
+        - point: {at: [3.75,6.5,0], label: "15\\text{ m}", dot: false}

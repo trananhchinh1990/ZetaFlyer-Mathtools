@@ -1,0 +1,200 @@
+# Spec vẽ lại 8 hình (tài liệu 1.1B Vector và các phép toán trong không gian — Lời giải)
+# Tọa độ = PIXEL trên ảnh gốc (x sang phải, y xuống dưới), đo bằng `geo_tikz.py detect` + ảnh lưới.
+# Điểm có quan hệ toán học được khai báo bằng quan hệ (mid/on/inter/sum), `px` = vị trí đo để máy đối chiếu.
+image_dir: ../reference_figures
+
+figures:
+  FIG033:
+    title: 'Hình chóp S.ABCD, O = AC ∩ BD, E là trung điểm SC'
+    width_cm: 5.2
+    points:
+      S: [206, 12]
+      A: [127, 268]
+      B: [376, 267]
+      C: [274, 420]
+      D: [19, 421]
+      O: {inter: [[A, C], [B, D]], px: [199.2, 343.4]}
+      E: {mid: [S, C], px: [240.0, 216.1]}
+    solid: [S-D, S-B, S-E-C, D-C, C-B]
+    dashed: [S-A, S-O, A-B, A-D, A-O-C, D-O-B, E-O]
+    labels:
+      S: [182, 10]
+      A: [114, 252]
+      B: [387, 250]
+      C: [298, 415]
+      D: [7, 404]
+      O: [195, 367]
+      E: [250, 194]
+
+  FIG043:
+    title: "Lăng trụ ABC.A'B'C'"
+    width_cm: 5.0
+    points:
+      A': [42.6, 419.3]
+      B': [230.0, 544.3]
+      C': [355.0, 419.4]
+      C: [416.8, 44.2]
+      A: {sum: [A', C, -C'], px: [105, 45]}
+      B: {sum: [B', C, -C'], px: [292.7, 169.2]}
+    labels:
+      A: [117, 22]
+      B: [296, 142]
+      C: [430, 22]
+      "A'": [12, 395]
+      "B'": [250, 562]
+      "C'": [388, 411]
+    solid: [A-C, A-B-C, A-A', C-C', A'-B'-C', A-B', B-B', B-C', C-B']
+    dashed: [A'-C']
+
+  FIG046:
+    title: 'Tứ diện SABC, M thuộc SA, N thuộc BC'
+    width_cm: 3.6
+    points:
+      S: [162.0, 13.3]
+      A: [34.0, 398.0]
+      B: [290.2, 398.0]
+      C: [98.1, 590.0]
+      M: {on: [S, A], px: [75.7, 271.6]}
+      N: {on: [B, C], px: [226.3, 462.0]}
+    solid: [S-M-A, S-B, S-C, A-C, B-N-C]
+    dashed: [A-B, M-N]
+    labels:
+      S: [199, 34]
+      M: [47, 250]
+      A: [21, 377]
+      B: [304, 376]
+      N: [270, 481]
+      C: [140, 606]
+
+  FIG045:
+    title: "Hình hộp ABCD.A'B'C'D', G = A'C ∩ (AB'D') là trọng tâm tam giác AB'D'"
+    width_cm: 4.6
+    points:
+      A: [53.7, 171]
+      B: [170.7, 171]
+      A': [33, 73.7]
+      D': [67, 32.5]
+      D: {sum: [A, D', -A'], px: [86, 130.5]}
+      C: {sum: [B, D, -A], px: [203.7, 130.5]}
+      B': {sum: [A', B, -A], px: [150.5, 73.7]}
+      C': {sum: [B', D', -A'], px: [183.7, 33]}
+      G: {centroid: [A, B', D'], px: [91, 92.5]}
+      K: {mid: [A, B'], px: [102.5, 121]}    # trung điểm AB' (không ghi nhãn)
+    solid: [A-B-C, A'-B'-C'-D'-A', A-A', B-B', C-C', D'-B', A-K-B']
+    dashed: [A'-G-C, D-C, D-A, D'-D, D'-A, D'-G-K]
+    dots: [G]
+    no_label: [K]
+    labels:
+      A: [54, 184]
+      B: [171, 184]
+      C: [215.5, 130.5]
+      D: [75, 131]
+      "A'": [22.5, 75]
+      "B'": [164, 75]
+      "C'": [184.5, 22.5]
+      "D'": [65.5, 23]
+      G: [98, 86]
+
+  FIG051:
+    title: 'Tứ diện ABCD, G thuộc mặt BCD, I thuộc AG'
+    width_cm: 4.0
+    points:
+      A: [86.4, 9]
+      B: [17, 102.4]
+      C: [70.4, 155]
+      D: [157, 101.6]
+      G: [86.4, 119]
+      I: {on: [A, G], px: [86.4, 91.4]}
+    solid: [A-B, A-C, A-D, B-C, C-D]
+    dashed: [B-D, A-I-G]
+    labels:
+      A: [83, 3]
+      B: [8.6, 105.4]
+      C: [69, 164]
+      D: [165.6, 102.6]
+      I: [93.2, 89.4]
+      G: [87, 127.4]
+
+  FIG053:
+    title: 'Quy tắc hình bình hành: OA + OB = OD, vectơ OC ngược hướng OD'
+    width_cm: 5.0
+    points:
+      O: [122, 65.5]
+      A: [63.7, 16.2]
+      B: [77.5, 121.2]
+      D: {sum: [A, B, -O], px: [18.7, 72.5]}
+      C: {on: [D, O], px: [202.5, 60]}
+    vectors: [O->A, O->B, O->D, O->C]
+    solid: [D-A, D-B]
+    dots: none
+    labels:
+      A: [71.7, 11.2]
+      O: [125, 58]
+      C: [197.5, 49.5]
+      D: [9.5, 72.5]
+      B: [90, 128.7]
+
+  FIG056:
+    title: 'Hình hộp với ba lực F1, F2, F3 cùng điểm đặt O (Hình 15)'
+    width_cm: 4.2
+    points:
+      O: [89.5, 24.5]
+      A1: [22, 92.5]
+      B1: [102.5, 70.8]
+      C1: [143.7, 78.7]
+      D1: {sum: [A1, B1, -O], px: [36.2, 138.7]}
+      A1': {sum: [A1, C1, -O], px: [76.2, 145.5]}
+      B1': {sum: [B1, C1, -O], px: [156.7, 125]}
+      D1': {sum: [A1, B1, C1, -O, -O], px: [89.2, 192.5]}
+    vectors:
+      - {from: O, to: A1, label: '$\overrightarrow{F}_{1}$', label_at: [46, 50]}
+      - {from: O, to: B1, dashed: true, label: '$\overrightarrow{F}_{2}$', label_at: [104, 47]}
+      - {from: O, to: C1, label: '$\overrightarrow{F}_{3}$', label_at: [134, 47.5]}
+      - {from: O, to: "D1'", dashed: true}
+    solid: [A1-D1-D1', A1-A1'-D1', C1-A1', C1-B1'-D1']
+    dashed: [B1-D1, B1-B1']
+    dots: none
+    labels:
+      O: [90.5, 15.5]
+      A1: [11, 95]
+      B1: [105, 82.5]
+      C1: [152.5, 76]
+      D1: [25, 142.5]
+      A1': [65.5, 153]
+      B1': [166, 127.5]
+      D1': [89, 204]
+    texts:
+      - {at: [91, 229], text: '\textit{Hình 15}'}
+
+  FIG065:
+    title: 'Hợp lực: OD = OA + OB, OE = OD + OC, góc AOB = 100° (Hình 12)'
+    width_cm: 5.0
+    points:
+      O: [65.5, 118]
+      A: [194.5, 118]
+      B: [12, 172.5]
+      C: [65.5, 27]
+      D: {sum: [A, B, -O], px: [139.2, 172.5]}
+      E: {sum: [C, D, -O], px: [138.7, 80.5]}
+      K: {inter: [[O, A], [E, D]]}       # chỗ OA cắt ED: trước K nét đứt, sau K nét liền
+    vectors:
+      - {from: O, to: C, label: '$\overrightarrow{F}_{3}$', label_at: [54, 62.5]}
+      - {from: O, to: B, label: '$\overrightarrow{F}_{2}$', label_at: [29, 136]}
+      - {from: K, to: A, label: '$\overrightarrow{F}_{1}$', label_at: [157.5, 107.5]}
+      - O->E
+      - O->D
+    solid: [C-E, E-K-D, B-D, D-A]
+    dashed: [O-K]
+    angles:
+      - {a: B, o: O, b: A, r_px: 11, text: '$100^{\circ}$', text_at: [71, 137]}
+    dots: none
+    no_label: [K]
+    labels:
+      C: [64.5, 21]
+      E: [146, 79.5]
+      O: [55.5, 115.5]
+      A: [201, 117]
+      B: [10.5, 181]
+      D: [140.5, 181]
+    texts:
+      - {at: [105, 194.5], text: '\textit{Hình 12}'}

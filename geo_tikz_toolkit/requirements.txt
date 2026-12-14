@@ -1,0 +1,5 @@
+opencv-python-headless
+numpy
+pyyaml
+pillow
+# tùy chọn: scikit-image (nhanh hơn), XeLaTeX + pdftoppm (PDF TikZ thật; thiếu thì dùng engine py)

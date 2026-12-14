@@ -1,0 +1,3 @@
+# figplan mẫu 2B (07k): FIG016 = hình lưới mắt cáo (g0: luoi, không mô hình 3D); FIG013 = nền xám đổ bóng GeoGebra (g0: khoi + nen_xam)
+FIG016: {cat: sgk, g0: luoi, mau: toan, cau: Ví dụ 11, qa_da_bao: true, script: sgk_2B_g0.py, quan_he: "vật thể đáy tròn đơn vị, thiết diện ⟂ Ox là tam giác đều cạnh 2√(1−x²); lưới = ảnh các cạnh thiết diện (luoi_tamgiac)"}
+FIG013: {cat: sgk, g0: khoi, mau: toan, cau: Ví dụ 9 (lời giải), qa_da_bao: true, script: sgk_2B_g0.py, nen_xam: "nền xám đổ bóng GeoGebra", quan_he: "nửa đường tròn đáy đường kính AB, M thuộc AB, MN vuông AB (N thuộc đường tròn), NP vuông đáy, góc PMN = 30 độ", quan_he_kiem: ["M thuoc A B", "N thuoc tron day", "M N vuong A B", "N P vuong mp A B N"]}

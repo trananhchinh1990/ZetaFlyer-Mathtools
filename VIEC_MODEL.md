@@ -1,0 +1,88 @@
+# VIỆC CỦA MODEL — thẻ 2 trang (đọc file này TRƯỚC; chỉ mở SKILL/RUNBOOK/QUY_TAC khi thẻ trỏ tới)
+
+Viết cho model chạy công cụ (Sonnet, Haiku…). Máy làm việc lặp lại; model chỉ điền chỗ máy hỏi.
+Mọi lần dừng, onepass in `MODEL_CAN_LAM:` (việc) và `LỆNH TIẾP:` (chép nguyên văn để chạy). Mã thoát (mọi công cụ):
+
+| Mã | Nghĩa | Model làm |
+|---|---|---|
+| 0 | xong, giao được | báo cáo (mục 6) |
+| 1 | còn việc của model | làm MODEL_CAN_LAM, chạy LỆNH TIẾP |
+| 2 | CHỜ NGƯỜI DÙNG (`LỆNH TIẾP: (không có …)`) | DỪNG, gửi zip/PDF, hỏi; dòng `LỆNH_NGƯỜI_DÙNG:` chỉ chạy SAU khi người dùng trả lời |
+| 3 | gói đã đóng nhưng CHƯA được giao (còn lint / phương án KHÁC) | xử lý mục "Máy phát hiện", chạy LỆNH TIẾP |
+
+Thư mục `tools/`: file `*.py` ở gốc = công cụ (chỉ chạy, không sửa) · `mau/` = file mẫu để CHÉP sang `CFG/` rồi sửa ·
+`kiemthu/`, `hoiquy/` = dữ liệu kiểm thử (không động tới). Gặp dòng lỗi lạ: `python3 tools/tra_loi.py "<dòng lỗi>"`.
+
+## 1. Lượt chuẩn
+```
+python3 tools/onepass.py SRC.docx PRINT.pdf OUT --code <mã> --dir CFG --prefix L12_C5_<mã> --scan --id-prefix L12.C5.<mã> --lop 12 --chuong 5
+#   -> OUT/<tên>_V1/QA/SCAN.md, OXYZ_CHECK.md, EQ_CHECK.md; CFG/db.py, figplan.yaml, dung.yaml sinh sẵn
+python3 tools/review_view.py OUT/<tên>_V1/main.tex [--phan 1]     # bản gọn, mỗi câu có dòng "» ID · đáp án … · cờ …"
+#   ... điền CFG (mục 2–4) ...
+python3 tools/onepass.py SRC.docx PRINT.pdf OUT --code <mã> --dir CFG --prefix L12_C5_<mã>   # chạy đủ, lặp tới mã 0 hoặc 2
+```
+- Chạy foreground (30–120 s/lượt), gọi `python3 tools/onepass.py …` (không `python3 -I`).
+- Sửa bất kỳ file CFG nào (db.py, fixes.yaml, ff.py, bo_qua.yaml, figplan.yaml) → chạy onepass ĐỦ (không `--hinh`; `--hinh` sẽ dừng và báo).
+
+## 1b. Nguồn chỉ có PDF
+- Cùng lệnh onepass, nguồn là `SRC.pdf SRC.pdf`. Dừng lần đầu: hỏi người dùng giữ/bỏ phần ĐỀ trùng (mã 2). Dừng lần hai: viết `CFG/nguon.txt`.
+- VIẾT TỪ ẢNH `OUT/_pdf_<tên>/cau/<câu>.png`, không chép dòng `%%` (chữ thô rơi chỉ số, mũi tên, căn). Xoá hết dòng `%%`.
+- `QA/PDF_KIEM.md` dòng LỆCH: mở ảnh câu đó, sửa `nguon.txt`; chỉ khai `bo_qua.yaml` `"KIEM TN03": "lý do"` khi lệch là sửa nguồn A#/B# hoặc máy đọc lệch (ghi rõ lý do).
+
+## 2. db.py — đáp án
+- `GRADE`, `CHAPTER`: số (12, 5). `ID_SCHEME = 'by_kind'` giữ nguyên.
+- `ANSWERS = {…}` chỉ cho câu SCAN.md liệt kê "chưa đọc được". Dạng giá trị:
+  TN `'C'` (lời giải có chữ cái) hoặc `('C', 'loigiai_khop_phuong_an')` (lời giải không ghi chữ cái — thiếu tuple thì check_db CHẶN);
+  DS `'a)Đ b)S c)Đ d)S'`; TLN `'-2{,}5'` (phẩy thập phân viết `{,}`).
+- TỰ TÍNH LẠI mọi đáp án điền tay (Python/sympy). Lời giải sai làm ĐỔI đáp án → giữ đáp án nguồn trong `ANSWERS`
+  + `SOURCE_ISSUES = {'TLN02': 'mô tả … Đề xuất: A = …; B = giữ'}` (nhóm 2). Không tự đổi đáp án.
+- Người dùng "chọn A" → chạy `onepass … --chon-a`. Câu đã chọn mà có giá trị trong `ANSWERS` → máy DỪNG: tính lại theo lời giải mới,
+  sửa `ANSWERS`, chạy lại KHÔNG `--chon-a`. `SOURCE_ISSUES` của câu đã chọn máy tự bỏ.
+
+## 3. Rà toán (SKILL mục 7)
+- Đọc review_view MỘT lần (dài → `--phan 1`, `--phan 2`, …).
+- Lint / dot_ambiguous máy báo NHẦM → `CFG/bo_qua.yaml` `"<chuỗi con trong `…` của dòng đó>": "lý do"` (không ghi lý do vào REVIEW — số lint phải về 0).
+- `QA/OXYZ_CHECK.md`, `QA/EQ_CHECK.md`: chỉ xem dòng KHÁC. Máy đọc sai → `CFG/bo_qua.yaml` `"chuỗi con của vế": "lý do"` (dùng chung cả hai).
+  Dòng ghi "vô lý/loại/mâu thuẫn" máy đã tự bỏ.
+- **TN: `V2/QA/PA_CHECK.md` (onepass in dòng `4a.`, trước cửa duyệt hình) so phương án A–D với kết quả lời giải — BẮT BUỘC xử lý hết dòng KHÁC trước khi giao**:
+  tính lại; đáp án/phương án sai → nhóm 2 (`SOURCE_ISSUES`); lỗi in không đổi đáp án → mkfix; máy đọc sai → `CFG/bo_qua.yaml` `"PA TN15": "lý do"`.
+  Câu TN máy không kiểm được (phương án chữ) → model tự đối chiếu.
+- Lời giải TLN chỉ dừng ở phương trình (check_db: `dap an … khong xuat hien trong loi giai`) → mkfix thêm câu kết luận cuối lời giải (A#).
+- Sửa nhóm 1 (không đổi đáp án), KHÔNG chép tay `old` vào fixes.yaml:
+  `python3 tools/mkfix.py OUT/<tên>_V1/main.tex --line N --tu 'CŨ' --thanh 'MỚI' --desc 'Câu 8 (Phần I): …' --fixes CFG/fixes.yaml`
+  — N = "· dòng N" của review_view; `--tu` chép từ bản gọn cũng được (máy tìm chuỗi thô và in ra); `--thanh` viết dạng thô, cùng số `\(` `\)`.
+- Máy TỰ làm, KHÔNG viết luật ff.py cho: dấu nhân `\text{.}` / `\text{.(}` → `\cdot`; tiêu đề "Dạng N" trong khung 1 ô;
+  dòng "Lời giải" căn giữa; ký tự Unicode toán (∽ ⇒ ∥ ⊥ …) → lệnh LaTeX. Luật trình bày riêng của file còn lại: `CFG/ff.py`
+  (`RULES = [(cũ, mới, mã, số lần)]`, mẫu `tools/mau/ff_UD1B_example.py`) — onepass tự dùng.
+
+## 4. Hình (QUY_TAC_VE_HINH mục 0 và 3 — chỉ đọc khi cần)
+Mỗi hình chỉ có MỘT trong 5 việc. Xét từ trên xuống, dòng đầu tiên khớp là việc của hình đó (22 đường vẽ trong QUY_TAC gói lại thành 5 việc này):
+
+| # | Máy đã ghi trong `CFG/figplan.yaml` | Model làm | Kết quả |
+|---|---|---|---|
+| 1 | `cat: dung` | điền chỗ còn `…`/`TÍNH TỪ LỜI GIẢI` trong `CFG/dung.yaml` bằng số liệu ĐỀ (oxyz: máy đã điền tọa độ + đỉnh + cạnh, chỉ xem lại) | máy dựng theo đề |
+| 2 | `cat: null`, goi_y "loại 2/4" (bảng, biểu đồ, BBT) | bảng: `CFG/tables.py` (`tab_tex`); BBT/biểu đồ: `redraw.py` + `spec.yaml` (RUNBOOK mục 2) | công cụ riêng, máy kiểm tổng/dấu |
+| 3 | `cat: null` + dòng `lenh:` | chạy đúng lệnh đó (`g0_dan.py`: máy tự ghi figplan, điền khung + điểm + nhãn từ đề; model đặt tên điểm đo, kiểm phần máy điền) | hình khối/vectơ ngoài mẫu |
+| 4 | `cat: null`, goi_y "ảnh chụp/tranh màu" | ảnh chụp: `{cat: 10, khong_yeu_to_toan: true}`; tranh màu phức tạp, lớp toán đọc rõ: `{cat: 10, giu_goc: "lý do"}` (loại 7/8/9 chỉ khi người dùng yêu cầu) | ảnh giữ màu + bản in xám |
+| 5 | `cat: null`, goi_y khác | `cat: tay` + `CFG/tay/FIG.tex` (mẫu `tools/mau/hinh_tay_example/`, QUY_TAC G21) | hình vẽ tay, máy kiểm nhãn |
+
+Lối thoát cuối — đã làm việc 3 hoặc 5 mà vẫn CHẶN: `{cat: 11, fallback: imgprint, ly_do: "…", da_thu: "<đường đã thử> — <dòng CHẶN cuối>"}`; hình để ảnh là mục CHỜ NGƯỜI DÙNG (A = vẽ lại phiên sau, B = giữ ảnh → `nguoi_dung_giu_anh: "<lời>"`).
+
+- `goi_y` có "TRÙNG BYTE với FIGa" → vẽ FIGa trước, hình kia khai GIỐNG HỆT FIGa (không đo lại); `cat: tay` thì `file:` trỏ cùng một file: `FIG006: {cat: tay, file: tay/FIG002.tex}`.
+- Script/tệp sinh hình tự viết đặt trong `CFG/` (không để ở /tmp — mất khi chuyển lại).
+- Hình g0/sgk: mỗi `goc_vuong` trong spec → một dòng `quan_he_kiem` vuông góc lấy TỪ ĐỀ/LỜI GIẢI (không suy từ hình vừa vẽ; thiếu → CHẶN).
+  Nhãn vectơ một chữ: `\mdbv{u}` (không `\vec{u}`). Gốc có màu → giữ màu (net `kieu` raw TikZ `draw={rgb,255:…}`, tô `mau: '#hex'`).
+- `nhancheck` báo nhãn chạm nét → xem `QA/figflow/work/F/F_nhan.png`, dời nhãn đủ xa (gợi ý px của máy có khi quá nhỏ).
+- Dòng TÓM TẮT báo `KHÁC GỐC` → mở trang so sánh các hình đó, đừng chỉ đọc dòng ĐẠT.
+- Cửa CHỜ DUYỆT (mã 2): **model KHÔNG chạy `figflow.py duyet`** (máy từ chối khi thiếu `--nguoi-dung "<lời người dùng>"`). Gửi PDF so sánh
+  (`OUT/<tên>_so_sanh_hinh.pdf`, hoặc `python3 tools/figflow.py sosanh OUT/<tên>_V2`) rồi dừng, báo lại.
+- Công cụ in `LỖI <tên>: …` + `MODEL_CAN_LAM:` (đường dẫn sai, ảnh không đọc được, thiếu khóa…) → làm đúng dòng đó; dòng ghi "lỗi của công cụ" → DỪNG, báo người dùng kèm dòng LỖI (không sửa tools/).
+- YAML của CFG sai cú pháp → máy in `LỖI CÚ PHÁP YAML: file dòng N cột M` + mấy dòng quanh đó: sửa đúng chỗ, đừng tìm-thay cả file.
+
+## 5. Không làm
+Không sửa `tools/`; không duyệt hình thay người dùng; không chạy kiemthu/taomau/hoiquy (việc của phiên bảo trì công cụ);
+không tự đổi đáp án nhóm 2; không chép tay `old` vào fixes.yaml (dùng mkfix). REVIEW_* trên project: xóa khi hết mục nhóm 2.
+
+## 6. Báo cáo cuối
+Dòng `TÓM TẮT:` của onepass · số câu theo loại · đáp án điền tay (ID → giá trị → căn cứ) · danh sách A# · nhóm 2 kèm phương án A/B ·
+trạng thái từng hình (đường vẽ, đạt / để ảnh + lý do) · chỗ công cụ vướng (một dòng mỗi chỗ: hiện tượng | lệnh | đã làm | đề xuất).

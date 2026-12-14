@@ -1,0 +1,18 @@
+\resizebox{263.6pt}{!}{\begin{tikzpicture}[line width=0.6pt]
+\def\a{1.6}\def\b{0.95}\def\xo{0.7}
+\draw[line width=0.9pt] (0,0) ellipse ({\a} and {\b});
+\draw (-\a,0)--(\a,0);
+\pgfmathsetmacro{\ym}{\b*sqrt(1-\xo*\xo/(\a*\a))}
+\draw (\xo,\ym)--(\xo,-\ym);
+\foreach \p in {{(-\a,0)},{(\a,0)},{(\xo,\ym)},{(\xo,-\ym)}}{\fill \p circle(0.04);}
+\node[above] at (\xo,\ym){$M$}; \node[below] at (\xo,-\ym){$N$};
+\begin{scope}[xshift=4.6cm]
+\def\R{1.15}
+\draw (0,0) circle(\R);
+\pgfmathsetmacro{\h}{\R/sqrt(2)}
+\fill[gray!35] (-\h,\h)--(\h,\h) arc(45:135:\R)--cycle;
+\draw (-\h,\h)--(\h,\h);
+\foreach \p in {{(-\h,\h)},{(\h,\h)},{(0,0)}}{\fill \p circle(0.04);}
+\node[above left] at (-\h,\h){$N$}; \node[above right] at (\h,\h){$M$}; \node[below right] at (0,0){$I$};
+\end{scope}
+\end{tikzpicture}}%

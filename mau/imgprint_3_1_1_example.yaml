@@ -1,0 +1,15 @@
+# imgprint cfg cho L12_C3_3_1_1 (25j). Tọa độ = pixel ảnh gốc (gốc trên-trái, y xuống).
+FIG009:   # Bài 24: thiết bị thăm dò đáy biển; nhãn vectơ f đỏ trên nền xanh bị mất khi làm xám
+  mode: fade
+  fade: 0.4
+  overlay:
+    O: [151, 79]
+    erase_r: 8
+    axes: {z: [null, 6], y: [272, null], x: [6, 174]}
+    segs:
+      - [[6, 79], [151, 79]]
+      - [[151, 79], [151, 240]]
+    arrows:
+      - [[181, 164], [249, 234]]
+      - [[221, 183], [256, 201]]
+    labels: {z: [160, 10], y: [262, 95], x: [30, 177], O: [162, 91], f: [249, 175, '\vec{f}'], a: [206, 211, '\vec{a}']}

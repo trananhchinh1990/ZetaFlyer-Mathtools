@@ -1,0 +1,16 @@
+# imgprint cfg cho L12_C2_2_1B_V3. Tọa độ = pixel ảnh gốc (gốc trên-trái, y xuống).
+# axes: [x, y]; null = ép trục thẳng đứng/ngang đi qua O. labels: [x, y] hoặc [x, y, "chữ"].
+FIG010:
+  mode: edges
+  overlay:
+    O: [54.3, 183.0]
+    axes: {z: [null, 16.0], y: [281.7, null], x: [17.3, 233.3]}
+    labels: {z: [66.7, 21.7], y: [273.3, 170.7], x: [33.3, 229.3], O: [65.0, 171.7]}
+FIG012:
+  mode: edges
+  overlay:
+    O: [150.0, 22.3]
+    erase_r: 17
+    axes: {x: [10.0, null], y: [null, 145.0], z: [166.7, 5.0]}
+    labels: {x: [13.3, 38.3], z: [172.0, 16.0], y: [162.3, 140.0], O: [139.3, 31.7]}
+accept: []

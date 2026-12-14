@@ -1,0 +1,119 @@
+# figplan mẫu — L12_C3_3_1_1 (figflow.py), gói V5: đủ 23 hình, gate ĐẠT. Chép file này + các spec/script được nhắc tới vào CFG.
+# cat: 6 hình học (spec+rules) · 7 scene_icons (spec) · 8 scene_tikz (spec, diem_khop_loi_giai) · 9 ảnh ghép (photo+script)
+#      10 ảnh chụp thuần (khong_yeu_to_toan) · 11 TikZ tay (script) hoặc fallback imgprint + ly_do · 1–5 bảng/BBT/đồ thị · co_san
+FIG001:
+  cat: 6
+  cau: Ví dụ 9
+  rules: mau/regularize_rules_3_1_1_example.py
+  spec: mau/geo_spec_3_1_1_example.yaml
+FIG002:
+  cat: 11
+  cau: L12.C3.3_1_1.LT06
+  script: mau/redraw_3_1_1_example.py
+FIG003:
+  cat: 7
+  cau: Ví dụ 13
+  spec: mau/scene_icons_example.yaml
+FIG004:
+  cat: 9
+  cau: Ví dụ 15
+  photo:
+  - 16
+  - 18
+  - 561
+  - 305
+  script: mau/redraw_3_1_1_photo_example.py
+FIG005:
+  cat: 6
+  cau: Ví dụ 15
+  rules: mau/regularize_rules_3_1_1_example.py
+  spec: mau/geo_spec_3_1_1_example.yaml
+FIG006:
+  cat: 9
+  cau: Ví dụ 16
+  photo:
+  - 12
+  - 16
+  - 738
+  - 449
+  script: mau/redraw_3_1_1_photo_example.py
+FIG007:
+  cat: 7
+  cau: Bài 16
+  spec: mau/scene_icons_example.yaml
+FIG008:
+  cat: 6
+  cau: Bài 19
+  rules: mau/regularize_rules_3_1_1_example.py
+  spec: mau/geo_spec_3_1_1_example.yaml
+FIG009:
+  cat: 7
+  cau: Bài 24
+  spec: mau/scene_icons_example.yaml
+FIG010:
+  cat: 7
+  cau: Bài 25
+  spec: mau/scene_icons_example.yaml
+FIG011:
+  cat: 6
+  cau: Bài 27
+  rules: mau/regularize_rules_3_1_1_example.py
+  spec: mau/geo_spec_3_1_1_example.yaml
+FIG012:
+  cat: 6
+  cau: Bài 33
+  rules: mau/regularize_rules_3_1_1_example.py
+  spec: mau/geo_spec_3_1_1_example.yaml
+FIG013:
+  cat: 6
+  cau: Bài 45
+  rules: mau/regularize_rules_3_1_1_example.py
+  spec: mau/geo_spec_3_1_1_example.yaml
+FIG014:
+  cat: 6
+  cau: Bài 45
+  rules: mau/regularize_rules_3_1_1_example.py
+  spec: mau/geo_spec_3_1_1_example.yaml
+FIG015:
+  cat: 7
+  cau: Bài 46
+  spec: mau/scene_icons_example.yaml
+FIG016:
+  cat: 7
+  cau: Bài 47
+  spec: mau/scene_icons_example.yaml
+FIG017:
+  cat: 9
+  cau: Bài 48
+  photo:
+  - 0
+  - 0
+  - 120
+  - 304
+  script: mau/redraw_3_1_1_example.py
+FIG018:
+  cat: 11
+  cau: Bài 49
+  script: mau/redraw_3_1_1_photo_example.py
+FIG019:
+  cat: 6
+  cau: Bài 49
+  rules: mau/regularize_rules_3_1_1_example.py
+  spec: mau/geo_spec_3_1_1_example.yaml
+FIG020:
+  cat: 4
+  cau: Bài 49
+  ghi_chu: BBT dựng bằng bbt_tikz (lượt V2)
+FIG021:
+  cat: 5
+  cau: Bài 49
+  ghi_chu: đồ thị dựng bằng graph_tikz (lượt V2)
+FIG022:
+  cat: 11
+  cau: Bài 50
+  script: mau/redraw_3_1_1_example.py
+FIG023:
+  cat: 6
+  cau: Bài 50
+  rules: mau/regularize_rules_3_1_1_example.py
+  spec: mau/geo_spec_3_1_1_example.yaml

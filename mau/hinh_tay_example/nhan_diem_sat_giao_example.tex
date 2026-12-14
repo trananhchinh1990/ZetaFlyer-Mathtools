@@ -1,0 +1,11 @@
+\resizebox{176.6pt}{!}{\begin{tikzpicture}[x=0.135cm,y=0.135cm,>=Stealth]
+\draw[mdb canh] (-6,-10) rectangle (0,10);
+\draw[mdb dothi] plot[domain=0:20,samples=60]({\x},{(\x-20)*(\x-20)/40});
+\draw[mdb dothi] plot[domain=0:20,samples=60]({\x},{-(\x-20)*(\x-20)/40});
+\draw[mdb truc] (-12,0)--(34,0) node[below]{$x$};
+\draw[mdb truc] (0,-14.5)--(0,19.5) node[right]{$y$};
+\node[anchor=south west,xshift=1.5pt,yshift=1.5pt,inner sep=1pt] at (0,10){$A$};
+\node[anchor=south west,xshift=1.5pt,yshift=1.5pt,inner sep=1pt] at (20,0){$B$};
+\node[anchor=north west,xshift=1.5pt,yshift=-1.5pt,inner sep=1pt] at (0,0){$O$};
+\node[anchor=north west,xshift=1.5pt,yshift=-1.5pt,inner sep=1pt] at (-6,0){$O'$};
+\end{tikzpicture}}%

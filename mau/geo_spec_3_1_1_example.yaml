@@ -1,0 +1,937 @@
+image_dir: ../OUT/L12_C3_3_1_1_V2/media/fig
+figures:
+  FIG013:
+    image: FIG013.png
+    width_cm: 4.6
+    points:
+      O:
+      - 69.3
+      - 77.0
+      C:
+      - 39.1
+      - 96.9
+      A:
+      - 138.8
+      - 76.4
+      B:
+      - 109.3
+      - 96.7
+      O1:
+      - 69.0
+      - 36.8
+      C1:
+      - 39.9
+      - 56.4
+      A1:
+      - 139.1
+      - 37.2
+      B1:
+      - 108.5
+      - 56.9
+      Zt:
+      - 69.5
+      - 9.0
+      Yt:
+      - 170.0
+      - 77.0
+      Xt:
+      - 10.0
+      - 117.0
+    solid:
+    - C-B-A-A1-O1-C1-C
+    - C1-B1-A1
+    - B-B1
+    dashed:
+    - O-C
+    - O-A
+    - O-O1
+    vectors:
+    - O1->Zt
+    - A->Yt
+    - C->Xt
+    dots: none
+    labels:
+      O:
+      - 62.4
+      - 73.7
+      Zt:
+        at:
+        - 78
+        - 12
+        text: $z$
+      Yt:
+        at:
+        - 165
+        - 68
+        text: $y$
+      Xt:
+        at:
+        - 9
+        - 110
+        text: $x$
+    no_label:
+    - C
+    - A
+    - B
+    - O1
+    - C1
+    - A1
+    - B1
+    texts:
+    - at:
+      - 26
+      - 77
+      text: 3 m
+    - at:
+      - 77
+      - 106
+      text: 8 m
+    - at:
+      - 140
+      - 91
+      text: 6 m
+    ignore:
+    - - 50
+      - 120
+      - 120
+      - 142
+  FIG001:
+    image: FIG001.png
+    width_cm: 4.4
+    points:
+      A:
+      - 81
+      - 124
+      B:
+      - 39
+      - 154
+      D:
+      - 155
+      - 124
+      C:
+      - 111
+      - 154
+      S:
+      - 81
+      - 32
+      Zt:
+      - 81
+      - 9
+      Yt:
+      - 185
+      - 124
+      Xt:
+      - 13
+      - 171
+    solid:
+    - S-B
+    - S-D
+    - B-C-D
+    dashed:
+    - S-A
+    - A-B
+    - A-D
+    vectors:
+    - S->C
+    - from: B
+      to: D
+      dashed: true
+    - S->Zt
+    - D->Yt
+    - B->Xt
+    dots: none
+    labels:
+      S:
+      - 73
+      - 30
+      A:
+        at:
+        - 93
+        - 133
+        text: \footnotesize $A\equiv O$
+      B:
+      - 29
+      - 152
+      C:
+      - 122
+      - 160
+      D:
+      - 164
+      - 116
+      Zt:
+        at:
+        - 90
+        - 15
+        text: $z$
+      Yt:
+        at:
+        - 176
+        - 135
+        text: $y$
+      Xt:
+        at:
+        - 10
+        - 164
+        text: $x$
+    ignore:
+    - - 60
+      - 180
+      - 130
+      - 200
+  FIG005:
+    image: FIG005.png
+    width_cm: 5.6
+    points:
+      O:
+      - 166.0
+      - 144.0
+      A:
+      - 92
+      - 167
+      B:
+      - 116
+      - 72
+      A1:
+      - 236.0
+      - 215.0
+      O1:
+      - 308.5
+      - 191.0
+      B1:
+      - 260.5
+      - 120.0
+      Zt:
+      - 165.0
+      - 13.0
+      Xt:
+      - 25
+      - 190
+      Yt:
+      - 376.0
+      - 213.0
+      Z1:
+        inter:
+        - - O
+          - Zt
+        - - B
+          - B1
+        px:
+        - 164
+        - 88
+    solid:
+    - A-B-B1-O1-A1-A
+    - A1-B1
+    dashed:
+    - O-A
+    - O-B
+    - O-O1
+    - O-Z1
+    vectors:
+    - Z1->Zt
+    - A->Xt
+    - O1->Yt
+    angles:
+    - a: B1
+      o: A1
+      b: O1
+      r_px: 12
+      text: $\alpha$
+      text_at:
+      - 255
+      - 192
+    dots: none
+    no_label:
+    - Z1
+    labels:
+      B:
+      - 110
+      - 68
+      O:
+      - 182
+      - 127
+      A:
+      - 95
+      - 184
+      A1:
+        at:
+        - 238
+        - 228
+        text: $A'$
+      B1:
+        at:
+        - 272
+        - 113
+        text: $B'$
+      O1:
+        at:
+        - 323
+        - 183
+        text: $O'$
+      Zt:
+        at:
+        - 181
+        - 13
+        text: $z$
+      Xt:
+        at:
+        - 20
+        - 184
+        text: $x$
+      Yt:
+        at:
+        - 370
+        - 226
+        text: $y$
+  FIG008:
+    image: FIG008.png
+    width_cm: 5.0
+    points:
+      A:
+      - 23
+      - 111
+      B:
+      - 178
+      - 111
+      D:
+      - 89
+      - 25
+      C:
+      - 246
+      - 26
+      A1:
+      - 62
+      - 248
+      B1:
+      - 217
+      - 248
+      D1:
+      - 128
+      - 162
+      C1:
+      - 284
+      - 163
+    solid:
+    - A-B-C-D-A
+    - A-A1-B1-C1-C
+    - B-B1
+    dashed:
+    - D-D1-A1
+    - D1-C1
+    dots: all
+    labels:
+      A:
+      - 12
+      - 107
+      B:
+      - 191
+      - 112
+      C:
+      - 254
+      - 19
+      D:
+      - 83
+      - 15
+      A1:
+        at:
+        - 53
+        - 256
+        text: $A'$
+      B1:
+        at:
+        - 222
+        - 258
+        text: $B'$
+      C1:
+        at:
+        - 296
+        - 166
+        text: $C'$
+      D1:
+        at:
+        - 136
+        - 174
+        text: $D'$
+  FIG011:
+    image: FIG011.png
+    width_cm: 4.4
+    points:
+      N:
+      - 26
+      - 147
+      K:
+      - 63
+      - 147
+      P:
+      - 226
+      - 146
+      M:
+      - 63
+      - 29
+    solid:
+    - M-N-P-M
+    - M-K
+    right_angles:
+    - - P
+      - K
+      - M
+    dots: all
+    labels:
+      M:
+      - 58
+      - 18
+      N:
+      - 90
+      - 160
+      K:
+      - 60
+      - 160
+      P:
+      - 236
+      - 149
+    right_angle_size: 0.26
+    note: '25x: giữ như gốc (K giữa N, P); đề cho K ngoài đoạn NP -> QA/nhóm 2'
+  FIG012:
+    image: FIG012.png
+    width_cm: 6.0
+    points:
+      O:
+      - 70
+      - 225
+      A:
+      - 180
+      - 225
+      C:
+      - 110
+      - 156
+      B:
+      - 219
+      - 156
+      E:
+      - 70
+      - 142
+      F:
+      - 180
+      - 142
+      H:
+      - 110
+      - 73
+      G:
+      - 219
+      - 73
+      P:
+      - 132
+      - 101
+      Q:
+      - 172
+      - 32
+      Zt:
+      - 70
+      - 96
+      Xt:
+      - 230
+      - 225
+      Yt:
+      - 123
+      - 131
+    solid:
+    - O-A-F-E-O
+    - A-B-G-F
+    - E-H-Q-G
+    - Q-P-E
+    - P-F
+    dashed:
+    - H-G
+    - H-C-B
+    vectors:
+    - E->Zt
+    - A->Xt
+    - from: O
+      to: Yt
+      dashed: true
+    dots: none
+    labels:
+      O:
+        at:
+        - 92
+        - 238
+        text: $O(0;0;0)$
+      A:
+      - 179
+      - 235
+      C:
+      - 101
+      - 155
+      B:
+        at:
+        - 255
+        - 156
+        text: $B(4;5;0)$
+      E:
+        at:
+        - 33
+        - 145
+        text: $E(0;0;3)$
+      F:
+      - 185
+      - 147
+      H:
+      - 102
+      - 69
+      G:
+        at:
+        - 255
+        - 73
+        text: $G(4;5;3)$
+      P:
+        at:
+        - 160
+        - 113
+        text: $P(2;0;4)$
+      Q:
+        at:
+        - 170
+        - 36
+        text: $Q(2;5;4)$
+      Zt:
+        at:
+        - 61
+        - 96
+        text: $z$
+      Xt:
+        at:
+        - 221
+        - 238
+        text: $x$
+      Yt:
+        at:
+        - 116
+        - 133
+        text: $y$
+    ignore:
+    - - 40
+      - 135
+      - 66
+      - 150
+    - - 60
+      - 230
+      - 125
+      - 245
+    - - 260
+      - 145
+      - 285
+      - 162
+    - - 262
+      - 64
+      - 286
+      - 80
+    - - 230
+      - 64
+      - 240
+      - 80
+    - - 230
+      - 146
+      - 240
+      - 162
+    - - 10
+      - 134
+      - 22
+      - 150
+    note: '25x: mái P, Q giữ như gốc (gốc vẽ cao hơn z = 4 -> QA). ignore còn lại
+      chỉ che chữ nhãn tọa độ'
+  FIG014:
+    image: FIG014.png
+    width_cm: 4.8
+    points:
+      O:
+      - 74
+      - 90
+      C:
+      - 41
+      - 113
+      A:
+      - 154
+      - 90
+      B:
+      - 120
+      - 113
+      O1:
+      - 74
+      - 46
+      C1:
+      - 41
+      - 68
+      A1:
+      - 154
+      - 46
+      B1:
+      - 120
+      - 68
+      I:
+        mid:
+        - O1
+        - B1
+        px:
+        - 97
+        - 57
+      Zt:
+      - 74
+      - 14
+      Yt:
+      - 183
+      - 90
+      Xt:
+      - 8
+      - 136
+    solid:
+    - C-B-A-A1-O1-C1-C
+    - C1-B1-A1
+    - B-B1
+    - O1-I-B1
+    dashed:
+    - O-C
+    - O-A
+    - O-O1
+    vectors:
+    - O1->Zt
+    - A->Yt
+    - C->Xt
+    dots:
+    - I
+    labels:
+      O:
+      - 67
+      - 89
+      C:
+      - 42
+      - 126
+      A:
+      - 162
+      - 82
+      B:
+      - 122
+      - 124
+      O1:
+        at:
+        - 60
+        - 40
+        text: $O'$
+      C1:
+        at:
+        - 27
+        - 64
+        text: $C'$
+      A1:
+        at:
+        - 155
+        - 36
+        text: $A'$
+      B1:
+        at:
+        - 131
+        - 77
+        text: $B'$
+      I:
+      - 104
+      - 53
+      Zt:
+        at:
+        - 84
+        - 16
+        text: $z$
+      Yt:
+        at:
+        - 181
+        - 80
+        text: $y$
+      Xt:
+        at:
+        - 6
+        - 128
+        text: $x$
+    texts:
+    - at:
+      - 25
+      - 92
+      text: 3 m
+    - at:
+      - 81
+      - 124
+      text: 8 m
+    - at:
+      - 152
+      - 106
+      text: 6 m
+  FIG019:
+    image: FIG019.png
+    width_cm: 4.6
+    points:
+      A:
+      - 20
+      - 187
+      B:
+      - 82
+      - 109
+      C:
+      - 207
+      - 186
+      G:
+        centroid:
+        - A
+        - B
+        - C
+        px:
+        - 104
+        - 162
+      O:
+      - 104
+      - 18
+      Pt:
+      - 104
+      - 250
+    solid:
+    - O-A-C-O
+    - O-G
+    dashed:
+    - O-B
+    - A-B-C
+    - B-G
+    - A-G-C
+    vectors:
+    - from: O
+      to: A
+      t1: 0.24
+      label: $\overrightarrow{F_{1}}$
+      label_at:
+      - 72
+      - 64
+    - from: O
+      to: B
+      t1: 0.49
+      label: $\overrightarrow{F_{2}}$
+      label_at:
+      - 99
+      - 72
+    - from: O
+      to: C
+      t1: 0.29
+      label: $\overrightarrow{F_{3}}$
+      label_at:
+      - 148
+      - 62
+    - from: G
+      to: Pt
+      label: $\overrightarrow{P}$
+      label_at:
+      - 113
+      - 234
+    lines:
+    - from:
+      - 175
+      - 84
+      to:
+      - 161
+      - 107
+      style: ->
+    dots:
+    - O
+    - A
+    - B
+    - C
+    - G
+    no_label:
+    - Pt
+    labels:
+      O:
+      - 103
+      - 9
+      A:
+      - 13
+      - 197
+      B:
+      - 92
+      - 104
+      C:
+      - 214
+      - 193
+      G:
+      - 117
+      - 155
+    texts:
+    - at:
+      - 180
+      - 80
+      text: $L$
+    - at:
+      - 150
+      - 164
+      text: \scriptsize 18 in
+  FIG023:
+    image: FIG023.png
+    width_cm: 5.4
+    points:
+      S:
+      - 103.7
+      - 19.9
+      A:
+      - 73.2
+      - 167.2
+      B:
+      - 217.4
+      - 141.4
+      D:
+      - 13
+      - 129
+      C:
+        sum:
+        - B
+        - D
+        - -A
+        px:
+        - 158
+        - 103
+      O:
+        mid:
+        - A
+        - C
+        px:
+        - 115
+        - 135
+      A1:
+        true:
+        - S
+        - A
+        px:
+        - 88
+        - 92
+      B1:
+        true:
+        - S
+        - B
+        px:
+        - 161
+        - 79
+      D1:
+        true:
+        - S
+        - D
+        px:
+        - 60
+        - 73
+      C1:
+        true:
+        - S
+        - C
+        px:
+        - 129
+        - 62
+      O1:
+        mid:
+        - A1
+        - C1
+        px:
+        - 109
+        - 77
+    solid:
+    - S-A
+    - S-B
+    - S-D
+    - D-A-B
+    - A1-B1
+    - A1-D1
+    dashed:
+    - S-C
+    - B-C-D
+    - A-C
+    - B-D
+    - S-O
+    - A1-C1
+    - B1-D1
+    - B1-C1-D1
+    vectors:
+    - from: S
+      to: A1
+      label: $\overrightarrow{F_{1}}$
+      label_at:
+      - 84
+      - 58
+    - from: S
+      to: B1
+      label: $\overrightarrow{F_{2}}$
+      label_at:
+      - 138
+      - 38
+    - from: S
+      to: C1
+      dashed: true
+      label: $\overrightarrow{F_{3}}$
+      label_at:
+      - 116
+      - 50
+    - from: S
+      to: D1
+      label: $\overrightarrow{F_{4}}$
+      label_at:
+      - 71
+      - 38
+    dots: none
+    labels:
+      S:
+      - 103
+      - 8
+      A:
+      - 70
+      - 176
+      B:
+      - 225
+      - 145
+      C:
+      - 158
+      - 113
+      D:
+      - 5
+      - 128
+      O:
+      - 117
+      - 143
+      A1:
+        at:
+        - 80
+        - 99
+        text: $A'$
+      B1:
+        at:
+        - 169
+        - 80
+        text: $B'$
+      C1:
+        at:
+        - 127
+        - 70
+        text: $C'$
+      D1:
+        at:
+        - 51
+        - 72
+        text: $D'$
+      O1:
+        at:
+        - 118
+        - 86
+        text: $O'$
+    ignore:
+    - - 0
+      - 140
+      - 5
+      - 165
+    - - 84
+      - 18
+      - 104
+      - 95
+    - - 57
+      - 18
+      - 104
+      - 76
+    skip_edge_check:
+    - D-A
+    note: DA liền trên ảnh gốc nhưng nét mảnh bị bộ so đọc thành đứt; SA′, SD′ là
+      vectơ đỏ nhạt — vùng đó bỏ qua

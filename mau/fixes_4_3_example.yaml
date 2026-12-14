@@ -1,0 +1,58 @@
+# Sửa lỗi nguồn CHẮC CHẮN (tính lại bằng Python, đáp án/kết luận không đổi). old/new nguyên văn từ main.tex bước 1.
+fixes:
+  - code: A1
+    desc: |-
+      Câu 8 (Phần I): chính tả "không gia" → "không gian"
+    old: |-
+      Trong~không~gia~\(Oxyz\)
+    new: |-
+      Trong~không~gian~\(Oxyz\)
+  - code: A2
+    desc: |-
+      Câu 1 (Phần II): đơn vị lực viết bằng chữ Hy Lạp Ν (U+039D) → chữ N (Newton), 5 chỗ
+    old: |-
+      Ν
+    new: |-
+      N
+    count: 5
+  - code: A3
+    desc: |-
+      Câu 2 (Phần II): chính tả "biêủ" → "biểu"
+    old: |-
+      Phát~biêủ
+    new: |-
+      Phát~biểu
+  - code: A4
+    desc: |-
+      Câu 2 (Phần II), lời giải ý c: D(x;y) thiếu z → D(x;y;z) (lời giải dùng z)
+    old: |-
+      Gọi~\(D\left( x\text{;}\,\,y \right)\)
+    new: |-
+      Gọi~\(D\left( x\text{;}\,\,y\text{;}\,\,z \right)\)
+  - code: A5
+    desc: |-
+      Câu 2 (Phần II), lời giải ý d: chữ lỗi font "®ång ph¼ng" → "đồng phẳng"
+    old: |-
+      \,®\text{ång}\,ph¼ng
+    new: |-
+      \,\text{đồng}\,\text{phẳng}
+  - code: A6
+    desc: |-
+      Câu 4 (Phần II), lời giải ý a: "y_c" → "y_C"
+    old: |-
+      y_{c}=5
+    new: |-
+      y_{C}=5
+  - code: A7
+    desc: |-
+      Câu 4 (Phần II), lời giải ý a: "Do H nằm trên (Oxz) nên F(4;0;3)" → "Do F nằm trên (Oxz)" (đang nói về F)
+    old: |-
+      Do~\(H\)~nằm~trên~mặt~phẳng~\(\left( Oxz \right)\)~nên~tọa~độ~điểm~\(F
+    new: |-
+      Do~\(F\)~nằm~trên~mặt~phẳng~\(\left( Oxz \right)\)~nên~tọa~độ~điểm~\(F
+  - code: A8
+    desc: |-
+      Câu 1 (Phần II): bỏ dòng thừa "(làm tròn kết quả đến hàng phần mười)" sau ý d) (ý d = 30 N là số nguyên) — người dùng duyệt phương án A (2026-10-31)
+    old: |-
+      \textit{(làm~tròn~kết~quả~đến~hàng~phần~mười).}
+    new: |-

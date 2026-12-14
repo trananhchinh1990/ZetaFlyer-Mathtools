@@ -1,0 +1,66 @@
+# MẪU 30a — L12_C2_4_1 (đề ôn tập: TN 12 + Đúng-Sai 4 + TLN 6): hình học loại 6 (FIG001,002,004,005,006), vẽ tay loại 11 (FIG003), ảnh ghép loại 9 (FIG007, FIG008).
+FIG001:
+  cat: 6
+  cau: TN7
+  qa_da_bao: true
+  rules: mau/regularize_rules_4_1_example.py
+  spec: mau/geo_spec_4_1_example.yaml
+FIG002:
+  cat: 6
+  cau: TN11
+  ignore_ly_do: vạch đen ở mép trên ảnh gốc (viền cắt), không phải nét hình
+  qa_da_bao: true
+  rules: mau/regularize_rules_4_1_example.py
+  spec: mau/geo_spec_4_1_example.yaml
+FIG003:
+  bo_vung:
+  - - 0
+    - 0
+    - 284
+    - 4
+  - - 108
+    - 20
+    - 164
+    - 46
+  bo_vung_ly_do: chuỗi xích vẽ thành nét đứt đậm; vật trang trí (đế trần) giản lược; đế treo ở trần (vùng 108-164 x 20-46) là trang trí
+  cat: 11
+  cau: TN12
+  qa_da_bao: true
+  quan_he: S trên trục đĩa; A,B,C,D thuộc mép đĩa (elip); S.ABCD chóp đều
+  script: mau/redraw_4_1_example.py
+FIG004:
+  cat: 6
+  cau: DS4
+  qa_da_bao: true
+  rules: mau/regularize_rules_4_1_example.py
+  spec: mau/geo_spec_4_1_example.yaml
+FIG005:
+  cat: 6
+  cau: TLN2
+  qa_da_bao: true
+  rules: mau/regularize_rules_4_1_example.py
+  spec: mau/geo_spec_4_1_example.yaml
+FIG006:
+  cat: 6
+  cau: TLN4
+  qa_da_bao: true
+  rules: mau/regularize_rules_4_1_example.py
+  spec: mau/geo_spec_4_1_example.yaml
+FIG007:
+  cat: 9
+  cau: TLN5
+  photo:
+  - 40
+  - 120
+  - 440
+  - 340
+  script: mau/redraw_4_1_example.py
+FIG008:
+  cat: 9
+  cau: TLN6
+  photo:
+  - 0
+  - 0
+  - 476
+  - 310
+  script: mau/redraw_4_1_example.py

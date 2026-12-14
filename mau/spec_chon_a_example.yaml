@@ -1,0 +1,129 @@
+# fixes.yaml — UD1B (1B Ứng dụng tích phân tính diện tích): lỗi nhóm 1 (tự sửa) + hình vẽ lại bảng xét dấu/BBT
+redraw: redraw.py
+fixes:
+  - code: A1
+    desc: "Ví dụ 1: thừa dấu '=' (==) giữa hai bước biến đổi"
+    old: |-
+      \mathrm{d}x==-\int_{0}^{2} \left( x^{2}-4 \right)
+    new: |-
+      \mathrm{d}x=-\int_{0}^{2} \left( x^{2}-4 \right)
+  - code: A2
+    desc: "Ví dụ 11: thừa dấu '=' (==) giữa hai bước biến đổi"
+    old: |-
+      \right|\mathrm{d}x==\int_{-1}^{2} \left( -2x^{2}+2x+4 \right)
+    new: |-
+      \right|\mathrm{d}x=\int_{-1}^{2} \left( -2x^{2}+2x+4 \right)
+  - code: A3
+    desc: "Ví dụ 7: thừa chữ 'là' ở cuối đề (đề yêu cầu tính, không phải câu hỏi chọn)"
+    old: |-
+      \(x=0\),~\(x=3\)~là
+    new: |-
+      \(x=0\),~\(x=3\).
+  - code: A4
+    desc: "Ví dụ 7: ký hiệu đoạn [0;3] bị viết rời (\\text{[0}\\text{;}3]) → \\left[ 0;3 \\right]"
+    old: |-
+      \in \text{[0}\text{;}3]
+    new: |-
+      \in \left[ 0\text{;}3 \right]
+  - code: A5
+    desc: "Bài 4.15b: lặp 'S=' (=S=∫…)"
+    old: |-
+      \right|\mathrm{d}x=S=\int_{\frac{\pi }{2}}^{\pi } \left( x-\sin x \right)
+    new: |-
+      \right|\mathrm{d}x=\int_{\frac{\pi }{2}}^{\pi } \left( x-\sin x \right)
+  - code: A6
+    desc: "Vận dụng 1.3: chính tả 'sản suất' → 'sản xuất'"
+    old: "Thặng~dư~sản~suất~là"
+    new: "Thặng~dư~sản~xuất~là"
+  - code: A7
+    desc: "Vận dụng 1.3: chính tả 'Theor R. Larson' → 'Theo R. Larson'"
+    old: "(Theor~R.~Larson"
+    new: "(Theo~R.~Larson"
+  - code: A8
+    desc: "Bài 4.16b: chính tả 'triệu động' → 'triệu đồng'"
+    old: "theo~triệu~động)"
+    new: "theo~triệu~đồng)"
+  - code: A9
+    desc: "Chú ý (tóm tắt): vi phân viết \\text{dy} → \\mathrm{d}y (đồng nhất với dx)"
+    old: |-
+      \right|\text{dy}\)
+    new: |-
+      \right|\mathrm{d}y\)
+  - code: A10
+    desc: "Vận dụng 1.2: vi phân viết \\text{dx} → \\mathrm{d}x (đồng nhất)"
+    old: |-
+      x}\text{dx}=
+    new: |-
+      x}\mathrm{d}x=
+  - code: A11
+    desc: "Bài 4.14: cận tích phân 0, 4 bị mất (hiện \\lim\\limits_{0}) → \\left. … \\right|_{0}^{4}"
+    old: |-
+      \(=\left( 2x^{2}-\frac{1}{3}x^{3} \right)\left| \lim\limits_{0} \right.=
+    new: |-
+      \(=\left. \left( 2x^{2}-\frac{1}{3}x^{3} \right) \right|_{0}^{4}=
+  - code: A12
+    desc: "Bài 4.16, dòng 2 của lời giải: thiếu cận 0 và 100 ở dấu tích phân"
+    old: |-
+      \(=\int \left| \left( 0\text{,}00061^{2}x^{4}+4
+    new: |-
+      \(=\int_{0}^{100} \left| \left( 0\text{,}00061^{2}x^{4}+4
+  - code: A13
+    desc: "Bài 4.16b: dấu thập phân '.' lẫn với ',' (0.06; 0.00072) → ',' (2 chỗ)"
+    count: 2
+    old: |-
+      0\text{.}0
+    new: |-
+      0\text{,}0
+  # ---- 2026-11-06: nhóm 2 người dùng chọn A; A20–A21 rà lại ----
+  - code: A14
+    nhom2: VD12
+    desc: "Ví dụ 12: kết quả −∫_{-1}^{2}(2x²−2x−4)dx = 9 (nguồn ghi 13/3)"
+    old: |-
+      \right|_{-1}^{2}=\frac{13}{3}\)
+    new: |-
+      \right|_{-1}^{2}=9\)
+  - code: A17
+    nhom2: TL03
+    desc: "Vận dụng 1.2: miền giới hạn bởi đồ thị f(x), trục hoành và các đường thẳng x=a, x=b (nguồn: đường thẳng y=a và y=b)"
+    old: |-
+      \(f\left( x \right)\),~đường~thẳng~\(y=a\)~và~\(y=b\).
+    new: |-
+      \(f\left( x \right)\),~trục~hoành~và~các~đường~thẳng~\(x=a\),~\(x=b\).
+  - code: A19
+    desc: "Lý thuyết (Chú ý): hình phẳng giới hạn bởi x=f(y), x=g(y) và y=a, y=b — bỏ ', trục hoành' thừa"
+    old: |-
+      \(\left[ a\text{;}b \right]\),~trục~hoành~và~hai~đường~thẳng~\(y=a\text{,}y=b\)
+    new: |-
+      \(\left[ a\text{;}b \right]\)~và~hai~đường~thẳng~\(y=a\text{,}y=b\)
+  - code: A18a
+    desc: "Bài 4.16: hệ số hàm Lorenz 1723 → 1,723 (đề)"
+    old: |-
+      0\text{,}0218x+1723)^{2}
+    new: |-
+      0\text{,}0218x+1\text{,}723)^{2}
+  - code: A20
+    desc: "Ví dụ 4: biểu thức dưới dấu tích phân gõ bằng chữ (x^3+1)d x → \\left( x^{3}+1 \\right)\\mathrm{d}x"
+    old: |-
+      \int_{0}^{1} \text{(x}^{3}\text{+1)d}x
+    new: |-
+      \int_{0}^{1} \left( x^{3}+1 \right)\mathrm{d}x
+  - code: A21
+    desc: "Bài 4.16a: nguyên hàm thiếu vi phân: ∫−30/x → ∫−30/x dx"
+    old: |-
+      \(T(x)=\int -\frac{30}{x}=
+    new: |-
+      \(T(x)=\int -\frac{30}{x}\mathrm{d}x=
+regex:
+  - code: A18
+    desc: "Bài 4.16: viết lại lời giải theo hệ số 1,723: S = ∫₀¹⁰⁰|f(x)−x|dx ≈ 2068,9 (nguồn khai triển theo 1723, ra 297 945 768,2)"
+    pattern: '(?s)\\\(S=\\int_\{0\}\^\{100\} \\left\| \\left\( 0\\text\{,\}00061x\^\{2\}\+0\\text\{,\}0218x\+1723 \\right\).*?297945768\\text\{,\}2\\text\{\.\}\\\)'
+    repl: |-
+      \\(S=\\int_{0}^{100} \\left| \\left( 0\\text{,}00061x^{2}+0\\text{,}0218x+1\\text{,}723 \\right)^{2}-x \\right|\\mathrm{d}x\\)
+
+      \\(=\\int_{0}^{100} \\left| 0\\text{,}00061^{2}x^{4}+2\\text{,}6596\\cdot 10^{-5}x^{3}+2\\text{,}5773\\cdot 10^{-3}x^{2}-0\\text{,}9248772x+2\\text{,}968729 \\right|\\mathrm{d}x\\)
+
+      Biểu~thức~trong~dấu~giá~trị~tuyệt~đối~đổi~dấu~tại~\\(x\\approx 3\\text{,}24\\)~và~\\(x\\approx 99\\text{,}97\\).~Dùng~máy~tính~cầm~tay,~ta~được~\\(S\\approx 2068\\text{,}9\\).
+figure_corrections:
+  FIG012: "A15: nhãn hàng −4x² → x⁴ − 4x², thêm 0 tại x = −2, 0, 2"
+fig_a:
+  FIG013: {nhom2: VD20,  desc: "A16: hàng x thêm −∞; f(−∞) = +∞ (gốc ghi −∞)"}

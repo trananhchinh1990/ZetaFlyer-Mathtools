@@ -1,0 +1,298 @@
+FIG001:
+  cat: 11
+  cau: LT 1a
+  quan_he: y=x^2; (1;1),(2;4) thuộc đồ thị; hình thang cong trên [1;2]
+  script: redraw_1B.py
+  qa_da_bao: true
+  bo_vung:
+  - - 23
+    - 32
+    - 53
+    - 68
+  - - 332
+    - 53
+    - 370
+    - 91
+  - - 272
+    - 63
+    - 299
+    - 99
+  - - 27
+    - 506
+    - 62
+    - 542
+  - - 388
+    - 514
+    - 408
+    - 541
+  - - 186
+    - 567
+    - 232
+    - 608
+  - - 270
+    - 50
+    - 372
+    - 100
+  - - 246
+    - 48
+    - 284
+    - 138
+  - - 172
+    - 138
+    - 247
+    - 376
+  bo_vung_ly_do: nhãn chữ màu cyan của gốc (máy chồng hình không đọc nét màu nhạt);
+    đã vẽ lại bằng chữ LaTeX đen và đối chiếu vị trí bằng mắt; đoạn đường cong gốc
+    màu nhạt (độ xám > 125) máy không đọc nét — vẫn vẽ đủ
+FIG002:
+  cat: 11
+  cau: LT 1a
+  quan_he: y=x^3; (1;1) thuộc đồ thị; hình thang cong trên [0;1]
+  script: redraw_1B.py
+  qa_da_bao: true
+  bo_vung:
+  - - 63
+    - 42
+    - 92
+    - 78
+  - - 380
+    - 68
+    - 419
+    - 106
+  - - 316
+    - 78
+    - 344
+    - 114
+  - - 66
+    - 447
+    - 101
+    - 484
+  - - 366
+    - 456
+    - 387
+    - 483
+  - - 188
+    - 540
+    - 238
+    - 582
+  - - 316
+    - 68
+    - 419
+    - 114
+  - - 264
+    - 60
+    - 330
+    - 288
+  bo_vung_ly_do: nhãn chữ màu cyan của gốc (máy chồng hình không đọc nét màu nhạt);
+    đã vẽ lại bằng chữ LaTeX đen và đối chiếu vị trí bằng mắt; đoạn đường cong gốc
+    màu nhạt (độ xám > 125) máy không đọc nét — vẫn vẽ đủ
+FIG003:
+  cat: 11
+  cau: LT Định lí 1
+  quan_he: AN, BM thẳng đứng; A, B thuộc Ox; y=f(x) liên tục trên [a;b]
+  script: redraw_1B.py
+  qa_da_bao: true
+  bo_vung:
+  - - 50
+    - 17
+    - 76
+    - 52
+  - - 459
+    - 68
+    - 501
+    - 108
+  - - 246
+    - 122
+    - 311
+    - 168
+  - - 179
+    - 133
+    - 206
+    - 171
+  - - 168
+    - 281
+    - 204
+    - 319
+  - - 161
+    - 471
+    - 194
+    - 511
+  - - 485
+    - 471
+    - 518
+    - 512
+  - - 44
+    - 527
+    - 80
+    - 565
+  - - 466
+    - 527
+    - 494
+    - 564
+  - - 189
+    - 534
+    - 215
+    - 565
+  - - 623
+    - 537
+    - 640
+    - 564
+  - - 179
+    - 122
+    - 311
+    - 168
+  bo_vung_ly_do: nhãn chữ màu cyan của gốc (máy chồng hình không đọc nét màu nhạt);
+    đã vẽ lại bằng chữ LaTeX đen và đối chiếu vị trí bằng mắt
+FIG004:
+  cat: 11
+  cau: LT ý nghĩa hình học
+  quan_he: hai đường x=a, x=b thẳng đứng; S dưới y=f(x)
+  script: redraw_1B.py
+  qa_da_bao: true
+  bo_vung:
+  - - 6
+    - 24
+    - 28
+    - 53
+  - - 256
+    - 44
+    - 309
+    - 81
+  - - 188
+    - 54
+    - 212
+    - 86
+  - - 267
+    - 200
+    - 293
+    - 236
+  - - 15
+    - 355
+    - 47
+    - 389
+  - - 447
+    - 355
+    - 472
+    - 388
+  - - 103
+    - 360
+    - 127
+    - 388
+  - - 532
+    - 366
+    - 547
+    - 386
+  - - 0
+    - 0
+    - 567
+    - 3
+  - - 188
+    - 44
+    - 309
+    - 86
+  - - 94
+    - 138
+    - 140
+    - 157
+  - - 425
+    - 46
+    - 492
+    - 62
+  bo_vung_ly_do: đường kẻ đen mép trên là vết cắt ảnh (không thuộc hình, G2); nhãn
+    chữ/số của gốc (máy chồng hình không đọc nét màu/xám nhạt); đã vẽ lại bằng chữ
+    LaTeX và đối chiếu vị trí bằng mắt; đoạn đường cong gốc màu nhạt (độ xám > 125)
+    máy không đọc nét — vẫn vẽ đủ
+FIG005:
+  cat: 11
+  cau: B01 (4.8a)
+  quan_he: A(1;3), B(2;5) thuộc y=2x+1; ABCD hình thang vuông, D(1;0), C(2;0)
+  script: redraw_1B.py
+  qa_da_bao: true
+  bo_vung:
+  - - 62
+    - 55
+    - 90
+    - 420
+  - - 15
+    - 470
+    - 380
+    - 492
+  - - 190
+    - 78
+    - 292
+    - 104
+  - - 225
+    - 104
+    - 252
+    - 132
+  - - 158
+    - 236
+    - 188
+    - 264
+  - - 226
+    - 433
+    - 252
+    - 462
+  - - 158
+    - 433
+    - 188
+    - 462
+  - - 392
+    - 443
+    - 420
+    - 464
+  - - 96
+    - 2
+    - 118
+    - 26
+  - - 76
+    - 474
+    - 94
+    - 492
+  bo_vung_ly_do: nhãn chữ/số của gốc (máy chồng hình không đọc nét màu/xám nhạt);
+    đã vẽ lại bằng chữ LaTeX và đối chiếu vị trí bằng mắt
+FIG006:
+  cat: 11
+  cau: B01 (4.8b)
+  quan_he: 'y=sqrt(9-x^2): nửa đường tròn tâm O bán kính 3; (±3;0) thuộc Ox'
+  script: redraw_1B.py
+  qa_da_bao: true
+  bo_vung:
+  - - 225
+    - 0
+    - 262
+    - 30
+  - - 205
+    - 33
+    - 228
+    - 56
+  - - 205
+    - 98
+    - 228
+    - 122
+  - - 205
+    - 160
+    - 228
+    - 186
+  - - 205
+    - 224
+    - 228
+    - 250
+  - - 20
+    - 308
+    - 447
+    - 336
+  - - 236
+    - 310
+    - 264
+    - 336
+  - - 452
+    - 280
+    - 478
+    - 304
+  - - 305
+    - 95
+    - 452
+    - 138
+  bo_vung_ly_do: nhãn chữ/số của gốc (máy chồng hình không đọc nét màu/xám nhạt);
+    đã vẽ lại bằng chữ LaTeX và đối chiếu vị trí bằng mắt

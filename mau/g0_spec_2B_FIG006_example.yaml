@@ -1,0 +1,44 @@
+# [11b] Cốc trụ, nước hình nêm qua đường kính EF và điểm S trên miệng — bản KHAI tương đương sgk_2B_g0.py FIG006
+rong_pt: 258.1
+do:
+  c1: [255.5, 367]        # tâm đáy
+  c0: [255.5, 93]         # tâm miệng
+  S: [153, 93]
+  E: [219, 400]
+  F: [289.7, 335.9]
+  C: [238.0, 383.5]
+  B: [166, 385]
+  A: [166, 155]
+khung: {goc: c1, e1: [102.5, 0], e2: [0, 34], e3: [c1, c0, 1]}    # e1, e2 = nửa trục elip đáy (đo), e3 = trục cốc
+diem:
+  - {ten: O, dat: [0, 0, 0]}
+  - {ten: O2, dat: [0, 0, 1]}
+  - {tron: day, tam: O, r: 1}
+  - {tron: mieng, tam: O2, r: 1}
+  - {ten: S, tren_tron: mieng}
+  - {ten: E, tren_tron: day}
+  - {ten: F, doi_xung: [E, O]}
+  - {ten: C, tren_dt: [E, F]}                   # C THUỘC đường kính EF
+  - {ten: B, tren_tron: day}
+  - {ten: Bz, vec: [B, [0, 0, 1]]}
+  - {ten: A, tren_dt: [B, Bz]}                  # A thẳng đứng trên B
+  - {mp: nuoc, qua: [S, E, F]}
+ve:
+  - {elip: mieng, n: 360}
+  - {elip: day, tu: 0, den: 180}
+  - {elip: day, tu: 180, den: 360, kieu: dut}
+  - {to: [A, B, C], xam_cua: '#CCFFCC', sau_net: true}      # gốc: miền ABC che nửa sau elip đáy
+  - {net: [[358, 93], [358, 367]], kieu: lien}
+  - {mui_ten: [[153, 367], [153, 26]], kieu: truc}
+  - {net: [[153, 367], [358, 367]], kieu: dut}
+  - {mui_ten: [[358, 367], [460, 367]], kieu: truc}
+  - {mui_ten: [[153, 367], [52, 402]], kieu: truc}
+  - {net: S-A-E}
+  - {net: A-B}
+  - {net: B-C}
+  - {net: E-F}
+  - {net: A-C}                                  # chùm nét tại C: gốc là A–C, không phải S–C (biên bản soi trước)
+  - {net: S-O}
+  - {net: S-F}
+  - {cham: [A, B, C], r: 2.2}
+  - {nhan: [[A, [143, 157], 14.5], [B, [167, 405], 14.5], [C, [258, 384], 14.5], [z, [133, 24], 14.5], [y, [462, 348], 14.5], [x, [32, 385], 14.5], ["\\alpha", [221, 369], 9]]}

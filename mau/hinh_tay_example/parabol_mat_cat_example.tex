@@ -1,0 +1,10 @@
+\resizebox{135.9pt}{!}{\begin{tikzpicture}[>=Stealth,line width=0.6pt,x=0.075cm,y=0.085cm]
+\draw[->] (-38,0)--(48,0) node[below]{$x$}; \draw[->] (0,-24)--(0,26) node[left]{$y$};
+\draw plot[domain=-30:30,samples=40,variable=\t]({\t},{20-\t*\t/180});
+\draw plot[domain=-30:30,samples=40,variable=\t]({\t},{-20+\t*\t/180});
+\draw (-30,-15)--(-30,15) (30,-15)--(30,15);
+\draw[dashed] (-30,15)--(30,15) (-30,-15)--(30,-15);
+\foreach \p in {{(-30,15)},{(30,15)},{(-30,-15)},{(30,-15)},{(0,15)},{(0,-15)}}{\fill \p circle(1.1);}
+\node[above right] at (0,20){$20$}; \node[above right] at (0,15){$15$};
+\node[below left] at (-30,0){$-30$}; \node[below right] at (30,0){$30$}; \node[below left] at (0,0){$O$};
+\end{tikzpicture}}%

@@ -1,0 +1,167 @@
+fixes:
+- code: A1
+  desc: 'DS01 lời giải b: "2.67.5" → "2.67,5" (dấu thập phân)'
+  old: 2\text{.}67\text{.}5}{40}
+  new: 2\text{.}67\text{,}5}{40}
+- code: A2
+  desc: 'DS01 lời giải c: Q1 = 45 + 6/11·5 = 47,727… làm tròn 47,7 (nguồn 47,8)'
+  old: \approx 47\text{,}8\)(km/h)
+  new: \approx 47\text{,}7\)(km/h)
+- code: A3
+  desc: 'DS01 lời giải c, kết luận: Q1 = 47,7 (khớp đề)'
+  old: \(Q_{1}=47\text{,}8(km
+  new: \(Q_{1}=47\text{,}7(km
+- code: A4
+  desc: 'DS04 lời giải B: R = 175 - 150 = 25 (nguồn ghi 175 - 50)'
+  old: R=175-50=25\)
+  new: R=175-150=25\)
+- code: A5
+  desc: 'DS05 bảng đáp án: ô thứ tư là d) (nguồn ghi c))'
+  old: '& \textbf{c)~Đúng} \\ \hline'
+  new: '& \textbf{d)~Đúng} \\ \hline'
+- code: A6
+  desc: 'DS05 lời giải: y_88..y_98 thuộc [25;28) (nguồn ghi [25;30))'
+  old: y_{98} \in[25 ; 30) ; y_{99}
+  new: y_{98} \in[25 ; 28) ; y_{99}
+- code: A7
+  desc: 'TLN02 lời giải: đoạn tính Q3 là "tứ phân vị thứ ba" (nguồn ghi "thứ nhất")'
+  old: nên~nhóm~chứa~tứ~phân~vị~thứ~nhất~là~nhóm~\([4;6)\)
+  new: nên~nhóm~chứa~tứ~phân~vị~thứ~ba~là~nhóm~\([4;6)\)
+- code: A8
+  desc: 'TLN03 lời giải: "giá trị đại diện" (nguồn ghi "giá tri")'
+  old: giá~tri~đại~diện
+  new: giá~trị~đại~diện
+- code: A9
+  desc: 'TLN05 lời giải: trung bình cổ phiếu B = 6274/50 = 125,48 (nguồn 125,28)'
+  old: 21\text{.}129}{50}=125\text{,}28
+  new: 21\text{.}129}{50}=125\text{,}48
+- code: A10
+  desc: 'TLN05 lời giải: phương sai B trừ 125,48² (nguồn 125,28²); kết quả 12,4096 giữ nguyên'
+  old: 21\text{.}129^{2} \right)-\left( 125\text{,}28 \right)^{2}=12\text{,}4096
+  new: 21\text{.}129^{2} \right)-\left( 125\text{,}48 \right)^{2}=12\text{,}4096
+- code: A11
+  desc: 'TN11: nguồn thiếu đáp án; lời giải kết luận "khoảng tứ phân vị" → gạch chân B'
+  old: \textbf{B.}\textbf{~}Khoảng~tứ~phân~vị.\quad \textbf{C.}Phương~sai.
+  new: \underline{\textbf{B.}}\textbf{~}Khoảng~tứ~phân~vị.\quad \textbf{C.}Phương~sai.
+- code: A12
+  desc: 'TN12: nguồn thiếu đáp án; lời giải kết luận "phương sai và độ lệch chuẩn", chỉ D có trong phương án → gạch chân D'
+  old: Trung~vị.\quad \textbf{D.}\textbf{~}Độ~lệch~chuẩn.
+  new: Trung~vị.\quad \underline{\textbf{D.}}\textbf{~}Độ~lệch~chuẩn.
+- code: A13
+  desc: 'DS01 lời giải b: bỏ ký tự lạc "S" và "*" (dấu vết soạn thảo)'
+  old: b)\textbf{S~}*Số~trung~bình~
+  new: b)~Số~trung~bình~
+- code: A14
+  desc: 'DS01 lời giải c: bỏ "*" lạc'
+  old: c)*Số~phần~tử~của~mẫu~là~\(n=40\Rightarrow
+  new: c)~Số~phần~tử~của~mẫu~là~\(n=40\Rightarrow
+- code: A15
+  desc: 'DS01 lời giải c: bỏ "*" lạc'
+  old: '*Số~phần~tử~của~mẫu~là~\(n=40\).'
+  new: Số~phần~tử~của~mẫu~là~\(n=40\).
+- code: A16
+  desc: 'DS04 lời giải C: dùng trung bình chính xác 1797,5/11; phương sai tổ 2 ≈ 49,17 (nguồn 48,88 do làm tròn trung bình trước)'
+  old: -\left( 163\text{,}41 \right)^{2}\approx 48\text{,}88
+  new: -\left( \frac{1797\text{,}5}{11} \right)^{2}\approx 49\text{,}17
+- code: A17
+  desc: 'DS04 lời giải C: 49,17 khác 48,88 nêu trong đề nên ý C sai'
+  old: Do~đó~\textbf{C~đúng}.
+  new: Do~đó~\textbf{C~sai}.
+- code: A18
+  desc: 'DS04 lời giải D: s2 = √49,17 ≈ 7,01'
+  old: \sqrt{48\text{.}88}\approx 6\text{,}99
+  new: \sqrt{49\text{,}17}\approx 7\text{,}01
+- code: A19
+  desc: 'DS04 lời giải D: phương sai tổ 1 ≈ 61,16 (trung bình chính xác 1782,5/11)'
+  old: -\left( 162\text{.}05 \right)^{2}\approx 59\text{,}68
+  new: -\left( \frac{1782\text{,}5}{11} \right)^{2}\approx 61\text{,}16
+- code: A20
+  desc: 'DS04 lời giải D: s1 = √61,16 ≈ 7,82 (kết luận s1 > s2, D sai, không đổi)'
+  old: \sqrt{59\text{,}68}\approx 7\text{,}73
+  new: \sqrt{61\text{,}16}\approx 7\text{,}82
+- code: T3B_FIG001
+  desc: Bảng FIG001 vẽ lại bằng tabular (ảnh → công thức/chữ), số liệu đã kiểm tổng tần số
+  old: '{\centering \includegraphics[width=262.2pt,valign=t]{media/fig/FIG001.png}\par}'
+  new: |-
+    {\centering \renewcommand{\arraystretch}{1.3}%
+    \begin{tabular}{|c|c|c|}
+    \hline
+    \textbf{Nhóm} & \textbf{Tần số} & \textbf{Tần số tích lũy} \\ \hline
+    \(\left[ 30\text{;}40 \right)\) & \(4\) & \(4\) \\ \hline
+    \(\left[ 40\text{;}50 \right)\) & \(10\) & \(14\) \\ \hline
+    \(\left[ 50\text{;}60 \right)\) & \(14\) & \(28\) \\ \hline
+    \(\left[ 60\text{;}70 \right)\) & \(6\) & \(34\) \\ \hline
+    \(\left[ 70\text{;}80 \right)\) & \(4\) & \(38\) \\ \hline
+    \(\left[ 80\text{;}90 \right)\) & \(2\) & \(40\) \\ \hline
+     & \(n=40\) &  \\ \hline
+    \end{tabular}\par}
+- code: T3B_FIG002
+  desc: Bảng FIG002 vẽ lại bằng tabular (ảnh → công thức/chữ), số liệu đã kiểm tổng tần số
+  old: '{\centering \includegraphics[width=437.8pt,valign=t]{media/fig/FIG002.png}\par}'
+  new: |-
+    {\centering \renewcommand{\arraystretch}{1.3}%
+    \begin{tabular}{|l|c|c|c|c|c|}
+    \hline
+    Thời gian (phút) & \(\left[ 9\text{,}5\text{;}12\text{,}5 \right)\) & \(\left[ 12\text{,}5\text{;}15\text{,}5 \right)\) & \(\left[ 15\text{,}5\text{;}18\text{,}5 \right)\) & \(\left[ 18\text{,}5\text{;}21\text{,}5 \right)\) & \(\left[ 21\text{,}5\text{;}24\text{,}5 \right)\) \\ \hline
+    Số học sinh & \(3\) & \(12\) & \(15\) & \(24\) & \(2\) \\ \hline
+    \end{tabular}\par}
+- code: T3B_FIG003
+  desc: Bảng FIG003 vẽ lại bằng tabular (ảnh → công thức/chữ), số liệu đã kiểm tổng tần số
+  old: '{\centering \includegraphics[width=399.2pt,valign=t]{media/fig/FIG003.png}\par}'
+  new: |-
+    {\centering \renewcommand{\arraystretch}{1.3}%
+    \begin{tabular}{|c|c|c|}
+    \hline
+    \textbf{Lớp chiều cao} & \textbf{Giá trị đại diện} & \textbf{Tần số} \\ \hline
+    \(\left[ 150\text{;}154 \right)\) & \(152\) & \(25\) \\ \hline
+    \(\left[ 154\text{;}158 \right)\) & \(156\) & \(50\) \\ \hline
+    \(\left[ 158\text{;}162 \right)\) & \(160\) & \(200\) \\ \hline
+    \(\left[ 162\text{;}166 \right)\) & \(164\) & \(175\) \\ \hline
+    \(\left[ 166\text{;}170 \right)\) & \(168\) & \(50\) \\ \hline
+    \end{tabular}\par}
+- code: T3B_FIG004
+  desc: Bảng FIG004 vẽ lại bằng tabular (ảnh → công thức/chữ), số liệu đã kiểm tổng tần số
+  old: '{\centering \includegraphics[width=376.3pt,valign=t]{media/fig/FIG004.png}\par}'
+  new: "{\\centering \\renewcommand{\\arraystretch}{1.3}%\n\\begin{tabular}{cccccccccc}\n\\(48\\text{,}5\\) & \\(43\\) & \\(50\\) & \\(55\\) & \\(45\\) & \\(60\\) & \\(53\\) & \\(55\\text{,}5\\) & \\(44\\) & \\(65\\) \\\\ \n\\(51\\) & \\(62\\text{,}5\\) & \\(41\\) & \\(44\\text{,}5\\) & \\(57\\) & \\(57\\) & \\(68\\) & \\(49\\) & \\(46\\text{,}5\\) & \\(53\\text{,}5\\) \\\\ \n\\(61\\) & \\(49\\text{,}5\\) & \\(54\\) & \\(62\\) & \\(59\\) & \\(56\\) & \\(47\\) & \\(50\\) & \\(60\\) & \\(61\\) \\\\ \n\\(49\\text{,}5\\) & \\(52\\text{,}5\\) & \\(57\\) & \\(47\\) & \\(60\\) & \\(55\\) & \\(45\\) & \\(47\\text{,}5\\) & \\(48\\) & \\(61\\text{,}5\\) \\\\ \n\\end{tabular}\\par}"
+- code: T3B_FIG005
+  desc: Bảng FIG005 vẽ lại bằng tabular (ảnh → công thức/chữ), số liệu đã kiểm tổng tần số
+  old: '{\centering \includegraphics[width=201.4pt,valign=t]{media/fig/FIG005.png}\par}'
+  new: |-
+    {\centering \renewcommand{\arraystretch}{1.3}%
+    \begin{tabular}{|c|c|}
+    \hline
+    \textbf{Nhóm} & \textbf{Tần số} \\ \hline
+    \(\left[ 40\text{;}45 \right)\) & \(4\) \\ \hline
+    \(\left[ 45\text{;}50 \right)\) & \(11\) \\ \hline
+    \(\left[ 50\text{;}55 \right)\) & \(7\) \\ \hline
+    \(\left[ 55\text{;}60 \right)\) & \(8\) \\ \hline
+    \(\left[ 60\text{;}65 \right)\) & \(8\) \\ \hline
+    \(\left[ 65\text{;}70 \right)\) & \(2\) \\ \hline
+     & \(n=40\) \\ \hline
+    \end{tabular}\par}
+- code: T3B_FIG006
+  desc: Bảng FIG006 vẽ lại bằng tabular (ảnh → công thức/chữ), số liệu đã kiểm tổng tần số
+  old: '{\centering \includegraphics[width=213.6pt,valign=t]{media/fig/FIG006.png}\par}'
+  new: |-
+    {\centering \renewcommand{\arraystretch}{1.3}%
+    \begin{tabular}{|c|c|}
+    \hline
+    \textbf{Nhóm} & \textbf{Tần số} \\ \hline
+    \(\left[ 40\text{;}45 \right)\) & \(4\) \\ \hline
+    \(\left[ 45\text{;}50 \right)\) & \(11\) \\ \hline
+    \(\left[ 50\text{;}55 \right)\) & \(7\) \\ \hline
+    \(\left[ 55\text{;}60 \right)\) & \(8\) \\ \hline
+    \(\left[ 60\text{;}65 \right)\) & \(8\) \\ \hline
+    \(\left[ 65\text{;}70 \right)\) & \(2\) \\ \hline
+     & \(n=40\) \\ \hline
+    \end{tabular}\par}
+- code: T3B_FIG007
+  desc: Bảng FIG007 vẽ lại bằng tabular (ảnh → công thức/chữ), số liệu đã kiểm tổng tần số
+  old: '{\centering ~~~~~~~~~~~~~~~\includegraphics[width=437.5pt,valign=t]{media/fig/FIG007.png}\par}'
+  new: |-
+    {\centering \renewcommand{\arraystretch}{1.3}%
+    \begin{tabular}{|l|c|c|c|c|c|}
+    \hline
+    Thời gian (giây) & \(\left[ 21\text{;}21\text{,}5 \right)\) & \(\left[ 21\text{,}5\text{;}22 \right)\) & \(\left[ 22\text{;}22\text{,}5 \right)\) & \(\left[ 22\text{,}5\text{;}23 \right)\) & \(\left[ 23\text{;}23\text{,}5 \right)\) \\ \hline
+    Số vận động viên & \(5\) & \(10\) & \(30\) & \(45\) & \(30\) \\ \hline
+    \end{tabular}\par}

@@ -1,0 +1,107 @@
+% mathdb.sty v2.1 -- khuon record MathDB (SKILL V3.2 muc 8, 9)
+% Dong boc va metadata khong lam doi noi dung hien thi.
+%   \mathdbshowidtrue  : in ma cau (ban giao vien)
+%   \mathdbhidesoltrue : an loi giai (ban hoc sinh)
+%   \mdbinxam        : [v2.0, 23a] ban IN den trang: anh fig/F.jpg|png co ban kem fig/F_xam.* thi dung ban xam
+%                      (kho luu ban MAU — nguoi dung chot 2026-11-23; khong co ban _xam = de nhac mau, giu mau)
+% (dat cac lenh tren trong preamble, sau \usepackage{mathdb})
+% Goi giao kem file nay canh main.tex (pack.py tu chep) -> giai nen la bien dich duoc.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mathdb}[2026/11/23 MathDB record format v2.1]
+\RequirePackage{environ}
+\RequirePackage{needspace}
+% Ky hieu vecto: mui ten dai phu het chieu rong ten (AB), theo yeu cau tai lieu (2026-10-23).
+\AtBeginDocument{\renewcommand{\vec}[1]{\overrightarrow{#1}}}
+% [v2.1, 23b] \mdbv{x}: vecto TRONG HINH VE (nhan TikZ). MOT chu cai (u, n) -> mui ten NGAN dau nhon cua TeX (\mathaccent"017E, nhu hinh goc);
+%   tu HAI chu cai tro len (AB) -> mui ten dai \overrightarrow phu het ten. Chi so dat ngoai: \mdbv{n}_1.
+\def\mdbv#1{\mdbv@a#1\mdbv@end}
+\def\mdbv@a#1#2\mdbv@end{\ifx\relax#2\relax{\mathaccent"017E{#1}}\else\overrightarrow{#1#2}\fi}
+% [v1.2] Phan so/tich phan trong cong thuc dong (\( \)) hien CO DAY DU nhu cong thuc roi: \everymath{\displaystyle}
+% (tu so, mau so cung co chu thuong; so mu/chi so van tu thu nho). Gian dong de khong cham dong tren/duoi.
+\AtBeginDocument{\everymath\expandafter{\the\everymath\displaystyle}\linespread{1.18}\selectfont}
+% [v1.3] Ky hieu tich phan nhu SGK: can tren/can duoi xep TREN va DUOI dau \int (\int\limits), dau \int cao (displaystyle).
+\AtBeginDocument{\let\mdb@int\int \renewcommand{\int}{\mdb@int\limits}}
+% [v1.3] f(x), F(x): khong co khe giua ten ham va dau ngoac lon (\left( ... \right) la nguyen tu Inner nen TeX them khe mong)
+\AtBeginDocument{\let\mdb@left\left \renewcommand{\left}{\mathopen{}\mdb@left}}
+% [v1.4] Quy tac xuong hang cua cong thuc dong:
+%  (1) cong thuc NGAN (rong < nua dong) la mot khoi khong ngat: f(-3)+f(3) luon tren mot hang; neu khong du cho thi ca khoi xuong hang;
+%  (2) cong thuc DAI moi duoc ngat, uu tien o dau quan he (=, <=>, ...) roi moi toi + - . x.
+%  [v1.5] \leavevmode: cong thuc ngan DAU DOAN phai nam trong doan (neu khong hop xep nhu mot dong rieng va dau cham/phay lien sau roi xuong hang).
+\newcommand{\mdb@maxw}{0.5\linewidth}
+\def\mdb@m#1\){\leavevmode\setbox\z@\hbox{$#1$}\ifdim\wd\z@<\mdb@maxw \box\z@ \else $#1$\fi}
+\AtBeginDocument{\let\(\mdb@m}
+\binoppenalty=10000 \relpenalty=300 \tolerance=9999 \emergencystretch=3em
+\newif\ifmathdbshowid \mathdbshowidfalse
+\newif\ifmathdbhidesol \mathdbhidesolfalse
+\newcommand{\mathdbid}[1]{\ifmathdbshowid\par\noindent{\footnotesize\ttfamily[\detokenize{#1}]}\par\fi}
+\newenvironment{ex}[1]{\par\mathdbid{#1}}{\par}
+\newenvironment{lythuyet}[1]{\par\mathdbid{#1}}{\par}
+% Loi giai: environ (khong dung goi comment) -> \begin/\end{loigiai} dung chung dong cung an duoc (2026-10-26, 25j).
+% [v1.9] Needspace* + nobreak: dong "Loi giai" khong bi bo lai mot minh o cuoi trang (luon kem >= 3 dong noi dung)
+\NewEnviron{loigiai}{\ifmathdbhidesol\else\par\Needspace*{4\baselineskip}%
+  \everypar{\vadjust{\nobreak}\everypar{}}% dong dau (tieu de "Loi giai") dinh vao khoi ngay sau (ke ca hinh)
+  \BODY\par\fi}
+% --- Bang so lieu: kieu hien thi thong nhat (2026-10-24; tabnorm.py tu gan) ---
+\RequirePackage{array}
+\RequirePackage{tabularx}% [v1.8, 14i] bảng có ô chữ dài (lời giải ĐS): cột X xuống dòng, không tràn lề (tabnorm WRAP_CHARS)
+\newcommand{\mdtabbegin}{\par\vspace{3pt}\begingroup\centering\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{6pt}}
+\newcommand{\mdtabend}{\par\endgroup\vspace{3pt}}
+
+% [v1.6, 06l] KIEU HINH SGK (QUY_TAC G19): moi do thi / hinh phang ve lai dung CHUNG bo kieu nay -> ca kho dong nhat nhu sach in.
+% Truc manh co mui ten nho; do thi dam vua; duong phu net dut manh; mien to xam nhat hoac gach soc deu; chu \small.
+\RequirePackage{tikz}\usetikzlibrary{arrows.meta,calc,patterns,patterns.meta,positioning}% 14f: positioning (`below left=2pt and 3pt`) — thiếu thì gói biên dịch lỗi dù figflow đạt
+\RequirePackage{diagbox}% 14g: ô chéo của bảng (tab_tex `diag=`) — thiếu thì gói biên dịch lỗi \diagbox
+\tikzset{
+  mdb/.style={line cap=round,line join=round,font=\small,inner sep=1.6pt},
+  mdb truc/.style={line width=0.5pt,-{Stealth[length=2.2mm,width=1.6mm]}},
+  mdb vach/.style={line width=0.45pt},
+  mdb dothi/.style={line width=0.9pt},
+  mdb dothi2/.style={line width=0.9pt,black!55},
+  mdb canh/.style={line width=0.6pt},
+  mdb phu/.style={line width=0.45pt,dash pattern=on 2.2pt off 1.6pt},
+  mdb xam/.style={fill=black!14},
+  mdb xam2/.style={fill=black!28},
+  mdb soc/.style={pattern={Lines[angle=45,distance=2.6pt,line width=0.35pt]},pattern color=black!70},
+  mdb diem/.style={fill=black},
+  mdb khung/.style={draw,line width=0.6pt,inner sep=4pt},
+}
+% [v1.9, 22d] KHUNG PHUONG PHAP (thay tabular 1 o p{\linewidth}): TACH DUOC QUA TRANG.
+%  Ly do: o p{} cua tabular khong the ngat trang -> khung cao hon trang bi cat mat noi dung (L12_C5_1_1 LT06, 207pt).
+%  Dung: \begin{mdbkhung}[Tieu de] ... \end{mdbkhung}  (khong [..] -> khung khong tieu de). tabnorm.py tu chuyen.
+\RequirePackage[most]{tcolorbox}
+\DeclareTColorBox{mdbkhung}{o}{breakable,enhanced jigsaw,sharp corners,colback=white,colframe=black,
+  boxrule=0.6pt,left=5pt,right=5pt,top=4pt,bottom=4pt,before skip=6pt,after skip=6pt,
+  fonttitle=\bfseries,coltitle=black,colbacktitle=white,halign title=center,
+  titlerule=0.6pt,toptitle=3pt,bottomtitle=3pt,IfValueT={#1}{title={#1}},
+  parbox=false,before upper={\setlength{\parskip}{3pt}}}
+
+% [v1.9, 22d] PHUONG AN TRAC NGHIEM: \choice{A}{B}{C}{D}, moi tham so GIU NGUYEN NHAN (\textbf{A.} hoac
+%  \underline{\textbf{A}}\textbf{.}) de converter/pacheck/mathdb_index van doc dap an gach chan nhu cu.
+%  Tu chon bo cuc theo phuong an dai nhat: 4 cot (<= 1/4 dong) / 2 cot (<= 1/2 dong) / 1 cot; cac cot THANG HANG.
+\newlength{\mdb@chw}\newlength{\mdb@chm}
+\newcommand{\mdb@chmeas}[1]{\settowidth{\mdb@chw}{#1\quad}\ifdim\mdb@chw>\mdb@chm\setlength{\mdb@chm}{\mdb@chw}\fi}
+\newcommand{\mdb@chcell}[2]{\makebox[#1][l]{#2}}
+\newcommand{\mdb@chpar}[1]{\par\noindent\hangindent=1.6em\hangafter=1 #1}
+\newcommand{\choice}[4]{\par\setlength{\mdb@chm}{0pt}%
+  \mdb@chmeas{#1}\mdb@chmeas{#2}\mdb@chmeas{#3}\mdb@chmeas{#4}%
+  \ifdim\mdb@chm<0.25\linewidth
+    \noindent\mdb@chcell{0.25\linewidth}{#1}\mdb@chcell{0.25\linewidth}{#2}\mdb@chcell{0.25\linewidth}{#3}\mdb@chcell{0.25\linewidth}{#4}\par
+  \else\ifdim\mdb@chm<0.5\linewidth
+    \noindent\mdb@chcell{0.5\linewidth}{#1}\mdb@chcell{0.5\linewidth}{#2}\par
+    \noindent\mdb@chcell{0.5\linewidth}{#3}\mdb@chcell{0.5\linewidth}{#4}\par
+  \else
+    \mdb@chpar{#1}\mdb@chpar{#2}\mdb@chpar{#3}\mdb@chpar{#4}\par
+  \fi\fi}
+% [v2.0, 23a] ban in xam cho anh giu mau: \mdbinxam -> \includegraphics{fig/F.ext} tu dung fig/F_xam.ext neu co
+\newif\ifmdb@xam
+\newcommand{\mdbinxam}{\mdb@xamtrue}
+\AtBeginDocument{\ifmdb@xam
+  \NewCommandCopy{\mdb@ig}{\includegraphics}%
+  \RenewDocumentCommand{\includegraphics}{s O{} m}{%
+    \begingroup\filename@parse{#3}%
+    \edef\mdb@x{\filename@area\filename@base _xam.\filename@ext}%
+    \IfFileExists{\mdb@x}{\IfBooleanTF{#1}{\mdb@ig*[#2]{\mdb@x}}{\mdb@ig[#2]{\mdb@x}}}%
+      {\IfBooleanTF{#1}{\mdb@ig*[#2]{#3}}{\mdb@ig[#2]{#3}}}\endgroup}%
+\fi}
+\endinput
+

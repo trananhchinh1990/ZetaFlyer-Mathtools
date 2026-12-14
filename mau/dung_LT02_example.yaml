@@ -1,0 +1,66 @@
+FIG001:
+  mau_hinh: do_thi
+  ham: {f: "x**2-4*x+4", g: "4*x-12"}
+  mien: {tren: "f(x)", duoi: "max(0, g(x))", x: [2, 4]}
+  diem: [[0, 0], [2, 0], [3, 0], [4, 0]]
+  giong: [{tai: [4, 4], truc: x}]
+  so_x: [2, 3, 4]
+  nhan_ham: {f: "$y=x^{2}-4x+4$", g: "$y=4x-12$"}
+FIG002:
+  mau_hinh: do_thi
+  ham: {f: "7-4*x**3 if x<=1 else 4-x**2"}
+  ve: [{ham: f, x: [0, 3]}]
+  mien: {tren: "f(x)", duoi: "0", x: [0, 3]}
+  doan: [{tu: [1, 0], den: [1, 3]}]
+  diem: [[0, 3], [1, 3], [1, 0], [3, 0], [3, -5]]
+  giong: [{tai: [1, 3], truc: y}]
+  luoi: 1
+  goc: "$0$"
+  truc: [null, null]
+  so_x: [1, 2, 3]
+  so_y: [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7]
+FIG003:
+  mau_hinh: do_thi
+  ham: {f: "10/3*x-x**2", h: "-x if x<=1 else x-2"}
+  mien: {tren: "f(x)", duoi: "h(x)", x: [0, 3]}
+  diem: [[0, 0], [1, -1], [3, 1]]
+  giong: [{tai: [1, -1], truc: xy}, {tai: [3, 1], truc: x}]
+  so_x: [1, 2, 3]
+  so_y: [-1]
+FIG005:
+  mau_hinh: khoi_td
+  a: 3
+  b: 2
+  td: deu
+FIG006:
+  mau_hinh: khoi_td
+  a: 3
+  b: 2
+  td: deu
+  goc: "$0$"
+FIG007:
+  mau_hinh: khoi_td
+  a: 3
+  b: 2
+  td: deu
+  dinh: [A, B, C]
+  goc: "$0$"
+  dau_mut: true
+FIG008:
+  mau_hinh: tron_xoay
+  R: "4/9*x**3-5/3*x**2+4/3*x+25/36"
+  x: [0, 2.5]
+  kieu: binh
+FIG009:
+  mau_hinh: tron_xoay
+  R: "3*sqrt(1-x**2/25)"
+  x: [-4, 4]
+  kieu: thung
+  elip_sinh: {a: 5, b: 3}
+FIG010:
+  mau_hinh: do_thi
+  ham: {f: "3*sqrt(1-x**2/25)"}
+  diem: [[0, 3], [-4, 0], [4, 0], [0, 0]]
+  giong: [{tai: [4, 1.8], truc: x}, {tai: [-4, 1.8], truc: x}]
+  so_x: [-4, 2, 4]
+  so_y: [3]

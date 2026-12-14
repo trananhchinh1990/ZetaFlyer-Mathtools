@@ -1,0 +1,19 @@
+\resizebox{115.6pt}{!}{\begin{tikzpicture}[x=0.69cm,y=0.69cm,>=Stealth,every node/.style={font=\footnotesize}]
+\fill[mdb soc] (0,3) -- (4,3) -- plot[domain=4:3](\x,{\x*\x-4*\x+3}) -- plot[domain=3:1](\x,{-\x*\x+4*\x-3}) -- plot[domain=1:0](\x,{\x*\x-4*\x+3}) -- cycle;
+\fill[mdb soc] (0,-3) -- (4,-3) -- plot[domain=4:3](\x,{-\x*\x+4*\x-3}) -- plot[domain=3:1](\x,{\x*\x-4*\x+3}) -- plot[domain=1:0](\x,{-\x*\x+4*\x-3}) -- cycle;
+\draw[line width=0.8pt,black!70] (0,3)--(4.8,3);
+\draw[line width=0.8pt,black!70] (0,-3)--(4.8,-3);
+\draw[mdb truc] (-1,0)--(4.9,0) node[below left]{$x$};
+\draw[mdb truc] (0,-4.7)--(0,5.4) node[right]{$y$};
+\draw[mdb dothi] plot[domain=-0.45:4.45,samples=80](\x,{\x*\x-4*\x+3});
+\draw[mdb dothi] plot[domain=-0.45:4.45,samples=80](\x,{-\x*\x+4*\x-3});
+\draw[line width=0.5pt] (1,-0.07)--(1,0.07); \draw[line width=0.5pt] (2,-0.07)--(2,0.07); \draw[line width=0.5pt] (3,-0.07)--(3,0.07); \draw[line width=0.5pt] (4,-0.07)--(4,0.07); \draw[line width=0.5pt] (-0.07,-4)--(0.07,-4); \draw[line width=0.5pt] (-0.07,-3)--(0.07,-3); \draw[line width=0.5pt] (-0.07,-2)--(0.07,-2); \draw[line width=0.5pt] (-0.07,-1)--(0.07,-1); \draw[line width=0.5pt] (-0.07,1)--(0.07,1); \draw[line width=0.5pt] (-0.07,2)--(0.07,2); \draw[line width=0.5pt] (-0.07,3)--(0.07,3); \draw[line width=0.5pt] (-0.07,4)--(0.07,4); \draw[line width=0.5pt] (-0.07,5)--(0.07,5); 
+\node[anchor=north east,xshift=-3pt,yshift=-2pt] at (0,0){$0$};
+\node[anchor=south east,inner sep=1pt] at (0.82,0.05){$1$}; \node[below=4.5pt] at (2,0){$2$}; \node[anchor=south west,inner sep=1pt] at (3.26,0.05){$3$}; \node[above=4.5pt] at (4,0){$4$};
+\node[anchor=east] at (-0.5,5){$5$}; \node[anchor=east] at (-0.5,4){$4$}; \node[anchor=east] at (-0.5,2){$2$}; \node[anchor=east] at (-0.5,1){$1$};
+\node[anchor=east] at (-0.5,-1){$-1$}; \node[anchor=east] at (-0.5,-2){$-2$}; \node[anchor=east] at (-0.5,-4){$-4$};
+\node[anchor=east] at (-0.5,3){$3$};
+\node[anchor=east] at (-0.5,-3){$-3$};
+\node[right] at (1.7,4.0){$y=f(x)$};
+\node[anchor=west,inner sep=1pt] at (4.4,-4.6){$y=g(x)$};
+\end{tikzpicture}}%
