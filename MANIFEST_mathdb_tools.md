@@ -1,8 +1,8 @@
-# mathdb_tools_2026-12-10e.zip
+# mathdb_tools_2026-12-14a
 
-> **Luôn gửi CẢ BỘ zip; không bao giờ gửi zip chỉ gồm file cập nhật** (SKILL mục 0).
+> **Bản chuẩn: repo GitHub `trananhchinh1990/ZetaFlyer-Mathtools`, nhánh `main`. Khi gửi zip: luôn CẢ BỘ, không bao giờ zip chỉ gồm file cập nhật** (SKILL mục 0).
 
-Zip này là bản chuẩn duy nhất (bản 10e, 2026-12-11). Project chỉ giữ tài liệu quy tắc: `claude/SYNC_STATE.md` (mã băm, sinh bằng `sync_check.py`), `claude/SKILL_…_V3_2.md`, `claude/CACHE_CONVERTER_MTEF.md`, `claude/converter/QUY_TAC_VE_HINH.md`, `claude/converter/QUY_TAC_G0.md`, `claude/converter/RUNBOOK.md` (cùng nội dung với bản trong zip) và `claude/REVIEW_*`. File nhị phân: `models/FSRCNN_x4.pb` (nguồn: github.com/Saafke/FSRCNN_Tensorflow), ảnh `geo_tikz_toolkit/reference_figures/*.png`.
+Repo là bản chuẩn duy nhất (bản 14a). Project chỉ giữ tài liệu quy tắc: `claude/SYNC_STATE.md` (mã băm, sinh bằng `sync_check.py`), `claude/SKILL_…_V3_2.md`, `claude/CACHE_CONVERTER_MTEF.md`, `claude/converter/QUY_TAC_VE_HINH.md`, `claude/converter/QUY_TAC_G0.md`, `claude/converter/RUNBOOK.md` (cùng nội dung với bản trong zip) và `claude/REVIEW_*`. File nhị phân: `models/FSRCNN_x4.pb` (nguồn: github.com/Saafke/FSRCNN_Tensorflow), ảnh `geo_tikz_toolkit/reference_figures/*.png`.
 
 ## Nội dung
 - Tài liệu: `VIEC_MODEL.md` (thẻ 2 trang cho model chạy công cụ, 22c), `SKILL_…_V3_2.md`, `README.md`, `CHANGELOG.md` (nhật ký, không bắt buộc đọc), `RUNBOOK.md`, `MANIFEST_mathdb_tools.md`, `CACHE_CONVERTER_MTEF.md`, `GEO_TIKZ_AI_PLAYBOOK.md`, `GEO_TIKZ_SPEC_FORMAT.md`, `QUY_TAC_VE_HINH.md` (quy tắc vẽ lại hình; đã gộp `SCENE_ICON_RULES.md`).
@@ -11,9 +11,12 @@ Zip này là bản chuẩn duy nhất (bản 10e, 2026-12-11). Project chỉ gi�
 - `geo_tikz_toolkit/`: README_START_HERE, PROMPT_MAU, requirements, `spec/spec_vector_8fig.yaml`, `reference_figures/` (dùng `geo_tikz.py` ở thư mục gốc).
 
 ## Đóng zip
-Thư mục `mathdb_tools_<ngày><chữ>/` → `python3 taomau.py gon` (giữ dữ liệu kiểm thử gọn) → `sync_check.py` (bắt cả khung/file dùng chung thiếu) → `zip -r -9 … -x "*__pycache__*"`. Mỗi lần sửa: `project_write` file đã sửa, tăng chữ cuối (…25e → …25f), gửi cả bộ. Chưa có zip đầy đủ trong chat → xin người dùng tải bản gần nhất, chép đè, đóng lại, gửi cả bộ. Trước khi gửi: đối chiếu danh sách file với bản trước và với project (project phải trùng zip trừ file nhị phân).
+Mỗi lần sửa: tăng chữ cuối (…25e → …25f) ở dòng đầu file này → `python3 taomau.py gon` (giữ dữ liệu kiểm thử gọn) → `kiemthu.py` → `git diff --stat` → commit + push (SKILL mục 11) → `sync_check.py` (bắt cả khung/file dùng chung thiếu) → `project_write` tài liệu đổi.
+Zip (chỉ khi người dùng yêu cầu hoặc không push được): `git archive --prefix=mathdb_tools_<ngày><chữ>/ -o mathdb_tools_<ngày><chữ>.zip HEAD` — luôn cả bộ.
 
 ## Nhật ký (chi tiết: `CHANGELOG.md`)
+
+14a (2026-12-14): công cụ chuyển lên repo GitHub (bản chuẩn); đầu phiên clone, sửa xong commit + push, zip chỉ khi được yêu cầu; sync_check đọc phiên bản từ MANIFEST, `--prev` nhận commit git, `--commit` ghi mã commit vào SYNC_STATE. Không đổi kết quả chuyển đổi.
 
 10e (2026-12-11): format_fix so_muc_tach (số mục tách dòng -> `\textbf{N.~Tên}`); run_all tự tìm hình vectơ trong khoảng trang có tính manual_boxes; tabnorm: bảng bố cục chứa bảng con đóng `\endgroup` đúng độ sâu, không tách hàng/ô trong `\(…\)`/`\begin{array}`; tabnorm đo bảng bằng xelatex: rộng hơn dòng -> giữ cột p{} của Word, ảnh rộng hơn ô -> `max width`; unicode_math thêm ∅, chữ Hy Lạp, chữ Việt trong công thức; L10/L11/L12 lý thuyết chạy lại (nhóm 2 đã chọn, hình giữ ảnh in đã duyệt). Chuẩn kiemthu 1B_B06 ghi lại có chủ ý: chữ Việt trong công thức bọc `\text{}` (`v_{\text{CĐ}}`) để không mất glyph.
 10d (2026-12-10): chuyển ba tài liệu lý thuyết Toán 10/11/12; walk SYMMAP thêm 5 ký hiệu Symbol/Wingdings; mtef_conv: ma trận 1 cột có ô PILE (hệ Vi-ét rỗng), chữ TCVN3 trong \text -> Unicode, tmSTRIKE -> \not (u ⊥̸ n), ↦ ⊄ Ð ▱; check_db chấp nhận tài liệu lý thuyết 0 record ở mode fix-source.

@@ -1,5 +1,9 @@
 # CHANGELOG — mathdb_tools
 
+## 14a (2026-12-14)
+- Công cụ chuyển lên repo GitHub `trananhchinh1990/ZetaFlyer-Mathtools` (nhánh `main` = bản chuẩn). SKILL mục 0/11/12, RUNBOOK 0·7 + 5a, MANIFEST: đầu phiên clone, sửa xong commit + push (một commit mỗi phiên, push < ~4 MB, không force), zip cả bộ chỉ khi người dùng yêu cầu hoặc không push được; dòng kết `Đồng bộ: commit <mã> (<phiên bản>) = project 5/5`.
+- sync_check: phiên bản lấy từ tên thư mục `mathdb_tools_<ngày><chữ>` hoặc (thư mục repo) dòng đầu MANIFEST; `--prev` nhận commit/nhánh git (đọc bằng `git show`) ngoài zip/thư mục; `--commit` ghi dòng `Khớp commit` vào SYNC_STATE; thông báo "project trùng repo".
+
 ## 10e (2026-12-11)
 - 10e (2026-12-11): người dùng chọn nhóm 2 (L10 B, L11 A), duyệt giữ ảnh in cho cả 372 hình, yêu cầu kiểm cách đánh số mục.
 - format_fix `so_muc_tach` (mới, chạy sau merge_bold): số mục và tên mục là HAI đoạn Word riêng (đoạn số tô nền "2" + đoạn "Chia đa thức") -> `\textbf{2.~Chia đa thức}` như banner_heading. Điều kiện chặt: dòng chỉ gồm `\textbf{N}` (hoặc số trần N khi tên là cả dòng in đậm), tên ≤ 120 ký tự, chữ hoa đầu, không kết thúc . : ;, không phải nhãn Câu/Bài/Ví dụ + số. Trước: 91 số mục đứng riêng một dòng ở L10/L11/L12. Ca `10e_LT10_so_muc_tach`, `10e_LT11_so_muc_tach_doc_them`.

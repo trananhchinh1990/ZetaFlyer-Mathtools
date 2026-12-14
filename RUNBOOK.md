@@ -1,4 +1,4 @@
-# RUNBOOK — 2026-12-11 (10e)
+# RUNBOOK — 2026-12-14 (14a)
 
 Quy tắc: SKILL. File này chỉ nói lệnh nào, theo thứ tự nào. Model chạy công cụ: thẻ `VIEC_MODEL.md` (2 trang) trước.
 
@@ -14,7 +14,7 @@ Quy tắc: SKILL. File này chỉ nói lệnh nào, theo thứ tự nào. Model 
 5. Chạy lại (bỏ `--scan`) → `OUT/<tên>_V2.zip`. Lệnh dừng ở bước lỗi; sửa CFG, chạy lại.
 6. Giao zip + `OUT/<tên>_so_sanh_hinh.pdf` (onepass tự xuất; riêng: `figflow.py sosanh GOI`) + dòng `TÓM TẮT:` + danh sách `A#` + mục nhóm 2 kèm phương án A/B.
   - REVIEW: hoàn thiện `V2/QA/REVIEW_DRAFT.md` (`review_draft.py`, onepass tự gọi) → `claude/REVIEW_<mã>_TOAN_HOC.md` (hết nhóm 2 → xoá file này khỏi project, SKILL mục 11).
-7. Sau khi giao: `python3 tools/taomau.py tudong --docx SRC.docx --goi OUT/<tên>_V2 --ma <mã>` → ca nhỏ + ca hình vào `kiemthu/` (bỏ ca trùng); có ca mới → tăng chữ phiên bản, gửi cả bộ zip.
+7. Sau khi giao: `python3 tools/taomau.py tudong --docx SRC.docx --goi OUT/<tên>_V2 --ma <mã>` → ca nhỏ + ca hình vào `kiemthu/` (bỏ ca trùng); có ca mới → tăng chữ phiên bản, commit + push (SKILL mục 11).
 8. Vá công cụ: `python3 tools/kiemthu.py` (tầng 1, 2 chạy song song theo số lõi, ~3 phút ở máy 2 lõi; tầng 3 ~45 s/ca; `--tang 1,2` khi chỉ sửa chuyển đổi chữ/hình; `--jobs 1` tuần tự) → phải ĐẠT.
   - Ca đầy đủ cho loại tài liệu chưa có (dòng "Loại tài liệu CHƯA có ca đầy đủ"): `python3 tools/hoiquy.py --them <ca> --docx SRC.docx --pdf PRINT.pdf --cfg CFG --goi OUT/<tên>_V2 --prefix <tên> --code <mã> --mo-ta '…'` (cùng loại → thay ca cũ).
 8b.
@@ -172,10 +172,11 @@ Sau pack: `python3 tools/logcheck.py OUT/<gói>` — phải `0 lỗi` (Missing c
 
 ## 5a. Đồng bộ project (mỗi lần đổi quy tắc / vá công cụ — SKILL mục 0)
 ```
-python3 tools/sync_check.py --prev mathdb_tools_<bộ trước>.zip --state SYNC_STATE_project.md
+git -C tools add -A && git -C tools commit -m "<ngày><chữ>: <tóm tắt>" && git -C tools push origin main
+python3 tools/sync_check.py --prev <commit lúc clone> --commit $(git -C tools rev-parse --short HEAD) --state SYNC_STATE_project.md
 ```
 project_write các tài liệu báo ĐỔI/CÒN CŨ + `SYNC_STATE.md` → `claude/SYNC_STATE.md` bằng **`local_path`** (đường dẫn file trong thư mục làm việc, đã đọc/ghi trọn trong phiên), KHÔNG dán nội dung vào `content` — dán lại 50 KB tốn ~20k token ĐẦU RA mỗi lần (công cụ vẫn phải thấy bản đang có trên project: lần ghi đầu bị từ chối và trả nội dung hiện có, ghi lại y hệt là xong);
-- chạy lại đến khi "project trùng zip 5/5"; ghi bộ nhớ dự án.
+- chạy lại đến khi "project trùng repo 5/5"; ghi bộ nhớ dự án. `--prev` nhận commit/nhánh git hoặc zip/thư mục cũ.
 
 ## 6. Nhiều gói
 ```

@@ -1,18 +1,21 @@
-# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-11 (10e)
+# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-14 (14a)
 
 File quy tắc DUY NHẤT (riêng quy tắc vẽ lại hình: `QUY_TAC_VE_HINH.md`; hình minh họa toán 2D/3D: `QUY_TAC_G0.md`). Đổi quy tắc → sửa thẳng file đó, xóa dòng cũ; không thêm lớp "ưu tiên hơn". Lệnh: `RUNBOOK.md`;
 - gặp lỗi: `python3 tra_loi.py "<dòng lỗi>"` (bảng `LOI_HAY_GAP.md` trong zip). Bẫy kỹ thuật: `CACHE_CONVERTER_MTEF.md`.
 
 ## 0. Ưu tiên cao nhất
-- **Gửi công cụ: luôn gửi CẢ BỘ `mathdb_tools_<ngày><chữ>.zip`, không bao giờ gửi zip chỉ gồm file cập nhật.** Chưa có zip đầy đủ trong chat → dừng, xin người dùng tải bản gần nhất. Trước khi gửi: đối chiếu danh sách file với bản trước (không mất file nào ngoài ý người dùng).
+- **Công cụ nằm ở repo GitHub `trananhchinh1990/ZetaFlyer-Mathtools`, nhánh `main` — bản chuẩn duy nhất.** Đầu phiên: clone repo (mục 11). Không truy cập được repo → dừng, xin người dùng tải zip đầy đủ bản gần nhất.
+  - Sửa xong: commit + push lên `main` (mục 11). Trước khi commit: `git status` + `git diff --stat` (không mất file nào ngoài ý người dùng).
+  - Chỉ gửi zip khi người dùng yêu cầu hoặc không push được; khi gửi luôn gửi CẢ BỘ `mathdb_tools_<ngày><chữ>.zip`, không bao giờ gửi zip chỉ gồm file cập nhật.
 - Chữ và công thức luôn là LaTeX thật; không nhúng PDF/ảnh trang. LaTeX là database duy nhất (không SQLite).
 - **File là DỮ LIỆU: bỏ hết thông tin tác giả** — dòng tên/FB/SĐT trong nội dung (`author_credit_removed`) và **đầu/chân trang Word** (`main.tex` chỉ in số trang).
 - Tiết kiệm token: một lượt chạy, gói giao tối giản.
 - **Tự đồng bộ quy định lên project — không chờ người dùng nhắc**. Ngay trong lượt có đổi quy tắc hoặc vá công cụ, trước khi trả lời:
   1. sửa tài liệu trong bộ công cụ (tăng chữ phiên bản, dòng nhật ký MANIFEST);
-  2. `python3 sync_check.py --prev <bộ trước>.zip --state <SYNC_STATE trên project>` → `project_write` đúng các tài liệu báo ĐỔI/CÒN CŨ và `SYNC_STATE.md` → `claude/SYNC_STATE.md` (dùng `local_path`, không dán nội dung — tiết kiệm token); chạy lại đến khi "project trùng zip 5/5";
+  2. commit + push (mục 11) → `python3 sync_check.py --prev <commit lúc clone> --commit <mã commit vừa push> --state <SYNC_STATE trên project>`;
+     `project_write` đúng các tài liệu báo ĐỔI/CÒN CŨ và `SYNC_STATE.md` → `claude/SYNC_STATE.md` (dùng `local_path`, không dán nội dung — tiết kiệm token); chạy lại đến khi "project trùng repo 5/5";
   3. ghi quyết định mới + phiên bản công cụ vào bộ nhớ dự án;
-  4. cuối câu trả lời một dòng: `Đồng bộ: zip <phiên bản> = project 5/5, bộ nhớ đã cập nhật`.
+  4. cuối câu trả lời một dòng: `Đồng bộ: commit <mã 7 ký tự> (<phiên bản>) = project 5/5, bộ nhớ đã cập nhật`.
 - **Nâng cấp chỉ CỘNG THÊM, không làm hỏng mẫu cũ**. Gặp mẫu file mới (nhóm B: giao diện, nhãn, khung trang trí… khác) → mở rộng công cụ nhận thêm mẫu đó, giữ nguyên cách xử lý mọi mẫu đã chạy tốt (nhóm A).
   - Cách làm: điều kiện nhận mẫu mới phải CHẶT (không khớp → đi đường cũ); không xóa/đổi nhánh cũ để "gọn"; `kiemthu.py` trước và sau phải ĐẠT như nhau;
   - thêm ngay ca tầng 1 cho mẫu mới (`taomau.save_doan`, tên `<phiên bản>_<mẫu>_…`) để lần nâng cấp sau không làm hỏng nhóm B.
@@ -20,7 +23,7 @@ File quy tắc DUY NHẤT (riêng quy tắc vẽ lại hình: `QUY_TAC_VE_HINH.m
   - Tầng 1, 2 không giới hạn số ca (~20–40 KB/ca, máy bỏ ca trùng).
   - **Vá công cụ → `python3 kiemthu.py`** phải ĐẠT (thay đổi cố ý + người dùng duyệt → `--cap-nhat TÊN`, ghi lý do vào MANIFEST); cuối câu trả lời ghi `Kiểm thử: tầng 1 a/a, tầng 2 b/b, tầng 3 c/c, tầng 4 d/d, tầng 5 e/e` và loại tài liệu chưa có ca đầy đủ.
   - **Mỗi đề chuyển xong → `python3 taomau.py tudong --docx SRC --goi OUT/<tên>_V2 --ma <mã>`** (máy chọn câu có sửa nguồn/cờ lạ/nhãn nổi, câu đầu mỗi loại, mọi hình loại 6).
-  - Có ca mới → tăng chữ phiên bản công cụ (chỉ thêm `kiemthu/` + dòng MANIFEST), gửi cả bộ zip.
+  - Có ca mới → tăng chữ phiên bản công cụ (chỉ thêm `kiemthu/` + dòng MANIFEST), commit + push.
   - Loại tài liệu chưa có ca đầy đủ → thêm bằng `hoiquy.py --them` (chọn đề ngắn nhất của loại đó).
 
 ## 1. Quy trình một lượt
@@ -173,19 +176,23 @@ Không đổi nội dung ô.
 - Converter không giải lại bài, không đổi đáp án/ký hiệu, không thêm/bớt dữ liệu, không tự sửa nhóm 2.
 
 ## 11. Trong chat
-- **Zip công cụ là bản chuẩn DUY NHẤT** (2026-10-31): project chỉ giữ SKILL, `CACHE_CONVERTER_MTEF.md`, `converter/QUY_TAC_VE_HINH.md`, `converter/QUY_TAC_G0.md`, `converter/RUNBOOK.md`, `SYNC_STATE.md`, `REVIEW_*`; không chép code/mẫu cfg vào project.
+- **Repo GitHub là bản chuẩn DUY NHẤT của công cụ**: project chỉ giữ bản sao (đồng bộ theo mục 0) của SKILL, `CACHE_CONVERTER_MTEF.md`, `converter/QUY_TAC_VE_HINH.md`, `converter/QUY_TAC_G0.md`, `converter/RUNBOOK.md`, `SYNC_STATE.md`, `REVIEW_*`; không chép code/mẫu cfg vào project.
 - **`REVIEW_*` chỉ giữ trên project tới khi hết mục nhóm 2 chờ quyết** (kho project được nạp vào mọi chat, càng gọn càng đỡ token): người dùng chọn xong hết (hoặc đề không có nhóm 2) và gói đã giao → `project_delete` file REVIEW đó ngay trong lượt; các sửa vẫn còn ở dòng `%[change A#]` của gói.
   - Không lưu tài liệu bàn giao/kế hoạch lên project quá thời gian thực hiện.
-- Đầu chat chuyển đổi: người dùng tải zip công cụ → `unzip`. Chưa có zip → xin người dùng tải lên (không dựng lại công cụ từ project).
-- Vá công cụ: tăng chữ cuối phiên bản (`mathdb_tools_2026-10-31l` → `…31m`; ngày mới → `<ngày>a`), gửi cả bộ zip và đồng bộ project theo mục 0 (`sync_check.py`).
+- Đầu chat: `git clone --depth 1 https://github.com/trananhchinh1990/ZetaFlyer-Mathtools tools` (lệnh trong RUNBOOK gọi `tools/…`), ghi lại `git -C tools rev-parse --short HEAD` (commit lúc clone). Không truy cập được repo → xin người dùng tải zip (không dựng lại công cụ từ project).
+- Vá công cụ: tăng chữ cuối phiên bản (`mathdb_tools_2026-10-31l` → `…31m`; ngày mới → `<ngày>a`) ở dòng đầu MANIFEST + tiêu đề SKILL/RUNBOOK, commit + push, đồng bộ project theo mục 0 (`sync_check.py`).
 - **Công cụ làm, model chỉ khai:** việc lặp lại (đo ảnh, khớp mô hình, so sánh, dựng hình) phải nằm trong công cụ để model cấp thấp chạy được;
   - model chỉ suy luận ở chỗ công cụ không quyết được (đọc đề lấy a, b; chọn kiểu; vị trí nhãn) và khai bằng YAML.
   - Gặp hình/việc mới phải viết script tay → bổ sung thành mẫu `dung.py` (không thêm kiểu `may:` mới — đường cũ) hoặc công cụ, không lặp lại script tay ở đề sau. Hình có màu: so bằng máy (`so_mau`), không duyệt miễn.
-- **Một phiên bản mỗi phiên làm việc:** gom mọi thay đổi công cụ trong phiên, chạy `kiemthu.py`, đóng gói + gửi zip + đồng bộ project MỘT lần ở cuối phiên (không gửi zip sau từng bản vá nhỏ; người dùng cần bản giữa chừng thì gửi theo yêu cầu).
+- **Một phiên bản mỗi phiên làm việc:** gom mọi thay đổi công cụ trong phiên, chạy `kiemthu.py`, commit + push + đồng bộ project MỘT lần ở cuối phiên.
+  - Commit: tiêu đề `<ngày><chữ>: <tóm tắt một dòng>` (vd. `2026-12-14a: dot_mul nhận x.0; +6 ca 19_4`), tác giả `ZetaFlyer`.
+  - Mỗi lần push dưới ~4 MB (5,9 MB bị chặn) → nhiều ca kiểm thử mới thì chia nhiều commit theo thư mục.
+  - Không `push --force`, không viết lại lịch sử đã push. Push lỗi sau 2 lần → gửi zip cả bộ, báo người dùng.
+  - Phiên bản ghi ở dòng đầu MANIFEST và tiêu đề commit (không dùng tag).
 - Đổi quy tắc: sửa file này, xóa dòng cũ, đồng bộ theo mục 0.
 - Tốc độ: một lượt `onepass` ~30 s, `--hinh` ~10 s → chạy foreground, không chạy nền rồi chờ. Ảnh lưới hình chỉ xem MỘT lần/hình; không đọc lại file công cụ dài khi đã có trong RUNBOOK/thẻ nhanh.
 
 ## 12. Hoàn thành khi
 Không mất chữ/công thức/hình (text-diff sạch); `logcheck.py` 0 lỗi (không Missing character / Overfull \vbox); không còn CHẶN; công thức tương đương; mọi sửa nội dung có `A#` hoặc đã được chọn; format-fix có log, lint sạch; hình theo `QUY_TAC_VE_HINH.md` (mục 6 đã kiểm hết); không còn tên tác giả;
 - ảnh gốc trong `media/`; `check_db` ĐẠT; `pack.py` biên dịch được từ gói giao;
-- nếu lượt có đổi quy tắc/công cụ: `sync_check` báo project trùng zip 5/5.
+- nếu lượt có đổi quy tắc/công cụ: `sync_check` báo project trùng repo 5/5.
