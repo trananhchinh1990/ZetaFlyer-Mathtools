@@ -1,0 +1,25 @@
+\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+\coordinate (PA) at (2.1065,3.7579);
+\coordinate (PB) at (0,0.9492);
+\coordinate (PC) at (1.4303,0);
+\coordinate (PD) at (4.2,0.9102);
+\coordinate (PM) at ($(PA)!0.74!(PD)$); % M
+\coordinate (PN) at ($(PB)!0.7!(PC)$); % N
+\draw[semithick,dashed] (PB)--(PD);
+\draw[semithick,dashed] (PM)--(PN);
+\draw[semithick] (PA)--(PM);
+\draw[semithick] (PM)--(PD);
+\draw[semithick] (PA)--(PB);
+\draw[semithick] (PA)--(PC);
+\draw[semithick] (PB)--(PN);
+\draw[semithick] (PN)--(PC);
+\draw[semithick] (PC)--(PD);
+\draw[->,semithick] (PM)--(PN);
+\foreach \p in {PA,PB,PC,PD,PM,PN} \fill (\p) circle (1.1pt);
+\node at (2.1442,3.9854) {$A$};
+\node at (-0.195,0.9154) {$B$};
+\node at (1.3588,-0.2354) {$C$};
+\node at (4.4028,0.8374) {$D$};
+\node at (3.8489,1.7944) {$M$};
+\node at (0.8608,0.0975) {$N$};
+\end{tikzpicture}

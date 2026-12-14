@@ -1,0 +1,17 @@
+FIG008:
+  mau_hinh: khoi_dd
+  kieu: vom
+  rong: 3
+  dai: 6
+  h: 2
+  tham_so:
+    x: 0.6
+  thiet_dien: x
+  kieu_td: soc
+  he_truc: true
+  nhan_td:
+    $S(x)$: x
+  huong_truc:
+    x: duoi_phai
+    y: tren_phai
+    z: len

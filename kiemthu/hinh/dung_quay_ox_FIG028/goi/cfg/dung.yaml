@@ -1,0 +1,40 @@
+FIG028:
+  mau_hinh: quay_ox
+  ham:
+    f: tan(al)*x
+  x:
+  - 0
+  - a
+  tham_so:
+    a: 1
+    al:
+    - 0.1
+    - 0.785
+  diem:
+    $O$:
+    - 0
+    - 0
+    $A$:
+    - a
+    - 0
+    $B$:
+    - a
+    - f(a)
+  doan:
+  - tu:
+    - a
+    - 0
+    den:
+    - a
+    - f(a)
+  truc:
+  - $x$
+  - $y$
+  - $z$
+  cung:
+  - tai:
+    - 0
+    - 0
+    tu: 0
+    den: al
+    nhan: $\alpha$

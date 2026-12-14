@@ -1,0 +1,20 @@
+FIG003:
+  mau_hinh: khoi_dd
+  kieu: lang_tru
+  day:
+    hinh: tam_giac_vuong_can
+    canh: a*sqrt(2)
+  h: a*sqrt(3)
+  tham_so:
+    a: 1
+  thiet_dien: 0.45*a*sqrt(3)
+  nhan_truc:
+    $O$: 0
+    $x$: 0.45*a*sqrt(3)
+    $h$: a*sqrt(3)
+  nhan_td: $S(x)$
+  chu:
+    $S$:
+    - '0.45'
+    - '0.45'
+    - 0

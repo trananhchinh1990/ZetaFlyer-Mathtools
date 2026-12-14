@@ -1,0 +1,62 @@
+FIG002:
+  mau_hinh: oxyz
+  diem:
+    O:
+    - 0
+    - 0
+    - 0
+    A:
+    - -688
+    - -185
+    - 8
+    B:
+      giao_cau:
+      - A
+      - O
+      huong:
+      - 91
+      - 75
+      - 0
+      r: 417
+      thu_tu: 1
+    C:
+      giao_cau:
+      - A
+      - O
+      huong:
+      - 91
+      - 75
+      - 0
+      r: 417
+      thu_tu: 2
+    Dd:
+    - 222
+    - 565
+    - 8
+  cau:
+  - tam: O
+    r: 417
+    xich_dao: xy
+  canh:
+  - A-Dd
+  cham:
+  - A
+  nhan:
+    Dd: $d$
+  huong_truc:
+    x: duoi_trai
+    y: phai
+    z: len
+  goc_px:
+    O:
+    - 332
+    - 309
+    A:
+    - 19
+    - 234
+    B:
+    - 172
+    - 249
+    C:
+    - 464
+    - 274

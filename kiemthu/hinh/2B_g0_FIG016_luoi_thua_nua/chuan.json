@@ -1,0 +1,11 @@
+{
+ "loi": [
+  "KIỂU GẠCH/LƯỚI vùng (15, 39, 179, 198): họ nét chính của gốc (∠108°, cách 7.4 px) không có trên bản vẽ — gốc cheo (2 họ, chu kỳ 7.4, 7.1 px) · bản vẽ mot_chieu (1 họ, chu kỳ 6.1 px)",
+  "THIẾU VÙNG GẠCH/LƯỚI quanh (97, 118)"
+ ],
+ "qa": [
+  "12 chỗ chạm/hở nằm trong vùng lưới dày không so từng chỗ (g0: luoi) — kiểu + mật độ lưới so ở dòng gạch/lưới",
+  "gạch/lưới (15, 39, 179, 198): mật độ mực bản vẽ/gốc 1.08 (họ nét chính không xác nhận được — xem dòng trên)",
+  "1 mảnh nghi là chữ trên gốc không có chữ bản vẽ (máy chưa chắc — phóng xem): (124, 124)"
+ ]
+}

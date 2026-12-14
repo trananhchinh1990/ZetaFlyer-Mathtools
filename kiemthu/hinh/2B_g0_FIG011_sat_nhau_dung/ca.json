@@ -1,0 +1,15 @@
+{
+ "loai": "g0",
+ "fig": "FIG011",
+ "mo_ta": "07h: ảnh scan mờ (nét 4–8 px), nét chụm/nét đứt: SÁT NHAU đo gốc và bản vẽ CÙNG CHỖ, CÙNG HAI NÉT (trung vị 9 pháp tuyến); gốc dính -> đạt khi khe mực ở bề dày gốc < ngưỡng hở G0.11 -> ĐẠT",
+ "v": {
+  "mau": "toan",
+  "g0": "khoi",
+  "quan_he_kiem": [
+   "X0 Xf song_song Q0 Bf",
+   "X0 X1 song_song Q0 Q1",
+   "X1 X2 song_song Q1 Q2",
+   "Xf thuoc O Bf"
+  ]
+ }
+}

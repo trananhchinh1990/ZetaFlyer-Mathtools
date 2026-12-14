@@ -1,0 +1,25 @@
+{
+ "loai": "g0",
+ "fig": "FIG006",
+ "mo_ta": "khai \"gốc sai\" cho C∈EF trong khi gốc chỉ lệch 2,7 px -> CHẶN (phải nắn)",
+ "v": {
+  "g0": "khoi",
+  "quan_he_kiem": [
+   "E thuoc tron day",
+   "F thuoc tron day",
+   "O trung_diem E F",
+   "C thuoc E F",
+   "B thuoc tron day",
+   "A B vuong mp day",
+   "S thuoc tron mieng",
+   "B C vuong E F",
+   "A thuoc mp nuoc"
+  ],
+  "quan_he_goc_sai": {
+   "B C vuong E F": "gốc vẽ BC nằm ngang trên ảnh, không ⟂ EF trong không gian",
+   "A thuoc mp nuoc": "gốc đặt A trên đoạn SE của ảnh",
+   "C thuoc E F": "thử khai bừa"
+  },
+  "mau": "toan"
+ }
+}

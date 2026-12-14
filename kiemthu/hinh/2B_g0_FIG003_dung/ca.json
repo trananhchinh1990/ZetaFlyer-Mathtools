@@ -1,0 +1,29 @@
+{
+ "loai": "g0",
+ "fig": "FIG003",
+ "mo_ta": "07b: chân H như gốc (trong mặt đáy), chiều cao theo đường cao T1H, sai số gốc dồn vào chấm h (nắn 12 px, đã khai) -> ĐẠT",
+ "v": {
+  "nen_xam": "hai vòng cung xám nhạt sau hình là trang trí của ảnh SGK (G2), không vẽ lại",
+  "mau": "toan",
+  "g0": "khoi",
+  "quan_he_kiem": [
+   "H chan T1 mp day",
+   "T1 H vuong mp day",
+   "B1 T1 song_song B2 T2",
+   "B1 T1 bang B2 T2",
+   "B1 T1 song_song B3 T3",
+   "B1 T1 bang B3 T3",
+   "B3 B1 vuong B3 B2",
+   "B3 B1 bang B3 B2",
+   "S1 thuoc B1 T1",
+   "S2 thuoc B2 T2",
+   "S3 thuoc B3 T3",
+   "S1 S2 song_song B1 B2",
+   "O thuoc mp day",
+   "Xh thuoc mp T1 T2 T3",
+   "O Xh vuong mp day",
+   "Xs thuoc O Xh",
+   "Xs thuoc mp S1 S2 S3"
+  ]
+ }
+}

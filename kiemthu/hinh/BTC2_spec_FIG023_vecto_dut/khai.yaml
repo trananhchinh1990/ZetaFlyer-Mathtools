@@ -1,0 +1,116 @@
+hang:
+  h: sqrt(2)/2
+khung:
+  goc: A
+  e1:
+  - A
+  - B
+  - 1
+  e2:
+  - A
+  - D
+  - 1
+  e3:
+  - O
+  - S
+  - h
+diem:
+- ten: A
+  dat:
+  - 0
+  - 0
+  - 0
+- ten: B
+  dat:
+  - 1
+  - 0
+  - 0
+- ten: D
+  dat:
+  - 0
+  - 1
+  - 0
+- ten: C
+  dat:
+  - 1
+  - 1
+  - 0
+- ten: O
+  dat:
+  - 0.5
+  - 0.5
+  - 0
+- ten: S
+  vec:
+  - O
+  - - 0
+    - 0
+    - h
+ve:
+- net: A-B
+  kieu: dut
+- net: B-D
+  kieu: dut
+- net: S-B
+  kieu: dut
+- net: D-C
+  kieu: lien
+- net: S-D
+  kieu: lien
+- net: S-C
+  kieu: lien
+- mui_ten:
+  - A
+  - S
+- mui_ten:
+  - A
+  - D
+- mui_ten:
+  - A
+  - C
+  kieu: dut
+- mui_ten:
+  - B
+  - C
+  kieu: dut
+- nhan:
+  - - A
+    - - 20
+      - 300
+    - 12.4
+  - - D
+    - - 130
+      - 438
+    - 11.9
+  - - S
+    - - 227
+      - 30
+    - 11.9
+  - - B
+    - - 336
+      - 296
+    - 12.4
+  - - C
+    - - 440
+      - 432
+    - 12.4
+do:
+  S:
+  - 230.2
+  - 54.7
+  A:
+  - 37.9
+  - 311.2
+  B:
+  - 319.5
+  - 311.0
+  C:
+  - 425.0
+  - 417.0
+  D:
+  - 143.7
+  - 416.0
+  O:
+  - 231.2
+  - 364.0
+rong_pt: null

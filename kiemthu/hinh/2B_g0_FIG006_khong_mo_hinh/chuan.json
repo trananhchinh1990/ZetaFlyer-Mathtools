@@ -1,0 +1,10 @@
+{
+ "loi": [
+  "hình khối G0 chưa có mô hình 3D: dựng điểm bằng mohinh3d.Mo, gọi H.mo(M) trước H.ghi (G0.5)",
+  "MÀU TÔ tại (196, 344): hình minh họa giữ màu gốc đơn giản hóa (ΔE ≤ 20), gốc #CCFFCC, bản vẽ #E3E3E3 (ΔE 33)"
+ ],
+ "qa": [
+  "3 chỗ chạm gốc mà bản vẽ chỉ có một nét đi qua (gộp nét? thiếu nét? — cautruc so nét): (153, 30), (456, 367), (55, 399)",
+  "2 mảnh nghi là chữ trên gốc không có chữ bản vẽ (máy chưa chắc — phóng xem): (240, 334), (287, 332)"
+ ]
+}

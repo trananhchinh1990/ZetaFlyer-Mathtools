@@ -1,0 +1,30 @@
+{
+ "ma_thoat": 0,
+ "in": [
+  "KHÔNG dựng bằng dung.py (công cụ riêng; nhầm thì khai hình đó trong dung.yaml + figplan `cat: dung`):",
+  "  FIG001: loại 4 — BBT / bảng xét dấu: bbt_tikz qua fix_source (skill mathdb-bang-bien-thien) — câu dẫn: «…( 3 ) ) A. (18 ). B . (19 ). C. (20 ). D. (21 ). Lời giải Bảng xét dấu»",
+  "  FIG002: loại 10 (hoặc 7/8/9) — ảnh chụp / tranh màu",
+  "  FIG003: loại 10 (hoặc 7/8/9) — ảnh chụp / tranh màu",
+  "  FIG004: loại 10 (hoặc 7/8/9) — ảnh chụp / tranh màu",
+  "dung.yaml: không có hình mới cần khai."
+ ],
+ "figplan.yaml": [
+  "# figflow plan: mỗi hình một khóa FIGnnn; hình chưa có loại -> chép giá trị ở dòng lenh của hình đó",
+  "FIG001:",
+  "  cat: null",
+  "  goi_y: '[dung.py] việc 2 — loại 4: BBT / bảng xét dấu: bbt_tikz qua fix_source (skill mathdb-bang-bien-thien) — câu dẫn: «…( 3 ) ) A. (18 ). B . (19 ). C. (20 ). D. (21 ). Lời giải Bảng xét dấu»'",
+  "FIG002:",
+  "  cat: null",
+  "  goi_y: '[dung.py] việc 4 — ảnh chụp/tranh màu: không yếu tố toán -> `{cat: 10, khong_yeu_to_toan: true}`; tranh phức tạp có lớp toán đọc rõ -> `{cat: 10, giu_goc: \"lý do\"}` (GIỮ ẢNH GỐC, G1); lớp toán",
+  "    mờ/sai đề -> 7/8/9'",
+  "FIG003:",
+  "  cat: null",
+  "  goi_y: '[dung.py] việc 4 — ảnh chụp/tranh màu: không yếu tố toán -> `{cat: 10, khong_yeu_to_toan: true}`; tranh phức tạp có lớp toán đọc rõ -> `{cat: 10, giu_goc: \"lý do\"}` (GIỮ ẢNH GỐC, G1); lớp toán",
+  "    mờ/sai đề -> 7/8/9'",
+  "FIG004:",
+  "  cat: null",
+  "  goi_y: '[dung.py] việc 4 — ảnh chụp/tranh màu: không yếu tố toán -> `{cat: 10, khong_yeu_to_toan: true}`; tranh phức tạp có lớp toán đọc rõ -> `{cat: 10, giu_goc: \"lý do\"}` (GIỮ ẢNH GỐC, G1); lớp toán",
+  "    mờ/sai đề -> 7/8/9'",
+  ""
+ ]
+}

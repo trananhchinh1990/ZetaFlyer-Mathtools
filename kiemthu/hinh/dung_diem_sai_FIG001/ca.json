@@ -1,0 +1,6 @@
+{
+ "loai": "dung",
+ "fig": "FIG001",
+ "lenh": "ve",
+ "mo_ta": "điểm (3; 2) không thuộc đường nào của đề -> phải CHẶN (mã thoát ≠ 0)"
+}

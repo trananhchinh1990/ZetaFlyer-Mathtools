@@ -1,0 +1,57 @@
+FIG023:
+  mau_hinh: quay_ox
+  ham:
+    f: r+(R-r)*x/h
+  x:
+  - 0
+  - h
+  tham_so:
+    h: 1
+    r:
+    - 0.1
+    - 0.9
+    R:
+    - 0.3
+    - 2
+  diem:
+    $O$:
+    - 0
+    - 0
+    $A$:
+    - h
+    - 0
+    $B$:
+    - h
+    - R
+    $C$:
+    - 0
+    - r
+    $D$:
+    - -r*h/(R-r)
+    - 0
+    $h$:
+    - h/2
+    - 0
+    $R$:
+    - h
+    - R/2
+    $r$:
+    - 0
+    - r/2
+  doan:
+  - tu:
+    - -r*h/(R-r)
+    - 0
+    den:
+    - 0
+    - r
+  - tu:
+    - h
+    - 0
+    den:
+    - h
+    - R
+  truc:
+  - $x$
+  - $y$
+  - null

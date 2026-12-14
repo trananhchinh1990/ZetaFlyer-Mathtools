@@ -1,0 +1,12 @@
+{
+ "ma_thoat": 1,
+ "in": [
+  "FIG001 [do_thi]",
+  "  máy đo gốc: O = (51; 285) px, đơn vị = (53.3; 51.9) px",
+  "  khớp ĐỀ–GỐC đường f: 98% điểm của đề nằm trên nét gốc",
+  "  khớp ĐỀ–GỐC đường g: 98% điểm của đề nằm trên nét gốc",
+  "  diện tích miền tô = 0.6667 — KHỚP đáp án 0,67",
+  "  miền tô: gạch sọc đo trên gốc — góc 135°, bước 4.4 px",
+  "dung: FIG001: điểm (3; 2) KHÔNG thuộc đường nào của đề (f(3)=1, g(3)=0) — sửa `diem`/`giong`/`ham`"
+ ]
+}

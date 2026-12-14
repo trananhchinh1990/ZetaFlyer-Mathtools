@@ -1,0 +1,23 @@
+{
+ "loai": "g0",
+ "fig": "FIG005",
+ "mo_ta": "cốc nghiêng (minh họa): giữ màu, gốc sai EF ⟂ OS -> cung mặt nước bám gốc + QA -> ĐẠT",
+ "v": {
+  "mau": "minh_hoa",
+  "g0": "khoi",
+  "quan_he_kiem": [
+   "E thuoc tron day",
+   "F thuoc tron day",
+   "O trung_diem E F",
+   "S thuoc tron mieng",
+   "Tt thuoc tron day",
+   "Td thuoc tron day",
+   "Tt Tt2 song_song O O2",
+   "Td S song_song O O2",
+   "O2 S vuong O E"
+  ],
+  "quan_he_goc_sai": {
+   "O2 S vuong O E": "gốc đặt E lệch S 129° trên đường tròn (đúng 90°: mặt nước nằm ngang, S là điểm cao nhất) — cung mặt nước vẽ như gốc"
+  }
+ }
+}

@@ -1,0 +1,105 @@
+FIG007:
+  mau_hinh: oxyz
+  truc: false
+  diem:
+    M:
+    - 1
+    - 1
+    - 1
+    N:
+    - -3
+    - -3
+    - -3
+    A:
+    - 3
+    - 3
+    - 3
+    I:
+    - -9+3\sqrt{6}
+    - -9+3\sqrt{6}
+    - 15-6\sqrt{6}
+    E:
+    - 8
+    - 1
+    - 6
+    F:
+    - 2
+    - -5
+    - -6
+    G:
+    - -5
+    - 2
+    - -6
+    H:
+    - 1
+    - 8
+    - 6
+    Q:
+      chan_mp:
+      - I
+      - E
+      - F
+      - G
+    Pp:
+    - 0.98
+    - 6.58
+    - 4.56
+  cau:
+  - tam: I
+    r: 12\sqrt{3}-12\sqrt{2}
+    xich_dao: khong
+  mat:
+  - dinh:
+    - E
+    - F
+    - G
+    - H
+    vien: true
+  canh:
+  - N-A
+  - A-Q
+  - I-Q
+  - A-I
+  goc_vuong:
+  - - A
+    - Q
+    - I
+  cham:
+  - M
+  - N
+  - A
+  - I
+  - Q
+  nhan:
+    E: ''
+    F: ''
+    G: ''
+    H: ''
+    Pp: $(P)$
+  chieu:
+    len:
+    - -1
+    - -1
+    - 1
+    phai:
+    - -1
+    - -1
+    - -2
+    ti_le: 0.5
+    goc_sau: 45
+  goc_px:
+    N:
+    - 351
+    - 72
+    M:
+    - 283
+    - 294
+    A:
+    - 230
+    - 464
+    I:
+    - 501
+    - 240
+    Q:
+    - 501
+    - 463

@@ -1,0 +1,10 @@
+{
+ "loi": [
+  "KIỂM KÊ: mực gốc chưa có trong bản vẽ — chữ/mảnh tại (292; 455) 22×32 px, 222 px mực (nhãn/ký hiệu bị bỏ sót? nét/cung thiếu?)"
+ ],
+ "qa": [
+  "KIỂM KÊ: mực gốc chưa có trong bản vẽ — chữ/mảnh tại (120; 432) 6×10 px, 41 px mực, mực nhạt/nhỏ (0 px tối)",
+  "KIỂM KÊ: mực gốc chưa có trong bản vẽ — chữ/mảnh tại (99; 430) 3×2 px, 6 px mực, mực nhạt/nhỏ (6 px tối)",
+  "KIỂM KÊ (dung sai hẹp): nghi THIẾU chữ/ký hiệu sát nét tại (198; 72) 5×7 px, 12 px tối — nhãn dính nét (như A cạnh trục) máy dò nhãn dễ bỏ sót: xem FIG003_kiemke.png"
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "loi": [],
+ "qa": [
+  "KIỂM KÊ: mực gốc chưa có trong bản vẽ — chữ/mảnh tại (320; 426) 9×8 px, 26 px mực, mực nhạt/nhỏ (1 px tối)",
+  "KIỂM KÊ: mực gốc chưa có trong bản vẽ — chữ/mảnh tại (714; 241) 3×5 px, 13 px mực, mực nhạt/nhỏ (3 px tối)",
+  "KIỂM KÊ (dung sai hẹp): nghi THIẾU nét sát nét khác tại (45; 420) 67×75 px, 91 px tối — nhãn dính nét (như A cạnh trục) máy dò nhãn dễ bỏ sót: xem FIG011_kiemke.png",
+  "KIỂM KÊ (dung sai hẹp): nghi THIẾU nét sát nét khác tại (553; 131) 41×10 px, 67 px tối — nhãn dính nét (như A cạnh trục) máy dò nhãn dễ bỏ sót: xem FIG011_kiemke.png",
+  "KIỂM KÊ (dung sai hẹp): nghi THIẾU chữ/ký hiệu sát nét tại (292; 218) 10×6 px, 22 px tối — nhãn dính nét (như A cạnh trục) máy dò nhãn dễ bỏ sót: xem FIG011_kiemke.png"
+ ]
+}

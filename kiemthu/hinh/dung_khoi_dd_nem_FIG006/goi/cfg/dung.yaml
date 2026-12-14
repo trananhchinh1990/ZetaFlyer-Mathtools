@@ -1,0 +1,17 @@
+FIG006:
+  mau_hinh: khoi_dd
+  kieu: nem
+  R: 6
+  cao: 10
+  tru: 10
+  thiet_dien: 2
+  ten_td:
+  - C
+  - B
+  - A
+  he_truc: true
+  huong_truc:
+    x: duoi_trai
+    y: phai
+    z: len
+  nhan_goc: $\alpha$

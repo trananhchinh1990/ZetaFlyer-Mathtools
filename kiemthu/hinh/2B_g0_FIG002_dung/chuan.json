@@ -1,0 +1,16 @@
+{
+ "loi": [],
+ "qa": [
+  "nắn theo quan hệ (khiếm khuyết gốc, px): A 2,9, B 2,9, C 3,3, D 3,2, Ap 3,4, Bp 3,3, Cp 3,0, Dp 3,0, X 1,0, Xt 1,0",
+  "SÁT NHAU lệch 3.6 px tại (190, 459): gốc tách (tâm cách ≈ 8.0 px), bản vẽ 4.4 px — trong mức nắn G0.4 (mỗi nét ≤ 3 px), xem ảnh chồng",
+  "2 chỗ chạm gốc mà bản vẽ chỉ có một nét đi qua (gộp nét? thiếu nét? — cautruc so nét): (415, 262), (391, 278)",
+  "1 khối đặc trên gốc bản vẽ không có chấm (chấm thật hay đầu mũi tên/chỗ giao nét — phóng xem; giai đoạn 2 máy tự phân biệt): (276, 23)",
+  "chấm (276, 436) không thấy trên khung gốc (máy có thể sót: chấm dính chữ/nét đậm)",
+  "chấm (276, 284) không thấy trên khung gốc (máy có thể sót: chấm dính chữ/nét đậm)",
+  "chấm (276, 130) không thấy trên khung gốc (máy có thể sót: chấm dính chữ/nét đậm)",
+  "cỡ chữ nhãn tại (274, 276): gốc cao 68 px, bản vẽ 20 px -> co=33.2",
+  "cỡ chữ nhãn tại (259, 388): gốc cao 48 px, bản vẽ 78 px -> co=23.4",
+  "17 mảnh nghi là chữ trên gốc không có chữ bản vẽ (máy chưa chắc — phóng xem): (128, 302), (146, 288), (156, 306), (154, 126), (166, 276), (180, 192), (195, 256), (185, 446), (190, 214), (198, 236), (204, 432), (223, 420), (224, 446), (243, 348), (250, 442), (441, 392), (466, 392)",
+  "SOI: ảnh kính lúp FIG002_soi.png (4 điểm, phóng ×8) — xem trước khi duyệt"
+ ]
+}

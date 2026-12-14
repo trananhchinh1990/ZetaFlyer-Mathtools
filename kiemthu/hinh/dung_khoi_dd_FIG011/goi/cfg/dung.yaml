@@ -1,0 +1,30 @@
+FIG011:
+  mau_hinh: khoi_dd
+  kieu: chop
+  day:
+    hinh: vuong
+    canh: 1
+  h: b
+  tham_so:
+    b: 1
+    a: 0.32
+    x: 0.62
+  thiet_dien:
+  - a
+  - x
+  - b
+  he_truc: true
+  nhan_truc:
+    $a$: a
+    $x$: x
+    $b$: b
+  nhan_td:
+    $S_0$:
+      x: a
+      chi: true
+    $S(x)$: x
+    $S_1$: b
+  huong_truc:
+    x: phai
+    y: tren_phai
+    z: len

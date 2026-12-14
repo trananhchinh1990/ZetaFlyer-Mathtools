@@ -1,0 +1,15 @@
+{
+ "loi": [
+  "CHÙM NÉT tại C: bản vẽ nối C–S (mực gốc dọc đoạn 0.66) nhưng gốc có nét rõ hơn theo C–A (0.85, lệch 1.0°) mà bản vẽ không vẽ — nối nhầm đầu mút: vẽ C–A (xem biên bản soi trước, QUY_TAC G0.15)",
+  "MÀU TÔ tại (196, 344): hình minh họa giữ màu gốc đơn giản hóa (ΔE ≤ 20), gốc #CCFFCC, bản vẽ #E3E3E3 (ΔE 33)"
+ ],
+ "qa": [
+  "nắn theo quan hệ (khiếm khuyết gốc, px): E 1,2, F 4,0, C 2,7, B 1,2",
+  "GỐC SAI quan hệ \"B C vuong E F\" (lệch 73.6 px trên gốc) — vẽ như gốc (G0.4): gốc vẽ BC nằm ngang trên ảnh, không ⟂ EF trong không gian",
+  "GỐC SAI quan hệ \"A thuoc mp nuoc\" (lệch 28.0 px trên gốc) — vẽ như gốc (G0.4): gốc đặt A trên đoạn SE của ảnh",
+  "GỐC SAI quan hệ \"C thuoc E F\" (lệch 7.4 px trên gốc) — vẽ như gốc (G0.4): thử khai bừa",
+  "3 chỗ chạm gốc mà bản vẽ chỉ có một nét đi qua (gộp nét? thiếu nét? — cautruc so nét): (153, 30), (456, 367), (55, 399)",
+  "2 mảnh nghi là chữ trên gốc không có chữ bản vẽ (máy chưa chắc — phóng xem): (240, 334), (287, 332)",
+  "SOI: ảnh kính lúp FIG006_soi.png (3 điểm, phóng ×8) — xem trước khi duyệt"
+ ]
+}

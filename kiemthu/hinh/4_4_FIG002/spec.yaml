@@ -1,0 +1,63 @@
+image_dir: .
+figures:
+  FIG002:
+    image: FIG002.png
+    width_cm: 4.2
+    points:
+      A:
+      - 185.0
+      - 36.0
+      B:
+      - 23.0
+      - 252.0
+      C:
+      - 133.0
+      - 325.0
+      D:
+      - 346.0
+      - 255.0
+      M:
+        true:
+        - A
+        - D
+        px:
+        - 304.0
+        - 198.0
+      N:
+        true:
+        - B
+        - C
+        px:
+        - 100.0
+        - 303.0
+    solid:
+    - A-M-D
+    - A-B
+    - A-C
+    - B-N-C
+    - C-D
+    dashed:
+    - B-D
+    - M-N
+    vectors:
+    - M->N
+    dots: all
+    labels:
+      A:
+      - 187.9
+      - 18.5
+      B:
+      - 8.0
+      - 254.6
+      C:
+      - 127.5
+      - 343.1
+      D:
+      - 361.6
+      - 260.6
+      M:
+      - 319
+      - 187
+      N:
+      - 89.2
+      - 317.5

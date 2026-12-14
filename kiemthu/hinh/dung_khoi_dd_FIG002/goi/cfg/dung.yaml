@@ -1,0 +1,20 @@
+FIG002:
+  mau_hinh: khoi_dd
+  kieu: lang_tru
+  day:
+    hinh: binh_hanh
+    a: 1
+    b: 1
+    goc: 60
+  h: 1
+  ten:
+  - A
+  - B
+  - C
+  - D
+  thiet_dien: 0.5
+  nhan_truc:
+    $O$: 0
+    $x$: 0.5
+    $h$: 1
+  nhan_td: $S(x)$

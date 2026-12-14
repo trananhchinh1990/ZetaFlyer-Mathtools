@@ -1,0 +1,29 @@
+{
+ "loai": "g0",
+ "fig": "FIG003",
+ "mo_ta": "07a (người dùng chỉ ra): chân đường cao H đặt trên cạnh B1B2, gốc vẽ H trong mặt đáy (thấp hơn 12 px) — số đo khai sai -> CHẶN (kính lúp SOI)",
+ "v": {
+  "g0": "khoi",
+  "quan_he_kiem": [
+   "H chan T1 mp day",
+   "T1 H vuong mp day",
+   "B1 T1 song_song B2 T2",
+   "B1 T1 bang B2 T2",
+   "B1 T1 song_song B3 T3",
+   "B1 T1 bang B3 T3",
+   "B3 B1 vuong B3 B2",
+   "B3 B1 bang B3 B2",
+   "S1 thuoc B1 T1",
+   "S2 thuoc B2 T2",
+   "S3 thuoc B3 T3",
+   "S1 S2 song_song B1 B2",
+   "O thuoc mp day",
+   "Xh thuoc mp T1 T2 T3",
+   "O Xh vuong mp day",
+   "Xs thuoc O Xh",
+   "Xs thuoc mp S1 S2 S3"
+  ],
+  "nen_xam": "vòng cung xám trang trí nền SGK (không phải nội dung)",
+  "mau": "toan"
+ }
+}

@@ -1,0 +1,44 @@
+\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+\coordinate (PB) at (1.7808,1.3517);
+\coordinate (PC) at (4.2,1.3142);
+\coordinate (PA) at (0.4238,0.0375);
+\coordinate (PD) at (2.8429,0);
+\coordinate (PBp) at (1.3571,3.5992);
+\coordinate (PCp) at (3.7762,3.5617);
+\coordinate (PAp) at (0,2.2851);
+\coordinate (PDp) at (2.4192,2.2475);
+\coordinate (PO) at (intersection of PA--PC and PB--PD); % O
+\coordinate (PM) at ($(PA)!0.827!(PC)$); % M
+\coordinate (PN) at ($(PD)!0.594!(PCp)$); % N
+\draw[semithick,dashed] (PBp)--(PB);
+\draw[semithick,dashed] (PB)--(PA);
+\draw[semithick,dashed] (PB)--(PC);
+\draw[semithick,dashed] (PB)--(PD);
+\draw[semithick,dashed] (PA)--(PO);
+\draw[semithick,dashed] (PO)--(PM);
+\draw[semithick,dashed] (PM)--(PC);
+\draw[semithick,dashed] (PN)--(PM);
+\draw[semithick] (PAp)--(PBp);
+\draw[semithick] (PBp)--(PCp);
+\draw[semithick] (PCp)--(PC);
+\draw[semithick] (PCp)--(PDp);
+\draw[semithick] (PDp)--(PD);
+\draw[semithick] (PD)--(PN);
+\draw[semithick] (PN)--(PCp);
+\draw[semithick] (PAp)--(PA);
+\draw[semithick] (PAp)--(PDp);
+\draw[semithick] (PA)--(PD);
+\draw[semithick] (PD)--(PC);
+\foreach \p in {PB,PC,PA,PD,PBp,PCp,PAp,PDp,PO,PM,PN} \fill (\p) circle (1.1pt);
+\node at (1.4858,1.459) {$B$};
+\node at (4.2536,1.0728) {$C$};
+\node at (0.177,-0.1716) {$A$};
+\node at (2.9234,-0.3004) {$D$};
+\node at (1.3893,3.8192) {$B'$};
+\node at (3.8245,3.8192) {$C'$};
+\node at (-0.1234,2.5533) {$A'$};
+\node at (2.3011,2.5318) {$D'$};
+\node at (2.4299,0.987) {$O$};
+\node at (3.4061,0.7939) {$M$};
+\node at (3.6743,2.0812) {$N$};
+\end{tikzpicture}

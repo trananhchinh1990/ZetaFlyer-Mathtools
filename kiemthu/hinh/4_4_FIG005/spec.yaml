@@ -1,0 +1,157 @@
+image_dir: .
+figures:
+  FIG005:
+    image: FIG005.png
+    width_cm: 7.7
+    points:
+      S:
+      - 137.2
+      - 56.8
+      A:
+      - 137.2
+      - 262.5
+      B:
+      - 273.9
+      - 399.0
+      C:
+      - 548.0
+      - 262.5
+      O:
+      - 411.0
+      - 330.6
+      H:
+      - 411.0
+      - 125.0
+      Zt:
+      - 411.0
+      - 9.5
+      Xt:
+      - 629.0
+      - 223.0
+      Yt:
+      - 8.8
+      - 232.0
+    solid:
+    - S-A
+    - S-B
+    - S-C
+    - S-H
+    - A-B
+    - B-O
+    - O-C
+    - O-H
+    dashed:
+    - A-C
+    - A-O
+    vectors:
+    - H->Zt
+    - C->Xt
+    - A->Yt
+    right_angles: []
+    lines:
+    - from:
+      - 137.2
+      - 227.2
+      to:
+      - 172.9
+      - 236.0
+      style: thin
+    - from:
+      - 172.9
+      - 236.0
+      to:
+      - 172.9
+      - 271.5
+      style: thin
+    - from:
+      - 378.6
+      - 116.7
+      to:
+      - 378.6
+      - 149.9
+      style: thin
+    - from:
+      - 378.6
+      - 149.9
+      to:
+      - 411.0
+      - 159.3
+      style: thin
+    - from:
+      - 411.0
+      - 303.0
+      to:
+      - 382.7
+      - 297.2
+      style: thin
+    - from:
+      - 382.7
+      - 297.2
+      to:
+      - 382.7
+      - 324.0
+      style: thin
+    - from:
+      - 382.7
+      - 324.0
+      to:
+      - 392.8
+      - 327.5
+      style: thin
+    - from:
+      - 411.0
+      - 303.0
+      to:
+      - 438.5
+      - 288.7
+      style: thin
+    - from:
+      - 438.5
+      - 288.7
+      to:
+      - 438.5
+      - 317.0
+      style: thin
+    dots:
+    - S
+    - A
+    - B
+    - C
+    - O
+    - H
+    no_label:
+    - Zt
+    - Xt
+    - Yt
+    labels:
+      S:
+      - 127.8
+      - 46.7
+      A:
+      - 127.0
+      - 241.0
+      B:
+      - 293.4
+      - 404.8
+      C:
+      - 563.0
+      - 270.0
+      O:
+      - 428.0
+      - 337.6
+      H:
+      - 448.6
+      - 142.6
+    texts:
+    - at:
+      - 426
+      - 53.6
+      text: $z$
+    - at:
+      - 605
+      - 223
+      text: $x$
+    - at:
+      - 44
+      - 251.5
+      text: $y$

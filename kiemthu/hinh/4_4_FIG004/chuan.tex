@@ -1,0 +1,34 @@
+\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+\coordinate (PD) at (0,0);
+\coordinate (PC) at (4.6183,0.0042);
+\coordinate (PA) at (1.5808,0.806);
+\coordinate (PB) at (6.1991,0.8103);
+\coordinate (PDp) at (0.0009,4.0328);
+\coordinate (PCp) at (4.6192,4.0371);
+\coordinate (PAp) at (1.5817,4.8388);
+\coordinate (PBp) at (6.2,4.843);
+\draw[semithick,dashed] (PA)--(PAp);
+\draw[semithick,dashed] (PA)--(PB);
+\draw[semithick,dashed] (PA)--(PD);
+\draw[semithick,dashed] (PA)--(PC);
+\draw[semithick,dashed] (PD)--(PB);
+\draw[semithick] (PD)--(PC);
+\draw[semithick] (PC)--(PB);
+\draw[semithick] (PD)--(PDp);
+\draw[semithick] (PC)--(PCp);
+\draw[semithick] (PB)--(PBp);
+\draw[semithick] (PDp)--(PCp);
+\draw[semithick] (PCp)--(PBp);
+\draw[semithick] (PDp)--(PAp);
+\draw[semithick] (PAp)--(PBp);
+\foreach \p in {PD,PC,PA,PB,PDp,PCp,PAp,PBp} \fill (\p) circle (1.1pt);
+\node at (-0.1661,-0.1762) {$D$};
+\node at (5.1866,-0.2565) {\footnotesize $C(-1;\,4;\,-7)$};
+\node at (2.2759,1.0471) {\footnotesize $A(2;\,4;\,0)$};
+\node at (6.8384,0.6721) {\footnotesize $B(4;\,0;\,0)$};
+\node at (0.8205,3.7792) {\scriptsize $D'(6;\,8;\,10)$};
+\node at (4.5527,4.256) {$C'$};
+\node at (1.517,5.0587) {$A'$};
+\node at (6.3741,4.9988) {$B'$};
+\node at (3.3205,2.1542) {$O$};
+\end{tikzpicture}

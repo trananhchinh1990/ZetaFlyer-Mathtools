@@ -1,0 +1,10 @@
+{
+ "loi": [
+  "THIẾU CHI TIẾT: gốc có nét quanh px (200, 386), dài ~25 px, bản mới không có",
+  "MIỀN TÔ: miền quanh px (360, 206) — gốc tô 0% trong, 5% ngoài (gốc không tô đúng chỗ này?)",
+  "MIỀN TÔ THIẾU: gốc tô vùng quanh px (135, 423) (~5000 px), bản mới không tô"
+ ],
+ "qa": [
+  "vạch chia Oy tại 4: gốc không thấy rõ (kiểm bằng mắt)"
+ ]
+}

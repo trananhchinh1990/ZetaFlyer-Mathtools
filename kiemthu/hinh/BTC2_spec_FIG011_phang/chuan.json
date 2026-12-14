@@ -1,0 +1,27 @@
+{
+ "tex": [
+  "\\begin{tikzpicture}[mdb,x=0.0264cm,y=0.0264cm]",
+  "\\draw[line width=0.9pt,-{Stealth[length=2mm,width=1.5mm]}] (31.5000,-112.0000) -- (94.0000,-68.0000);",
+  "\\draw[line width=0.9pt,-{Stealth[length=2mm,width=1.5mm]}] (31.5000,-112.0000) -- (155.5000,-133.5000);",
+  "\\draw[line width=0.9pt,-{Stealth[length=2mm,width=1.5mm]}] (155.5000,-133.5000) -- (94.0000,-68.0000);",
+  "\\draw[line width=0.9pt,-{Stealth[length=2mm,width=1.5mm]}] (5.0000,-52.0000) -- (67.5000,-8.0000);",
+  "\\draw[line width=0.9pt,-{Stealth[length=2mm,width=1.5mm]}] (80.0000,-32.0000) -- (204.0000,-53.5000);",
+  "\\node[font=\\fontsize{11.8}{14.2}\\selectfont] at (22.0000,-114.0000) {$O$};",
+  "\\node[font=\\fontsize{11.8}{14.2}\\selectfont] at (76.0000,-138.0000) {$\\vec{b}$};",
+  "\\node[font=\\fontsize{12.8}{15.4}\\selectfont] at (148.0000,-28.0000) {$\\vec{b}$};",
+  "\\node[font=\\fontsize{11.8}{14.2}\\selectfont] at (162.0000,-88.0000) {$\\vec{a}-\\vec{b}$};",
+  "\\node[font=\\fontsize{12.8}{15.4}\\selectfont] at (164.0000,-136.0000) {$B$};",
+  "\\node[font=\\fontsize{12.8}{15.4}\\selectfont] at (93.0000,-57.0000) {$A$};",
+  "\\node[font=\\fontsize{12.8}{15.4}\\selectfont] at (25.0000,-21.0000) {$\\vec{a}$};",
+  "\\node[font=\\fontsize{12.8}{15.4}\\selectfont] at (60.0000,-80.0000) {$\\vec{a}$};",
+  "\\end{tikzpicture}%",
+  ""
+ ],
+ "lien_dut": [
+  "mũi tên O→A: LIỀN (mực 0.99, 0 khe)",
+  "mũi tên O→B: LIỀN (mực 0.95, 1 khe)",
+  "mũi tên B→A: LIỀN (mực 1.00, 0 khe)",
+  "mũi tên P1→Q1: LIỀN (mực 1.00, 0 khe)",
+  "mũi tên P2→Q2: LIỀN (mực 0.94, 1 khe)"
+ ]
+}

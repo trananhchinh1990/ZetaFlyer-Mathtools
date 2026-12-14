@@ -1,0 +1,19 @@
+{
+ "loi": [
+  "nét [mdb canh] đi gần S3 (4.2 px) mà không qua S3 — lấy đầu mút từ M.px(\"S3\")",
+  "SOI: H mô hình (97; 420) lệch 13.0 px so với đầu mút nét gốc (97; 433) mà chỉ khai lệch 0.0 px — số đo khai sai: đo lại bằng máy (donet), xem FIG003_soi.png",
+  "SOI: K mô hình (111; 426) lệch 6.0 px so với đầu mút nét gốc (111; 420) mà chỉ khai lệch 0.0 px — số đo khai sai: đo lại bằng máy (donet), xem FIG003_soi.png"
+ ],
+ "qa": [
+  "nắn theo quan hệ (khiếm khuyết gốc, px): T3 1,4, S2 2,0, S3 2,1, Xs 6,0",
+  "5 chỗ chạm gốc mà bản vẽ chỉ có một nét đi qua (gộp nét? thiếu nét? — cautruc so nét): (190, 117), (443, 261), (449, 266), (441, 269), (348, 299)",
+  "vùng gạch (94, 298, 411, 395): gốc luoi: nét ∠111° cách 6.1 px; nét ∠72° cách 5.8 px; nét ∠0° cách 85.3 px; nét ∠84° cách 2.1 px · mật độ mực 0.35",
+  "KIỂU GẠCH/LƯỚI vùng (94, 298, 411, 395): họ nét chính của gốc (∠111°, cách 6.1 px) không có trên bản vẽ — gốc luoi (4 họ, chu kỳ 6.1, 5.8, 85.3, 2.1 px) · bản vẽ cheo (2 họ, chu kỳ 8.3, 4.1 px) [gốc ≥ 3 họ: phổ không sạch (moiré/nhòe), so bằng mắt]",
+  "gạch/lưới (94, 298, 411, 395): mật độ mực bản vẽ/gốc 0.55 (họ nét chính không xác nhận được — xem dòng trên)",
+  "2 khối đặc trên gốc bản vẽ không có chấm (chấm thật hay đầu mũi tên/chỗ giao nét — phóng xem; giai đoạn 2 máy tự phân biệt): (376, 300), (269, 401)",
+  "chấm (190, 326) không thấy trên khung gốc (máy có thể sót: chấm dính chữ/nét đậm)",
+  "5 mảnh nghi là chữ trên gốc không có chữ bản vẽ (máy chưa chắc — phóng xem): (98, 278), (98, 318), (142, 337), (191, 299), (226, 382)",
+  "SOI: Xd lệch 3.1 px so với đầu mút nét gốc (190; 473) (đã khai nắn 0.0 px)",
+  "SOI: ảnh kính lúp FIG003_soi.png (6 điểm, phóng ×8) — xem trước khi duyệt"
+ ]
+}

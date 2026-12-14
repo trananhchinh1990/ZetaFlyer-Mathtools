@@ -1,0 +1,18 @@
+{
+ "loi": [],
+ "qa": [
+  "nắn theo quan hệ (khiếm khuyết gốc, px): M 1,2",
+  "18 chỗ chạm gốc mà bản vẽ chỉ có một nét đi qua (gộp nét? thiếu nét? — cautruc so nét): (367, 19), (380, 19), (336, 31), (417, 32), (382, 35), (291, 41), (274, 48), (436, 52), (259, 56), (243, 64) …",
+  "1 khối đặc trên gốc bản vẽ không có chấm (chấm thật hay đầu mũi tên/chỗ giao nét — phóng xem; giai đoạn 2 máy tự phân biệt): (318, 311)",
+  "chấm (270, 250) không thấy trên khung gốc (máy có thể sót: chấm dính chữ/nét đậm)",
+  "chấm (438, 192) không thấy trên khung gốc (máy có thể sót: chấm dính chữ/nét đậm)",
+  "chấm (438, 79) không thấy trên khung gốc (máy có thể sót: chấm dính chữ/nét đậm)",
+  "chấm (220, 182) không thấy trên khung gốc (máy có thể sót: chấm dính chữ/nét đậm)",
+  "4 mảnh nghi là chữ trên gốc không có chữ bản vẽ (máy chưa chắc — phóng xem): (320, 204), (322, 172), (360, 168), (562, 294)",
+  "SOI: N — không thấy chấm gốc trong 16 px (xem FIG013_soi.png)",
+  "SOI: P — không thấy chấm gốc trong 16 px (xem FIG013_soi.png)",
+  "SOI: B lệch 4.6 px so với chấm gốc (275; 249) (đã khai nắn 0.9 px)",
+  "SOI: A lệch 3.3 px so với chấm gốc (168; 117) (đã khai nắn 0.3 px)",
+  "SOI: ảnh kính lúp FIG013_soi.png (6 điểm, phóng ×8) — xem trước khi duyệt"
+ ]
+}

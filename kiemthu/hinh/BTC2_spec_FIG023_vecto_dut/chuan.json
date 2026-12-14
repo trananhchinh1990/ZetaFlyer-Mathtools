@@ -1,0 +1,26 @@
+{
+ "tex": [
+  "\\begin{tikzpicture}[mdb,x=0.0264cm,y=0.0264cm]",
+  "\\draw[mdb phu] (37.9000,-311.2000) -- (319.5000,-311.0000);",
+  "\\draw[mdb phu] (319.5000,-311.0000) -- (143.7000,-416.0000);",
+  "\\draw[mdb phu] (230.6000,-54.2000) -- (319.5000,-311.0000);",
+  "\\draw[mdb canh] (143.7000,-416.0000) -- (425.3000,-415.8000);",
+  "\\draw[mdb canh] (230.6000,-54.2000) -- (143.7000,-416.0000);",
+  "\\draw[mdb canh] (230.6000,-54.2000) -- (425.3000,-415.8000);",
+  "\\draw[line width=0.9pt,-{Stealth[length=2mm,width=1.5mm]}] (37.9000,-311.2000) -- (230.6000,-54.2000);",
+  "\\draw[line width=0.9pt,-{Stealth[length=2mm,width=1.5mm]}] (37.9000,-311.2000) -- (143.7000,-416.0000);",
+  "\\draw[line width=0.8pt,dash pattern=on 2.2pt off 1.6pt,-{Stealth[length=2mm,width=1.5mm]}] (37.9000,-311.2000) -- (425.3000,-415.8000);",
+  "\\draw[line width=0.8pt,dash pattern=on 2.2pt off 1.6pt,-{Stealth[length=2mm,width=1.5mm]}] (319.5000,-311.0000) -- (425.3000,-415.8000);",
+  "\\node[font=\\fontsize{12.4}{14.9}\\selectfont] at (20.0000,-300.0000) {$A$};",
+  "\\node[font=\\fontsize{11.9}{14.3}\\selectfont] at (130.0000,-438.0000) {$D$};",
+  "\\node[font=\\fontsize{11.9}{14.3}\\selectfont] at (227.0000,-30.0000) {$S$};",
+  "\\node[font=\\fontsize{12.4}{14.9}\\selectfont] at (336.0000,-296.0000) {$B$};",
+  "\\node[font=\\fontsize{12.4}{14.9}\\selectfont] at (440.0000,-432.0000) {$C$};",
+  "\\end{tikzpicture}%",
+  ""
+ ],
+ "lien_dut": [
+  "mũi tên A→S: LIỀN (mực 1.00, 0 khe)",
+  "mũi tên A→D: LIỀN (mực 1.00, 0 khe)"
+ ]
+}

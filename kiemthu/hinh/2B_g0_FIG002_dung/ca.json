@@ -1,0 +1,32 @@
+{
+ "loai": "g0",
+ "fig": "FIG002",
+ "mo_ta": "hình hộp khớp 8 đỉnh (lệch ≤ 3,4 px): chữ gốc dính nét không tính là đầu mút hở; nhãn đè như gốc -> QA -> ĐẠT",
+ "v": {
+  "mau": "toan",
+  "g0": "khoi",
+  "quan_he_kiem": [
+   "A Ap song_song B Bp",
+   "A Ap bang B Bp",
+   "A Ap song_song C Cp",
+   "A Ap bang C Cp",
+   "A Ap song_song D Dp",
+   "A Ap bang D Dp",
+   "A B song_song D C",
+   "A B bang D C",
+   "A D song_song B C",
+   "A D bang B C",
+   "O thuoc mp A B C",
+   "O Xh vuong mp A B C",
+   "Xh thuoc mp Ap Bp Cp",
+   "X thuoc O Xh",
+   "SA thuoc A Ap",
+   "SB thuoc B Bp",
+   "SC thuoc C Cp",
+   "SD thuoc D Dp",
+   "SA SB song_song A B",
+   "SB SC song_song B C",
+   "X thuoc mp SA SB SC"
+  ]
+ }
+}

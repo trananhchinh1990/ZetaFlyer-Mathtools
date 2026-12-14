@@ -1,0 +1,22 @@
+{
+ "loi": [],
+ "qa": [
+  "GIỮ GỐC O (gốc lệch quan hệ 6.2 px): tự động: dựng theo quan hệ lệch gốc 6.2 px > 3 px -> vẽ như gốc (G0.4)",
+  "GIỮ GỐC Xh (gốc lệch quan hệ 6.9 px): gốc: chấm h cách O 418,6 px, đường cao T1H 437 px — gốc tự lệch 18 px; vẽ chấm h như gốc",
+  "GIỮ GỐC Xs (gốc lệch quan hệ 15.7 px): tự động: dựng theo quan hệ lệch gốc 15.7 px > 3 px -> vẽ như gốc (G0.4)",
+  "GIỮ GỐC K (gốc lệch quan hệ 3.4 px): tự động: dựng theo quan hệ lệch gốc 3.4 px > 3 px -> vẽ như gốc (G0.4)",
+  "nắn theo quan hệ (khiếm khuyết gốc, px): B1 1,8, H 1,9, S1 1,0",
+  "18 chỗ chạm gốc mà bản vẽ chỉ có một nét đi qua (gộp nét? thiếu nét? — cautruc so nét): (304, 155), (153, 169), (175, 180), (651, 180), (196, 188), (208, 197), (326, 261), (512, 270), (170, 280), (478, 291) …",
+  "gạch/lưới (288, 399, 410, 528): gốc cheo (2 họ, chu kỳ 9.2, 8.6 px) · bản vẽ cheo (2 họ, chu kỳ 9.2, 9.2 px); mật độ mực bản vẽ/gốc 1.05 — khớp",
+  "gạch/lưới (197, 400, 266, 456): gốc cheo (2 họ, chu kỳ 9.2, 8.7 px) · bản vẽ cheo (2 họ, chu kỳ 9.2, 9.3 px); mật độ mực bản vẽ/gốc 1.13 — khớp",
+  "gạch/lưới (412, 402, 508, 519): gốc cheo (2 họ, chu kỳ 9.2, 8.6 px) · bản vẽ cheo (2 họ, chu kỳ 9.2, 9.2 px); mật độ mực bản vẽ/gốc 0.85 — khớp",
+  "8 khối đặc trên gốc bản vẽ không có chấm (chấm thật hay đầu mũi tên/chỗ giao nét — phóng xem; giai đoạn 2 máy tự phân biệt): (141, 162), (652, 349), (556, 394), (604, 414), (322, 509), (412, 537), (172, 572), (605, 573)",
+  "chấm (278, 195) không thấy trên khung gốc (máy có thể sót: chấm dính chữ/nét đậm)",
+  "chấm (278, 452) không thấy trên khung gốc (máy có thể sót: chấm dính chữ/nét đậm)",
+  "cỡ chữ nhãn tại (314, 34): gốc cao 35 px, bản vẽ 23 px -> co=8.0",
+  "cỡ chữ nhãn tại (822, 338): gốc cao 35 px, bản vẽ 51 px -> co=8.0",
+  "32 mảnh nghi là chữ trên gốc không có chữ bản vẽ (máy chưa chắc — phóng xem): (96, 571), (124, 571), (138, 222), (138, 278), (138, 306), (138, 334), (138, 362), (138, 446), (138, 474), (138, 501), (138, 530), (139, 251), (148, 396), (220, 394), (210, 571), (294, 564), (277, 286), (277, 326), (277, 366), (277, 526), (300, 394), (329, 395), (338, 426), (338, 436), (373, 394), (436, 571), (464, 570), (492, 571), (520, 571), (548, 571), (576, 572), (585, 395)",
+  "SOI: Xh — không thấy chấm gốc trong 16 px (xem FIG003_soi.png)",
+  "SOI: ảnh kính lúp FIG003_soi.png (4 điểm, phóng ×8) — xem trước khi duyệt"
+ ]
+}

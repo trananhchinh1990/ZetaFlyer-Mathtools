@@ -1,0 +1,19 @@
+{
+ "loai": "g0",
+ "fig": "FIG003",
+ "mo_ta": "[11a] lăng trụ S(x), ảnh 938×774: chân H dưới cạnh đáy, dấu vuông trùng mực gốc -> ĐẠT",
+ "v": {
+  "g0": "khoi",
+  "mau": "toan",
+  "quan_he_kiem": [
+   "H thuoc mp B1 B2 B3",
+   "T1 H vuong mp B1 B2 B3",
+   "B1 T1 song_song B2 T2",
+   "B1 T1 song_song B3 T3",
+   "S1 thuoc B1 T1",
+   "S2 thuoc B2 T2",
+   "S3 thuoc B3 T3"
+  ],
+  "nen_xam": "nền xám dạng cung trang trí của gốc, không phải mực"
+ }
+}

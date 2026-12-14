@@ -1,0 +1,7 @@
+FIG001:
+  mau_hinh: do_thi
+  ham: {f: "x**2-4*x+4", g: "4*x-12"}
+  mien: {tren: "f(x)", duoi: "max(0, g(x))", x: [2, 4]}
+  diem: [[0, 0], [2, 0], [3, 0], [4, 0]]
+  giong: [{tai: [4, 4], truc: x}]
+  so_x: [2, 3, 4]

@@ -1,0 +1,35 @@
+{
+ "loai": "g0",
+ "fig": "FIG001",
+ "mo_ta": "vật thể + 3 mặt phẳng ⟂ Ox: nét mảnh xám trên nền trắng rồi xanh đậm trên miền tô (ngưỡng nền tại chỗ), biên thiết diện nửa liền/nửa đứt -> ĐẠT",
+ "v": {
+  "mau": "toan",
+  "g0": "khoi",
+  "quan_he_kiem": [
+   "BL0 BR0 song_song O Ey",
+   "TL0 TR0 song_song O Ey",
+   "BL1 BR1 song_song O Ey",
+   "TL1 TR1 song_song O Ey",
+   "BL2 BR2 song_song O Ey",
+   "TL2 TR2 song_song O Ey",
+   "BL0 TL0 song_song O Ez",
+   "BR0 TR0 song_song O Ez",
+   "BL1 TL1 song_song O Ez",
+   "BR1 TR1 song_song O Ez",
+   "BL2 TL2 song_song O Ez",
+   "BR2 TR2 song_song O Ez",
+   "BL0 BR0 vuong O Ex",
+   "BL1 BR1 vuong O Ex",
+   "BL2 BR2 vuong O Ex",
+   "A0 thuoc O Ex",
+   "A1 thuoc O Ex",
+   "A2 thuoc O Ex",
+   "D0 thuoc mp BL0 TL0 TR0",
+   "D1 thuoc mp BL1 TL1 TR1",
+   "D2 thuoc mp BL2 TL2 TR2",
+   "R0a thuoc BR0 TR0",
+   "R1a thuoc BR1 TR1",
+   "R2a thuoc BR2 TR2"
+  ]
+ }
+}

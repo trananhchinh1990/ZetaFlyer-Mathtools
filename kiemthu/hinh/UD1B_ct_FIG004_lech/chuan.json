@@ -1,0 +1,11 @@
+{
+ "loi": [
+  "NÉT LỆCH: nét liền quanh px (258, 671) chỉ 80% điểm nằm trên nét gốc",
+  "THIẾU CHI TIẾT: gốc có nét quanh px (194, 558), dài ~25 px, bản mới không có",
+  "THIẾU CHI TIẾT: gốc có nét quanh px (250, 615), dài ~21 px, bản mới không có",
+  "THIẾU VẠCH CHIA: Oy tại -2 (gốc có)"
+ ],
+ "qa": [
+  "khớp lại phép đổi lệch quá xa (10% đơn vị, 41 px) — giữ O/đơn vị đã khai (H.khop); nếu báo lỗi nhiều, đo lại"
+ ]
+}

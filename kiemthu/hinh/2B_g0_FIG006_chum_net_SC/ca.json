@@ -1,0 +1,24 @@
+{
+ "loai": "g0",
+ "fig": "FIG006",
+ "mo_ta": "[11a] cốc trụ: script cũ nối nét đứt S–C, gốc là A–C (hai nét cách ~3 px) -> CHẶN CHÙM NÉT",
+ "v": {
+  "g0": "khoi",
+  "quan_he_kiem": [
+   "E thuoc tron day",
+   "F thuoc tron day",
+   "O trung_diem E F",
+   "C thuoc E F",
+   "B thuoc tron day",
+   "A B vuong mp day",
+   "S thuoc tron mieng",
+   "B C vuong E F",
+   "A thuoc mp nuoc"
+  ],
+  "quan_he_goc_sai": {
+   "B C vuong E F": "gốc vẽ BC nằm ngang trên ảnh, không ⟂ EF trong không gian",
+   "A thuoc mp nuoc": "gốc đặt A trên đoạn SE của ảnh"
+  },
+  "mau": "toan"
+ }
+}

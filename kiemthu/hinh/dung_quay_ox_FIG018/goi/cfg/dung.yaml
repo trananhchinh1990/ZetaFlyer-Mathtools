@@ -1,0 +1,19 @@
+FIG018:
+  mau_hinh: quay_ox
+  ham:
+    f: sqrt(x)
+  x:
+  - 0
+  - 1
+  diem:
+    $O$:
+    - 0
+    - 0
+  so_x:
+  - 1
+  thiet_dien: 0.45
+  nhan_ham:
+    f: $y=\sqrt{x}$
+  truc:
+  - $x$
+  - $y$

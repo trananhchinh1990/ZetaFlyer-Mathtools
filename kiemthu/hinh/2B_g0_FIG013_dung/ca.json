@@ -1,0 +1,16 @@
+{
+ "loai": "g0",
+ "fig": "FIG013",
+ "mo_ta": "nền xám đổ bóng + viền mép ảnh + nhãn y đúng chỗ -> 0 LỖI (07k)",
+ "v": {
+  "mau": "toan",
+  "g0": "khoi",
+  "nen_xam": "nền xám đổ bóng GeoGebra",
+  "quan_he_kiem": [
+   "M thuoc A B",
+   "N thuoc tron day",
+   "M N vuong A B",
+   "N P vuong mp A B N"
+  ]
+ }
+}

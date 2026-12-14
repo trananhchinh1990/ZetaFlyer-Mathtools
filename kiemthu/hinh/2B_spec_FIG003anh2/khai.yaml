@@ -1,0 +1,63 @@
+# [11b] Lăng trụ tam giác, thiết diện S(x) (ảnh 938×774) — bản KHAI tương đương ff_2B_FIG003_lang_tru_example.py
+rong_pt: 148.8
+hang: {r2: sqrt(2), r3: sqrt(3), LH: 594.0 - 157}     # LH = độ dài ảnh đường cao T1H (chân H ở y = 594, DƯỚI cạnh đáy B1B2)
+do:
+  B3: [362, 730]
+  B1: [62, 572]
+  B2: [612, 572]
+  O: [277.1, 613.6]
+  Xh: [277.8, 195.0]
+  T1: [135, 157]
+  T2: [688, 157]
+  T3: [432, 315]
+  H: [137.0, 594.0]
+  S1: [94, 390]
+  S2: [645, 390]
+  S3: [393, 548]
+  Xs: [277.0, 434.0]
+  Hd: [137.5, 610.5]
+  K: [233, 622]
+khung: {goc: B3, e1: [B3, B1, r2], e2: [B3, B2, r2], e3: [0, -LH/r3]}   # đáy vuông cân tại B3 (cạnh góc vuông a√2), chiều cao a√3
+diem:
+  - {ten: B3, dat: [0, 0, 0]}
+  - {ten: B1, dat: [r2, 0, 0]}
+  - {ten: B2, dat: [0, r2, 0]}
+  - {mp: day, qua: [B1, B2, B3]}
+  - {ten: P1, dat: [0, 0, r3]}
+  - {ten: P2, dat: [1, 0, r3]}
+  - {ten: P3, dat: [0, 1, r3]}
+  - {mp: tren, qua: [P1, P2, P3]}
+  - {ten: O, nang: day}
+  - {ten: Xh, vec: [O, [0, 0, r3]]}
+  - {ten: T1, nang: tren}
+  - {ten: T2, tinh_tien: [B2, B1, T1]}
+  - {ten: T3, tinh_tien: [B3, B1, T1]}
+  - {ten: H, chan_mp: [T1, day]}                # chân đường cao DỰNG trong 3D (gốc: dưới cạnh đáy)
+  - {ten: S1, tren_dt: [B1, T1]}
+  - {ten: S2, tren_dt: [B2, T2], t_cua: S1}
+  - {ten: S3, tren_dt: [B3, T3], t_cua: S1}
+  - {mp: tdien, qua: [S1, S2, S3]}
+  - {ten: Xs, giao_dt_mp: [O, Xh, tdien]}
+  - {ten: Hd, tren_dt: [B1, B3]}                # nét đứt đường cao kéo tới cạnh B1B3 (gốc dính mực)
+  - {ten: K, nang: day}                         # hướng cạnh dấu vuông trong mặt đáy
+  - {ten: Xd, vec: [O, [0, 0, -45/(LH/r3)]]}
+ve:
+  - {to: [T1, T2, T3], xam_cua: '#ACDFED'}
+  - {to: [B1, B2, B3], xam_cua: '#B3D6E0'}
+  - {soc: [S1, S2, S3], goc: [70, 111], cach: 9.2, day: 0.40}
+  - {net: T1-T2}
+  - {net: T1-T3-T2}
+  - {net: T1-B1}
+  - {net: T2-B2}
+  - {net: T3-B3}
+  - {net: B1-B3-B2}
+  - {net: B1-B2}
+  - {net: S2-S3-S1}
+  - {net: S1-S2}
+  - {net: T1-Hd, kieu: dut}
+  - {goc_vuong: [H, T1, K], s: 34}
+  - {net: Xd-Xh, kieu: dut}
+  - {mui_ten: [Xh, [277, 24]]}
+  - {cham: [Xh, Xs, O], r: 1.1}
+  - {cong: [[728, 337], [630, 340], [542, 420]], mui_ten: true}
+  - {nhan: [[x, [313, 33], 7.9], [h, [322, 200], 7.0], [h, [172, 288], 7.0], [x, [300, 440], 7.9], [O, [222, 615], 7.9], [S, [428, 628], 7.9], ["S(x)", [803, 337], 7.9]]}

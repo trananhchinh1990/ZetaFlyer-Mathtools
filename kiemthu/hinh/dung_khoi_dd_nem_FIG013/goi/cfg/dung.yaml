@@ -1,0 +1,28 @@
+FIG013:
+  mau_hinh: khoi_dd
+  kieu: nem
+  R: 1
+  goc: 30
+  thiet_dien: 0.35
+  ten_td:
+  - M
+  - N
+  - P
+  diem:
+    A:
+    - -1
+    - 0
+    - 0
+    B:
+    - 1
+    - 0
+    - 0
+    O:
+    - 0
+    - 0
+    - 0
+  he_truc: xy
+  mat_phang: day
+  huong_truc:
+    x: duoi_phai
+    y: phai

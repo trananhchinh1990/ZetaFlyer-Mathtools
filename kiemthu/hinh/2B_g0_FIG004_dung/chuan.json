@@ -1,0 +1,25 @@
+{
+ "loi": [],
+ "qa": [
+  "nắn theo quan hệ (khiếm khuyết gốc, px): A 4,9, B 4,5, C 5,7, D 6,1, Ap 6,0, Bp 6,3, Cp 5,1, Dp 4,7, Xt 1,1, Xd 1,9",
+  "15 chỗ chạm gốc mà bản vẽ chỉ có một nét đi qua (gộp nét? thiếu nét? — cautruc so nét): (747, 178), (295, 220), (495, 263), (558, 328), (496, 338), (557, 370), (563, 371), (560, 378), (936, 500), (809, 517) …",
+  "1 chỗ chạm/hở chưa chắc (model quyết theo quan hệ của hình, ghi lý do): (203, 322) khe mực 5.6 px: chạm hay hở?",
+  "1 khối đặc trên gốc bản vẽ không có chấm (chấm thật hay đầu mũi tên/chỗ giao nét — phóng xem; giai đoạn 2 máy tự phân biệt): (646, 593)",
+  "chấm (516, 810) không thấy trên khung gốc (máy có thể sót: chấm dính chữ/nét đậm)",
+  "chấm (515, 539) không thấy trên khung gốc (máy có thể sót: chấm dính chữ/nét đậm)",
+  "chấm (514, 262) không thấy trên khung gốc (máy có thể sót: chấm dính chữ/nét đậm)",
+  "cỡ chữ nhãn tại (59, 348): gốc cao 23 px, bản vẽ 53 px -> co=7.0",
+  "cỡ chữ nhãn tại (295, 891): gốc cao 32 px, bản vẽ 47 px -> co=8.3",
+  "cỡ chữ nhãn tại (524, 528): gốc cao 122 px, bản vẽ 30 px -> co=31.7",
+  "cỡ chữ nhãn tại (412, 828): gốc cao 33 px, bản vẽ 47 px -> co=8.6",
+  "cỡ chữ nhãn tại (452, 757): gốc cao 22 px, bản vẽ 45 px -> co=7.0",
+  "cỡ chữ nhãn tại (468, 696): gốc cao 33 px, bản vẽ 45 px -> co=8.6",
+  "cỡ chữ nhãn tại (578, 740): gốc cao 43 px, bản vẽ 135 px -> co=11.2",
+  "cỡ chữ nhãn tại (515, 790): gốc cao 29 px, bản vẽ 49 px -> co=7.5",
+  "cỡ chữ nhãn tại (588, 342): gốc cao 26 px, bản vẽ 52 px -> co=7.0",
+  "cỡ chữ nhãn tại (759, 892): gốc cao 23 px, bản vẽ 45 px -> co=7.0",
+  "17 mảnh nghi là chữ trên gốc không có chữ bản vẽ (máy chưa chắc — phóng xem): (248, 573), (282, 548), (295, 257), (342, 376), (358, 415), (374, 454), (386, 804), (418, 780), (453, 653), (515, 302), (514, 392), (514, 435), (514, 658), (514, 702), (758, 732), (805, 732), (850, 732)",
+  "SOI: O lệch 3.3 px so với chấm gốc (514; 812) (đã khai nắn 0.0 px)",
+  "SOI: ảnh kính lúp FIG004_soi.png (4 điểm, phóng ×8) — xem trước khi duyệt"
+ ]
+}

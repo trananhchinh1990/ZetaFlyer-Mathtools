@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage{mathdb}
+\begin{document}
+\begin{ex}{L12.C5.3_3.TLN04}
+%[source_label: Câu 4]
+%[source_lines: 645-663]
+%[section: S5]
+%[question_type: tra_loi_ngan]
+%[answer: 6]
+%[answer_from: loigiai]
+%[format_fixes: 2]
+%[qa_flags: format_fix_applied,source_fix_applied,figures_redrawn]
+%[figs: FIG007]
+\textbf{Câu 4.}\quad Trong không gian với hệ tọa độ \textit{Oxyz}, cho mặt phẳng \(\left( P \right)\text{:}x+y-z-3=0\) và hai điểm \(M\left( 1;1;1 \right)\),\(N\left( -3;-3;-3 \right)\). Mặt cầu \(\left( S \right)\) đi qua \(M, \text{ }N\) và tiếp xúc với mặt phẳng \(\left( P \right)\) tại điểm \(Q\). Biết rằng \(Q\)\textit{ }luôn thuộc một đường tròn cố định. Tìm bán kính của đường tròn đó.
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+{\centering \input{fig/FIG007}\par}
+
+Đường thẳng \(MN\) đi qua điểm \(M\left( 1;1;1 \right)\) và nhận \(\vec{MN}=\left( -4;-4;-4 \right)\) là véctơ chỉ phương.
+
+Chọn \(\vec{u}=\left( 1;1;1 \right)\) là véctơ chỉ phương của đường thẳng \(MN\), suy ra phương trình đường thẳng \(MN\) là: \(\left\{ \begin{array}{l}x=1+t \\ y=1+t \\ z=1+t\end{array} \right.\).
+
+Gọi \(A=MN\cap \left( P \right)\), suy ra tọa độ \(A\) là nghiệm hệ phương trình \(\left\{ \begin{array}{l}x=1+t \\ y=1+t \\ z=1+t \\ x+y-z-3=0\end{array} \right.\Leftrightarrow \left\{ \begin{array}{l}t=2 \\ x=3 \\ y=3 \\ z=3\end{array} \right.\).
+
+Suy ra \(A\left( 3;3;3 \right)\).
+
+Các điểm \(M, \,\,N, \,\,Q\) cùng thuộc một đường tròn và \(AQ\) là tiếp tuyến đường tròn đó nên ta có \(AQ^{2}=AM\cdot AN\).
+
+Thay tọa độ các điểm vào ta được \(AM=2\sqrt{3}\), \(AN=6\sqrt{3}\), suy ra \(AQ^{2}=36\Leftrightarrow AQ=6\).
+
+Vậy điểm \(Q\)\textit{ }luôn thuộc một đường tròn cố định có tâm \(A\left( 3;3;3 \right)\) và bán kính \(R=6\).
+\end{loigiai}
+\end{ex}
+\end{document}

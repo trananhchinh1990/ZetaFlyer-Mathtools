@@ -1,0 +1,17 @@
+{
+ "loi": [
+  "nét [mdb phu] đi gần O (6.0 px) mà không qua O — lấy đầu mút từ M.px(\"O\")",
+  "SÁT NHAU DÍNH→TÁCH tại (791, 55): hai nét gần song song, gốc dính mực (tâm cách ≈ 3.8 px), bản vẽ cách 9.8 px — đo lại hướng/điểm đầu của nét, chỗ hội tụ dựng điểm chung",
+  "MÀU TÔ tại (727, 143): hình minh họa giữ màu gốc đơn giản hóa (ΔE ≤ 20), gốc #DFB3D1, bản vẽ #CECECE (ΔE 23)",
+  "MÀU TÔ tại (497, 324): hình minh họa giữ màu gốc đơn giản hóa (ΔE ≤ 20), gốc #DFB3D1, bản vẽ #CECECE (ΔE 23)",
+  "MÀU TÔ tại (324, 254): hình minh họa giữ màu gốc đơn giản hóa (ΔE ≤ 20), gốc #DFB3D1, bản vẽ #CECECE (ΔE 23)"
+ ],
+ "qa": [
+  "11 chỗ chạm gốc mà bản vẽ chỉ có một nét đi qua (gộp nét? thiếu nét? — cautruc so nét): (774, 57), (663, 71), (515, 132), (622, 170), (773, 209), (291, 238), (245, 250), (156, 254), (600, 261), (590, 308) …",
+  "1 chỗ chạm/hở chưa chắc (model quyết theo quan hệ của hình, ghi lý do): (462, 178) nét lố 1.2 bề dày: chữ T hay cắt?",
+  "4 khối đặc trên gốc bản vẽ không có chấm (chấm thật hay đầu mũi tên/chỗ giao nét — phóng xem; giai đoạn 2 máy tự phân biệt): (156, 28), (299, 117), (158, 286), (836, 287)",
+  "cỡ chữ nhãn tại (562, 206): gốc cao 19 px, bản vẽ 41 px -> co=9.5",
+  "29 mảnh nghi là chữ trên gốc không có chữ bản vẽ (máy chưa chắc — phóng xem): (228, 303), (251, 309), (273, 246), (320, 230), (350, 244), (362, 220), (371, 334), (394, 340), (413, 196), (436, 187), (442, 349), (466, 355), (472, 286), (482, 170), (492, 206), (506, 162), (530, 346), (538, 370), (536, 322), (554, 145), (569, 130), (568, 184), (572, 160), (596, 128), (609, 385), (632, 390), (692, 95), (739, 78), (762, 70)",
+  "SOI: ảnh kính lúp FIG011_soi.png (3 điểm, phóng ×8) — xem trước khi duyệt"
+ ]
+}

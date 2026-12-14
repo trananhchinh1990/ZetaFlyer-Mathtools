@@ -1,0 +1,46 @@
+{
+ "ma_thoat": 0,
+ "in": [
+  "FIG001 · P1.Câu 1 · in 140.0×149.4 pt · gợi ý mẫu: do_thi",
+  "  ĐỀ: \\textbf{Câu 1.}\\quad Tính diện tích hình phẳng giới hạn bởi \\(y=x^2-4x+4\\), \\(y=4x-12\\) và trục hoành.",
+  "KHÔNG dựng bằng dung.py (công cụ riêng; nhầm thì khai hình đó trong dung.yaml + figplan `cat: dung`):",
+  "  FIG003: loại 4 — BBT / bảng xét dấu: bbt_tikz qua fix_source (skill mathdb-bang-bien-thien) — câu dẫn: «…Câu 3. Cho hàm số (y=f(x) ) có bảng biến thiên như sau:»",
+  "NGOÀI MẪU (hình khối/vectơ, chưa có mẫu dung.py — mỗi hình chạy dòng `lenh` trong figplan): FIG006 (P1.Câu 2)",
+  "MODEL_CAN_LAM: điền các dấu … trong GOI/cfg/dung.yaml bằng số liệu của ĐỀ (không đo ảnh). Hình không thuộc mẫu nào: `mau_hinh: ngoai_mau` + `ly_do`.",
+  "LỆNH TIẾP: python3 tools/dung.py ve GOI --cfg GOI/cfg"
+ ],
+ "figplan.yaml": [
+  "# figflow plan: mỗi hình một khóa FIGnnn; hình chưa có loại -> chép giá trị ở dòng lenh của hình đó",
+  "FIG001:",
+  "  cat: dung",
+  "  hien_tai: goc",
+  "FIG003:",
+  "  cat: null",
+  "  goi_y: '[dung.py] việc 2 — loại 4: BBT / bảng xét dấu: bbt_tikz qua fix_source (skill mathdb-bang-bien-thien) — câu dẫn: «…Câu 3. Cho hàm số (y=f(x) ) có bảng biến thiên như sau:»'",
+  "  hien_tai: goc",
+  "FIG006:",
+  "  cat: null",
+  "  goi_y: '[dung.py] việc 3 — NGOÀI MẪU (hình khối/vectơ): chạy đúng dòng `lenh` (g0_dan dẫn từng bước, tự ghi figplan)'",
+  "  hien_tai: goc",
+  "  lenh: python3 tools/g0_dan.py GOI FIG006 --cfg GOI/cfg",
+  ""
+ ],
+ "dung.yaml": [
+  "FIG001:",
+  "  mau_hinh: do_thi",
+  "  ham: {f: \"…\"}            # MỌI đường của đề, mỗi đường một tên: {f: \"x**2-4*x+4\", g: \"4*x-12\"}. Cú pháp Python theo x: ** là mũ, sqrt, sin, cos, exp, log, abs, max, min, pi;",
+  "                           #   hàm từng khúc: \"7-4*x**3 if x<=1 else 4-x**2\"; gọi hàm khác: \"max(0, g(x))\"",
+  "  # ve: [{ham: f, x: [0, 3]}]   # CHỈ khi đề cho hàm trên một đoạn: khoảng vẽ. Bỏ dòng này -> máy vẽ hết khung và tự cắt theo nét gốc",
+  "  mien: {tren: \"f(x)\", duoi: \"0\", x: [a, b]}   # miền tô/gạch của hình gốc: biên trên, biên dưới (biểu thức), từ x=a tới x=b. Gốc không tô -> XÓA dòng này",
+  "  diem: [[0, 0]]           # mọi CHẤM TRÒN hình gốc có (kể cả chấm trên trục), tọa độ theo đề",
+  "  giong: [{tai: [x, y], truc: xy}]   # đường gióng NÉT ĐỨT từ điểm (x; y): truc x = gióng đứng xuống Ox, y = gióng ngang sang Oy, xy = cả hai. Không có -> []",
+  "  # doan: [{tu: [1, 0], den: [1, 3]}]   # đoạn thẳng NÉT LIỀN khác có trên gốc (nếu có)",
+  "  so_x: []                 # MỌI số hình gốc ghi dọc trục Ox (kể cả số không gắn chấm nào); không ghi số 0 ở đây",
+  "  so_y: []                 # MỌI số hình gốc ghi dọc trục Oy",
+  "  goc: \"$O$\"               # chữ ghi tại gốc tọa độ đúng như hình gốc: \"$O$\" hoặc \"$0$\"; \"\" = gốc không ghi",
+  "  truc: [\"$x$\", \"$y$\"]     # tên trục như hình gốc; trục nào gốc không ghi tên -> null, vd [null, null]",
+  "  nhan_ham: {}             # hình gốc có ghi công thức cạnh đường: {f: \"$y=x^{2}-4x+4$\"} (máy tự chọn chỗ đặt)",
+  "  # luoi: 1                # hình gốc có lưới ô vuông: bước lưới (đơn vị toán)",
+  ""
+ ]
+}

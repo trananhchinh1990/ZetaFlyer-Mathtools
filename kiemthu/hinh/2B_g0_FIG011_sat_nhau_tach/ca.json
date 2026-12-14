@@ -1,0 +1,15 @@
+{
+ "loai": "g0",
+ "fig": "FIG011",
+ "mo_ta": "07h: như sat_nhau_dung nhưng nét đứt O–Q1 dời 6 px khỏi cạnh Q0Q1 (gốc dính mực tại (774,57)) -> CHẶN SÁT NHAU DÍNH→TÁCH",
+ "v": {
+  "mau": "toan",
+  "g0": "khoi",
+  "quan_he_kiem": [
+   "X0 Xf song_song Q0 Bf",
+   "X0 X1 song_song Q0 Q1",
+   "X1 X2 song_song Q1 Q2",
+   "Xf thuoc O Bf"
+  ]
+ }
+}
