@@ -4,6 +4,6 @@ Mã băm 1 tài liệu quy tắc trong bộ công cụ. Project phải trùng b�
 
 | tài liệu (project) | sha256[:12] | dòng |
 |---|---|---|
-| `claude/SKILL_LATEX_MATH_DATABASE_WORD_MATHTYPE_V3_2.md` | `dfde3d2dca5b` | 204 |
+| `claude/SKILL_LATEX_MATH_DATABASE_WORD_MATHTYPE_V3_2.md` | `b664154350c7` | 204 |
 
-Khớp commit: `d9f0be4` (repo `trananhchinh1990/ZetaFlyer-Mathtools`, nhánh `main`).
+Khớp commit: `1087ab8` (repo `trananhchinh1990/ZetaFlyer-Mathtools`, nhánh `main`).
