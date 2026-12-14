@@ -1,4 +1,4 @@
-# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-14 (14c)
+# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-14 (14d)
 
 File quy tắc DUY NHẤT (riêng quy tắc vẽ lại hình: `QUY_TAC_VE_HINH.md`; hình minh họa toán 2D/3D: `QUY_TAC_G0.md`). Đổi quy tắc → sửa thẳng file đó, xóa dòng cũ; không thêm lớp "ưu tiên hơn". Lệnh: `RUNBOOK.md`;
 - gặp lỗi: `python3 tra_loi.py "<dòng lỗi>"` (bảng `LOI_HAY_GAP.md` trong zip). Bẫy kỹ thuật: `CACHE_CONVERTER_MTEF.md`.
@@ -182,7 +182,7 @@ Không đổi nội dung ô.
 
 ## 11. Trong chat
 - **Repo GitHub là bản chuẩn DUY NHẤT của công cụ**: project chỉ giữ bản sao SKILL (đồng bộ theo mục 0), `SYNC_STATE.md`, `REVIEW_*`; RUNBOOK, QUY_TAC_VE_HINH, QUY_TAC_G0, CACHE_CONVERTER_MTEF và code/mẫu cfg chỉ có trong repo (không chép lên project — trùng lặp).
-- **`REVIEW_*` chỉ giữ trên project tới khi hết mục nhóm 2 chờ quyết** (kho project được nạp vào mọi chat, càng gọn càng đỡ token): người dùng chọn xong hết (hoặc đề không có nhóm 2) và gói đã giao → `project_delete` file REVIEW đó ngay trong lượt; các sửa vẫn còn ở dòng `%[change A#]` của gói.
+- **`REVIEW_*` chỉ giữ trên project tới khi hết mục nhóm 2 chờ quyết** (kho project được nạp vào mọi chat, càng gọn càng đỡ token): người dùng chọn xong hết (hoặc đề không có nhóm 2) và gói đã giao → `project_delete` file REVIEW đó ngay trong lượt (xóa hẳn, không ghi thêm mục "Đã sửa" vào REVIEW); các sửa vẫn còn ở dòng `%[change A#]` của gói.
   - Không lưu tài liệu bàn giao/kế hoạch lên project quá thời gian thực hiện.
 - Đầu chat: `git clone --depth 1 https://github.com/trananhchinh1990/ZetaFlyer-Mathtools tools` (lệnh trong RUNBOOK gọi `tools/…`), ghi lại `git -C tools rev-parse --short HEAD` (commit lúc clone). Không truy cập được repo → xin người dùng tải zip (không dựng lại công cụ từ project).
 - Vá công cụ: tăng chữ cuối phiên bản (`mathdb_tools_2026-10-31l` → `…31m`; ngày mới → `<ngày>a`) ở dòng đầu MANIFEST + tiêu đề SKILL/RUNBOOK, commit + push, đồng bộ project theo mục 0 (`sync_check.py`).
