@@ -1,4 +1,4 @@
-# RUNBOOK — 2026-12-14 (14a)
+# RUNBOOK — 2026-12-14 (14b)
 
 Quy tắc: SKILL. File này chỉ nói lệnh nào, theo thứ tự nào. Model chạy công cụ: thẻ `VIEC_MODEL.md` (2 trang) trước.
 
@@ -170,13 +170,13 @@ Mục `lint` trong log sửa tay; thêm `%[depends_on: <id> (lý do)]` khi cần
 `pack.py` nén ảnh gốc media/*.png (≤ 64 màu, nhỏ ≥ 20%, sai khác ≤ 3/255; `--khong-nen` tắt).
 Sau pack: `python3 tools/logcheck.py OUT/<gói>` — phải `0 lỗi` (Missing character = ký hiệu thành ô trống; Overfull \vbox = nội dung bị cắt). Overfull \hbox (tràn lề phải): bảng/ảnh trong ô tabnorm tự xử lý; còn lại thường là MỘT công thức dài liệt kê nhiều đối tượng -> luật ff.py tách thành nhiều công thức nối bằng dấu phẩy (mẫu CFG L12_LT). Cảnh báo tiêu đề mồ côi: xem ảnh trang. Phương án thẳng cột (tùy chọn): `python3 tools/choice_wrap.py OUT/<gói>/main.tex` trước pack.
 
-## 5a. Đồng bộ project (mỗi lần đổi quy tắc / vá công cụ — SKILL mục 0)
+## 5a. Đồng bộ project (mỗi lần đổi quy tắc / vá công cụ — SKILL mục 0; project chỉ có bản sao SKILL)
 ```
 git -C tools add -A && git -C tools commit -m "<ngày><chữ>: <tóm tắt>" && git -C tools push origin main
 python3 tools/sync_check.py --prev <commit lúc clone> --commit $(git -C tools rev-parse --short HEAD) --state SYNC_STATE_project.md
 ```
-project_write các tài liệu báo ĐỔI/CÒN CŨ + `SYNC_STATE.md` → `claude/SYNC_STATE.md` bằng **`local_path`** (đường dẫn file trong thư mục làm việc, đã đọc/ghi trọn trong phiên), KHÔNG dán nội dung vào `content` — dán lại 50 KB tốn ~20k token ĐẦU RA mỗi lần (công cụ vẫn phải thấy bản đang có trên project: lần ghi đầu bị từ chối và trả nội dung hiện có, ghi lại y hệt là xong);
-- chạy lại đến khi "project trùng repo 5/5"; ghi bộ nhớ dự án. `--prev` nhận commit/nhánh git hoặc zip/thư mục cũ.
+project_write SKILL khi báo ĐỔI/CÒN CŨ + `SYNC_STATE.md` → `claude/SYNC_STATE.md` bằng **`local_path`** (đường dẫn file trong thư mục làm việc, đã đọc/ghi trọn trong phiên), KHÔNG dán nội dung vào `content` — dán lại 50 KB tốn ~20k token ĐẦU RA mỗi lần (công cụ vẫn phải thấy bản đang có trên project: lần ghi đầu bị từ chối và trả nội dung hiện có, ghi lại y hệt là xong);
+- chạy lại đến khi "project trùng repo 1/1"; ghi bộ nhớ dự án. `--prev` nhận commit/nhánh git hoặc zip/thư mục cũ.
 
 ## 6. Nhiều gói
 ```

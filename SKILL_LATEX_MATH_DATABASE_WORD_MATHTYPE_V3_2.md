@@ -1,4 +1,4 @@
-# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-14 (14a)
+# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-14 (14b)
 
 File quy tắc DUY NHẤT (riêng quy tắc vẽ lại hình: `QUY_TAC_VE_HINH.md`; hình minh họa toán 2D/3D: `QUY_TAC_G0.md`). Đổi quy tắc → sửa thẳng file đó, xóa dòng cũ; không thêm lớp "ưu tiên hơn". Lệnh: `RUNBOOK.md`;
 - gặp lỗi: `python3 tra_loi.py "<dòng lỗi>"` (bảng `LOI_HAY_GAP.md` trong zip). Bẫy kỹ thuật: `CACHE_CONVERTER_MTEF.md`.
@@ -13,9 +13,9 @@ File quy tắc DUY NHẤT (riêng quy tắc vẽ lại hình: `QUY_TAC_VE_HINH.m
 - **Tự đồng bộ quy định lên project — không chờ người dùng nhắc**. Ngay trong lượt có đổi quy tắc hoặc vá công cụ, trước khi trả lời:
   1. sửa tài liệu trong bộ công cụ (tăng chữ phiên bản, dòng nhật ký MANIFEST);
   2. commit + push (mục 11) → `python3 sync_check.py --prev <commit lúc clone> --commit <mã commit vừa push> --state <SYNC_STATE trên project>`;
-     `project_write` đúng các tài liệu báo ĐỔI/CÒN CŨ và `SYNC_STATE.md` → `claude/SYNC_STATE.md` (dùng `local_path`, không dán nội dung — tiết kiệm token); chạy lại đến khi "project trùng repo 5/5";
+     `project_write` đúng các tài liệu báo ĐỔI/CÒN CŨ và `SYNC_STATE.md` → `claude/SYNC_STATE.md` (dùng `local_path`, không dán nội dung — tiết kiệm token); chạy lại đến khi "project trùng repo 1/1";
   3. ghi quyết định mới + phiên bản công cụ vào bộ nhớ dự án;
-  4. cuối câu trả lời một dòng: `Đồng bộ: commit <mã 7 ký tự> (<phiên bản>) = project 5/5, bộ nhớ đã cập nhật`.
+  4. cuối câu trả lời một dòng: `Đồng bộ: commit <mã 7 ký tự> (<phiên bản>) = project 1/1, bộ nhớ đã cập nhật`.
 - **Nâng cấp chỉ CỘNG THÊM, không làm hỏng mẫu cũ**. Gặp mẫu file mới (nhóm B: giao diện, nhãn, khung trang trí… khác) → mở rộng công cụ nhận thêm mẫu đó, giữ nguyên cách xử lý mọi mẫu đã chạy tốt (nhóm A).
   - Cách làm: điều kiện nhận mẫu mới phải CHẶT (không khớp → đi đường cũ); không xóa/đổi nhánh cũ để "gọn"; `kiemthu.py` trước và sau phải ĐẠT như nhau;
   - thêm ngay ca tầng 1 cho mẫu mới (`taomau.save_doan`, tên `<phiên bản>_<mẫu>_…`) để lần nâng cấp sau không làm hỏng nhóm B.
@@ -176,7 +176,7 @@ Không đổi nội dung ô.
 - Converter không giải lại bài, không đổi đáp án/ký hiệu, không thêm/bớt dữ liệu, không tự sửa nhóm 2.
 
 ## 11. Trong chat
-- **Repo GitHub là bản chuẩn DUY NHẤT của công cụ**: project chỉ giữ bản sao (đồng bộ theo mục 0) của SKILL, `CACHE_CONVERTER_MTEF.md`, `converter/QUY_TAC_VE_HINH.md`, `converter/QUY_TAC_G0.md`, `converter/RUNBOOK.md`, `SYNC_STATE.md`, `REVIEW_*`; không chép code/mẫu cfg vào project.
+- **Repo GitHub là bản chuẩn DUY NHẤT của công cụ**: project chỉ giữ bản sao SKILL (đồng bộ theo mục 0), `SYNC_STATE.md`, `REVIEW_*`; RUNBOOK, QUY_TAC_VE_HINH, QUY_TAC_G0, CACHE_CONVERTER_MTEF và code/mẫu cfg chỉ có trong repo (không chép lên project — trùng lặp).
 - **`REVIEW_*` chỉ giữ trên project tới khi hết mục nhóm 2 chờ quyết** (kho project được nạp vào mọi chat, càng gọn càng đỡ token): người dùng chọn xong hết (hoặc đề không có nhóm 2) và gói đã giao → `project_delete` file REVIEW đó ngay trong lượt; các sửa vẫn còn ở dòng `%[change A#]` của gói.
   - Không lưu tài liệu bàn giao/kế hoạch lên project quá thời gian thực hiện.
 - Đầu chat: `git clone --depth 1 https://github.com/trananhchinh1990/ZetaFlyer-Mathtools tools` (lệnh trong RUNBOOK gọi `tools/…`), ghi lại `git -C tools rev-parse --short HEAD` (commit lúc clone). Không truy cập được repo → xin người dùng tải zip (không dựng lại công cụ từ project).
@@ -195,4 +195,4 @@ Không đổi nội dung ô.
 ## 12. Hoàn thành khi
 Không mất chữ/công thức/hình (text-diff sạch); `logcheck.py` 0 lỗi (không Missing character / Overfull \vbox); không còn CHẶN; công thức tương đương; mọi sửa nội dung có `A#` hoặc đã được chọn; format-fix có log, lint sạch; hình theo `QUY_TAC_VE_HINH.md` (mục 6 đã kiểm hết); không còn tên tác giả;
 - ảnh gốc trong `media/`; `check_db` ĐẠT; `pack.py` biên dịch được từ gói giao;
-- nếu lượt có đổi quy tắc/công cụ: `sync_check` báo project trùng repo 5/5.
+- nếu lượt có đổi quy tắc/công cụ: `sync_check` báo project trùng repo 1/1.

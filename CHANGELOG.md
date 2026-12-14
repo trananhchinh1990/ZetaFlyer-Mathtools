@@ -1,5 +1,8 @@
 # CHANGELOG — mathdb_tools
 
+## 14b (2026-12-14)
+- Người dùng chốt: bỏ 4 bản sao trùng trên project (CACHE_CONVERTER_MTEF, converter/QUY_TAC_VE_HINH, converter/QUY_TAC_G0, converter/RUNBOOK), chỉ giữ bản sao SKILL. sync_check: `DOCS` (tài liệu có bản sao trên project) chỉ còn SKILL -> SYNC_STATE 1 dòng, "project trùng repo 1/1". SKILL mục 0/11/12, RUNBOOK 5a, MANIFEST sửa theo.
+
 ## 14a (2026-12-14)
 - Công cụ chuyển lên repo GitHub `trananhchinh1990/ZetaFlyer-Mathtools` (nhánh `main` = bản chuẩn). SKILL mục 0/11/12, RUNBOOK 0·7 + 5a, MANIFEST: đầu phiên clone, sửa xong commit + push (một commit mỗi phiên, push < ~4 MB, không force), zip cả bộ chỉ khi người dùng yêu cầu hoặc không push được; dòng kết `Đồng bộ: commit <mã> (<phiên bản>) = project 5/5`.
 - sync_check: phiên bản lấy từ tên thư mục `mathdb_tools_<ngày><chữ>` hoặc (thư mục repo) dòng đầu MANIFEST; `--prev` nhận commit/nhánh git (đọc bằng `git show`) ngoài zip/thư mục; `--commit` ghi dòng `Khớp commit` vào SYNC_STATE; thông báo "project trùng repo".

@@ -1,8 +1,8 @@
-# mathdb_tools_2026-12-14a
+# mathdb_tools_2026-12-14b
 
 > **Bản chuẩn: repo GitHub `trananhchinh1990/ZetaFlyer-Mathtools`, nhánh `main`. Khi gửi zip: luôn CẢ BỘ, không bao giờ zip chỉ gồm file cập nhật** (SKILL mục 0).
 
-Repo là bản chuẩn duy nhất (bản 14a). Project chỉ giữ tài liệu quy tắc: `claude/SYNC_STATE.md` (mã băm, sinh bằng `sync_check.py`), `claude/SKILL_…_V3_2.md`, `claude/CACHE_CONVERTER_MTEF.md`, `claude/converter/QUY_TAC_VE_HINH.md`, `claude/converter/QUY_TAC_G0.md`, `claude/converter/RUNBOOK.md` (cùng nội dung với bản trong zip) và `claude/REVIEW_*`. File nhị phân: `models/FSRCNN_x4.pb` (nguồn: github.com/Saafke/FSRCNN_Tensorflow), ảnh `geo_tikz_toolkit/reference_figures/*.png`.
+Repo là bản chuẩn duy nhất (bản 14b). Project chỉ giữ `claude/SKILL_…_V3_2.md` (bản sao, cùng nội dung với repo), `claude/SYNC_STATE.md` (mã băm, sinh bằng `sync_check.py`) và `claude/REVIEW_*`. File nhị phân: `models/FSRCNN_x4.pb` (nguồn: github.com/Saafke/FSRCNN_Tensorflow), ảnh `geo_tikz_toolkit/reference_figures/*.png`.
 
 ## Nội dung
 - Tài liệu: `VIEC_MODEL.md` (thẻ 2 trang cho model chạy công cụ, 22c), `SKILL_…_V3_2.md`, `README.md`, `CHANGELOG.md` (nhật ký, không bắt buộc đọc), `RUNBOOK.md`, `MANIFEST_mathdb_tools.md`, `CACHE_CONVERTER_MTEF.md`, `GEO_TIKZ_AI_PLAYBOOK.md`, `GEO_TIKZ_SPEC_FORMAT.md`, `QUY_TAC_VE_HINH.md` (quy tắc vẽ lại hình; đã gộp `SCENE_ICON_RULES.md`).
@@ -15,6 +15,8 @@ Mỗi lần sửa: tăng chữ cuối (…25e → …25f) ở dòng đầu file 
 Zip (chỉ khi người dùng yêu cầu hoặc không push được): `git archive --prefix=mathdb_tools_<ngày><chữ>/ -o mathdb_tools_<ngày><chữ>.zip HEAD` — luôn cả bộ.
 
 ## Nhật ký (chi tiết: `CHANGELOG.md`)
+
+14b (2026-12-14): project chỉ giữ bản sao SKILL (+ SYNC_STATE, REVIEW_*); RUNBOOK, QUY_TAC_VE_HINH, QUY_TAC_G0, CACHE_CONVERTER_MTEF chỉ ở repo (bỏ bản sao trùng trên project); sync_check đối chiếu project 1/1. Không đổi kết quả chuyển đổi.
 
 14a (2026-12-14): công cụ chuyển lên repo GitHub (bản chuẩn); đầu phiên clone, sửa xong commit + push, zip chỉ khi được yêu cầu; sync_check đọc phiên bản từ MANIFEST, `--prev` nhận commit git, `--commit` ghi mã commit vào SYNC_STATE. Không đổi kết quả chuyển đổi.
 
