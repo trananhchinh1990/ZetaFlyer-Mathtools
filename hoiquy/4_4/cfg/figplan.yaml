@@ -1,0 +1,51 @@
+FIG001:
+  cat: 6
+  cau: TN2 lời giải
+  qa_da_bao: true
+  spec: geo_spec_4_4.yaml
+  rules: regularize_rules_4_4.py
+  ignore_ly_do: 'vùng giao hai nét đứt A–G và B–D: gốc có nét thật, chỉ lệch pha nét
+    đứt (thừa 3,4%); không che nét thiếu'
+FIG002:
+  cat: 6
+  cau: TLN1
+  qa_da_bao: true
+  spec: geo_spec_4_4.yaml
+  rules: regularize_rules_4_4.py
+FIG003:
+  cat: 6
+  cau: TLN2
+  qa_da_bao: true
+  spec: geo_spec_4_4.yaml
+  rules: regularize_rules_4_4.py
+FIG004:
+  cat: 6
+  cau: TLN3
+  qa_da_bao: true
+  spec: geo_spec_4_4.yaml
+  rules: regularize_rules_4_4.py
+  ignore_ly_do: chỉ che chữ tọa độ D′(6; 8; 10), A(2; 4; 0), B(4; 0; 0), C(−1; 4;
+    −7) (cỡ chữ gốc rộng hơn chữ TikZ)
+  toa_do:
+    A:
+    - 2
+    - 4
+    - 0
+    B:
+    - 4
+    - 0
+    - 0
+    C:
+    - -1
+    - 4
+    - -7
+    D':
+    - 6
+    - 8
+    - 10
+FIG005:
+  cat: 6
+  cau: TLN4
+  qa_da_bao: true
+  spec: geo_spec_4_4.yaml
+  rules: regularize_rules_4_4.py

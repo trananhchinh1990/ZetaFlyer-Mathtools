@@ -1,0 +1,79 @@
+# điền bằng figflow.py duyet
+FIG001:
+  _hash: FIG001.tex:2ec1fcac690554e5
+  _tu_dong:
+    dau_chi_so: nhãn không có số, dấu −, chỉ số
+    so_hieu: fig/FIG001.* cùng số ảnh gốc media/fig/FIG001
+    truc_nhan_dung: hình không có nhãn trục x/y/z
+    vecto_chieu_dung: hình không có mũi tên/vectơ
+  dau_chi_so: true
+  du_noi_dung: true
+  ghi_chu: null
+  khong_thua: true
+  nhan_khong_de: true
+  quan_he_toan: true
+  so_hieu: true
+  truc_nhan_dung: true
+  vecto_chieu_dung: true
+FIG002:
+  _hash: FIG002.tex:b66f875c2b97ce0b
+  _tu_dong:
+    dau_chi_so: nhãn không có số, dấu −, chỉ số
+    so_hieu: fig/FIG002.* cùng số ảnh gốc media/fig/FIG002
+    truc_nhan_dung: hình không có nhãn trục x/y/z
+  dau_chi_so: true
+  du_noi_dung: true
+  ghi_chu: null
+  khong_thua: true
+  nhan_khong_de: true
+  quan_he_toan: true
+  so_hieu: true
+  truc_nhan_dung: true
+  vecto_chieu_dung: true
+FIG003:
+  _hash: FIG003.tex:40d1128ffa11bb2a
+  _tu_dong:
+    dau_chi_so: nhãn không có số, dấu −, chỉ số
+    so_hieu: fig/FIG003.* cùng số ảnh gốc media/fig/FIG003
+    truc_nhan_dung: hình không có nhãn trục x/y/z
+    vecto_chieu_dung: hình không có mũi tên/vectơ
+  dau_chi_so: true
+  du_noi_dung: true
+  ghi_chu: null
+  khong_thua: true
+  nhan_khong_de: true
+  quan_he_toan: true
+  so_hieu: true
+  truc_nhan_dung: true
+  vecto_chieu_dung: true
+FIG004:
+  _hash: FIG004.tex:35fc9afdc654a096
+  _tu_dong:
+    quan_he_toan: tọa độ đề ĐẠT (coord_check), không có QA khác đề
+    so_hieu: fig/FIG004.* cùng số ảnh gốc media/fig/FIG004
+    truc_nhan_dung: hình không có nhãn trục x/y/z
+    vecto_chieu_dung: hình không có mũi tên/vectơ
+  dau_chi_so: true
+  du_noi_dung: true
+  ghi_chu: chữ D′(6; 8; 10) chạm sát nét đứt A′A (gốc cách ≈10 px)
+  khong_thua: true
+  nhan_khong_de: false
+  quan_he_toan: true
+  so_hieu: true
+  truc_nhan_dung: true
+  vecto_chieu_dung: true
+FIG005:
+  _hash: FIG005.tex:4316b0b7e95206bc
+  _tu_dong:
+    dau_chi_so: nhãn không có số, dấu −, chỉ số
+    quan_he_toan: tọa độ đề ĐẠT (coord_check), không có QA khác đề
+    so_hieu: fig/FIG005.* cùng số ảnh gốc media/fig/FIG005
+  dau_chi_so: true
+  du_noi_dung: true
+  ghi_chu: null
+  khong_thua: true
+  nhan_khong_de: true
+  quan_he_toan: true
+  so_hieu: true
+  truc_nhan_dung: true
+  vecto_chieu_dung: true

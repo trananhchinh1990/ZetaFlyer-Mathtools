@@ -1,0 +1,14 @@
+# điền bằng figflow.py duyet
+FIG001:
+  _hash: FIG001.tex:ec668dc0107dc471
+  _tu_dong:
+    so_hieu: fig/FIG001.* cùng số ảnh gốc media/fig/FIG001
+  dau_chi_so: true
+  du_noi_dung: true
+  ghi_chu: null
+  khong_thua: true
+  nhan_khong_de: true
+  quan_he_toan: true
+  so_hieu: true
+  truc_nhan_dung: true
+  vecto_chieu_dung: true

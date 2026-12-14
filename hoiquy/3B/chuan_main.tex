@@ -1,0 +1,1844 @@
+%[source_file: 3B.docx]
+%[source_sha256: f23b8c170bd550f23944e8d2ab816452cbb5d69612380ce36d9a3553d94050b6]
+%[mode: fix-source]
+%[record_format: mathdb.sty v1.1 (SKILL V3.2 muc 8)]
+%[grade: 12]
+%[chapter: 3]
+%[question_type: dung_sai]
+%[role: de_luyen]
+%[answer_from: loigiai]
+%[status: complete]
+%[canonical: yes]
+%[inherit: record không khai báo trường nào thì lấy giá trị ở khối đầu file này; trường trống được lược bỏ]
+%[section_note: record ghi %[section: Sn]; tên đầy đủ ở các dòng %[section Sn: ...] dưới đây]
+%[section S1: PHẦN III. Câu trắc nghiệm đúng sai. Trong mỗi ý a), b), c), d) học sinh chọn đúng hoặc sai > Dạng 1- Tìm nguyên hàm bằng định nghĩa]
+%[section S2: PHẦN III. Câu trắc nghiệm đúng sai. Trong mỗi ý a), b), c), d) học sinh chọn đúng hoặc sai > Dạng 2. Tìm nguyên hàm bằng định nghĩa các hàm đa thức]
+%[section S3: PHẦN III. Câu trắc nghiệm đúng sai. Trong mỗi ý a), b), c), d) học sinh chọn đúng hoặc sai > Dạng 3. Tìm nguyên hàm bằng định nghĩa các hàm phân thức]
+%[section S4: PHẦN III. Câu trắc nghiệm đúng sai. Trong mỗi ý a), b), c), d) học sinh chọn đúng hoặc sai > Dạng 4: Nguyên hàm của hàm lũy thừa (căn thức)]
+%[section S5: PHẦN III. Câu trắc nghiệm đúng sai. Trong mỗi ý a), b), c), d) học sinh chọn đúng hoặc sai > Dạng 5. Nguyên hàm của hàm số lượng giác]
+%[section S6: PHẦN III. Câu trắc nghiệm đúng sai. Trong mỗi ý a), b), c), d) học sinh chọn đúng hoặc sai > Dạng 7. Nguyên hàm của hàm số tổng hợp (phần 1)]
+%[section S7: PHẦN III. Câu trắc nghiệm đúng sai. Trong mỗi ý a), b), c), d) học sinh chọn đúng hoặc sai > Dạng 8. Nguyên hàm của hàm số tổng hợp (phần 2)]
+%[change A1: Dạng 2 Câu 2, lời giải c): "\text{27d}x" → "27\mathrm{d}x" (gõ nhầm, kết quả không đổi)]
+%[change A2: Dạng 1 Câu 2, lời giải c): thừa một "\Rightarrow"]
+%[change A3: Dạng 3 Câu 2, lời giải c): "3\ln|-2+1|" → "\ln|-2+1|" (gõ nhầm hệ số 3; giá trị 0, C=1 không đổi)]
+%[change A4: Dạng 3 Câu 3, lời giải d): bỏ dấu ")" lạc sau nhãn]
+%[change A5: Dạng 4 Câu 2, lời giải d): F(4) = 16 + 16/3 − 1 = 61/3 (nguồn ghi 25/3); ý d) vẫn Sai]
+%[change A6: Dạng 4 Câu 2, kết luận cuối: a), b) đúng; c), d) sai (nguồn ghi "a), b), c) sai" mâu thuẫn với lời giải và gạch chân)]
+%[change A7: Dạng 7 Câu 1, lời giải d): thiếu phân số: −2∫(e^{−1})^x dx = −2(e^{−1})^x / ln e^{−1}]
+%[change A8: Dạng 11 Câu 1, lời giải d): [F1+F2+c]' (nguồn ghi F1−F2+c nhưng vế phải là F1'+F2')]
+\documentclass[12pt,a4paper]{article}
+\usepackage[paperwidth=21.00cm,paperheight=29.70cm,top=0.76cm,bottom=0.76cm,left=1.52cm,right=1.27cm,headheight=15pt,headsep=4pt,footskip=16pt]{geometry}
+\usepackage{fancyhdr,lastpage}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\thepage}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{Latin Modern Roman}}}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs}
+\usepackage{graphicx}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,calc}
+\usepackage{enumitem}
+\usepackage[export]{adjustbox}
+\usepackage{longtable,booktabs,array,calc,diagbox}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setkeys{Gin}{max width=\linewidth,keepaspectratio}
+\providecommand{\tightlist}{}
+\usepackage{mathdb}
+\begin{document}
+
+\textbf{PHẦN III. Câu trắc nghiệm đúng sai.} Trong mỗi ý a), b), c), d) học sinh chọn đúng hoặc sai
+
+\textbf{Dạng 1- Tìm nguyên hàm bằng định nghĩa}
+
+\begin{ex}{L12.C3.3B.DS01}
+%[source_label: Câu 1]
+%[section: S1]
+%[answer: a)Đ b)Đ c)S d)Đ]
+\textbf{Câu 1.}\quad \textbf{[Mức độ 2]} Cho \(f\left( x \right)=2x+\sin x\) và \(F\left( x \right)\) là một nguyên hàm của \(f\left( x \right)\). Xét tính đúng sai của các khẳng định sau.
+
+\textbf{a)} \(\int f\left( x \right)\mathrm{d}x=x^{2}-\cos x+C\), với \(C\) là hằng số.
+
+\textbf{b)} Cho \(G\left( x \right)=F\left( x \right)+C\), với \(C\) là hằng số, thì \(G\left( x \right)\) là một nguyên hàm của \(f\left( x \right)\).
+
+\textbf{c)} Cho \(F\left( 0 \right)=1\) thì \(F\left( \frac{\pi }{2} \right)=\frac{\pi ^{2}}{4}-2\).
+
+\textbf{d)} \(F\left( \frac{\pi }{3} \right)-F\left( -\frac{\pi }{3} \right)=0\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\textbf{a)} Đúng.
+
+\(\int f\left( x \right)\mathrm{d}x=\int \left( 2x+\sin x \right)\mathrm{d}x=\,x^{2}-\cos x+C\).
+
+\textbf{b)} Đúng.
+
+Ta có: \(G'\left( x \right)=\left( F\left( x \right)+C \right)^{\prime}=F'\left( x \right)=f\left( x \right)\).
+
+Do đó: \(G\left( x \right)\) là một nguyên hàm của \(f\left( x \right)\).
+
+\textbf{c)} Sai.
+
++) Ta có: \(F\left( x \right)=\int f\left( x \right)\mathrm{d}x\) \(=\int \left( 2x+\sin x \right)\mathrm{d}x=\,x^{2}-\cos x+C\) \(\Rightarrow F\left( x \right)=\,x^{2}-\cos x+C\).
+
++) Mà: \(F\left( 0 \right)=1\) nên \(\,C=2\Rightarrow F\left( x \right)=\,x^{2}-\cos x+2\) \(\Rightarrow F\left( \frac{\pi }{2} \right)=\frac{\pi ^{2}}{4}+2\).
+
+\textbf{d)} Đúng.
+
+\(F\left( x \right)=\,x^{2}-\cos x+C\) \(\Rightarrow F\left( \frac{\pi }{3} \right)-F\left( -\frac{\pi }{3} \right)\) \(=\left( \,\left( \frac{\pi }{3} \right)^{2}-\cos \frac{\pi }{3}+C \right)-\left( \,\left( -\frac{\pi }{3} \right)^{2}-\cos \left( -\frac{\pi }{3} \right)+C \right)=0\).
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS02}
+%[source_label: Câu 2]
+%[section: S1]
+%[answer: a)S b)Đ c)Đ d)S]
+%[qa_flags: source_fix_applied]
+\textbf{Câu 2.}\quad \textbf{[Mức độ 2]} Cho \(f\left( x \right)=2^{x}+\frac{1}{x}\) và \(F\left( x \right)\) là một nguyên hàm của \(f\left( x \right)\) trên \(\left( 0;\,+\infty \right)\). Xét tính đúng sai của các khẳng định sau.
+
+\textbf{a)} \(\int f\left( x \right)\mathrm{d}x=\frac{2^{x}}{\ln 2}+\ln x\).
+
+\textbf{b)} Cho \(G\left( x \right)=F\left( x \right)-2025\), với \(C\) là hằng số, thì \(G\left( x \right)\) là một nguyên hàm của \(f\left( x \right)\).
+
+\textbf{c)} Cho \(F\left( 1 \right)=0\) thì \(F\left( 2 \right)=\frac{2}{\ln 2}+\ln 2\).
+
+\textbf{d)} Với \(G\left( x \right)\) là một nguyên hàm của \(f\left( x \right)\) thì \(G'\left( 2025 \right)-F'\left( 2024 \right)=\frac{2^{2025}-2^{2024}}{\ln 2}+\ln \frac{2025}{2024}\).
+
+\quad
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\textbf{a)} Sai.
+
+\(\int f\left( x \right)\mathrm{d}x=\int \left( 2^{x}+\frac{1}{x} \right)\mathrm{d}x=\frac{2^{x}}{\ln 2}+\ln x+C\) với \(C\) là hằng số.
+
+\textbf{b)} Đúng.
+
+Ta có: \(G'\left( x \right)=\left( F\left( x \right)-2025 \right)^{\prime}=F'\left( x \right)=f\left( x \right)\).
+
+Do đó: \(G\left( x \right)\) là một nguyên hàm của \(f\left( x \right)\).
+
+\textbf{c)} Đúng.
+
++) Ta có: \(\int f\left( x \right)\mathrm{d}x=\int \left( 2^{x}+\frac{1}{x} \right)\mathrm{d}x=\frac{2^{x}}{\ln 2}+\ln x+C\) \(\Rightarrow F\left( x \right)=\,\frac{2^{x}}{\ln 2}+\ln x+C\).
+
++) Mà: \(F\left( 1 \right)=0\) nên \(\,C=\frac{-2}{\ln 2}\Rightarrow F\left( x \right)=\frac{2^{x}}{\ln 2}+\ln x+\frac{-2}{\ln 2}\) \(\Rightarrow F\left( 2 \right)=\frac{2}{\ln 2}+\ln 2\).
+
+\textbf{d)} Sai.
+
+\(G'\left( 2025 \right)-F'\left( 2024 \right)=f\left( 2025 \right)-f\left( 2024 \right)=2^{2025}-2^{2024}-\frac{1}{4098600}\).
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS03}
+%[source_label: Câu 3]
+%[section: S1]
+%[answer: a)S b)Đ c)S d)Đ]
+\textbf{Câu 3.}\quad \textbf{[Mức độ 3]} Cho hàm số \(y=f\left( x \right)\) có \(f'\left( x \right)=\tan ^{2}x+\frac{1}{x^{2}}\) với \(\forall x\in \left( 0;\,\frac{\pi }{2} \right)\) và thỏa mãn \(f\left( \frac{\pi }{4} \right)=-\frac{4}{\pi }\). Xét tính đúng sai của các khẳng định sau.
+
+\textbf{a)} \(f\left( x \right)=\frac{\tan ^{3}x}{3}-\frac{1}{x}-\frac{1}{3}\).
+
+\textbf{b)} \(f\left( \frac{\pi }{3} \right)<0\).
+
+\textbf{c)} Gọi \(F\left( x \right)\) là một nguyên hàm của \(f\left( x \right)\). Khi đó: \(F'\left( \frac{\pi }{6} \right)\in \left( 0;\,1 \right)\) .
+
+\textbf{d)} \(F''\left( \frac{\pi }{2025} \right)-f'\left( \frac{\pi }{2025} \right)=0\).
+
+\quad
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\textbf{a)} Sai
+
+\(f\left( x \right)=\int f'\left( x \right)\mathrm{d}x=\int \left( \tan ^{2}x+\frac{1}{x^{2}} \right)\mathrm{d}x=\) \(\int \left( \frac{1}{\cos ^{2}x}-1+\frac{1}{x^{2}} \right)\mathrm{d}x=\tan x-x-\frac{1}{x}+C\).
+
+Mà \(f\left( \frac{\pi }{4} \right)=-\frac{4}{\pi }\) \(\Rightarrow \tan \left( \frac{\pi }{4} \right)-\frac{\pi }{4}-\frac{4}{\pi }+C=-\frac{4}{\pi }\Rightarrow C=\frac{\pi }{4}-1\).\(\Rightarrow f\left( x \right)=\tan x-x-\frac{1}{x}+\frac{\pi }{4}-1\).
+
+\textbf{b)} Đúng.
+
+Ta có: \(f\left( x \right)=\tan x-x-\frac{1}{x}+\frac{\pi }{4}-1\Rightarrow\) \(f\left( \frac{\pi }{3} \right)=\tan \frac{\pi }{3}-\frac{\pi }{3}-\frac{1}{\frac{\pi }{3}}+\frac{\pi }{4}-1\) \(=\sqrt{3}-\frac{\pi }{12}-\frac{3}{\pi }-1\approx -0{,}48\).
+
+Do đó: \(f\left( \frac{\pi }{3} \right)<0\).
+
+\textbf{c)} Sai.
+
+Gọi \(F\left( x \right)\) là một nguyên hàm của \(f\left( x \right)\). Khi đó: \(F'\left( \frac{\pi }{6} \right)=f\left( \frac{\pi }{6} \right)=\tan \frac{\pi }{6}-\frac{\pi }{6}-\frac{1}{\frac{\pi }{6}}+\frac{\pi }{4}-1\) \(=\frac{1}{\sqrt{3}}+\frac{\pi }{12}-\frac{6}{\pi }-1\approx -2{,}07\).
+
+Do đó: \(F'\left( \frac{\pi }{6} \right)\notin \left( 0;\,1 \right)\).
+
+\textbf{d)} Đúng.
+
+\(F''\left( \frac{\pi }{2025} \right)-f'\left( \frac{\pi }{2025} \right)=f'\left( \frac{\pi }{2025} \right)-f'\left( \frac{\pi }{2025} \right)=0\).
+\end{loigiai}
+\end{ex}
+
+\textbf{Dạng 2. Tìm nguyên hàm bằng định nghĩa các hàm đa thức}
+
+\begin{ex}{L12.C3.3B.DS04}
+%[source_label: Câu 1]
+%[section: S2]
+%[answer: a)S b)Đ c)Đ d)S]
+\textbf{Câu 1.}\quad Cho hàm số \(f\left( x \right)=4x^{3}-6x\). Biết \(F\left( x \right)\) là một nguyên hàm của \(f\left( x \right)\) và \(F\left( 0 \right)=2\). Các mệnh đề sau đúng hay sai?
+
+\textbf{a)} \(F\left( x \right)=f'\left( x \right)\).
+
+\textbf{b)} \(F'\left( x \right)=f\left( x \right)\).
+
+\textbf{c)} \(F\left( x \right)=x^{4}-3x^{2}+2\).
+
+\textbf{d)} \(F\left( 1 \right)=3\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\mdtabbegin
+\begin{tabular}{|l|}
+\hline
+\textbf{Câu 1} \\ \hline
+a) S \\ \hline
+b) Đ \\ \hline
+c) Đ \\ \hline
+d) S \\ \hline
+\end{tabular}
+\mdtabend
+
++) Theo định nghĩa \(F\left( x \right)\) là một nguyên hàm của \(f\left( x \right)\) nên \(F'\left( x \right)=f\left( x \right)\) suy ra a) sai và b) đúng.
+
++) Ta có: \(F\left( x \right)=\int 4x^{3}\mathrm{d}x-\int 6x\mathrm{d}x=x^{4}-3x^{2}+C\)\textbf{.}
+
+Theo giả thiết \(F\left( 0 \right)=2\) suy ra \(C=2\Rightarrow F\left( x \right)=x^{4}-3x^{2}+2\) nên c) đúng.
+
++) Vì c) đúng suy ra \(F\left( 1 \right)=1^{4}-3\text{.}1^{2}+2=0\) suy ra d) sai.
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS05}
+%[source_label: Câu 2]
+%[section: S2]
+%[answer: a)S b)Đ c)S d)Đ]
+%[qa_flags: source_fix_applied]
+\textbf{Câu 2.}\quad Các mệnh đề sau đúng hay sai?
+
+\textbf{a)} \(\int \left( x^{2}-2x+3 \right)\mathrm{d}x=\frac{1}{3}x^{3}-x^{2}+3x\).
+
+\textbf{b)} \(\int \left( 5x^{4}-6x^{2}+1 \right)\mathrm{d}x=x^{5}-2x^{3}+x+C\).
+
+\textbf{c)} \(\int \left( x^{2}+3x+9 \right)\left( x-3 \right)\mathrm{d}x=\frac{1}{4}x^{4}-9x+C\).
+
+\textbf{d)} \(\int \left( x^{2}-x-1 \right)\left( x^{2}+x-1 \right)\mathrm{d}x=\frac{1}{5}x^{5}-x^{3}+x+C\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\mdtabbegin
+\begin{tabular}{|l|}
+\hline
+\textbf{Câu 2} \\ \hline
+a) S \\ \hline
+b) Đ \\ \hline
+c) S \\ \hline
+d) Đ \\ \hline
+\end{tabular}
+\mdtabend
+
++) Ta có \(\int \left( x^{2}-2x+3 \right)\mathrm{d}x=\int x^{2}\mathrm{d}x-\int 2x\mathrm{d}x+\int 3\mathrm{d}x=\frac{1}{3}x^{3}-x^{2}+3x+C\) nên a) sai.
+
++) Ta lại có \(\int \left( 5x^{4}-6x^{2}+1 \right)\mathrm{d}x=\int 5x^{4}\mathrm{d}x-\int 6x^{2}\mathrm{d}x+\int \mathrm{d}x=x^{5}-2x^{3}+x+C\) nên b) đúng.
+
++) \(\int \left( x^{2}+3x+9 \right)\left( x-3 \right)\mathrm{d}x=\int \left( x^{3}-27 \right)\mathrm{d}x=\int x^{3}\mathrm{d}x-\int 27\mathrm{d}x=\frac{1}{4}x^{4}-27x+C\) nên c) sai.
+
++) Ta có \(\left( x^{2}-x-1 \right)\left( x^{2}+x-1 \right)=\left( x^{2}-1-x \right)\left( x^{2}-1+x \right)=\left( x^{2}-1 \right)^{2}-x^{2}=x^{4}-3x^{2}+1\) \(\Rightarrow \int \left( x^{2}-x-1 \right)\left( x^{2}+x-1 \right)\mathrm{d}x=\int \left( x^{4}-3x^{2}+1 \right)\mathrm{d}x=\frac{1}{5}x^{5}-x^{3}+x+C\) suy ra d) đúng
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS06}
+%[source_label: Câu 3]
+%[section: S2]
+%[answer: a)S b)S c)Đ d)Đ]
+\textbf{Câu 3.}\quad Cho hàm số \(f\left( x \right)=2x+m; G\left( x \right)=x^{3}+mx^{2}+3x+m\) với \(m\in \mathbb{R}\). Gọi \(F\left( x \right)\) làm một nguyên hàm của \(f\left( x \right)\) sao cho \(F\left( 0 \right)=1\). Các mệnh đề sau đúng hay sai?
+
+\textbf{a)} Khi \(m=3, \int f\left( x \right)\mathrm{d}x=\text{ }x^{2}-3x+C\).
+
+\textbf{b)} Khi \(m=2\), \(G\left( x \right)\) là một nguyên hàm của \(f\left( x \right)\).
+
+\textbf{c)} Khi \(m=-1, \int \left( G\left( x \right)-f\left( x \right) \right)\mathrm{d}x=\frac{1}{4}x^{4}-\frac{1}{3}x^{3}+\frac{1}{2}x^{2}+C\).
+
+\textbf{d)} Có 2 giá trị nguyên dương của m để \(F\left( x \right)\ge 0, \ \forall x\in \mathbb{R}\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\mdtabbegin
+\begin{tabular}{|l|}
+\hline
+\textbf{Câu 3} \\ \hline
+a) S \\ \hline
+b) S \\ \hline
+c) Đ \\ \hline
+d) Đ \\ \hline
+\end{tabular}
+\mdtabend
+
++) Khi \(m=3, \int f\left( x \right)\mathrm{d}x=\int \left( 2x+3 \right)\mathrm{d}x=\int 2x\mathrm{d}x+\int 3\mathrm{d}x=\text{ }x^{2}+3x+C\) nên a) sai.
+
++) Khi \(m=2, f\left( x \right)=2x+2; G\left( x \right)=x^{3}+2x^{2}+3x+2\).
+
+Ta có \(G'\left( x \right)=3x^{2}+4x+3\Rightarrow G'\left( 1 \right)=10\ne f\left( 1 \right)\) nên khi \(m=2\), \(G\left( x \right)\) là không phải là một nguyên hàm của \(f\left( x \right)\) suy ra b) sai.
+
++) Khi \(m=-1, f\left( x \right)=2x-1; G\left( x \right)=x^{3}-x^{2}+3x-1\).
+
+\(\int \left( G\left( x \right)-f\left( x \right) \right)\mathrm{d}x=\int \left( x^{3}-x^{2}+x \right)\mathrm{d}x=\int x^{3}\mathrm{d}x-\int x^{2}\mathrm{d}x+\int x\mathrm{d}x=\frac{1}{4}x^{4}-\frac{1}{3}x^{3}+\frac{1}{2}x^{2}+C\) suy ra c) đúng
+
++) Ta có \(F\left( x \right)=\int f\left( x \right)\mathrm{d}x=\int 2x\mathrm{d}x+\int m\mathrm{d}x=x^{2}+mx+C\) mà \(F\left( 0 \right)=1\) suy ra \(C=1\) \(\Rightarrow F\left( x \right)=x^{2}+mx+1\).
+
+\(F\left( x \right)\ge 0, \ \forall x\in \mathbb{R}\Leftrightarrow \Delta =m^{2}-4\le 0\Leftrightarrow -2\le m\le 2\).
+
+Vì m nguyên dương nên \(m\in \left\{ 1;2 \right\}\) suy ra d) đúng.
+\end{loigiai}
+\end{ex}
+
+\textbf{Dạng 3. Tìm nguyên hàm bằng định nghĩa các hàm phân thức}
+
+\begin{ex}{L12.C3.3B.DS07}
+%[source_label: Câu 1]
+%[section: S3]
+%[answer: a)Đ b)S c)Đ d)Đ]
+\textbf{Câu 1.}\quad \textbf{[Mức độ 3]} Cho hàm số \(f\left( x \right)=\frac{2x+1}{x-1}\) với \(x\ne 1\). Các khẳng định sau đúng hay sai?
+
+\textbf{a)} \(f\left( x \right)=2+\frac{3}{x-1}\).
+
+\textbf{b)} \(\int f\left( x \right)\mathrm{d}x=2x+3\ln \left( x-1 \right)+C\).
+
+\textbf{c)} Nguyên hàm \(F\left( x \right)\) của hàm số \(f\left( x \right)=\frac{2x+1}{x-1}\) thỏa mãn \(F\left( 2 \right)=1\) là \(F\left( x \right)=2x+3\ln \left| x-1 \right|-3\).
+
+\textbf{d)} Phương trình \(F\left( x \right)=2x+2\) có \(2\) nghiệm \(x_{1}; \,x_{2}\). Khi đó \(T=x_{1}+\,x_{2}=2\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\mdtabbegin
+\begin{tabular}{|l|}
+\hline
+\textbf{Câu 1} \\ \hline
+\textbf{a) Đ} \\ \hline
+\textbf{b) S} \\ \hline
+\textbf{c) Đ} \\ \hline
+\textbf{d) Đ} \\ \hline
+\end{tabular}
+\mdtabend
+
+\textbf{a)} Ta có \(f\left( x \right)=\frac{2\left( x-1 \right)+3}{x-1}=2+\frac{3}{x-1}\).
+
+\textbf{b)} \(\int f\left( x \right)\mathrm{d}x=\int \left( 2+\frac{3}{x-1} \right)\mathrm{d}x=2x+3\ln \left| x-1 \right|+C\)
+
+\textbf{c)} Ta có \(\int f\left( x \right)\mathrm{d}x=\int \left( 2+\frac{3}{x-1} \right)\mathrm{d}x=2x+3\ln \left| x-1 \right|+C\).
+
+\(F\left( 2 \right)=1\Leftrightarrow 2\text{.}2+3\ln \left| 2-1 \right|+C=1\Leftrightarrow C=-3\).
+
+Vậy \(F\left( x \right)=2x+3\ln \left| x-1 \right|-3\).
+
+\textbf{d)} \(F\left( x \right)=2x+2\Leftrightarrow 2x+3\ln \left| x-1 \right|-3=2x+2\Leftrightarrow \ln \left| x-1 \right|=5\Leftrightarrow \left| x-1 \right|=e^{5}\)
+
+\(\Leftrightarrow \left[ \begin{array}{l}x=1+e^{5} \\ x=1-e^{5}\end{array} \right.\) (thỏa mãn điều kiện xác định).
+
+Vậy \(T=x_{1}+\,x_{2}=\left( 1+e^{5} \right)+\left( 1-e^{5} \right)=2\).
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS08}
+%[source_label: Câu 2]
+%[section: S3]
+%[answer: a)Đ b)S c)Đ d)S]
+%[qa_flags: source_fix_applied]
+\textbf{Câu 2.}\quad \textbf{[Mức độ 3]} Cho hàm số \(f\left( x \right)=\frac{2x^{2}+3x+2}{x+1}\) với \(x\ne -1\). Các khẳng định sau đúng hay sai?
+
+\textbf{a)} \(f\left( x \right)=2x+1+\frac{1}{x+1}\).
+
+\textbf{b)} \(\int f\left( x \right)\mathrm{d}x=x^{2}+x+\ln \left( x+1 \right)+C\).
+
+\textbf{c)} Nguyên hàm \(F\left( x \right)\) của hàm số \(f\left( x \right)=\frac{2x^{2}+3x+2}{x+1}\) thỏa mãn \(F\left( -2 \right)=3\) là \(F\left( x \right)=x^{2}+x+\ln \left| x+1 \right|+1\).
+
+\textbf{d)} Bất phương trình \(F\left( x \right)<x^{2}+x+2\) có tập nghiệm là \(T=\left( -e-1;\,e-1 \right)\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\mdtabbegin
+\begin{tabular}{|l|}
+\hline
+\textbf{Câu 2} \\ \hline
+\textbf{a) Đ} \\ \hline
+\textbf{b) S} \\ \hline
+\textbf{c) Đ} \\ \hline
+\textbf{d) S} \\ \hline
+\end{tabular}
+\mdtabend
+
+\textbf{a)} Ta có \(f\left( x \right)=2x+1+\frac{1}{x+1}\).
+
+\textbf{b)} \(\int f\left( x \right)\mathrm{d}x=\int \left( 2x+1+\frac{1}{x+1} \right)\mathrm{d}x=x^{2}+x+\ln \left| x+1 \right|+C\)
+
+\textbf{c)} Ta có \(\int f\left( x \right)\mathrm{d}x=\int \left( 2x+1+\frac{1}{x+1} \right)\mathrm{d}x=x^{2}+x+\ln \left| x+1 \right|+C\).
+
+\(F\left( -2 \right)=3\Leftrightarrow \left( -2 \right)^{2}+\left( -2 \right)+\ln \left| -2+1 \right|+C=3\Leftrightarrow C=1\).
+
+Vậy \(F\left( x \right)=x^{2}+x+\ln \left| x+1 \right|+1\).
+
+\textbf{d)} \(F\left( x \right)<x^{2}+x+2\Leftrightarrow x^{2}+x+\ln \left| x+1 \right|+1<x^{2}+x+2\Leftrightarrow \ln \left| x+1 \right|<1\)
+
+\(\Leftrightarrow \left| x+1 \right|<e\Leftrightarrow -e<x+1<e\Leftrightarrow -e-1<x<e-1\), \(x\ne -1\) .
+
+Vậy tập nghiệm của bất phương trình \(F\left( x \right)<x^{2}+x+2\) là \(T=\left( -e-1;\,e-1 \right)\backslash \left\{ -1 \right\}\).
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS09}
+%[source_label: Câu 3]
+%[section: S3]
+%[answer: a)Đ b)S c)Đ d)Đ]
+%[qa_flags: source_fix_applied]
+\textbf{Câu 3.}\quad \textbf{[Mức độ 3]} Cho hàm số \(f\left( x \right)=\frac{2}{x^{2}-1}\) với \(x\ne \pm 1\). Các khẳng định sau đúng hay sai?
+
+\textbf{a)} \(f\left( x \right)=\frac{1}{x-1}-\frac{1}{x+1}\).
+
+\textbf{b)} \(\int f\left( x \right)\mathrm{d}x=\ln \left| \frac{x+1}{x-1} \right|+C\).
+
+\textbf{c)} Nguyên hàm \(F\left( x \right)\) của hàm số \(f\left( x \right)=\frac{2}{x^{2}-1}\) thỏa mãn \(F\left( -2 \right)=\ln \left( 3e \right)\) là \(F\left( x \right)=\ln \left| \frac{x-1}{x+1} \right|+1\).
+
+\textbf{d)} Phương trình \(F\left( x \right)=\ln \left( 2e \right)\) có \(2\) nghiệm \(x_{1}; \,x_{2}\). Khi đó \(S=x_{1}\cdot \,x_{2}=1\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\mdtabbegin
+\begin{tabular}{|l|}
+\hline
+\textbf{Câu 3} \\ \hline
+\textbf{a) Đ} \\ \hline
+\textbf{b) S} \\ \hline
+\textbf{c) Đ} \\ \hline
+\textbf{d) Đ} \\ \hline
+\end{tabular}
+\mdtabend
+
+\textbf{a)} Ta có \(f\left( x \right)=\frac{\left( x+1 \right)-\left( x-1 \right)}{\left( x+1 \right)\left( x-1 \right)}=\frac{1}{x-1}-\frac{1}{x+1}\).
+
+\textbf{b)} \(\int f\left( x \right)\mathrm{d}x=\int \left( \frac{1}{x-1}-\frac{1}{x+1} \right)\mathrm{d}x=\ln \left| x-1 \right|-\ln \left| x+1 \right|+C=\ln \left| \frac{x-1}{x+1} \right|+C\)
+
+\textbf{c)} Ta có \(\int f\left( x \right)\mathrm{d}x=\int \left( \frac{1}{x-1}-\frac{1}{x+1} \right)\mathrm{d}x=\ln \left| x-1 \right|-\ln \left| x+1 \right|+C=\ln \left| \frac{x-1}{x+1} \right|+C\).
+
+\(F\left( -2 \right)=\ln \left( 3e \right)\Leftrightarrow \ln \left| \frac{-2-1}{-2+1} \right|+C=\ln \left( 3e \right)\Leftrightarrow \ln \left| \frac{-2-1}{-2+1} \right|+C=1+\ln 3\Leftrightarrow C=1\).
+
+Vậy \(F\left( x \right)=\ln \left| \frac{x-1}{x+1} \right|+1\).
+
+\textbf{d)} \(F\left( x \right)=\ln \left( 2e \right)\Leftrightarrow \ln \left| \frac{x-1}{x+1} \right|+1=1+\ln 2\Leftrightarrow \left| \frac{x-1}{x+1} \right|=2\Leftrightarrow \left| x-1 \right|=2\left| x+1 \right|\)
+
+\(\Leftrightarrow \left[ \begin{array}{l}x=-3 \\ x=-\frac{1}{3}\end{array} \right.\) (thỏa mãn điều kiện xác định).
+
+Vậy \(S=x_{1}\cdot \,x_{2}=1\).
+\end{loigiai}
+\end{ex}
+
+\textbf{Dạng 4: Nguyên hàm của hàm lũy thừa (căn thức)}
+
+\begin{ex}{L12.C3.3B.DS10}
+%[source_label: Câu 1]
+%[section: S4]
+%[answer: a)S b)Đ c)S d)Đ]
+\textbf{Câu 1.}\quad Cho hàm số \(F\left( x \right)=\int \left( \frac{1}{4}x^{3}+x+1 \right)\mathrm{d}x; \,G\left( x \right)=\int \left( \frac{x^{3}+4x+4}{4} \right)\mathrm{d}x\).
+
+\textbf{a)} \(F\left( x \right)=\frac{1}{4}\int x^{3}\mathrm{d}x+\int x\mathrm{d}x+C\).
+
+\underline{\textbf{b}}\textbf{)} Khi \(F\left( 1 \right)=\frac{3}{2}\) thì \(F\left( -1 \right)=-\frac{1}{2}\).
+
+\textbf{c)} \(F\left( x \right)=G\left( x \right)\).
+
+\underline{\textbf{d}}\textbf{)} \(F\left( x \right)=\frac{1}{16}x^{4}+\frac{1}{2}x^{2}+x+C\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
++ \(F\left( x \right)=\int \left( \frac{1}{4}x^{3}+x+1 \right)\mathrm{d}x=\frac{1}{4}\int x^{3}\mathrm{d}x+\int x\mathrm{d}x+\int \mathrm{d}x\). Vậy \textbf{a)} sai.
+
++ \(F\left( x \right)=\frac{1}{4}\int x^{3}\mathrm{d}x+\int x\mathrm{d}x+\int \mathrm{d}x=\frac{1}{16}x^{4}+\frac{1}{2}x^{2}+x+C\).
+
+\(F\left( 1 \right)=\frac{25}{16}+C=\frac{3}{2}\Rightarrow C=-\frac{1}{16}\Rightarrow F\left( x \right)=\frac{1}{16}x^{4}+\frac{1}{2}x^{2}+x-\frac{1}{16}\Rightarrow F\left( -1 \right)=-\frac{1}{2}\). Vậy \textbf{b)} đúng.
+
++ \(F\left( x \right)=G\left( x \right)+k, \,k\in \mathbb{R}\). Vậy \textbf{c)} sai.
+
+Vậy ta có: Các mệnh đề\textbf{ a)} và\textbf{ c)} sai.
+
+Mệnh đề \textbf{b)} và\textbf{ d)} đúng.
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS11}
+%[source_label: Câu 2]
+%[section: S4]
+%[answer: a)Đ b)Đ c)S d)S]
+%[qa_flags: source_fix_applied]
+\textbf{Câu 2.}\quad Cho hàm số \(F\left( x \right)=\int \left( 2x+\sqrt{x} \right)\mathrm{d}x\) (với \(x>0\)).
+
+\underline{\textbf{a}}\textbf{)} \(F\left( x \right)=2\int x\mathrm{d}x+\int \sqrt{x}\mathrm{d}x+C, \,C\in \mathbb{R}\).
+
+\underline{\textbf{b}}\textbf{)} \(G\left( x \right)=F\left( x \right)+2024\Rightarrow G\left( x \right)=\int \left( 2x+\sqrt{x} \right)\mathrm{d}x\).
+
+\textbf{c)} \(F\left( x \right)=x+\frac{2}{3}x\sqrt{x}+C\).
+
+\textbf{d)} \(F\left( 1 \right)=\frac{2}{3}\Rightarrow F\left( 4 \right)=\frac{28}{3}\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
++ Vì \(\int kf\left( x \right)\mathrm{d}x=k\int f\left( x \right)\mathrm{d}x, \,k\ne 0; \,\int \left( f\left( x \right)+g\left( x \right) \right)\mathrm{d}x=\int f\left( x \right)\mathrm{d}x+\int g\left( x \right)\mathrm{d}x\) và \(F\left( x \right), \,G\left( x \right)\) là nguyên hàm của hàm số \(f\left( x \right)\) thì \(F\left( x \right)=G\left( x \right)+C\) suy ra \textbf{a}) và \textbf{b)} đúng.\(\)
+
++ \(F\left( x \right)=\int \left( 2x+\sqrt{x} \right)\mathrm{d}x=\int \left( 2x+x^{\frac{1}{2}} \right)\mathrm{d}x=x^{2}+\frac{2}{3}x\sqrt{x}+C\) suy ra \textbf{c}) sai.
+
++ \(F\left( 1 \right)=1+\frac{2}{3}+C=\frac{2}{3}\Rightarrow C=-1\Rightarrow F\left( x \right)=x^{2}+\frac{2}{3}x\sqrt{x}-1\Rightarrow F\left( 4 \right)=\frac{61}{3}\) suy ra \textbf{d}) sai.
+
+Vậy: Mệnh đề \textbf{a}) và \textbf{b}) đúng; mệnh đề \textbf{c}) và \textbf{d}) sai.
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS12}
+%[source_label: Câu 3]
+%[section: S4]
+%[answer: a)S b)Đ c)S d)S]
+\textbf{Câu 3.}\quad Cho hàm số \(F\left( x \right)=\int \left( \sqrt[5]{x^{3}} \right)\mathrm{d}x\) (với \(x>0\)).\(\)
+
+\textbf{a)} \(F\left( x \right)=\frac{3}{5}\int x\mathrm{d}x\).
+
+\underline{\textbf{b}}\textbf{)} \(F\left( x \right)+C=\int \left( \sqrt[5]{x^{3}} \right)\mathrm{d}x, \,C\in \mathbb{R}\).
+
+\textbf{c)} \(F\left( x \right)=\frac{3}{5}x^{-\frac{2}{5}}+C\).
+
+\textbf{d)} Biết \(F\left( 1 \right)=-\frac{3}{8}\), khi đó \(F\left( x \right)=\frac{5}{8}\sqrt[5]{x^{8}}-\frac{3}{8}\).
+
+.
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
++ \(F\left( x \right)=\int \left( \sqrt[5]{x^{3}} \right)\mathrm{d}x=\int x^{\frac{3}{5}}\mathrm{d}x\) suy ra \textbf{a}) sai.
+
++ Nếu \(F\left( x \right), \,G\left( x \right)\) là nguyên hàm của hàm số \(f\left( x \right)\) thì \(F\left( x \right)=G\left( x \right)+C\) suy ra \textbf{b}) đúng.
+
++ \(F\left( x \right)=\int \left( \sqrt[5]{x^{3}} \right)\mathrm{d}x=\int x^{\frac{3}{5}}\mathrm{d}x=\frac{5}{8}x^{\frac{8}{5}}+C\) suy ra \textbf{c}) sai.
+
++ \(F\left( x \right)=\frac{5}{8}x^{\frac{8}{5}}+C, \,F\left( 1 \right)=\frac{5}{8}+C=-\frac{3}{8}\Rightarrow C=-1\Rightarrow F\left( x \right)=\frac{5}{8}\sqrt[5]{x^{8}}-1\).
+
+Vậy: Mệnh đề\textbf{ b)} đúng.
+
+Các mệnh đề \textbf{a}), \textbf{c)} và\textbf{ d)} sai.
+\end{loigiai}
+\end{ex}
+
+\textbf{Dạng 5. Nguyên hàm của hàm số lượng giác }
+
+\begin{ex}{L12.C3.3B.DS13}
+%[source_label: Câu 1]
+%[section: S5]
+%[answer: a)S b)Đ c)Đ d)S]
+\textbf{Câu 1.}\quad Các mệnh đề sau đúng hay sai?
+
+\textbf{a)} \(\int \sin x\mathrm{d}x=\cos x\).
+
+\textbf{b)} \(\int \cos x\mathrm{d}x=\sin x+C\).
+
+\textbf{c)} \(\tan x+1\) là một nguyên hàm của hàm số \(y=\frac{1}{\cos ^{2}x}\).
+
+\textbf{d)} \(\cot \left( x+1 \right)\) là một nguyên hàm của hàm số \(y=-\frac{1}{\sin ^{2}x}\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\mdtabbegin
+\begin{tabular}{|l|}
+\hline
+\textbf{Câu 1} \\ \hline
+\textbf{a)} S \\ \hline
+\textbf{b)} Đ \\ \hline
+\textbf{c)} Đ \\ \hline
+\textbf{d)} S \\ \hline
+\end{tabular}
+\mdtabend
+
+\hfill \textit{ }
+
+\textbf{a)} \(\int \sin x\mathrm{d}x=-\cos x+C\). Vậy câu a) sai.
+
+\textbf{b)} Câu b) đúng.
+
+\textbf{c)} Do \(\left( \tan x+1 \right)^{\prime}=\frac{1}{\cos ^{2}x}\) nên \(\tan x+1\) là một nguyên hàm của hàm số \(y=\frac{1}{\cos ^{2}x}\). Vậy câu c) đúng.
+
+\textbf{d)} Do \(\left[ \cot \left( x+1 \right) \right]^{\prime}=-\frac{1}{\sin ^{2}\left( x+1 \right)}\) nên \(\cot \left( x+1 \right)\) không phải là một nguyên hàm của hàm số \(y=-\frac{1}{\sin ^{2}x}\). Vậy câu d) sai.
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS14}
+%[source_label: Câu 2]
+%[section: S5]
+%[answer: a)S b)Đ c)Đ d)S]
+\textbf{Câu 2.}\quad Cho hàm số \(f\left( x \right)=\cos ^{2}x\) và \(F\left( x \right)=\int f\left( x \right)\mathrm{d}x\). Các mệnh đề sau đúng hay sai?
+
+\textbf{a)} \(F'\left( x \right)=\sin 2x\).
+
+\textbf{b)} \(F\left( x \right)=\int \frac{1+\cos 2x}{2}\mathrm{d}x\).
+
+\textbf{c)} \(\frac{\sin x\cos x+x}{2}\) là một nguyên hàm của hàm số \(f\left( x \right)\).
+
+\textbf{d)} Biết \(F\left( 0 \right)=0\text{.}\) Suy ra \(F\left( \pi \right)=\pi\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\mdtabbegin
+\begin{tabular}{|l|}
+\hline
+\textbf{Câu 2} \\ \hline
+\textbf{a)} S \\ \hline
+\textbf{b)} Đ \\ \hline
+\textbf{c)} Đ \\ \hline
+\textbf{d)} S \\ \hline
+\end{tabular}
+\mdtabend
+
+\textbf{a)} \(F'\left( x \right)=f\left( x \right)=\cos ^{2}x\). Vậy câu a) sai.
+
+\textbf{b)} Do \(f\left( x \right)=\cos ^{2}x=\frac{1+\cos 2x}{2}\) nên câu b) đúng.
+
+\textbf{c)} \(\left( \frac{\sin x\cos x+x}{2} \right)^{\prime}=\frac{\cos ^{2}x-\sin ^{2}x+1}{2}=\frac{2\cos ^{2}x}{2}=\cos ^{2}x\). Vậy câu c) đúng.
+
+\textbf{d)} Do \(\frac{\sin x\cos x+x}{2}\) là một nguyên hàm của hàm số \(f\left( x \right)\) nên \(F\left( x \right)=\frac{\sin x\cos x+x}{2}+C\).
+
+Có \(F\left( 0 \right)=C=0\Rightarrow F\left( x \right)=\frac{\sin x\cos x+x}{2}\Rightarrow F\left( \pi \right)=\frac{\pi }{2}\). Vậy câu d) sai.
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS15}
+%[source_label: Câu 3]
+%[section: S5]
+%[answer: a)Đ b)S c)Đ d)S]
+%[source_issue: Ý d): tan x không xác định tại x=π/2 ∈ (0;π) nên "F(0)=0 ⇒ F(π)" không xác định duy nhất bằng công thức F=tan x−x; kết quả −π chỉ đúng nếu coi F là nguyên hàm trên từng khoảng với cùng hằng số. Đáp án S không đổi. Đề xuất: A = giữ như nguồn, thêm ghi chú miền; B = giữ như nguồn.]
+\textbf{Câu 3.}\quad Cho hàm số \(f\left( x \right)=\tan ^{2}x\) và \(F\left( x \right)=\int f\left( x \right)\mathrm{d}x\). Các mệnh đề sau đúng hay sai?
+
+\textbf{a)} \(F'\left( x \right)=\tan ^{2}x\).
+
+\textbf{b)} \(\tan x\) là một nguyên hàm của \(f\left( x \right)\).
+
+\textbf{c)} \(F\left( x \right)=\int \left( \frac{1}{\cos ^{2}x}-1 \right)\mathrm{d}x\).
+
+\textbf{d)} Biết \(F(0)=0\Rightarrow F(\pi )=0\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\mdtabbegin
+\begin{tabular}{|l|}
+\hline
+\textbf{Câu 3} \\ \hline
+\textbf{a)} Đ \\ \hline
+\textbf{b)} S \\ \hline
+\textbf{c)} Đ \\ \hline
+\textbf{d)} S \\ \hline
+\end{tabular}
+\mdtabend
+
+\textbf{a)} Vì \(F'\left( x \right)=f(x)=\tan ^{2}x\) nên câu a) đúng.
+
+\textbf{b)} Ta có \(\left( \tan x \right)^{\prime}=\left( \frac{\sin x}{\cos x} \right)^{\prime}=\frac{\cos ^{2}x+\sin ^{2}x}{\cos ^{2}x}=\tan ^{2}x+1\)
+
+Vậy câu b) sai.
+
+\textbf{c)} Do \(\tan ^{2}x=\frac{1}{\cos ^{2}x}-1\) nên \(F(x)=\int f(x)\mathrm{d}x=\int \tan ^{2}x\mathrm{d}x=\int \left( \frac{1}{\cos ^{2}x}-1 \right)\mathrm{d}x\).
+
+Vậy câu c) đúng.
+
+\textbf{d)} Ta có \(F(x)=\int \left( \frac{1}{\cos ^{2}x}-1 \right)\mathrm{d}x=\tan x-x+C\).
+
+\(F(0)=C=0\Rightarrow F(x)=\tan x-x\Rightarrow F(\pi )=-\pi\).
+
+Vậy câu d) sai.
+
+\textbf{Dạng 6.}\quad \textbf{Nguyên hàm của hàm số mũ}
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS16}
+%[source_label: Câu 1]
+%[section: S5]
+%[answer: a)Đ b)S c)Đ d)S]
+%[source_issue: Ý c) (và lời giải b, c, d): nguồn lấy ∫x^e dx = e·x^{e-1} (là đạo hàm). Đúng: ∫x^e dx = x^{e+1}/(e+1), nên F(x)=e^x+x^{e+1}/(e+1) và F(1)=e+1/(e+1) ≠ 2e → ý c) SAI (ý b, d vẫn Sai). Đề xuất: A = sửa lời giải theo nguyên hàm đúng, đáp án c) = S (a)Đ b)S c)S d)S); B = giữ như nguồn (c) Đúng).]
+\textbf{Câu 1.}\quad Cho hàm số \(f\left( x \right)=e^{x}+x^{e}\).
+
+\underline{\textbf{a)}} Nếu \(F\left( x \right)\) là một nguyên hàm của \(f\left( x \right)\) thì \(F\left( x \right)+5\) cũng là một nguyên hàm của \(f\left( x \right)\).
+
+\textbf{b)} \(F\left( x \right)=e^{x}+x^{e}+C\) là họ nguyên hàm của \(f\left( x \right)\).
+
+\underline{\textbf{c)}} Nếu \(F\left( x \right)\) là một nguyên hàm của \(f\left( x \right)\) và \(F\left( 0 \right)=1\) thì \(F\left( 1 \right)=2e\).
+
+\textbf{d)} Nếu \(F\left( x \right), G\left( x \right)\) lần lượt là các nguyên hàm của \(f\left( x \right)\) và \(F\left( 0 \right)=1, G\left( 1 \right)=e\) thì \(G\left( x \right)=F\left( x \right)+e\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\textbf{a)} Vì \(F\left( x \right)\) là một nguyên hàm của \(f\left( x \right)\) nên ta có: \(\left( F\left( x \right)+5 \right)^{\prime}=\left( F\left( x \right) \right)^{\prime}+\left( 5 \right)^{\prime}=F^{\prime}\left( x \right)=f\left( x \right)\).
+
+Do đó, \(F\left( x \right)+5\) cũng là một nguyên hàm của \(f\left( x \right)\). Vậy \textbf{a)} đúng.
+
+\textbf{b)} Ta có:\(\int f\left( x \right)\mathrm{d}x=\int \left( e^{x}+x^{e} \right)\mathrm{d}x=e^{x}+ex^{e-1}+C\).
+
+Suy ra \(F\left( x \right)=e^{x}+ex^{e-1}+C\) là họ nguyên hàm của \(f\left( x \right)\). Vậy \textbf{b)} sai.
+
+\textbf{c)} Ta có:\quad \(F\left( x \right)=\int \left( e^{x}+x^{e} \right)\mathrm{d}x=e^{x}+ex^{e-1}+C\).
+
+\(F\left( 0 \right)=1\Rightarrow 1+C=1\Leftrightarrow C=0\).
+
+Suy ra \(F\left( x \right)=e^{x}+ex^{e-1}\) \(\Rightarrow F\left( 1 \right)=e+e=2e\). Vậy \textbf{c)} đúng.
+
+\textbf{d)} Nếu \(F\left( x \right)\) là một nguyên hàm của \(f\left( x \right)\) và \(F\left( 0 \right)=1\) thì \(F\left( x \right)=e^{x}+ex^{e-1}\) \(\left( 1 \right)\).
+
+Nếu \(G\left( x \right)\) là một nguyên hàm của \(f\left( x \right)\) và \(G\left( 1 \right)=e\) thì \(\left\{ \begin{array}{l}G\left( x \right)=e^{x}+ex^{e-1}+C \\ G\left( 1 \right)=e\end{array} \right.\) \(\Rightarrow 2e+C=e\Leftrightarrow C=-e\).
+
+\(\Rightarrow G\left( x \right)=e^{x}+ex^{e-1}-e\) \(\left( 2 \right)\).
+
+Từ \(\left( 1 \right)\) và \(\left( 2 \right)\) suy ra \(G\left( x \right)=F\left( x \right)-e\). Vậy \textbf{d)} sai.
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS17}
+%[source_label: Câu 2]
+%[section: S5]
+%[answer: a)Đ b)S c)S d)S]
+\textbf{Câu 2.}\quad Cho hàm số \(F\left( x \right)=\int \left( 4^{x}+2^{x}+1 \right)\mathrm{d}x\).
+
+\underline{\textbf{a)}} \(F\left( x \right)=\int 4^{x}\mathrm{d}x+\int 2^{x}\mathrm{d}x+\int \mathrm{d}x\).
+
+\textbf{b)} \(F\left( x \right)=\frac{2^{2x}+2^{x}}{\ln 2}+x+C\).
+
+\textbf{c)} Nếu \(F\left( 1 \right)=\frac{4}{\ln 2}\) thì \(F\left( 2 \right)=\frac{12}{\ln 2}-1\).
+
+\textbf{d)} Nếu \(G\left( x \right)=\int \frac{8^{x}+1}{2^{x}+1}\mathrm{d}x\) thì \(G\left( x \right)=F\left( x \right)+C\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\textbf{a)} Theo tính chất của nguyên hàm, ta có: \(F\left( x \right)=\int \left( 4^{x}+2^{x}+1 \right)\mathrm{d}x=\int 4^{x}\mathrm{d}x+\int 2^{x}\mathrm{d}x+\int \mathrm{d}x\).
+
+Vậy \textbf{a)} đúng.
+
+\textbf{b)} \(F\left( x \right)=\int \left( 4^{x}+2^{x}+1 \right)\mathrm{d}x=\frac{4^{x}}{\ln 4}+\frac{2^{x}}{\ln 2}+x+C\) \(=\frac{2^{2x}}{2\ln 2}+\frac{2^{x}}{\ln 2}+x+C\) \(=\frac{2^{2x-1}+2^{x}}{\ln 2}+x+C\).
+
+Vậy \textbf{b)} sai.
+
+\textbf{c)} Do \(F\left( x \right)=\frac{2^{2x-1}+2^{x}}{\ln 2}+x+C\) và \(F\left( 1 \right)=\frac{4}{\ln 2}\) nên \(\frac{4}{\ln 2}+1+C=\frac{4}{\ln 2}\Leftrightarrow C=-1\) \(\Rightarrow F\left( x \right)=\frac{2^{2x-1}+2^{x}}{\ln 2}+x-1\Rightarrow F\left( 2 \right)=\frac{12}{\ln 2}+1\).
+
+Vậy \textbf{c)} sai.
+
+\textbf{d)} Ta có:
+
+\(G\left( x \right)=\int \frac{8^{x}+1}{2^{x}+1}\mathrm{d}x=\int \frac{2^{3x}+1}{2^{x}+1}\mathrm{d}x=\int \frac{\left( 2^{x}+1 \right)\left( 4^{x}-2^{x}+1 \right)}{2^{x}+1}\mathrm{d}x=\) \(\int \left( 4^{x}-2^{x}+1 \right)\mathrm{d}x\) \(\ne F\left( x \right)+C\).
+
+Vậy \textbf{d)} sai.
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS18}
+%[source_label: Câu 3]
+%[section: S5]
+%[answer: a)Đ b)S c)Đ d)Đ]
+\textbf{Câu 3.}\quad Cho hàm số \(F\left( x \right)\) là một nguyên hàm của hàm số \(f\left( x \right)=\frac{6^{x+1}+3^{2x}}{2^{2x+3}}\).
+
+\underline{\textbf{a)}} \(F'\left( x \right)=\frac{6^{x+1}+3^{2x}}{2^{2x+3}}\).
+
+\textbf{b)} \(F\left( x \right)=\frac{\int \left( 6^{x+1}+3^{2x} \right)\mathrm{d}x}{\int 2^{2x+3}\mathrm{d}x}\).
+
+\underline{\textbf{c)}} \(F\left( x \right)=\int \left[ \frac{3}{4}\cdot \left( \frac{3}{2} \right)^{x}+\frac{1}{8}\cdot \left( \frac{9}{4} \right)^{x} \right]\mathrm{d}x\).
+
+\underline{\textbf{d)}} Nếu \(F\left( 0 \right)=0\) thì \(F\left( 1 \right)=\frac{29}{64\left( \ln 3-\ln 2 \right)}\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\textbf{a)} Theo định nghĩa nguyên hàm suy ra \(F'\left( x \right)=f\left( x \right)=\frac{6^{x+1}+3^{2x}}{2^{2x+3}}\).
+
+Vậy \textbf{a)} đúng.
+
+\textbf{b)} Theo tính chất nguyên hàm suy ra \(F\left( x \right)=\int \frac{6^{x+1}+3^{2x}}{2^{2x+3}}\mathrm{d}x\ne \frac{\int \left( 6^{x+1}+3^{2x} \right)\mathrm{d}x}{\int 2^{2x+3}\mathrm{d}x}\).
+
+Vậy \textbf{b)} sai.
+
+\textbf{c)} Ta có \(F\left( x \right)=\int \frac{6^{x+1}+3^{2x}}{2^{2x+3}}\mathrm{d}x=\int \frac{6\cdot 6^{x}+9^{x}}{8\cdot 4^{x}}\mathrm{d}x=\int \left[ \frac{3}{4}\cdot \left( \frac{3}{2} \right)^{x}+\frac{1}{8}\cdot \left( \frac{9}{4} \right)^{x} \right]\mathrm{d}x\).
+
+Vậy \textbf{c)} đúng
+
+\textbf{d)} Từ câu c) ta có:
+
+\(F\left( x \right)=\int \left[ \frac{3}{4}\cdot \left( \frac{3}{2} \right)^{x}+\frac{1}{8}\cdot \left( \frac{9}{4} \right)^{x} \right]\mathrm{d}x\) \(=\frac{\frac{3}{4}\cdot \left( \frac{3}{2} \right)^{x}}{\ln \frac{3}{2}}+\frac{\frac{1}{8}\cdot \left( \frac{9}{4} \right)^{x}}{\ln \frac{9}{4}}+C\) \(=\frac{\frac{3}{4}\cdot \left( \frac{3}{2} \right)^{x}+\frac{1}{16}\cdot \left( \frac{3}{2} \right)^{2x}}{\ln 3-\ln 2}+C\).
+
+Do \(F\left( 0 \right)=0\) nên \(\frac{13}{16\left( \ln 3-\ln 2 \right)}+C=0\) \(\Leftrightarrow C=-\frac{13}{16\left( \ln 3-\ln 2 \right)}\).
+
+Suy ra \(F\left( x \right)=\frac{\frac{3}{4}\cdot \left( \frac{3}{2} \right)^{x}+\frac{1}{16}\cdot \left( \frac{3}{2} \right)^{2x}}{\ln 3-\ln 2}-\frac{13}{16\left( \ln 3-\ln 2 \right)}\)
+
+Khi đó \(F\left( 1 \right)=\frac{81}{64\left( \ln 3-\ln 2 \right)}-\frac{13}{16\left( \ln 3-\ln 2 \right)}=\frac{29}{64\left( \ln 3-\ln 2 \right)}\).
+
+Vậy \textbf{d)} đúng.
+
+\textbf{DẠNG 5. NGUYÊN HÀM CỦA HÀM SỐ LƯỢNG GIÁC }
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS19}
+%[source_label: Câu 1]
+%[section: S5]
+%[answer: a)S b)Đ c)Đ d)S]
+\textbf{Câu 1.}\quad Các mệnh đề sau đúng hay sai?
+
+\textbf{e)} \(\int \sin x\mathrm{d}x=\cos x\).
+
+\textbf{f)} \(\int \cos x\mathrm{d}x=\sin x+C\).
+
+\textbf{g)} \(\tan x+1\) là một nguyên hàm của hàm số \(y=\frac{1}{\cos ^{2}x}\).
+
+\textbf{h)} \(\cot \left( x+1 \right)\) là một nguyên hàm của hàm số \(y=-\frac{1}{\sin ^{2}x}\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\mdtabbegin
+\begin{tabular}{|l|}
+\hline
+\textbf{Câu 1} \\ \hline
+\textbf{a)} S \\ \hline
+\textbf{b)} Đ \\ \hline
+\textbf{c)} Đ \\ \hline
+\textbf{d)} S \\ \hline
+\end{tabular}
+\mdtabend
+
+\hfill \textit{ }
+
+e) \(\int \sin x\mathrm{d}x=-\cos x+C\). Vậy câu a) sai.
+
+f) Câu b) đúng.
+
+g) Do \(\left( \tan x+1 \right)^{\prime}=\frac{1}{\cos ^{2}x}\) nên \(\tan x+1\) là một nguyên hàm của hàm số \(y=\frac{1}{\cos ^{2}x}\). Vậy câu c) đúng.
+
+h) Do \(\left[ \cot \left( x+1 \right) \right]^{\prime}=-\frac{1}{\sin ^{2}\left( x+1 \right)}\) nên \(\cot \left( x+1 \right)\) không phải là một nguyên hàm của hàm số \(y=-\frac{1}{\sin ^{2}x}\). Vậy câu d) sai.
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS20}
+%[source_label: Câu 2]
+%[section: S5]
+%[answer: a)S b)Đ c)Đ d)S]
+\textbf{Câu 2.}\quad Cho hàm số \(f\left( x \right)=\cos ^{2}x\) và \(F\left( x \right)=\int f\left( x \right)\mathrm{d}x\). Các mệnh đề sau đúng hay sai?
+
+\textbf{e)} \(F'\left( x \right)=\sin 2x\).
+
+\textbf{f)} \(F\left( x \right)=\int \frac{1+\cos 2x}{2}\mathrm{d}x\).
+
+\textbf{g)} \(\frac{\sin x\cos x+x}{2}\) là một nguyên hàm của hàm số \(f\left( x \right)\).
+
+\textbf{h)} Biết \(F\left( 0 \right)=0\text{.}\) Suy ra \(F\left( \pi \right)=\pi\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\mdtabbegin
+\begin{tabular}{|l|}
+\hline
+\textbf{Câu 2} \\ \hline
+\textbf{a)} S \\ \hline
+\textbf{b)} Đ \\ \hline
+\textbf{c)} Đ \\ \hline
+\textbf{d)} S \\ \hline
+\end{tabular}
+\mdtabend
+
+e) \(F'\left( x \right)=f\left( x \right)=\cos ^{2}x\). Vậy câu a) sai.
+
+f) Do \(f\left( x \right)=\cos ^{2}x=\frac{1+\cos 2x}{2}\) nên câu b) đúng.
+
+g) \(\left( \frac{\sin x\cos x+x}{2} \right)^{\prime}=\frac{\cos ^{2}x-\sin ^{2}x+1}{2}=\frac{2\cos ^{2}x}{2}=\cos ^{2}x\). Vậy câu c) đúng.
+
+h) Do \(\frac{\sin x\cos x+x}{2}\) là một nguyên hàm của hàm số \(f\left( x \right)\) nên \(F\left( x \right)=\frac{\sin x\cos x+x}{2}+C\).
+
+Có \(F\left( 0 \right)=C=0\Rightarrow F\left( x \right)=\frac{\sin x\cos x+x}{2}\Rightarrow F\left( \pi \right)=\frac{\pi }{2}\). Vậy câu d) sai.
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS21}
+%[source_label: Câu 3]
+%[section: S5]
+%[answer: a)Đ b)S c)Đ d)S]
+%[source_issue: Bản trùng của DS15 (Dạng 5 lần 2): cùng vấn đề miền xác định ý d); ngoài ra nhãn ý trong đề và lời giải là e) f) g) h) (nguồn) thay vì a) b) c) d) — presentation_label_issue. Đề xuất: A = đổi nhãn về a) b) c) d); B = giữ như nguồn.]
+\textbf{Câu 3.}\quad Cho hàm số \(f\left( x \right)=\tan ^{2}x\) và \(F\left( x \right)=\int f\left( x \right)\mathrm{d}x\). Các mệnh đề sau đúng hay sai?
+
+\textbf{e)} \(F'\left( x \right)=\tan ^{2}x\).
+
+\textbf{f)} \(\tan x\) là một nguyên hàm của \(f\left( x \right)\).
+
+\textbf{g)} \(F\left( x \right)=\int \left( \frac{1}{\cos ^{2}x}-1 \right)\mathrm{d}x\).
+
+\textbf{h)} Biết \(F(0)=0\Rightarrow F(\pi )=0\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\mdtabbegin
+\begin{tabular}{|l|}
+\hline
+\textbf{Câu 3} \\ \hline
+\textbf{a)} Đ \\ \hline
+\textbf{b)} S \\ \hline
+\textbf{c)} Đ \\ \hline
+\textbf{d)} S \\ \hline
+\end{tabular}
+\mdtabend
+
+e) Vì \(F'\left( x \right)=f(x)=\tan ^{2}x\) nên câu a) đúng.
+
+f) Ta có \(\left( \tan x \right)^{\prime}=\left( \frac{\sin x}{\cos x} \right)^{\prime}=\frac{\cos ^{2}x+\sin ^{2}x}{\cos ^{2}x}=\tan ^{2}x+1\)
+
+Vậy câu b) sai.
+
+g) Do \(\tan ^{2}x=\frac{1}{\cos ^{2}x}-1\) nên \(F(x)=\int f(x)\mathrm{d}x=\int \tan ^{2}x\mathrm{d}x=\int \left( \frac{1}{\cos ^{2}x}-1 \right)\mathrm{d}x\).
+
+Vậy câu c) đúng.
+
+h) Ta có \(F(x)=\int \left( \frac{1}{\cos ^{2}x}-1 \right)\mathrm{d}x=\tan x-x+C\).
+
+\(F(0)=C=0\Rightarrow F(x)=\tan x-x\Rightarrow F(\pi )=-\pi\).
+
+Vậy câu d) sai.
+
+\textbf{Dạng 6.}\quad \textbf{Nguyên hàm của hàm số mũ}
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS22}
+%[source_label: Câu 1]
+%[section: S5]
+%[answer: a)Đ b)S c)Đ d)S]
+%[source_issue: Bản trùng của DS16 (Dạng 6 lần 2): cùng lỗi ∫x^e dx. Đề xuất: A = sửa như DS16; B = giữ như nguồn.]
+\textbf{Câu 1.}\quad Cho hàm số \(f\left( x \right)=e^{x}+x^{e}\).
+
+\underline{\textbf{a)}} Nếu \(F\left( x \right)\) là một nguyên hàm của \(f\left( x \right)\) thì \(F\left( x \right)+5\) cũng là một nguyên hàm của \(f\left( x \right)\).
+
+\textbf{b)} \(F\left( x \right)=e^{x}+x^{e}+C\) là họ nguyên hàm của \(f\left( x \right)\).
+
+\underline{\textbf{c)}} Nếu \(F\left( x \right)\) là một nguyên hàm của \(f\left( x \right)\) và \(F\left( 0 \right)=1\) thì \(F\left( 1 \right)=2e\).
+
+\textbf{d)} Nếu \(F\left( x \right), G\left( x \right)\) lần lượt là các nguyên hàm của \(f\left( x \right)\) và \(F\left( 0 \right)=1, G\left( 1 \right)=e\) thì \(G\left( x \right)=F\left( x \right)+e\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\textbf{a)} Vì \(F\left( x \right)\) là một nguyên hàm của \(f\left( x \right)\) nên ta có: \(\left( F\left( x \right)+5 \right)^{\prime}=\left( F\left( x \right) \right)^{\prime}+5'=f\left( x \right)\).
+
+Do đó, \(F\left( x \right)+5\) cũng là một nguyên hàm của \(f\left( x \right)\). Vậy \textbf{a)} đúng.
+
+\textbf{b)} Ta có:\(\int f\left( x \right)\mathrm{d}x=\int \left( e^{x}+x^{e} \right)\mathrm{d}x=e^{x}+ex^{e-1}+C\).
+
+Suy ra \(F\left( x \right)=e^{x}+ex^{e-1}+C\) là họ nguyên hàm của \(f\left( x \right)\). Vậy \textbf{b)} sai.
+
+\textbf{c)} Ta có:\quad \(F\left( x \right)=\int \left( e^{x}+x^{e} \right)\mathrm{d}x=e^{x}+ex^{e-1}+C\).
+
+\(F\left( 0 \right)=1\Rightarrow 1+C=1\Leftrightarrow C=0\).
+
+Suy ra \(F\left( x \right)=e^{x}+ex^{e-1}\) \(\Rightarrow F\left( 1 \right)=e+e=2e\). Vậy \textbf{c)} đúng.
+
+\textbf{d)} Nếu \(F\left( x \right)\) là một nguyên hàm của \(f\left( x \right)\) và \(F\left( 0 \right)=1\) thì \(F\left( x \right)=e^{x}+ex^{e-1}\) \(\left( 1 \right)\).
+
+Nếu \(G\left( x \right)\) là một nguyên hàm của \(f\left( x \right)\) và \(G\left( 1 \right)=e\) thì \(\left\{ \begin{array}{l}G\left( x \right)=e^{x}+ex^{e-1}+C \\ G\left( 1 \right)=e\end{array} \right.\) \(\Rightarrow 2e+C=e\Leftrightarrow C=-e\).
+
+\(\Rightarrow G\left( x \right)=e^{x}+ex^{e-1}-e\) \(\left( 2 \right)\).
+
+Từ \(\left( 1 \right)\) và \(\left( 2 \right)\) suy ra \(G\left( x \right)=F\left( x \right)-e\). Vậy \textbf{d)} sai.
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS23}
+%[source_label: Câu 2]
+%[section: S5]
+%[answer: a)Đ b)S c)S d)S]
+\textbf{Câu 2.}\quad Cho hàm số \(F\left( x \right)=\int \left( 4^{x}+2^{x}+1 \right)\mathrm{d}x\).
+
+\underline{\textbf{a)}} \(F\left( x \right)=\int 4^{x}\mathrm{d}x+\int 2^{x}\mathrm{d}x+\int \mathrm{d}x\).
+
+\textbf{b)} \(F\left( x \right)=\frac{2^{2x}+2^{x}}{\ln 2}+x+C\).
+
+\textbf{c)} Nếu \(F\left( 1 \right)=\frac{4}{\ln 2}\) thì \(F\left( 2 \right)=\frac{12}{\ln 2}-1\).
+
+\textbf{d)} Nếu \(G\left( x \right)=\int \frac{8^{x}+1}{2^{x}+1}\mathrm{d}x\) thì \(G\left( x \right)=F\left( x \right)+C\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\textbf{a)} Theo tính chất của nguyên hàm, ta có: \(F\left( x \right)=\int \left( 4^{x}+2^{x}+1 \right)\mathrm{d}x=\int 4^{x}\mathrm{d}x+\int 2^{x}\mathrm{d}x+\int \mathrm{d}x\).
+
+Vậy \textbf{a)} đúng.
+
+\textbf{b)} \(F\left( x \right)=\int \left( 4^{x}+2^{x}+1 \right)\mathrm{d}x=\frac{4^{x}}{\ln 4}+\frac{2^{x}}{\ln 2}+x+C\) \(=\frac{2^{2x}}{2\ln 2}+\frac{2^{x}}{\ln 2}+x+C\) \(=\frac{2^{2x-1}+2^{x}}{\ln 2}+x+C\).
+
+Vậy \textbf{b)} sai.
+
+\textbf{c)} Do \(F\left( x \right)=\frac{2^{2x-1}+2^{x}}{\ln 2}+x+C\) và \(F\left( 1 \right)=\frac{4}{\ln 2}\) nên \(\frac{4}{\ln 2}+1+C=\frac{4}{\ln 2}\Leftrightarrow C=-1\) \(\Rightarrow F\left( x \right)=\frac{2^{2x-1}+2^{x}}{\ln 2}+x-1\Rightarrow F\left( 2 \right)=\frac{12}{\ln 2}+1\).
+
+Vậy \textbf{c)} sai.
+
+\textbf{d)} Ta có:
+
+\(G\left( x \right)=\int \frac{8^{x}+1}{2^{x}+1}\mathrm{d}x=\int \frac{2^{3x}+1}{2^{x}+1}\mathrm{d}x=\int \frac{\left( 2^{x}+1 \right)\left( 4^{x}-2^{x}+1 \right)}{2^{x}+1}\mathrm{d}x=\) \(\int \left( 4^{x}-2^{x}+1 \right)\mathrm{d}x\) \(\ne F\left( x \right)+C\).
+
+Vậy \textbf{d)} sai.
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS24}
+%[source_label: Câu 3]
+%[section: S5]
+%[answer: a)Đ b)S c)Đ d)Đ]
+\textbf{Câu 3.}\quad Cho hàm số \(F\left( x \right)\) là một nguyên hàm của hàm số \(f\left( x \right)=\frac{6^{x+1}+3^{2x}}{2^{2x+3}}\).
+
+\underline{\textbf{a)}} \(F'\left( x \right)=\frac{6^{x+1}+3^{2x}}{2^{2x+3}}\).
+
+\textbf{b)} \(F\left( x \right)=\frac{\int \left( 6^{x+1}+3^{2x} \right)\mathrm{d}x}{\int 2^{2x+3}\mathrm{d}x}\).
+
+\underline{\textbf{c)}} \(F\left( x \right)=\int \left[ \frac{3}{4}\cdot \left( \frac{3}{2} \right)^{x}+\frac{1}{8}\cdot \left( \frac{9}{4} \right)^{x} \right]\mathrm{d}x\).
+
+\underline{\textbf{d)}} Nếu \(F\left( 0 \right)=0\) thì \(F\left( 1 \right)=\frac{29}{64\left( \ln 3-\ln 2 \right)}\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\textbf{a)} Theo định nghĩa nguyên hàm suy ra \(F'\left( x \right)=f\left( x \right)=\frac{6^{x+1}+3^{2x}}{2^{2x+3}}\).
+
+Vậy \textbf{a)} đúng.
+
+\textbf{b)} Theo tính chất nguyên hàm suy ra \(F\left( x \right)=\int \frac{6^{x+1}+3^{2x}}{2^{2x+3}}\mathrm{d}x\ne \frac{\int \left( 6^{x+1}+3^{2x} \right)\mathrm{d}x}{\int 2^{2x+3}\mathrm{d}x}\).
+
+Vậy \textbf{b)} sai.
+
+\textbf{c)} Ta có \(F\left( x \right)=\int \frac{6^{x+1}+3^{2x}}{2^{2x+3}}\mathrm{d}x=\int \frac{6\cdot 6^{x}+9^{x}}{8\cdot 4^{x}}\mathrm{d}x=\int \left[ \frac{3}{4}\cdot \left( \frac{3}{2} \right)^{x}+\frac{1}{8}\cdot \left( \frac{9}{4} \right)^{x} \right]\mathrm{d}x\).
+
+Vậy \textbf{c)} đúng
+
+\textbf{d)} Từ câu c) ta có:
+
+\(F\left( x \right)=\int \left[ \frac{3}{4}\cdot \left( \frac{3}{2} \right)^{x}+\frac{1}{8}\cdot \left( \frac{9}{4} \right)^{x} \right]\mathrm{d}x\) \(=\frac{\frac{3}{4}\cdot \left( \frac{3}{2} \right)^{x}}{\ln \frac{3}{2}}+\frac{\frac{1}{8}\cdot \left( \frac{9}{4} \right)^{x}}{\ln \frac{9}{4}}+C\) \(=\frac{\frac{3}{4}\cdot \left( \frac{3}{2} \right)^{x}+\frac{1}{16}\cdot \left( \frac{3}{2} \right)^{2x}}{\ln 3-\ln 2}+C\).
+
+Do \(F\left( 0 \right)=0\) nên \(\frac{13}{16\left( \ln 3-\ln 2 \right)}+C=0\) \(\Leftrightarrow C=-\frac{13}{16\left( \ln 3-\ln 2 \right)}\).
+
+Suy ra \(F\left( x \right)=\frac{\frac{3}{4}\cdot \left( \frac{3}{2} \right)^{x}+\frac{1}{16}\cdot \left( \frac{3}{2} \right)^{2x}}{\ln 3-\ln 2}-\frac{13}{16\left( \ln 3-\ln 2 \right)}\)
+
+Khi đó \(F\left( 1 \right)=\frac{81}{64\left( \ln 3-\ln 2 \right)}-\frac{13}{16\left( \ln 3-\ln 2 \right)}=\frac{29}{64\left( \ln 3-\ln 2 \right)}\).
+
+Vậy \textbf{d)} đúng.
+
+\mdtabbegin
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Câu 1} & \textbf{Câu 2} & \textbf{Câu 3} \\ \hline
+a) Đ & a) Đ & a) Đ \\ \hline
+b) S & b) S & b) S \\ \hline
+c) Đ & c) S & c) Đ \\ \hline
+d) S & d) S & d) Đ \\ \hline
+\end{tabular}
+\mdtabend
+\end{loigiai}
+\end{ex}
+
+\textbf{Dạng 7. Nguyên hàm của hàm số tổng hợp (phần 1)}
+
+\begin{lythuyet}{L12.C3.3B.LT01}
+%[section: S6]
+{\centering Trong mỗi câu sau, ở mỗi ý \textbf{a), b), c), d)} học sinh chọn đúng hoặc sai.\par}
+\end{lythuyet}
+
+\begin{ex}{L12.C3.3B.DS25}
+%[source_label: Câu 1]
+%[section: S6]
+%[answer: a)S b)Đ c)Đ d)S]
+%[qa_flags: source_fix_applied]
+\textbf{Câu 1.}\quad \textbf{[Mức độ 2]} Gọi \(F\left( x \right)\) là một nguyên hàm của hàm \(f(x)=e^{x}-2x\) trên \(\mathbb{R}\) thoả mãn \(F\left( 0 \right)=1\).
+
+\textbf{a)} \(F'\left( 0 \right)=0\).
+
+\textbf{b)} \(F\left( 1 \right)=e-1\).
+
+\textbf{c)} \(\int F\left( x \right)\mathrm{d}x=e^{x}-\frac{x^{3}}{3}+C\).
+
+\textbf{d)} \(\int \frac{f(x)}{xe^{x}}\mathrm{d}x=\ln \left| x \right|-2e^{x}+C\)
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\textbf{a)} Ta có \(F'\left( x \right)=f\left( x \right)=e^{x}-2x\Rightarrow F'\left( 0 \right)=e^{0}-2\cdot 0=1\)
+
+=> Mệnh đề a) sai
+
+\textbf{b)} \(\int f(x)\mathrm{d}x=\int \left( e^{x}-2x \right)\mathrm{d}x=e^{x}-x^{2}+C\) \(\Rightarrow F\left( x \right)=e^{x}-x^{2}+C\).
+
+\(F\left( 0 \right)=1\Leftrightarrow e^{0}-0^{2}+C=1\Leftrightarrow C=0\Rightarrow F\left( x \right)=e^{x}-x^{2}\Rightarrow F\left( 1 \right)=e-1\)
+
+=> Mệnh đề b) đúng
+
+\textbf{c)} \(\int F(x)\mathrm{d}x=\int \left( e^{x}-x^{2} \right)\mathrm{d}x=e^{x}-\frac{x^{3}}{3}+C\)
+
+=> Mệnh đề c) đúng.
+
+\textbf{d)} \(\int \frac{f(x)}{x\cdot e^{x}}\mathrm{d}x=\int \frac{e^{x}-2x}{x\cdot e^{x}}\mathrm{d}x=\int \left( \frac{1}{x}-2\cdot e^{-x} \right)\mathrm{d}x=\int \frac{1}{x}\mathrm{d}x-2\int \left( e^{-1} \right)^{x}\mathrm{d}x\) \(=\ln \left| x \right|-2\cdot \frac{\left( e^{-1} \right)^{x}}{\ln e^{-1}}+C=\ln \left| x \right|+2e^{-x}+C\)
+
+=> Mệnh đề d) sai.
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS26}
+%[source_label: Câu 2]
+%[section: S6]
+%[answer: a)Đ b)S c)Đ d)S]
+\textbf{Câu 2.}\quad \textbf{[Mức độ 2]} Cho các hàm số \(f\left( x \right)=\sin x\) và \(g\left( x \right)=2x+1\)
+
+\textbf{a)} \(\int \left[ g(x) \right]^{2}\mathrm{d}x=\frac{4}{3}x^{3}+2x^{2}+x+C\).
+
+\textbf{b)} \(\int \left[ f(x)-g\left( x \right) \right]\mathrm{d}x=\cos x-x^{2}-x+C\).
+
+\textbf{c)} \(\int 2\left[ f(x) \right]^{2}\mathrm{d}x=x-\frac{1}{2}\sin 2x+C\)\textbf{.}
+
+\textbf{d)} \(\int f(x\text{).}g\left( x \right)\mathrm{d}x=-\left( 2x+1 \right)\cos x-2\sin x+C\)
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\textbf{a)} \(\int \left[ g(x) \right]^{2}\mathrm{d}x=\int \left( 2x+1 \right)^{2}\mathrm{d}x=\int \left( 4x^{2}+4x+1 \right)\mathrm{d}x=\frac{4}{3}x^{3}+2x^{2}+x+C\).
+
+\(\Rightarrow\) mệnh đề a) đúng
+
+\textbf{b)} \(\int \left[ f(x)-g\left( x \right) \right]\mathrm{d}x=\int \left( \sin x-2x-1 \right)\mathrm{d}x=-\cos x-x^{2}-x+C\).
+
+\(\Rightarrow\) mệnh đề b) sai
+
+\textbf{c)} \(\int 2\left[ f(x) \right]^{2}\mathrm{d}x=\int 2\sin ^{2}x\mathrm{d}x=\int \left( 1-\cos 2x \right)\mathrm{d}x=\int 1\mathrm{d}x-\int \frac{1}{2}\left( \sin 2x \right)^{\prime}\mathrm{d}x=x-\frac{1}{2}\sin 2x+C\).
+
+\(\Rightarrow\) mệnh đề c) đúng
+
+\textbf{d)} Xét VP: \(\left[ -\left( 2x+1 \right)\cos x-2\sin x+C \right]\,^{\prime}=-2\cos x+\left( 2x+1 \right)\sin x-2\cos x=f\left( x \right)\cdot g\left( x \right)-4\cos x\). \(\Rightarrow\) mệnh đề d) sai.
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS27}
+%[source_label: Câu 3]
+%[section: S6]
+%[answer: a)S b)Đ c)Đ d)Đ]
+%[source_issue: Ý d): đề cho F xác định trên [0;+∞) nhưng hỏi F(−1) (−1 ∉ [0;+∞)); lời giải vẫn tính bằng công thức. Đề xuất: A = giữ đáp án Đ, sửa miền xác định thành ℝ (f(x)=2·2^x−2sin x xác định trên ℝ); B = giữ như nguồn.]
+\textbf{Câu 3.}\quad \textbf{[Mức độ 3]} Cho hàm số \(F\left( x \right)\) là một nguyên hàm của hàm số \(f\left( x \right)=\frac{2^{2x+1}-1+\cos 2x}{2^{x}+\sin x}\) trên \(\left[ 0;+\infty \right)\) thoả mãn \(F\left( 0 \right)=\frac{2}{\ln 2}+2\).
+
+\textbf{a)} \(f\left( \pi \right)=2^{\pi +1}-1\).
+
+\textbf{b)} . \(F'\left( 0 \right)=2\)
+
+\textbf{c)} Hệ số góc của tiếp tuyến với đồ thị hàm số \(F\left( x \right)\) tại điểm có hoành độ \(x_{0}=\frac{\pi }{2}\) là \(k=2\sqrt{2^{\pi}}-2\).
+
+\textbf{d)} \(F\left( -1 \right)=\frac{1}{\ln 2}+2\cos 1\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+Ta có \(f\left( x \right)=\frac{2^{2x+1}-2\sin ^{2}x}{2^{x}+\sin x}=\frac{2\left( 2^{x}-\sin x \right)\left( 2^{x}+\sin x \right)}{2^{x}+\sin x}=2\text{.}2^{x}-2\sin x\)
+
+\textbf{a)} \(f\left( \pi \right)=2\text{.}2^{\pi}-2\sin \pi =2^{\pi +1}\).
+
+Vậy mệnh đề đã cho sai.
+
+\textbf{b)} \(F'\left( x \right)=f\left( x \right)=2\text{.}2^{x}-2\sin x\Rightarrow F'\left( 0 \right)=2\text{.}2^{0}-2\sin 0=2\).
+
+Vậy mệnh đề đã cho đúng.
+
+\textbf{c)} Hệ số góc của tiếp tuyến với đồ thị hàm số \(F\left( x \right)\) tại điểm có hoành độ \(x_{0}=\frac{\pi }{2}\) là \(k=F'\left( \frac{\pi }{2} \right)=f\left( \frac{\pi }{2} \right)=2\cdot 2^{\frac{\pi }{2}}-2\sin \frac{\pi }{2}=2\cdot \sqrt{2^{\pi}}-2\).
+
+Vậy mệnh đề đã cho đúng.
+
+\textbf{d)} \(\int f(x)\mathrm{d}x=\int \left[ 2\cdot 2^{x}-2\sin x \right]\mathrm{d}x=2\cdot \frac{2^{x}}{\ln 2}+2\cos x+C\) \(\Rightarrow F\left( x \right)=\frac{2^{x+1}}{\ln 2}+2\cos x+C\).
+
+Giả thiết \(F\left( 0 \right)=\frac{2}{\ln 2}+2\Leftrightarrow \frac{2^{0+1}}{\ln 2}+2\cos 0+C=\frac{2}{\ln 2}+2\Leftrightarrow C=0\) \(\Rightarrow F\left( x \right)=\frac{2^{x+1}}{\ln 2}+2\cos x\) \(\Rightarrow F\left( -1 \right)=\frac{2^{0}}{\ln 2}+2\cos \left( -1 \right)=\frac{1}{\ln 2}+2\cos 1\).
+
+Vậy mệnh đề đã cho đúng.
+\end{loigiai}
+\end{ex}
+
+\textbf{Dạng 8. Nguyên hàm của hàm số tổng hợp (phần 2)}
+
+\begin{ex}{L12.C3.3B.DS28}
+%[source_label: Câu 1]
+%[section: S7]
+%[answer: a)Đ b)S c)S d)Đ]
+\textbf{Câu 1.}\quad Cho các hàm số: \(f(x)=e^{x}\), \(g(x)=5x^{2}-2x+4\text{.}\)
+
+\textbf{a)} \(\int \left[ f\left( x \right)-3g\left( x \right) \right]\mathrm{d}x=\int f\left( x \right)\mathrm{d}x-3\int g\left( x \right)\mathrm{d}x\).
+
+\textbf{b)} Một nguyên của hàm số \(f\left( x \right)+2025x^{2}\) là \(e^{x}+675x^{3}+x\).
+
+\textbf{c)} Họ nguyên của hàm số \(g\left( x \right)\) là \(\frac{5}{3}x^{3}-x^{2}+C\).
+
+\textbf{d)} Biết \(\int f^{2}\left( x \right)\cdot g\left( x \right)\mathrm{d}x=(ax^{2}+bx+c)e^{2x}+C\). Khi đó \(a+b+4c=14\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\mdtabbegin
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+Câu 1 & a) Đ & b) S & c) S & d) Đ \\ \hline
+\end{tabular}
+\mdtabend
+
+\textbf{a)} Ta có \(\int \left[ f\left( x \right)-3g\left( x \right) \right]\mathrm{d}x=\int f\left( x \right)\mathrm{d}x-3\int g\left( x \right)\mathrm{d}x\)
+
+=> Mệnh đề a) đúng
+
+\textbf{b)} \(\int \left[ f\left( x \right)+2025x^{2} \right]\mathrm{d}x=\int \left( e^{x}+2025x^{2} \right)\mathrm{d}x=e^{x}+675x^{3}+C\) (\(C\) là hằng số)
+
+=> Mệnh đề b) sai
+
+\textbf{c)} \(\int g\left( x \right)\mathrm{d}x=\int \left( 5x^{2}-2x+4 \right)\mathrm{d}x=\frac{5}{3}x^{3}-x^{2}+4x+C\)
+
+=> Mệnh đề c) sai
+
+\textbf{d)} Ta có \(\int f^{2}\left( x \right)\cdot g\left( x \right)\mathrm{d}x=(ax^{2}+bx+c)e^{2x}+C\)
+
+\(\Rightarrow \int \left( 5x^{2}-2x+4 \right)e^{2x}\mathrm{d}x=\left( ax^{2}+bx+c \right)e^{2x}+C\)
+
+Nên \(\left[ \left( ax^{2}+bx+c \right)e^{2x}+C \right]^{\prime}=\left( 2ax+b \right)e^{2x}+2\left( ax^{2}+bx+c \right)e^{2x}\) \(=\left[ 2ax^{2}+2\left( a+b \right)x+b+2c \right]e^{2x}\) \(=\left( 5x^{2}-2x+4 \right)e^{2x}\)
+
+Suy ra \(\left\{ \begin{array}{l}2a=5 \\ 2\left( a+b \right)=-2 \\ b+2c=4\end{array} \right.\Leftrightarrow \left\{ \begin{array}{l}a=\frac{5}{2} \\ b=-\frac{7}{2} \\ c=\frac{15}{4}\end{array} \right.\Rightarrow a+b+4c=\frac{5}{2}-\frac{7}{2}+4\cdot \frac{15}{4}=14\).
+
+=> Mệnh đề d) đúng
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS29}
+%[source_label: Câu 2]
+%[section: S7]
+%[answer: a)Đ b)Đ c)S d)S]
+\textbf{Câu 2.}\quad Cho các hàm số: \(g(x)=\frac{1}{x}\) ,\(h(x)=\ln \left( x-2025 \right)\text{.}\)
+
+\textbf{a)} Biết \(G\left( x \right)\) là một nguyên hàm của \(g\left( x \right)\) và \(G\left( e \right)=1\). Khi đó \(G\left( 1 \right)=0\).
+
+\textbf{b)} \(J=\int \left[ h\left( x \right)+\ln \frac{1}{x-2025}+2025 \right]\mathrm{d}x=2025x+C\text{.}\)
+
+\textbf{c)} \(I=\int \frac{h'\left( x \right)}{x}\mathrm{d}x=\frac{1}{2025}\ln \left| \frac{x}{x-2025} \right|+C\) với \(C\in \mathbb{R}\).
+
+\textbf{d)} Giả sử \(F\left( x \right)\) là một nguyên hàm của \(f\left( x \right)=\frac{h\left( x \right)}{x-2025}\) và \(F\left( 2026 \right)=1\). Khi đó \(F\left( e+2025 \right)=3\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\mdtabbegin
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+Câu 2 & a) Đ & b) Đ & c) S & d) S \\ \hline
+\end{tabular}
+\mdtabend
+
+\textbf{a)} \(G\left( x \right)=\int g\left( x \right)\mathrm{d}x=\int \frac{1}{x}\mathrm{d}x=\ln \left| x \right|+C\)
+
+Ta có: \(G\left( e \right)=1\Rightarrow \ln \left| e \right|+C=1\Leftrightarrow C=0\)
+
+\(\Rightarrow G\left( x \right)=\ln \left| x \right|\Rightarrow G\left( 1 \right)=0\)
+
+=> Mệnh đề a) đúng
+
+\textbf{b)} Ta có \(J=\int \left[ \ln \left( x-2025 \right)+\ln \left( \frac{1}{x-2025} \right)+2025 \right]\mathrm{d}x=\int 2025\mathrm{d}x=2025x+C\)
+
+=> Mệnh đề b) đúng
+
+\textbf{c)} Ta có \(\int \frac{h'\left( x \right)}{x}\mathrm{d}x=\int \frac{1}{x\left( x-2025 \right)}\mathrm{d}x=\frac{1}{2025}\int \frac{x-\left( x-2025 \right)}{x\left( x-2025 \right)}\mathrm{d}x=\frac{1}{2025}\int \left[ \frac{1}{x-2025}-\frac{1}{x} \right]\mathrm{d}x\)
+
+\(=\frac{1}{2025}\left[ \ln \left| x-2025 \right|-\ln \left| x \right| \right]+C=\frac{1}{2025}\ln \left| \frac{x-2025}{x} \right|+C\)
+
+=> Mệnh đề c) sai
+
+\textbf{d)} Ta có \(F\left( x \right)=\int f\left( x \right)\mathrm{d}x=\int \frac{h\left( x \right)}{x-2025}\mathrm{d}x=\int \frac{\ln \left( x-2025 \right)}{x-2025}\mathrm{d}x\)
+
+\(=\int \ln \left( x-2025 \right)\mathrm{d}\left( \ln \left( x-2025 \right) \right)=\frac{\ln ^{2}\left( x-2025 \right)}{2}+C\)
+
+Theo giả thiết \(F\left( 2026 \right)=1\Rightarrow C=1\)
+
+\(\Rightarrow F\left( e+2025 \right)=\frac{3}{2}\)
+
+\textbullet{} Mệnh đề d) sai
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS30}
+%[source_label: Câu 3]
+%[section: S7]
+%[answer: a)S b)Đ c)Đ d)S]
+\textbf{Câu 3.}\quad Cho hàm số \(f\left( x \right)=2^{2x}\) và hàm số \(g\left( x \right)=\cot x\).
+
+\textbf{a)} \(F\left( x \right)=\text{ }2^{2x-1}\ln 2\) là một nguyên hàm của hàm số \(f\left( x \right)\) trên \(\mathbb{R}\)
+
+\textbf{b)} \(G\left( x \right)=\ln \left( \sin x \right)\) là một nguyên hàm của hàm số \(g\left( x \right)\) trên \(\left( 0;\pi \right)\).
+
+\textbf{c)} \(\int \left[ \sin 2x\cdot g\left( x \right) \right]\mathrm{d}x=x+\frac{\sin 2x}{2}+C\) (\(C\) là một hằng số).
+
+\textbf{d)} \(\int \left[ f\left( x \right)+g^{2}\left( x \right) \right]\mathrm{d}x=\frac{2^{2x+1}}{\ln 2}+\cot x-x+C\) (\(C\) là một hằng số).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\mdtabbegin
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+Câu 3 & a) S & b) Đ & c) Đ & d) S \\ \hline
+\end{tabular}
+\mdtabend
+
+\textbf{a)} Ta có \(\int f\left( x \right)\mathrm{d}x=\int 2^{2x}\mathrm{d}x=\frac{2^{2x}}{2\ln 2}+C=\frac{2^{2x-1}}{\ln 2}+C\)
+
+=> Mệnh đề a) sai
+
+\textbf{b)} Ta có \(\left[ G\left( x \right) \right]^{\prime}=\left[ \ln \left( \sin x \right) \right]^{\prime}=\frac{\left( \sin x \right)^{\prime}}{\sin x}=\frac{\cos x}{\sin x}=\cot x=g\left( x \right)\)
+
+=> Mệnh đề b) đúng
+
+\textbf{c)} Ta có
+
+\(\int \left[ \sin 2x\cdot g\left( x \right) \right]\mathrm{d}x=\int \left( \sin 2x\text{.cot}x \right)\mathrm{d}x=\int \left( 2\sin x\cos x\cdot \frac{\cos x}{\sin x} \right)\mathrm{d}x=\int 2\cos ^{2}x\mathrm{d}x\)
+
+\(=\int \left( 1+\cos 2x \right)\mathrm{d}x=x+\frac{\sin 2x}{2}+C\)
+
+\textbullet{} Mệnh đề c) đúng
+
+\textbf{d)} Ta có
+
+\(\int \left[ f\left( x \right)+g^{2}\left( x \right) \right]\mathrm{d}x=\int \left[ 2^{2x}+\cot ^{2}x \right]\mathrm{d}x=\int \left[ 2^{2x}+\frac{1}{\sin ^{2}x}-1 \right]\mathrm{d}x=\frac{2^{2x-1}}{\ln 2}-\cot x-x+C\)
+
+\textbullet{} Mệnh đề d) sai
+
+\textbf{DẠNG 9: Tìm nguyên hàm} \(F\left( x \right)\)\textbf{của} \(f\left( x \right)\)\textbf{ thỏa mãn} \(F\left( x_{o} \right)=k\)\textbf{ (với} \(f\left( x \right)\)\textbf{ là hàm số cho bởi 1 công thức)}
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS31}
+%[source_label: Câu 1]
+%[section: S7]
+%[answer: a)Đ b)Đ c)S d)Đ]
+%[source_issue: Ý c) (Khi F(0)=1): lời giải dùng C=0 (chép từ ý b, F(1)=1) và giải được 3 nghiệm; với F(0)=1 thì F(x)=−x³+x²+x+1, phương trình x³−x²−x−1=0 chỉ có 1 nghiệm thực (≈1,839). Kết luận c) Sai không đổi. Đề xuất: A = viết lại đoạn lời giải c) theo F(0)=1 (1 nghiệm); B = giữ như nguồn.]
+\textbf{Câu 1.}\quad Cho hàm số \(f\left( x \right)=-3x^{2}+2x+1\), biết \(F\left( x \right)\) là một nguyên hàm của \(f\left( x \right)\). Xét tính đúng sai của các khẳng định sau:
+
+\textbf{a)} Khi \(F\left( 0 \right)=1\) thì \(F\left( x \right)=-x^{3}+x^{2}+x+1\).\quad
+
+\textbf{b)} Khi \(F\left( 1 \right)=1\) thì \(F\left( x \right)=-x^{3}+x^{2}+x\).\quad
+
+\textbf{c)} Khi \(F\left( 0 \right)=1\) thì phương trình \(F\left( x \right)=0\) có đúng 2 nghiệm.\quad \quad
+
+\textbf{d)} Gọi \(G\left( x \right)\) là một nguyên hàm của \(F\left( x \right)\), biết \(F\left( 1 \right)=1\) và \(G\left( 0 \right)=1\) thì \(G\left( x \right)=-\frac{x^{4}}{4}+\frac{x^{3}}{3}+\frac{x^{2}}{2}+1\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+Ta có \(F\left( x \right)=\int \left( -3x^{2}+2x+1 \right)\mathrm{d}x=-x^{3}+x^{2}+x+C\).
+
++) Do \(F\left( 0 \right)=1\) nên ta có \(C=1\). Vậy \(F\left( x \right)=-x^{3}+x^{2}+x+1\).
+
+\textit{\textbf{Vậy a) đúng.}}
+
++) Do \(F\left( 1 \right)=1\) nên ta có \(C=0\). Vậy \(F\left( x \right)=-x^{3}+x^{2}+x\).
+
+\textit{\textbf{Vậy b) đúng.}}
+
++) Do \(F\left( 1 \right)=1\) nên ta có \(C=0\). Vậy \(F\left( x \right)=-x^{3}+x^{2}+x\).
+
+Có \(F\left( x \right)=0\Leftrightarrow -x^{3}+x^{2}+x=0\Leftrightarrow x\left( -x^{2}+x+1 \right)=0\Leftrightarrow \left[ \begin{array}{l}x=0 \\ -x^{2}+x+1=0\end{array} \right.\Leftrightarrow \left[ \begin{array}{l}x=0 \\ x=\frac{1+\sqrt{5}}{2} \\ x=\frac{1-\sqrt{5}}{2}\end{array} \right.\).
+
+Suy ra phương trình \(F\left( x \right)=0\) có 3 nghiệm phân biệt.
+
+\textit{\textbf{Vậy c) sai.}}
+
++) Do \(F\left( 1 \right)=1\) nên ta có \(C=0\). Vậy \(F\left( x \right)=-x^{3}+x^{2}+x\).
+
+Có \(G\left( x \right)=\int F\left( x \right)\mathrm{d}x=\int \left( -x^{3}+x^{2}+x \right)\mathrm{d}x=-\frac{x^{4}}{4}+\frac{x^{3}}{3}+\frac{x^{2}}{2}+C_{1}\).
+
+Mà \(G\left( 0 \right)=1\) nên ta có \(C_{1}=1\). Vậy \(G\left( x \right)=-\frac{x^{4}}{4}+\frac{x^{3}}{3}+\frac{x^{2}}{2}+1\).
+
+\textit{\textbf{Vậy d) đúng.}}
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS32}
+%[source_label: Câu 2]
+%[section: S7]
+%[answer: a)Đ b)S c)Đ d)S]
+\textbf{Câu 2.}\quad Cho hàm số \(f\left( x \right)=3x^{2}-\frac{1}{x^{2}}\), biết \(F\left( x \right)\) là một nguyên hàm của \(f\left( x \right)\) trên khoảng \(\left( 0;+\infty \right)\). Xét tính đúng sai của các khẳng định sau:
+
+\textbf{a)} Khi \(F\left( 1 \right)=2\) thì \(F\left( x \right)=x^{3}+\frac{1}{x}\).\quad
+
+\textbf{b)} Khi \(F\left( 1 \right)=2\) thì đồ thị hàm số \(F\left( x \right)\) cắt trục hoành tại 3 điểm phân biệt.\quad
+
+\textbf{c)} Gọi \(G\left( x \right)\) là một nguyên hàm của \(F\left( x \right)\) trên khoảng \(\left( 0;+\infty \right)\), biết \(F\left( 1 \right)=2\) và \(G\left( e \right)=\frac{e^{4}}{2}+1\) thì \(G\left( x \right)=\frac{x^{4}}{4}+\ln \left| x \right|+\frac{e^{4}}{4}\).
+
+\textbf{d)} Khi \(F\left( 1 \right)=2\) thì số nghiệm của phương trình \(F\left( x \right)+3x^{2}=f\left( x \right)\) trên khoảng \(\left( 0;+\infty \right)\) là 1.
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+Xét trên khoảng \(\left( 0;+\infty \right)\) ta có \(F\left( x \right)=\int \left( 3x^{2}-\frac{1}{x^{2}} \right)\mathrm{d}x=x^{3}+\frac{1}{x}+C\).
+
++) Khi \(F\left( 1 \right)=2\Rightarrow C=0\Rightarrow F\left( x \right)=x^{3}+\frac{1}{x}\).
+
+\textit{\textbf{Vậy a) đúng.}}
+
++) Khi \(F\left( 1 \right)=2\Rightarrow C=0\Rightarrow F\left( x \right)=x^{3}+\frac{1}{x}\).
+
+Xét phương trình \(F\left( x \right)=0\Leftrightarrow x^{3}+\frac{1}{x}=0\Leftrightarrow x^{4}+1=0\,\left( VN \right), \,\left( x\ne 0 \right)\).
+
+Suy ra đồ thị hàm số \(F\left( x \right)\) không cắt trục \(Ox\).
+
+\textit{\textbf{Vậy b) sai.}}
+
++) Ta có \(G\left( x \right)=\int \left( x^{3}+\frac{1}{x} \right)\mathrm{d}x=\frac{x^{4}}{4}+\ln \left| x \right|+C_{1}\).
+
+Do \(G\left( e \right)=\frac{e^{4}}{2}+1\Rightarrow \frac{e^{4}}{4}+\ln \left| e \right|+C_{1}=\frac{e^{4}}{2}+1\Leftrightarrow C_{1}=\frac{e^{4}}{4}\Rightarrow G\left( x \right)=\frac{x^{4}}{4}+\ln \left| x \right|+\frac{e^{4}}{4}\).
+
+\textit{\textbf{Vậy c) đúng.}}
+
++) Khi \(F\left( 1 \right)=2\Rightarrow C=0\Rightarrow F\left( x \right)=x^{3}+\frac{1}{x}\).
+
+Ta có phương trình \(F\left( x \right)+3x^{2}=f\left( x \right)\Leftrightarrow x^{3}+\frac{1}{x}+3x^{2}=3x^{2}-\frac{1}{x^{2}}\Leftrightarrow \frac{x^{5}+x+1}{x^{2}}=0\)
+
+\(\Leftrightarrow x^{5}+x+1=0\) (Vô nghiệm vì \(x\in \left( 0;+\infty \right)\)).
+
+\textit{\textbf{Vậy d) sai.}}
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS33}
+%[source_label: Câu 3]
+%[section: S7]
+%[answer: a)S b)Đ c)Đ d)Đ]
+%[qa_flags: figures_redrawn]
+%[figs: FIG001]
+\textbf{Câu 3.}\quad Cho hàm số \(f\left( x \right)=2x^{2}-3x-2\), biết \(F\left( x \right)\) là một nguyên hàm của \(f\left( x \right)\). Xét tính đúng sai của các khẳng định sau:
+
+\textbf{a)} Hàm số \(F\left( x \right)\) đồng biến trên \(\left( -\frac{1}{2};2 \right)\).\quad
+
+\textbf{b)} Hàm số \(F\left( x \right)\) đạt cực tiểu tại \(x=2\).\quad
+
+\textbf{c)} Hàm số \(F\left( x \right)\) đạt giá trị lớn nhất bằng 4 trên \(\left[ 0;2 \right]\) thì \(F\left( x \right)=\frac{2x^{3}}{3}-\frac{3x^{2}}{2}-2x+4\).\quad \quad
+
+\textbf{d)} Đường thẳng \(y=\frac{1}{3}x-\frac{1}{4}\) là tiệm cận xiên của đồ thị hàm số \(y=\frac{F\left( x \right)}{f\left( x \right)}\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+Ta có \(F'\left( x \right)=f\left( x \right)=2x^{2}-3x-2\), \(F'\left( x \right)=0\Leftrightarrow \left[ \begin{array}{l}x=2 \\ x=-\frac{1}{2}\end{array} \right.\).
+
+BBT
+
+{\centering \input{fig/FIG001}\par}
+
++) Dựa vào BBT ta thấy hàm số \(F\left( x \right)\) nghịch biến trên \(\left( -\frac{1}{2};2 \right)\) và đạt cực tiểu tại điểm \(x=2\).
+
+\textit{\textbf{Vậy a) sai, b) đúng.}}
+
++) Ta có \(F\left( x \right)=\int \left( 2x^{2}-3x-2 \right)\mathrm{d}x=\frac{2x^{3}}{3}-\frac{3x^{2}}{2}-2x+C\).
+
+Dựa vào BBT ta có \(\max\limits_{\left[ 0;2 \right]}F\left( x \right)=F\left( 0 \right)=C\), theo giả thiết ta có \(C=4\).
+
+Suy ra \(F\left( x \right)=\frac{2x^{3}}{3}-\frac{3x^{2}}{2}-2x+4\).
+
+\textit{\textbf{Vậy c) đúng.}}
+
++) Xét \(g\left( x \right)=\frac{F\left( x \right)}{f\left( x \right)}=\frac{\frac{2x^{3}}{3}-\frac{3x^{2}}{2}-2x+C}{2x^{2}-3x-2}=\frac{1}{3}x-\frac{1}{4}+\frac{-\frac{25x}{12}+C-\frac{1}{2}}{2x^{2}-3x-2}\).
+
+Khi đó \(\lim\limits_{x\to \pm \infty}\left[ g\left( x \right)-\left( \frac{1}{3}x-\frac{1}{4} \right) \right]=\lim\limits_{x\to \pm \infty}\frac{-\frac{25x}{12}+C-\frac{1}{2}}{2x^{2}-3x-2}=0\).
+
+Suy ra đường thẳng \(y=\frac{1}{3}x-\frac{1}{4}\) là tiệm cận xiên của đồ thị hàm số \(y=g\left( x \right)\).
+
+\textit{\textbf{Vậy d) đúng.}}
+
+\textbf{Dạng 10.} Nguyên hàm \(F\left( x \right)\) của \(f\left( x \right)\) thoả mãn \(F\left( x_{1}\, \right)=k_{1}\) và \(F\left( x_{2} \right)=k_{2}\). Tính \(F\left( x_{3} \right)+F\left( x_{4} \right)\).
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS34}
+%[source_label: Câu 1]
+%[section: S7]
+%[answer: a)Đ b)Đ c)S d)Đ]
+\textbf{Câu 1.}\quad Cho hàm số \(f\left( x \right)\) xác định trên \(\mathbb{R}\backslash \left\{ 1 \right\}\) thỏa mãn: \(f'\left( x \right)=\frac{1}{x-1}\), \(f\left( 0 \right)=1\), \(f\left( 2 \right)=2\).
+
+\textbf{a)} Hàm số \(f\left( x \right)=\int \frac{1}{x-1}\mathrm{d}x=\ln \left| x-1 \right|+C\), với \(C\) là hằng số.
+
+\textbf{b)} Hàm số \(f\left( x \right)=\left\{ \begin{array}{l}\ln \left( x-1 \right)+C_{1};\,x>1 \\ \ln \left( 1-x \right)+C_{2};\,x<1\end{array} \right.\); với \(C_{1}\), \(C_{2}\) là hằng số.
+
+\textbf{c)} Giá trị của \(f\left( 3 \right)\) là \(1\).
+
+\textbf{d)} Giá trị biểu thức \(f\left( -1 \right)+f\left( 5 \right)\) là \(3\ln 2+3\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\textbf{a)} Ta có: \(f'\left( x \right)=\frac{1}{x-1}\) \(\Rightarrow f\left( x \right)=\int \frac{1}{x-1}\mathrm{d}x=\ln \left| x-1 \right|+C\).
+
+Vậy a) đúng.
+
+\textbf{b)} \(f\left( x \right)=\int \frac{1}{x-1}\mathrm{d}x=\ln \left| x-1 \right|+C\) \(=\left\{ \begin{array}{l}\ln \left( x-1 \right)+C_{1};\,x>1 \\ \ln \left( 1-x \right)+C_{2};\,x<1\end{array} \right.\).
+
+Vậy b) đúng.
+
+\textbf{c)} Ta có: \(f\left( 2 \right)=2\) \(\Rightarrow \ln 1+C_{1}=2\) \(\Rightarrow C_{1}=2\).
+
+\(f\left( 0 \right)=1\) \(\Rightarrow \ln 1+C_{2}=1\) \(\Rightarrow C_{2}=1\).
+
+Do đó, \(f\left( x \right)=\left\{ \begin{array}{l}\ln \left( x-1 \right)+2;\,x>1 \\ \ln \left( 1-x \right)+1;\,x<1\end{array} \right.\).
+
+Suy ra \(f\left( 3 \right)=2+\ln 2\).
+
+Vậy c) sai.
+
+\textbf{d)} Ta có: \(f\left( -1 \right)+f\left( 5 \right)\)=\(\left( \ln 2+1 \right)+\left( \ln 4+2 \right)\) \(=3\ln 2+3\).
+
+Vậy d) đúng.
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS35}
+%[source_label: Câu 2]
+%[section: S7]
+%[answer: a)Đ b)Đ c)Đ d)S]
+\textbf{Câu 2.}\quad Cho hàm số \(f(x)\) xác định trên \(\mathbb{R}\backslash \left\{ \frac{1}{2} \right\}\) thỏa mãn \(f'\left( x \right)=\frac{2}{2x-1}, f\left( 0 \right)=1, f\left( 1 \right)=0\).
+
+\textbf{a)} \(f\left( x \right)=\int \frac{2}{2x-1}\mathrm{d}x=\ln \left| 2x-1 \right|+C\), với \(C\) là hằng số.
+
+\textbf{b)} \(f\left( x \right)=\left\{ \begin{array}{l}\ln \left( 2x-1 \right)+C_{1};\,x>\frac{1}{2} \\ \ln \left( 1-2x \right)+C_{2};\,x<\frac{1}{2}\end{array} \right.\); với \(C_{1}\), \(C_{2}\) là hằng số.
+
+\textbf{c)} Giá trị của \(f\left( -2 \right)\) là \(1+\ln 5\).
+
+\textbf{d)} Giá trị biểu thức \(f\left( -1 \right)+f\left( 3 \right)\) là \(\ln 15\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\textit{ }\par}
+
+\textbf{a)} Ta có: \(f'\left( x \right)=\frac{2}{2x-1}\) \(\Rightarrow f\left( x \right)=\int \frac{2}{2x-1}\mathrm{d}x=\ln \left| 2x-1 \right|+C\).
+
+Vậy a) đúng.
+
+\textbf{b)} \(f\left( x \right)=\int \frac{2}{2x-1}\mathrm{d}x=\ln \left| 2x-1 \right|+C=\left\{ \begin{array}{l}\ln \left( 2x-1 \right)+C_{1};\,x>\frac{1}{2} \\ \ln \left( 1-2x \right)+C_{2};\,x<\frac{1}{2}\end{array} \right.\).
+
+Vậy b) đúng.
+
+\textbf{c)} Ta có: \(f\left( 1 \right)=0\) \(\Rightarrow \ln 1+C_{1}=0\) \(\Rightarrow C_{1}=0\).
+
+\(f\left( 0 \right)=1\) \(\Rightarrow \ln 1+C_{2}=1\) \(\Rightarrow C_{2}=1\).
+
+Do đó, \(f\left( x \right)=\left\{ \begin{array}{l}\ln \left( 2x-1 \right);\,x>\frac{1}{2} \\ \ln \left( 1-2x \right)+1;\,x<\frac{1}{2}\end{array} \right.\) \(\)
+
+Suy ra \(f\left( -2 \right)=\ln 5+1\).
+
+Vậy c) đúng.
+
+\textbf{d)} Ta có: \(f\left( -1 \right)+f\left( 3 \right)\)=\(\left( \ln 3+1 \right)+\ln 5=1+\ln 15\).
+
+Vậy d) sai.
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS36}
+%[source_label: Câu 3]
+%[section: S7]
+%[answer: a)Đ b)Đ c)S d)Đ]
+\textbf{Câu 3.}\quad Gọi \(F\left( x \right)\) là một nguyên hàm của hàm số \(f\left( x \right)=2^{x}\), thoả mãn \(F\left( 1 \right)=\frac{2}{\ln 2}\).
+
+\textbf{a)} \(F\left( x \right)=\int 2^{x}\mathrm{d}x=\frac{2^{x}}{\ln 2}+C\).
+
+\textbf{b)} Đồ thị hàm số \(F\left( x \right)\) cắt trục tung tại điểm có tung độ bằng \(\frac{1}{\ln 2}\).
+
+\textbf{c)} \(F\left( 2024 \right)=2^{2024}\).
+
+\textbf{d)} Giá trị biểu thức \(T=F\left( 0 \right)+F\left( 1 \right)+F\left( 2 \right)+\text{...}+F\left( 2024 \right)=\frac{2^{2025}-1}{\ln 2}\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\textbf{a)} Ta có: \(f\left( x \right)=2^{x}\) \(\Rightarrow F\left( x \right)=\int 2^{x}\mathrm{d}x=\frac{2^{x}}{\ln 2}+C\).
+
+Vậy a) đúng.
+
+\textbf{b)} \(F\left( 1 \right)=\frac{2}{\ln 2}\) \(\Rightarrow \frac{2}{\ln 2}+C=\frac{2}{\ln 2}\) \(\Rightarrow C=0\).
+
+Khi đó: \(F\left( x \right)=\frac{2^{x}}{\ln 2}\), suy ra đồ thị hàm số \(F\left( x \right)\) cắt trục tung tại điểm có tung độ bằng \(\frac{1}{\ln 2}\).
+
+Vậy b) đúng.
+
+\textbf{c)} Ta có: \(F\left( x \right)=\frac{2^{x}}{\ln 2}\).
+
+Suy ra \(F\left( 2024 \right)=\frac{2^{2024}}{\ln 2}\).
+
+Vậy c) sai.
+
+\textbf{d)} \(T=F\left( 0 \right)+F\left( 1 \right)+F\left( 2 \right)+\text{...}+F\left( 2024 \right)=\frac{1}{\ln 2}+\frac{2}{\ln 2}+\frac{2^{2}}{\ln 2}+\text{...}+\frac{2^{2024}}{\ln 2}=\frac{1}{\ln 2}\cdot \left( 1+2+2^{2}+\text{...}+2^{2024} \right)\)
+
+\(=\frac{2^{2025}-1}{\ln 2}\)
+
+Vậy d) đúng.
+
+\textbf{DẠNG 11: Sử dụng định nghĩa nguyên hàm và các quy tắc tính đạo hàm để tìm nguyên hàm.}
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS37}
+%[source_label: Câu 1]
+%[section: S7]
+%[answer: a)Đ b)Đ c)Đ d)S]
+%[qa_flags: source_fix_applied]
+\textbf{Câu 1.}\quad Cho hàm số \(f\left( x \right)=e^{x}+\frac{1}{\left( x+1 \right)\text{.ln}7}\), \(g\left( x \right)=3x^{2}-10x+2\cos x\). Khi đó ta có:
+
+\textbf{a)} Một nguyên hàm của hàm số \(f\left( x \right)\) là \(F_{1}\left( x \right)=e^{x}+\log _{7}\left( x+1 \right)\).
+
+\textbf{b)} Một nguyên hàm của hàm số \(g\left( x \right)\) là \(F_{2}\left( x \right)=x^{3}-5x^{2}+2\text{.sin}x\).
+
+\textbf{c)} Họ nguyên hàm của hàm số \(g\left( x \right)\) là \(F_{3}\left( x \right)=x^{3}-5x^{2}+2\text{.sin}x+c\).
+
+\textbf{d)} Họ nguyên hàm của hàm số \(f\left( x \right)-g\left( x \right)\) là \(F_{1}\left( x \right)+F_{2}\left( x \right)+c\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\mdtabbegin
+\begin{tabular}{|c|c|}
+\hline
+ & Đúng \\ \hline
+ & Đúng \\ \hline
+ & Đúng \\ \hline
+ & Sai \\ \hline
+\end{tabular}
+\mdtabend
+
+\textbullet{} \(F_{1}^{\prime}\left( x \right)=\left[ e^{x}+\log _{7}\left( x+1 \right) \right]^{\prime}=e^{x}+\frac{1}{\left( x+1 \right)\text{.ln}7}=f\left( x \right)\text{.}\)
+
+\textbullet{} \(F_{2}^{\prime}\left( x \right)=\left( x^{3}-5x^{2}+2\text{.sin}x \right)^{\prime}=3x^{2}-10x+2\cos x=g\left( x \right)\).
+
+\textbullet{} \(F_{3}^{\prime}\left( x \right)=\left( x^{3}-5x^{2}+2\text{.sin}x+c \right)^{\prime}=3x^{2}-10x+2\cos x=g\left( x \right)\).
+
+\textbullet{} \(\left[ F_{1}\left( x \right)+F_{2}\left( x \right)+c \right]^{\prime}=F_{1}^{\prime}\left( x \right)+F_{2}^{\prime}\left( x \right)=f\left( x \right)+g\left( x \right)\ne f\left( x \right)-g\left( x \right)\).
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS38}
+%[source_label: Câu 2]
+%[section: S7]
+%[answer: a)S b)Đ c)Đ d)S]
+%[source_issue: Phần đề: "Cho hàm số =\log_2 x+x\cdot\frac{1}{x\cdot\ln 2}=…, g(x)=…" — thiếu "f(x)" và lẫn đoạn lời giải (đạo hàm của x\log_2 x). Đáp án không đổi nếu f(x)=\log_2 x+\frac{1}{\ln 2}. Đề xuất: A = sửa đề thành "Cho hàm số f(x)=\log_2 x+\frac{1}{\ln 2}, g(x)=x^2+3x+2"; B = giữ như nguồn.]
+\textbf{Câu 2.}\quad Cho hàm số \(=\log _2 x+x \cdot \frac{1}{x \cdot \ln 2}=\log _2 x+\frac{1}{\ln 2}\), \(g\left( x \right)=x^{2}+3x+2\).
+
+Khi đó ta có:
+
+\textbf{a)} Hàm số \(f\left( x \right)\) và \(g\left( x \right)\) xác định trên \(\mathbb{R}\).
+
+\textbf{b)} Một nguyên hàm của hàm số \(f\left( x \right)\) là \(F_{1}\left( x \right)=x\log _{2}x\).
+
+\textbf{c)} Họ nguyên hàm của hàm số \(g\left( x \right)\) là \(F_{2}\left( x \right)=\frac{x^{3}}{3}+\frac{3x^{2}}{2}+2x+c\).
+
+\textbf{d)} Họ nguyên hàm của hàm số \(f\left( x \right)-g\left( x \right)\) là \(F\left( x \right)=x\log _{2}x+\frac{x^{3}}{3}+\frac{3x^{2}}{2}+2x+c\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\mdtabbegin
+\begin{tabular}{|c|c|}
+\hline
+ & Sai \\ \hline
+ & Đúng \\ \hline
+ & Đúng \\ \hline
+ & Sai \\ \hline
+\end{tabular}
+\mdtabend
+
+Hàm số \(f\left( x \right)\) xác định trên khoảng \(\left( 0;+\infty \right)\) . Hàm số \(g\left( x \right)\) xác định trên \(\mathbb{R}\).
+
+Ta có
+
+\textbullet{} \(F_{1}^{\prime}\left( x \right)=\left( x\log _{2}x \right)^{\prime}=x^{\prime}\text{.log}_{2}x+x\cdot \left( \log _{2}x \right)^{\prime}\) \(=\log _{2}x+x\cdot \frac{1}{x\text{.ln}2}=\log _{2}x+\frac{1}{\ln 2}=f\left( x \right)\).
+
+\textbullet{} \(F_{2}^{\prime}\left( x \right)=\left( \frac{x^{3}}{3}+\frac{3x^{2}}{2}+2x+c \right)^{\prime}=x^{2}+3x+2=g\left( x \right)\).
+
+Do đó \(\begin{array}{l}F'\left( x \right)=\left( x\log _{2}x+\frac{x^{3}}{3}+\frac{3x^{2}}{2}+2x+c \right)^{\prime} \\ =\left( x\log _{2}x \right)^{\prime}+\left( \frac{x^{3}}{3}+\frac{3x^{2}}{2}+2x+c \right)^{\prime} \\ =f\left( x \right)+g\left( x \right)\ne f\left( x \right)-g\left( x \right)\end{array}\).
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS39}
+%[source_label: Câu 3]
+%[section: S7]
+%[answer: a)Đ b)Đ c)S d)Đ]
+\textbf{Câu 3.}\quad Cho hàm số \(f\left( x \right)=2\text{.}3^{2x+1}\left[ (2x+3\text{)ln}3+1 \right]\)
+
+\textbf{a)} Hàm số \(f\left( x \right)\) có một nguyên hàm là \(F_{1}\left( x \right)=\left( 2x+3 \right)3^{2x+1}+3\).
+
+\textbf{b)} Họ nguyên hàm của hàm số \(f\left( x \right)\) là \(F\left( x \right)=\left( 2x+3 \right)3^{2x+1}+c\).
+
+\textbf{c)} Họ nguyên hàm của hàm số \(f\left( x \right)-5\) là \(F\left( x \right)=\left( 2x+3 \right)3^{2x+1}-5\).
+
+\textbf{d)} Họ nguyên hàm của hàm số \(f\left( x \right)-2x+1\) là \(F\left( x \right)=\left( 2x+3 \right)3^{2x+1}-x^{2}+x+c\)
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\mdtabbegin
+\begin{tabular}{|c|c|}
+\hline
+ & Đúng \\ \hline
+ & Đúng \\ \hline
+ & Sai \\ \hline
+ & Đúng \\ \hline
+\end{tabular}
+\mdtabend
+
+Ta có
+
+\textbullet{} \(F_{1}^{\prime}\left( x \right)=\left[ \left( 2x+3 \right)3^{2x+1}+3 \right]^{\prime}=\left( 2x+3 \right)^{\prime}\cdot 3^{2x+1}+\left( 2x+3 \right)\left( 3^{2x+1} \right)^{\prime}\) \(=2\cdot 3^{2x+1}+\left( 2x+3 \right)3^{2x+1}\cdot 2\text{.ln}3=2\cdot 3^{2x+1}\left[ (2x+3\text{)ln}3+1 \right]=f\left( x \right)\).
+
+\textbullet{} \(F^{\prime}\left( x \right)=\left[ \left( 2x+3 \right)3^{2x+1}+c \right]^{\prime}=\left( 2x+3 \right)^{\prime}\cdot 3^{2x+1}+\left( 2x+3 \right)\left( 3^{2x+1} \right)^{\prime}\) \(=2\cdot 3^{2x+1}+\left( 2x+3 \right)3^{2x+1}\cdot 2\text{.ln}3=2\cdot 3^{2x+1}\left[ (2x+3\text{)ln}3+1 \right]=f\left( x \right)\).
+
+\textbullet{} \(F'\left( x \right)=\left( 2x+3 \right)3^{2x+1}-5=\left[ \left( 2x+3 \right)3^{2x+1}-5 \right]^{\prime}=\left( 2x+3 \right)^{\prime}\cdot 3^{2x+1}+\left( 2x+3 \right)\left( 3^{2x+1} \right)^{\prime}\) \(=2\cdot 3^{2x+1}+\left( 2x+3 \right)3^{2x+1}\cdot 2\text{.ln}3=2\cdot 3^{2x+1}\left[ (2x+3\text{)ln}3+1 \right]=f\left( x \right)\ne f\left( x \right)-5\).
+
+\textbullet{} \(F'\left( x \right)=\left[ \left( 2x+3 \right)3^{2x+1}-x^{2}+x+c \right]^{\prime}=\left[ \left( 2x+3 \right)3^{2x+1} \right]^{\prime}-2x+1=f\left( x \right)-2x+1\text{.}\)
+
+\textbf{DẠNG 12. Bài toán thực tế}
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS40}
+%[source_label: Câu 1]
+%[section: S7]
+%[answer: a)Đ b)S c)Đ d)Đ]
+\textbf{Câu 1.}\quad Một ô tô đang chạy thì người lái đạp phanh. Từ thời điểm đó, ô tô chuyển động chậm dần đều với vận tốc \(v\left( t \right)=-12t+24\text{ }\left( m\text{/}s \right)\) trong đó \(t\) là khoảng thời gian tính bằng giây, kể từ lúc bắt đầu đạp phanh.
+
+\textbf{a)} Quãng đường ô tô đi được sau \(t\) giây kể từ lúc đạp phanh là \(s\left( t \right)=\int \left( -12t+24 \right)\mathrm{d}t\).
+
+\textbf{b)} Quãng đường ô tô đi được sau \(t\) giây kể từ lúc đạp phanh là \(s\left( t \right)=-6t^{2}+24t+24\).
+
+\textbf{c)} Quãng đường ô tô đi được sau \(1\) giây kể từ lúc đạp phanh là \(s=18m\).
+
+\textbf{d)} Từ lúc đạp phanh đến khi dừng hẳn, ô tô di chuyển được \(24m\)\textbf{.}
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\mdtabbegin
+\begin{tabular}{|l|}
+\hline
+Câu 1 \\ \hline
+Đ \\ \hline
+S \\ \hline
+Đ \\ \hline
+Đ \\ \hline
+\end{tabular}
+\mdtabend
+
+Ta có \(S\left( t \right)=\int \left( -12t+24 \right)\mathrm{d}t=-6t^{2}+24t+C\)
+
+\(S\left( 0 \right)=0\Rightarrow C=0\)
+
+\(S\left( 1 \right)=18m\)
+
+Thời gian từ lúc xe đạp phanh đến lúc dừng hẳn là: \(v\left( t \right)=0\Leftrightarrow -12t+24=0\Leftrightarrow t=2\left( s \right)\)
+
+Từ lúc đạp phanh đến khi dừng hẳn, ô tô di chuyển được: \(S\left( 2 \right)=24m\).
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS41}
+%[source_label: Câu 2]
+%[section: S7]
+%[answer: a)Đ b)S c)S d)Đ]
+%[source_issue: Bảng đáp án ghi ý c) = Sai, nhưng lời giải ghi S(3)=30 (m) và đề c) nêu s = 30 m → ý c) ĐÚNG. Đề xuất: A = sửa bảng đáp án c) thành Đ (Đ S Đ Đ); B = giữ như nguồn (Đ S S Đ), hoặc đề c) ban đầu có số khác.]
+\textbf{Câu 2.}\quad Để đảm bảo an toàn khi lưu thông trên đường, các xe ô tô khi dừng đèn đỏ phải cách nhau tối thiểu \(1m\). Một ô tô \(A\) đang chạy với vận tốc \(16\,\text{m/s}\) bỗng gặp ô tô \(B\) đang đứng chờ đèn đỏ nên ô tô \(A\) hãm phanh và chuyển động chậm dần đều bởi vận tốc được biểu thị bởi công thức \(v_{A}\left( t \right)=16-4t\) (đơn vị tính bằng \(\text{m/s}\)), thời gian tính bằng giây.
+
+\textbf{a)} Quãng đường ô tô \(A\) đi được sau \(t\) giây kể từ lúc đạp phanh là \(s_{A}\left( t \right)=\int \left( 16-4t \right)\mathrm{d}t\).
+
+\textbf{b)} Quãng đường ô tô \(A\) đi được sau \(t\) giây kể từ lúc đạp phanh là \(s_{A}\left( t \right)=-2t^{2}+16t+16\).
+
+\textbf{c)} Quãng đường ô tô \(A\) đi được sau \(3\) giây kể từ lúc đạp phanh là \(s=30m\).
+
+\textbf{d)} Để hai ô tô \(A\) và \(B\) đạt khoảng cách an toàn khi dừng lại thì ô tô \(A\) phải hãm phanh khi cách ô tô \(B\) một khoảng ít nhất là \(33m\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\mdtabbegin
+\begin{tabular}{|l|}
+\hline
+Câu 2 \\ \hline
+Đ \\ \hline
+S \\ \hline
+S \\ \hline
+Đ \\ \hline
+\end{tabular}
+\mdtabend
+
+Ta có \(S_{A}\left( t \right)=\int \left( -4t+16 \right)\mathrm{d}t=-2t^{2}+16t+C\)
+
+\(S_{A}\left( 0 \right)=0\Rightarrow C=0\)
+
+\(S\left( 3 \right)=30\left( m \right)\)
+
+Khi ô tô dừng lại \(v_{A}\left( t \right)=0\Leftrightarrow t=4\)
+
+Quãng đường đi được từ lúc ô tô \(A\) đạp phanh đến khi dừng hẳn là:
+
+\(S\left( 4 \right)=32\left( m \right)\)
+
+Vậy để đảm bảo an toàn thì ô tô \(A\) phải hãm phanh khi cách ô tô \(B\) một khoảng ít nhất là \(33m\)
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C3.3B.DS42}
+%[source_label: Câu 3]
+%[section: S7]
+%[answer: a)Đ b)Đ c)S d)Đ]
+\textbf{Câu 3.}\quad Một vật chuyển động với gia tốc \(a\left( t \right)=\frac{1}{t^{2}+3t+2}\left( \text{m/s}^{2} \right)\), trong đó \(t\) là khoảng thời gian tính từ thời điểm ban đầu. Vận tốc chuyển động của vật là \(v\left( t \right)\), vận tốc ban đầu của vật là \(v_{0}=3\ln 2\,\left( \text{m/s} \right)\)
+
+\textbf{a)} Vận tốc của vật tại thời điểm \(t\) giây là \(v\left( t \right)=\int a\left( t \right)\,\text{dt}\,\).
+
+\textbf{b)} Vận tốc của vật tại thời điểm \(t\) giây là \(v\left( t \right)=\,\ln \left| \frac{t+1}{t+2} \right|+4\ln 2\).
+
+\textbf{c)} Vào thời điểm \(t=10\,\left( s \right)\) thì vận tốc của vật là \(2{,}86\,\left( \text{m/s} \right)\).
+
+\textbf{d)} Không có thời điểm nào vận tốc của vật đạt \(v=4\ln 2\,\left( \text{m/s} \right)\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\mdtabbegin
+\begin{tabular}{|l|}
+\hline
+Câu 3 \\ \hline
+Đ \\ \hline
+Đ \\ \hline
+S \\ \hline
+Đ \\ \hline
+\end{tabular}
+\mdtabend
+
+Ta có: \(v\left( t \right)=\int a\left( t \right)\,\text{dt}\,\) \(=\int \frac{1}{t^{2}+3t+2}\,\text{dt}\)
+
+\(=\int \left( \frac{1}{t+1}-\frac{1}{t+2} \right)\,\text{dt}\) \(=\,\ln \left| \frac{t+1}{t+2} \right|+C\)
+
++ \(v\left( 0 \right)=\ln \left( \frac{1}{2} \right)+C=3\ln 2\) \(\Rightarrow C=4\ln 2\)
+
++ Tính \(v\left( 10 \right)=\ln \left( \frac{11}{12} \right)+4\ln 2\approx 2{,}69\).
+
++ Khi \(v=4\ln 2\,\left( \text{m/s} \right)\) suy ra \(4\ln 2=\,\ln \left| \frac{t+1}{t+2} \right|+4\ln 2\Leftrightarrow \ln \left| \frac{t+1}{t+2} \right|=0\Leftrightarrow \left| \frac{t+1}{t+2} \right|=1\)
+
+\(\Leftrightarrow \left[ \begin{array}{l}\frac{t+1}{t+2}=1 \\ \frac{t+1}{t+2}=-1\end{array} \right.\). Với \(t>0\) các phương trình vô nghiệm.
+
+Vậy không có thời điểm nào vận tốc của vật đạt \(v=4\ln 2\,\left( \text{m/s} \right)\).
+\end{loigiai}
+\end{ex}
+
+\end{document}

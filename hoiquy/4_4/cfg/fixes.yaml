@@ -1,0 +1,29 @@
+fixes:
+  - code: A1
+    desc: |-
+      Phần I (đầu mục): chính tả "chỈ" → "chỉ"
+    old: |-
+      chỈ
+    new: |-
+      chỉ
+  - code: A2
+    desc: |-
+      Câu 8 (Phần I): chính tả "thoản" → "thỏa"
+    old: |-
+      thoản~mãn
+    new: |-
+      thỏa~mãn
+  - code: A3
+    desc: |-
+      Câu 8 (Phần I), lời giải: \vec{P}Q → \vec{PQ}
+    old: |-
+      \vec{P}Q
+    new: |-
+      \vec{PQ}
+  - code: A4
+    desc: |-
+      Câu 2 (Phần I), lời giải: "M là trung điểm BC" → "CD" (hình M trên CD; BM = ½(BC+BD)); kết luận không đổi
+    old: |-
+      trung~điểm~\(BC\)
+    new: |-
+      trung~điểm~\(CD\)

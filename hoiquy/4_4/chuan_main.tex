@@ -1,0 +1,624 @@
+%[source_file: 4.4_input_Claude.docx]
+%[source_sha256: b263b7f5dd86cf5726e00f53138e83c2abc42fdbf5fe788bae6bb0cbe62e13f6]
+%[mode: fix-source]
+%[record_format: mathdb.sty v1.1 (SKILL V3.2 muc 8)]
+%[grade: 12]
+%[chapter: 2]
+%[role: de_luyen]
+%[status: complete]
+%[canonical: yes]
+%[inherit: record không khai báo trường nào thì lấy giá trị ở khối đầu file này; trường trống được lược bỏ]
+%[section_note: record ghi %[section: Sn]; tên đầy đủ ở các dòng %[section Sn: ...] dưới đây]
+%[section S1: PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn. Thí sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi thí sinh chỉ chọn một phương án.]
+%[section S2: PHẦN II. Câu trắc nghiệm đúng sai. Thí sinh trả lời từ câu 1 đến câu 4. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.]
+%[section S3: PHẦN III. Câu hỏi trả lời ngắn. Thí sinh trả lời từ câu 1 đến câu 6.]
+%[change A1: Phần I (đầu mục): chính tả "chỈ" → "chỉ"]
+%[change A2: Câu 8 (Phần I): chính tả "thoản" → "thỏa"]
+%[change A3: Câu 8 (Phần I), lời giải: \vec{P}Q → \vec{PQ}]
+%[change A4: Câu 2 (Phần I), lời giải: "M là trung điểm BC" → "CD" (hình M trên CD; BM = ½(BC+BD)); kết luận không đổi]
+\documentclass[12pt,a4paper]{article}
+\usepackage[paperwidth=21.00cm,paperheight=29.70cm,top=1.50cm,bottom=1.50cm,left=1.50cm,right=1.50cm,headheight=15pt,headsep=4pt,footskip=16pt]{geometry}
+\usepackage{fancyhdr,lastpage}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\thepage}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{Latin Modern Roman}}}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs}
+\usepackage{graphicx}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,calc}
+\usepackage{enumitem}
+\usepackage[export]{adjustbox}
+\usepackage{longtable,booktabs,array,calc,diagbox}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setkeys{Gin}{max width=\linewidth,keepaspectratio}
+\providecommand{\tightlist}{}
+\usepackage{mathdb}
+\begin{document}
+
+{\centering \textbf{ĐỀ ÔN TẬP SỐ 04 CHƯƠNG II}\par}
+
+\textbf{PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn}. Thí sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi thí sinh chỉ chọn một phương án.
+
+\begin{ex}{L12.C2.4_4.TN01}
+%[source_label: Câu 1]
+%[section: S1]
+%[question_type: trac_nghiem_4pa]
+%[answer: C]
+%[answer_from: underline]
+\textbf{Câu 1.}\quad \textbf{[1]} Cho \(\vec{x}=2\vec{a}+\vec{b}; \,\vec{y}=-6\vec{a}-3\vec{b}\). Chọn mệnh đề đúng nhất?
+
+\textbf{A.} Hai vecto \(\vec{x}\) và \(\vec{y}\) là không cùng phương và không cùng hướng.
+
+\textbf{B.} Hai vecto \(\vec{x}\) và \(\vec{y}\) là cùng phương và cùng hướng
+
+\underline{\textbf{C}}\textbf{.} Hai vecto \(\vec{x}\) và \(\vec{y}\) là cùng phương và ngược hướng
+
+\textbf{D.} Hai vecto \(\vec{x}\) và \(\vec{y}\) là không cùng phương
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+Ta có: \(\,\vec{y}=-6\vec{a}-3\vec{b}=-3\left( 2\vec{a}+\vec{b} \right)\Rightarrow \vec{y}=-3\vec{x}\)
+
+\(\Rightarrow\) \(\vec{x}\) và \(\vec{y}\) là cùng phương và ngược hướng.
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C2.4_4.TN02}
+%[source_label: Câu 2]
+%[section: S1]
+%[question_type: trac_nghiem_4pa]
+%[answer: B]
+%[answer_from: underline]
+%[qa_flags: source_fix_applied,figures_redrawn]
+%[figs: FIG001]
+\textbf{Câu 2.}\quad \textbf{[1]} Cho tứ diện \(ABCD\). Đặt \(\vec{AB}=\vec{a}, \vec{AC}=\vec{b}, \vec{AD}=\vec{c}, \) gọi \(G\) là trọng tâm của tam giác \(BCD\). Trong các đẳng thức sau, đẳng thức nào đúng?
+
+\textbf{A.} \(\vec{AG}=\vec{a}+\vec{b}+\vec{c}\).\quad \underline{\textbf{B}}\textbf{.} \(\vec{AG}=\frac{1}{3}\left( \vec{a}+\vec{b}+\vec{c} \right)\).\quad \textbf{C.} \(\vec{AG}=\frac{1}{2}\left( \vec{a}+\vec{b}+\vec{c} \right)\).\quad \textbf{D.} \(\vec{AG}=\frac{1}{4}\left( \vec{a}+\vec{b}+\vec{c} \right)\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+{\centering \input{fig/FIG001}\par}
+
+Gọi \(M\) là trung điểm \(CD\).
+
+\(\vec{AG}=\vec{AB}+\vec{BG}=\vec{a}+\frac{2}{3}\vec{BM}=\vec{a}+\frac{2}{3}\cdot \frac{1}{2}\left( \vec{BC}+\vec{BD} \right)\)
+
+\(\,\,\,\,\,=\vec{a}+\frac{1}{3}\left( \vec{AC}-\vec{AB}+\vec{AD}-\vec{AB} \right)=\vec{a}+\frac{1}{3}\left( -2\vec{a}+\vec{b}+\vec{c} \right)=\frac{1}{3}\left( \vec{a}+\vec{b}+\vec{c} \right)\text{.}\)
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C2.4_4.TN03}
+%[source_label: Câu 3]
+%[section: S1]
+%[question_type: trac_nghiem_4pa]
+%[answer: A]
+%[answer_from: underline]
+\textbf{Câu 3.}\quad \textbf{[2]} Cho hình tứ diện \(ABCD\) có trọng tâm \(G\). Mệnh đề nào sau đây \textbf{sai}.
+
+\underline{\textbf{A}}\textbf{.} \(\vec{AG}=\frac{2}{3}\left( \vec{AB}+\vec{AC}+\vec{AD} \right)\).\quad \textbf{B.} \(\vec{AG}=\frac{1}{4}\left( \vec{AB}+\vec{AC}+\vec{AD} \right)\).
+
+\textbf{C.} \(\vec{OG}=\frac{1}{4}\left( \vec{OA}+\vec{OB}+\vec{OC}+\vec{OD} \right)\).\quad \textbf{D.} \(\vec{GA}+\vec{GB}+\vec{GC}+\vec{GD}=\vec{0}\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+Theo giả thuyết trên thì với \(O\) là một điểm bất kỳ ta luôn có: \(\vec{OG}=\frac{1}{4}\left( \vec{OA}+\vec{OB}+\vec{OC}+\vec{OD} \right)\).
+
+Ta thay điểm \(O\) bởi điểm \(A\) thì ta có:
+
+\(\vec{AG}=\frac{1}{4}\left( \vec{AA}+\vec{AB}+\vec{AC}+\vec{AD} \right)\Leftrightarrow \vec{AG}=\frac{1}{4}\left( \vec{AB}+\vec{AC}+\vec{AD} \right)\)
+
+Do vậy \(\vec{AG}=\frac{2}{3}\left( \vec{AB}+\vec{AC}+\vec{AD} \right)\) là sai.
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C2.4_4.TN04}
+%[source_label: Câu 4]
+%[section: S1]
+%[question_type: trac_nghiem_4pa]
+%[answer: B]
+%[answer_from: underline]
+\textbf{Câu 4.}\quad \textbf{[2]} Cho tứ diện \(ABCD\). Gọi \(P, \text{ }Q\) là trung điểm của \(AB\) và \(CD\). Chọn khẳng định đúng?
+
+\textbf{A.} \(\vec{PQ}=\frac{1}{4}\left( \vec{BC}+\vec{AD} \right)\).\quad \underline{\textbf{B}}\textbf{.} \(\vec{PQ}=\frac{1}{2}\left( \vec{BC}+\vec{AD} \right)\)\textbf{.}
+
+\textbf{C.} \(\vec{PQ}=\frac{1}{2}\left( \vec{BC}-\vec{AD} \right)\)\textbf{.}\quad \textbf{D.} \(\vec{PQ}=\vec{BC}+\vec{AD}\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+Ta có: \(\vec{PQ}=\vec{PB}+\vec{BC}+\vec{CQ}\) và \(\vec{PQ}=\vec{PA}+\vec{AD}+\vec{DQ}\)
+
+nên \(2\vec{PQ}=\left( \vec{PA}+\vec{PB} \right)+\vec{BC}+\vec{AD}+\left( \vec{CQ}+\vec{DQ} \right)=\vec{BC}+\vec{AD}\). Vậy \(\vec{PQ}=\frac{1}{2}\left( \vec{BC}+\vec{AD} \right)\)
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C2.4_4.TN05}
+%[source_label: Câu 5]
+%[section: S1]
+%[question_type: trac_nghiem_4pa]
+%[answer: B]
+%[answer_from: underline]
+\textbf{Câu 5.}\quad [Mức độ 1] Trong không gian với hệ tọa độ \(Oxyz, \) cho điểm \(A\left( 1;2;3 \right)\text{.}\) Tọa độ hình chiếu vuông góc của \(A\) trên trục \(Oy\) là
+
+\textbf{A.} \(\left( 1;0;0 \right)\text{.}\)\quad \underline{\textbf{B}}\textbf{.} \(\left( 0;2;0 \right)\text{.}\)\quad \textbf{C.} \(\left( 0;0;3 \right)\text{.}\)\quad \textbf{D.} \(\left( 0;2;3 \right)\text{.}\)
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C2.4_4.TN06}
+%[source_label: Câu 6]
+%[section: S1]
+%[question_type: trac_nghiem_4pa]
+%[answer: B]
+%[answer_from: underline]
+\textbf{Câu 6.}\quad [Mức độ 1] Trong không gian với hệ tọa độ \(Oxyz, \) cho hai điểm \(A\left( 1;3;4 \right)\) và \(B\left( 0;1;2 \right)\text{.}\) Tọa độ của vectơ \(\vec{BA}\) là
+
+\textbf{A.} \(\left( -1;-2;-2 \right)\text{.}\)\quad \underline{\textbf{B}}\textbf{.} \(\left( 1;2;2 \right)\text{.}\)\quad \textbf{C.} \(\left( -1;-2;1 \right)\text{.}\)\quad \textbf{D.} \(\left( 0;-2;-2 \right)\text{.}\)
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C2.4_4.TN07}
+%[source_label: Câu 7]
+%[section: S1]
+%[question_type: trac_nghiem_4pa]
+%[answer: A]
+%[answer_from: underline]
+\textbf{Câu 7.}\quad [Mức độ 2] Trong không gian với hệ toạ độ \(Oxyz\), cho véctơ \(\vec{u}=\left( 1;2;2 \right)\). Cho điểm \(A\) thoả mãn \(\vec{OA}=\vec{u}\). Toạ độ của điểm \(A\) là
+
+\underline{\textbf{A}}\textbf{.} \(\left( 1;2;2 \right)\).\quad \textbf{B.} \(\left( -1;-2;-2 \right)\).\quad \textbf{C.} \(\left( 2;2;1 \right)\).\quad \textbf{D.} \(\left( -2;-2;-1 \right)\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+Gọi \(A\left( a;b;c \right)\Rightarrow \vec{OA}=\left( a;b;c \right), \,\,\vec{OA}=\vec{u}\Leftrightarrow \left\{ \begin{array}{l}a=1 \\ b=2 \\ c=2\end{array} \right.\).
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C2.4_4.TN08}
+%[source_label: Câu 8]
+%[section: S1]
+%[question_type: trac_nghiem_4pa]
+%[answer: A]
+%[answer_from: underline]
+%[qa_flags: source_fix_applied]
+\textbf{Câu 8.}\quad [Mức độ 2] Trong không gian với hệ tọa độ \(Oxyz\), cho điểm \(M=\left( 2;0;0 \right)\), \(N=\left( 0;-3;0 \right)\), \(P=\left( 0;0;4 \right)\). Cho điểm \(Q\) thỏa mãn tứ giác \(MNPQ\) là hình bình hành. Tọa độ của điểm \(Q\) là
+
+\underline{\textbf{A}}\textbf{.} \(\left( 2;3;4 \right)\).\quad \textbf{B.} \(\left( 3;4;2 \right)\).\quad \textbf{C.} \(\left( -2;-3;4 \right)\).\quad \textbf{D.} \(\left( -2;-3;-4 \right)\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\(\vec{NM}=\left( 2;3;0 \right)\) và \(\vec{PQ}=\left( x;y;z-4 \right)\).
+
+Tứ giác \(MNPQ\) là hình bình hành khi \(\vec{NM}=\vec{PQ}\Leftrightarrow \left\{ \begin{array}{l}x=2 \\ y=3 \\ z=4\end{array} \right.\). Vậy \(Q\left( 2;3;4 \right)\).
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C2.4_4.TN09}
+%[source_label: Câu 9]
+%[section: S1]
+%[question_type: trac_nghiem_4pa]
+%[answer: C]
+%[answer_from: underline]
+\textbf{Câu 9.}\quad \textbf{[1]} Trong hệ trục tọa độ \(Oxyz\) cho các véc tơ \(\vec{x}=(1; 2; 3),\,\vec{y}=(-3; -2; -1)\). Xác định tọa độ của véc tơ \(\vec{z}=2\vec{x}-\vec{y}\).
+
+\textbf{A.} \(\vec{z}=(1; 2; 5)\).\quad \textbf{B.} \(\,\vec{z}=(-1; -2; -5)\).\quad \underline{\textbf{C}}\textbf{.} \(\vec{z}=(5; 6; 7)\).\quad \textbf{D.} \(\,\vec{z}=(-5; -6; -7)\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+Ta có \(2\vec{x}=(2; 4; 6),\,\vec{y}=(-3; -2; -1)\Rightarrow \vec{z}=2\vec{x}-\vec{y}=(5; 6; 7)\). Chọn\quad \textbf{C.}
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C2.4_4.TN10}
+%[source_label: Câu 10]
+%[section: S1]
+%[question_type: trac_nghiem_4pa]
+%[answer: B]
+%[answer_from: loigiai]
+\textbf{Câu 10.}\quad \textbf{[1]} Trong hệ trục tọa độ \(Oxyz\) cho các véc tơ \(\vec{x}=(-1; -2; 3),\,\vec{y}=\text{(m}+\text{n;n}+1\text{;m}+1)\) và \(\vec{x}=\vec{y}\). Xác định giá trị \(m-n\).
+
+\textbf{A.} \(m-n=-5\).\quad \underline{\textbf{B}}\textbf{.} \(m-n=5\).\quad \textbf{C.} \(m-n=1\).\quad \textbf{D.} \(m-n=0\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+Ta có \(\vec{x}=\vec{y}\Leftrightarrow \left\{ \begin{array}{l}m+n=-1 \\ n+1=-2 \\ m+1=3\end{array} \right.\Leftrightarrow \left\{ \begin{array}{l}m+n=-1 \\ n=-3 \\ m=2\end{array} \right.\Leftrightarrow \left\{ \begin{array}{l}n=-3 \\ m=2\end{array} \right.\Rightarrow m-n=5\). Chọn B
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C2.4_4.TN11}
+%[source_label: Câu 11]
+%[section: S1]
+%[question_type: trac_nghiem_4pa]
+%[answer: D]
+%[answer_from: underline]
+\textbf{Câu 11.}\quad \textbf{[2]} Trong không gian tọa độ \(Oxyz\), cho \(A\left( 2;0;0 \right), B\left( 0;2;0 \right), C\left( 1;1;1 \right)\) và điểm \(M\) thuộc trục Oz. Khẳng định nào sau đây là khẳng định đúng?
+
+\textbf{A.} Tam giác ABC là tam giác đều.\quad
+
+\textbf{B.} Tam giác ABC là tam giác vuông.
+
+\textbf{C.} Ba điểm A, B, M thẳng hàng.\quad
+
+\underline{\textbf{D}}\textbf{.} Đường thẳng \underline{C}M vuông góc với đường thẳng \underline{AB}\underline{.}
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+Ta có \(\vec{AB}=(-2; 2; 0),\,\vec{AC}=(-1; 1; 1),\,\vec{BC}=(1; -1; 1)\), từ đây ta thấy tam giác ABC không vuông và không đều.
+
+Ta có \(M\in Oz\Rightarrow M(0; 0; m)\), khi đó \(\vec{AM}=(-2; 0\text{;m)}\) và dễ thấy \(\vec{AB}\,\) và \(\vec{AM}\,\) không cùng phương nên ba điểm A, B, M không thẳng hàng.
+
+Ta có \(M\in Oz\Rightarrow M(0; 0; m)\), khi đó \(\vec{CM}=(-1; -1\text{;m}-1)\) và \(\vec{CM}\cdot \vec{AB}=2-2+0\text{(m}-1)=0\,\,\forall m\Rightarrow \vec{CM}\perp \vec{AB}\) hay \(CM\perp AB\). Chọn\quad \textbf{D.}
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C2.4_4.TN12}
+%[source_label: Câu 12]
+%[section: S1]
+%[question_type: trac_nghiem_4pa]
+%[answer: A]
+%[answer_from: loigiai]
+\textbf{Câu 12.}\quad \textbf{[2]} Trong không gian tọa độ \(Oxyz\), cho \(\vec{a}=\left( 1;-2;1 \right)\text{,M}\left( -2;2;1 \right)\). Tìm điểm N thuộc mặt phẳng (Oyz) sao cho \(\vec{MN}\) cùng phương với véc tơ \(\vec{a}\).
+
+\underline{\textbf{A}}\textbf{.} \(N(0; -2; 3)\).\quad \textbf{B.} \(N(2; -2; 3)\).\quad \textbf{C.} \(N(0; 2; 3)\).\quad \textbf{D.} \(N(0; 2; -3)\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+Ta có \(N\in \text{(Oyz)}\Rightarrow \text{N(}0\text{;m;n)}\), khi đó \(\vec{MN}=(2; m-2; n-1)\).
+
+\(\vec{MN}\) cùng phương với véc tơ \(\vec{a}\) khi và chỉ khi \(\frac{2}{1}=\frac{m-2}{-2}=\frac{n-1}{1}\Leftrightarrow m=-2, \,n=3\). Vậy \(\,N(0; -2; 3)\).
+
+Chọn \textbf{A.}
+\end{loigiai}
+\end{ex}
+
+\textbf{PHẦN II. Câu trắc nghiệm đúng sai.} Thí sinh trả lời từ câu 1 đến câu 4. Trong mỗi ý \textbf{a)}, \textbf{b)}, \textbf{c)}, \textbf{d)} ở mỗi câu, thí sinh chọn đúng hoặc sai.
+
+\begin{ex}{L12.C2.4_4.DS01}
+%[source_label: Câu 1]
+%[section: S2]
+%[question_type: dung_sai]
+%[answer: a)Đ b)S c)S d)S]
+%[answer_from: loigiai]
+\textbf{Câu 1.}\quad Cho hình hộp \(A\,BC\,D\text{.}A'B'C'D'\).
+
+\textit{\textbf{Trong mỗi ý a), b), c), d) dưới đây, hãy chọn đúng hoặc sai.}}
+
+\textbf{a) [MĐ 2]} \(\vec{AB}+\vec{AD}+\vec{BB'}=\vec{AC'}\).
+
+\textbf{b) [MĐ 2]} \(\vec{A'B'}+\vec{A'D'}+\vec{A'A}=\vec{AC'}\).
+
+\textbf{c) [MĐ 2]} \(\vec{AB}+\vec{BD}+\vec{A'A}=\vec{AC'}\).
+
+\textbf{d) [MĐ 2]} \(\vec{AB}+\vec{AD}+\vec{A'A}=\vec{AC'}\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\textbf{a) Đúng}
+
+Ta có: \(\vec{AB}+\vec{AD}+\vec{BB'}=\vec{AC}+\vec{AA'}=\vec{AC'}\).
+
+\textbf{b)} \textbf{Sai}
+
+do \(\vec{A'B'}+\vec{A'D'}+\vec{A'A}=\vec{A'C'}+\vec{A'A}=\vec{A'C}\).
+
+\textbf{c) Sai}
+
+do \(\vec{AB}+\vec{BD}+\vec{A'A}=\left( \vec{A'A}+\vec{AB} \right)+\vec{BD}=\vec{A'D}\text{.}\)
+
+\textbf{d) Sai}
+
+do \(\vec{AB}+\vec{AD}+\vec{A'A}=\left( \vec{A'A}+\vec{AB} \right)+\vec{AD}=\vec{A'B}+\vec{BC}=\vec{A'C}\text{.}\)
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C2.4_4.DS02}
+%[source_label: Câu 2]
+%[section: S2]
+%[question_type: dung_sai]
+%[answer: a)Đ b)S c)S d)Đ]
+%[answer_from: loigiai]
+\textbf{Câu 2.}\quad Trong không gian \(Oxyz\), cho bốn điểm \(A\left( 0;1;1 \right), \,\,B\left( -1;0;2 \right), \,\,C\left( -1;1;0 \right), \,\,D\left( 2;1;-2 \right)\).
+
+\textit{\textbf{Trong mỗi ý a), b), c), d) dưới đây, hãy chọn đúng hoặc sai.}}
+
+\textbf{a)} \textbf{[MĐ 3]} \(A, \,\,B, \,\,C, \,\,D\) là 4 đỉnh của một hình tứ diện.
+
+\textbf{b)} \textbf{[MĐ 3]} Độ dài đường cao của tam giác \(ABC\), kẻ từ đỉnh \(A\) bằng \(\frac{\sqrt{6}}{2}\).
+
+\textbf{c)} \textbf{[MĐ 3]} Thể tích tứ diện \(ABCD\) bằng \(\frac{15}{6}\).
+
+\textbf{d)} \textbf{[MĐ 3]} Khoảng cách từ \(D\) đến mặt phẳng \((ABC)\) bằng \(\frac{5\sqrt{6}}{6}\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\textbf{a) Đúng}
+
+Ta có \(\vec{BA}=\left( 1;1;-1 \right), \,\,\vec{BC}=\left( 0;1;-2 \right), \,\,\vec{BD}=\left( 3;1;-4 \right)\).
+
+Suy ra \(\left[ \vec{BA}, \vec{BC} \right]=\left( -1;2;1 \right)\), \(\left[ \vec{BA}, \vec{BC} \right]\cdot \vec{BD}=-5\ne 0\).
+
+Do đó 4 điểm \(A, \,B, \,C, \,D\) không đồng phẳng, nên nó là 4 đỉnh của một tứ diện.
+
+\textbf{b) Sai}
+
+Ta có diện tích tam giác \(ABC\) là \(S_{ABC}=\frac{1}{2}\left| \left[ \vec{BA}, \vec{BC} \right] \right|=\frac{1}{2}\sqrt{\left( -1 \right)^{2}+2^{2}+1^{2}}=\frac{\sqrt{6}}{2}\)
+
+Suy ra độ dài đường cao kẻ từ \(A\) của tam giác \(ABC\) là: \(AH=\frac{2S_{ABC}}{BC}=\frac{\sqrt{6}}{\sqrt{5}}\)
+
+\textbf{c) Sai}
+
+Thể tích khối tứ diện \(ABCD\) là \(V_{ABCD}=\frac{1}{6}\left| \left[ \vec{BA}, \vec{BC} \right]\cdot \vec{BD} \right|=\frac{5}{6}\)
+
+\textbf{d) Đúng}
+
+Khoảng cách từ \(D\) đến \(\left( ABC \right)\) bằng độ dài đường cao kẻ từ \(D\) xuống đáy \(ABC\).
+
+Suy ra \(d\left( D, \left( ABC \right) \right)=\frac{3V_{ABCD}}{S_{ABC}}=\frac{5}{\sqrt{6}}=\frac{5\sqrt{6}}{6}\).
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C2.4_4.DS03}
+%[source_label: Câu 3]
+%[section: S2]
+%[question_type: dung_sai]
+%[answer: a)S b)S c)S d)Đ]
+%[answer_from: loigiai]
+\textbf{Câu 3.}\quad Trong không gian Oxyz cho ba vectơ \(\overrightarrow{u}=\left( 1;8;6 \right), \overrightarrow{v}=\left( -1;3;-2 \right), \overrightarrow{w}=\left( 0;11;4 \right)\)
+
+\textit{\textbf{Trong mỗi ý a), b), c), d) dưới đây, hãy chọn đúng hoặc sai.}}
+
+\textbf{a) [MĐ 2]} Toạ độ của vectơ \(\overrightarrow{u}-2\overrightarrow{v}\) là \(\left( 1;5;5 \right)\).
+
+\textbf{b) [MĐ 2]} Toạ độ của vectơ \(\overrightarrow{u}-2\overrightarrow{v}+\overrightarrow{w}\) là \(\left( -1;6;7 \right)\).
+
+\textbf{c) [MĐ 2]} Độ dài của vectơ \(\overrightarrow{u}+\overrightarrow{v}\) bằng 15.
+
+\textbf{d) [MĐ 2]} \(\overrightarrow{u}+\overrightarrow{v}-\overrightarrow{w}=\overrightarrow{0}\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\textbf{a) Sai}
+
+Ta có toạ độ của vectơ \(\overrightarrow{u}-2\overrightarrow{v}\) là \(\left( 3;2;10 \right)\).
+
+\textbf{b)} \textbf{Sai}
+
+Ta có toạ độ của vectơ \(\overrightarrow{u}-2\overrightarrow{v}+\overrightarrow{w}\) là \(\left( 3;13;14 \right)\).
+
+\textbf{c) Sai}
+
+Ta có tọa độ của vectơ \(\overrightarrow{u}+\overrightarrow{v}\) là \(\left( 0;11;4 \right)\). Suy ra \(\left| \overrightarrow{u}+\overrightarrow{v} \right|=\sqrt{0^{2}+11^{2}+4^{2}}=\sqrt{137}\)
+
+\textbf{d) Đúng}
+
+Ta có tọa độ của vectơ \(\overrightarrow{u}+\overrightarrow{v}\) là \(\left( 0;11;4 \right)\) do đó \(\overrightarrow{u}+\overrightarrow{v}-\overrightarrow{w}=\overrightarrow{0}\)
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C2.4_4.DS04}
+%[source_label: Câu 4]
+%[section: S2]
+%[question_type: dung_sai]
+%[answer: a)Đ b)Đ c)S d)S]
+%[answer_from: loigiai]
+\textbf{Câu 4.}\quad Trong không gian \(Oxyz\), cho 3 điểm \(A\left( 1;0;1 \right), B\left( 0;-3;1 \right), C\left( 4;-1;4 \right)\).
+
+\textit{\textbf{Trong mỗi ý a), b), c), d) dưới đây, hãy chọn đúng hoặc sai.}}
+
+\textbf{a)} \textbf{[MĐ 3]} \(A, B, C\) là 3 đỉnh của một tam giác.
+
+\textbf{b)} \textbf{[MĐ 3]} Tam giác \textit{ABC} là tam giác vuông.
+
+\textbf{c)} \textbf{[MĐ 3]} \(\cos \hat{ABC}\) bằng \(\frac{\sqrt{29}}{29}\).
+
+\textbf{d)} \textbf{[MĐ 3]} Tọa độ chân đường phân giác trong đỉnh A là \(\left( \frac{4}{\sqrt{29}};\frac{-4}{\sqrt{29}};\frac{5}{\sqrt{29}} \right)\)
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\textbf{a) Đúng}
+
+Ta có \(\vec{AB}=\left( -1;-3;0 \right), \vec{AC}=\left( 3;-1;3 \right)\). Suy ra \(\vec{AB}, \vec{AC}\) không cùng phương, do đó \(A, B, C\) là 3 đỉnh của một tam giác.
+
+\textbf{b) Đúng}
+
+Ta có \(\vec{AB}=\left( -1;-3;0 \right), \vec{AC}=\left( 3;-1;3 \right)\). Suy ra \(\vec{AB}\cdot \vec{AC}=-1\cdot 3+\left( -3 \right)\cdot \left( -1 \right)+0\cdot 3=0\)
+
+Do đó \(\vec{AB}\perp \vec{AC}\Rightarrow AB\perp AC\). Suy ra tam giác \textit{ABC} là tam giác vuông tại\quad \textbf{A.}
+
+\textbf{c) Sai}
+
+Ta có \(\vec{BA}=\left( 1;3;0 \right), \vec{BC}=\left( 4;2;3 \right)\)
+
+Ta có \(\cos \hat{ABC}=\frac{\vec{BA}\cdot \vec{BC}}{\left| \vec{BA} \right|\cdot \left| \vec{BC} \right|}=\frac{1\cdot 4+3\cdot 2+0\cdot 3}{\sqrt{1^{2}+3^{2}+0^{2}}\cdot \sqrt{4^{2}+2^{2}+3^{2}}}=\frac{10}{\sqrt{10}\cdot \sqrt{29}}=\frac{\sqrt{290}}{29}\)
+
+\textbf{d) Sai}
+
+Gọi M là chân đường phân giác kẻ từ A, ta có \(\frac{\vec{MB}}{\vec{MC}}=-\frac{AB}{AC}\) \(\Rightarrow \vec{MB}=-\frac{AB}{AC}\cdot \vec{MC}\)
+
+\(\Rightarrow \vec{MB}+\frac{AB}{AC}\cdot \vec{MC}=\overrightarrow{0}\) \(\Rightarrow \vec{MO}+\vec{OB}+\frac{AB}{AC}\cdot \left( \vec{MO}+\vec{OC} \right)=\overrightarrow{0}\) \(\Rightarrow \vec{OB}+\frac{AB}{AC}\cdot \vec{OC}=\left( 1+\frac{AB}{AC} \right)\cdot \vec{OM}\)
+
+\(\Rightarrow \vec{OM}=\frac{AC}{AC+AB}\cdot \left( \vec{OB}+\frac{AB}{AC}\cdot \vec{OC} \right)\)
+
+Ta có \(AB=\sqrt{10}, AC=\sqrt{19}\)
+
+Do đó \(\vec{OM}=\frac{\sqrt{19}}{\sqrt{10}+\sqrt{19}}\cdot \left( \vec{OB}+\frac{\sqrt{10}}{\sqrt{19}}\cdot \vec{OC} \right)=\frac{\sqrt{19}}{\sqrt{10}+\sqrt{19}}\cdot \vec{OB}+\frac{\sqrt{10}}{\sqrt{10}+\sqrt{19}}\cdot \vec{OC}\)
+
+\(=\left( \frac{4\sqrt{10}}{\sqrt{10}+\sqrt{19}};\frac{-3\sqrt{19}-\sqrt{10}}{\sqrt{10}+\sqrt{19}};\frac{\sqrt{19}+4\sqrt{10}}{\sqrt{10}+\sqrt{19}} \right)\)
+\end{loigiai}
+\end{ex}
+
+\textbf{PHẦN III. Câu hỏi trả lời ngắn.} Thí sinh trả lời từ câu 1 đến câu 6.
+
+\begin{ex}{L12.C2.4_4.TLN01}
+%[source_label: Câu 1]
+%[section: S3]
+%[question_type: tra_loi_ngan]
+%[answer: \vec{MN}=\frac{1}{4}\vec{a}-\frac{3}{4}\vec{b}]
+%[answer_from: loigiai]
+%[qa_flags: figures_redrawn]
+%[figs: FIG002]
+\textbf{Câu 1.}\quad \textbf{[2]} Cho tứ diện \(ABCD\)\textit{.} Lấy các điểm \textit{M} và \textit{N} lần lượt thuộc \textit{AD }và \textit{BC} sao cho \(\vec{AM}=3\vec{MD};\quad \vec{NB}=-3\vec{NC}\). Biết \(\vec{AB}=\vec{a}\) và \(\vec{CD}=\vec{b}\). Hãy biểu diễn vectơ \(\vec{MN}\) theo \(\vec{a}\) và \(\vec{b}\).
+
+\textit{\textbf{Đáp án:}}\(\vec{MN}=\frac{1}{4}\vec{a}-\frac{3}{4}\vec{b}\)\textit{\textbf{.}}
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+{\centering \input{fig/FIG002}\par}
+
+Ta có: \(\vec{MN}=\vec{MD}+\vec{DC}+\vec{CN}\left( 1 \right)\).
+
+Lại có: \(\vec{MN}=\vec{MA}+\vec{AB}+\vec{BN}\left( 2 \right)\).
+
+Mặt khác: \(\vec{MA}+3\cdot \vec{MD}=\vec{0};\quad \vec{NB}+3\cdot \vec{NC}=\vec{0}\).
+
+Từ \(\left( 1 \right), \left( 2 \right)\) suy ra \(4\cdot \vec{MN}=\vec{AB}+3\cdot \vec{DC}\).
+
+Do đó \(\vec{MN}=\frac{1}{4}\vec{a}-\frac{3}{4}\vec{b}\).
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C2.4_4.TLN02}
+%[source_label: Câu 2]
+%[section: S3]
+%[question_type: tra_loi_ngan]
+%[answer: \frac{1}{3}]
+%[answer_from: loigiai]
+%[qa_flags: figures_redrawn]
+%[figs: FIG003]
+\textbf{Câu 2.}\quad \textbf{[3]} Cho hình hộp \(ABCD\text{.}A'B'C'D'\). Đặt \(\vec{BA}=\vec{a};\quad \vec{BB'}=\vec{b};\quad \vec{BC}=\vec{c}\). Gọi \textit{M} và \textit{N} lần lượt là hai điểm nằm trên \textit{AC} và \(DC'\) sao cho \(MN\text{//}BD'\). Tính tỷ số \(\frac{MN}{BD'}\).
+
+\textit{\textbf{Đáp án:}}\(\frac{1}{3}\)\textit{\textbf{.}}
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+Giả sử: \(\vec{MC}=n\vec{AC};\quad \vec{C'N}=m\vec{C'D}\).
+
+\noindent\hspace*{354.1pt}\input{fig/FIG003}
+
+Ta có: \(\vec{BD'}=\vec{BA}+\vec{BC}+\vec{DD'}=\vec{a}+\vec{b}+\vec{c}\).
+
+Lại có:\(\vec{MN}=\vec{MC}+\vec{CC'}+\vec{C'N}=n\vec{AC}+\vec{b}+m\vec{C'D}\)
+
+\(=n\cdot \left( \vec{BC}-\vec{BA} \right)+\vec{b}+m\left( \vec{C'C}+\vec{CD} \right)\) \(=n\cdot \left( \vec{c}-\vec{a} \right)+\vec{b}+m\left( -\vec{b}+\vec{a} \right)=\left( m-n \right)\vec{a}+\left( 1-m \right)\vec{b}+n\vec{c}\).
+
+Khi đó
+
+\(MN\text{//}BD'\Leftrightarrow \frac{m-n}{1}=\frac{1-m}{1}=\frac{n}{1}=k\Leftrightarrow \left\{ \begin{array}{l}m=\frac{2}{3} \\ n=\frac{1}{3} \\ k=\frac{1}{3}\end{array} \right.\Rightarrow \frac{MN}{BD'}=\frac{1}{3}\text{.}\)
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C2.4_4.TLN03}
+%[source_label: Câu 3]
+%[section: S3]
+%[question_type: tra_loi_ngan]
+%[answer: B'(13;0;17)]
+%[answer_from: loigiai]
+%[figs: FIG004]
+%[qa_flags: figures_redrawn]
+\textbf{Câu 3.}\quad \textbf{[3]} Trong không gian với hệ tọa độ \(Oxyz\) cho hình hộp \(ABCD\text{.}A'B'C'D'\). Biết \(A\left( 2;\,4;\,0 \right)\), \(B\left( 4;\,0;\,0 \right)\), \(C\left( -1;\,4;\,-7 \right)\) và \(D'\left( 6;\,8;\,10 \right)\). Tìm tọa độ điểm \(B'\).
+
+\textit{\textbf{Đáp án:}}\(B'\left( 13;\,0;\,17 \right)\)\textit{\textbf{.}}
+
+\begin{loigiai}
+{\centering \textbf{Lời} \textbf{giải}\par}
+
+{\centering \input{fig/FIG004}\par}
+
+Giả sử \(D\left( a;b;c \right)\), \(B'\left( a';b';c' \right)\)
+
+Vì \(ABCD\) là hình bình hành nên: \(\vec{AD}=\vec{BC}\) \(\Leftrightarrow \left\{ \begin{array}{l}a-2=-5 \\ b-4=4 \\ c=-7\end{array} \right.\Rightarrow \left\{ \begin{array}{l}a=-3 \\ b=8 \\ c=-7\end{array} \right.\).
+
+Khi đó: \(\vec{DD'}=\left( 9;\,0;\,17 \right)\), \(\vec{BB'}=\left( a'-4;\,b';\,c' \right)\). Do \(ABCD\text{.}A'B'C'D'\) là hình hộp nên \(\vec{DD'}=\vec{BB'}\) \(\Rightarrow \left\{ \begin{array}{l}a'=13 \\ b'=0 \\ c'=17\end{array} \right.\). Vậy \(B'\left( 13;\,0;\,17 \right)\).
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C2.4_4.TLN04}
+%[source_label: Câu 4]
+%[section: S3]
+%[question_type: tra_loi_ngan]
+%[answer: A(0;\frac{\sqrt{3}}{2};0),B(-\frac{1}{2};0;0),C(\frac{1}{2};0;0),H(0;0;2),S(0;\frac{\sqrt{3}}{2};2)]
+%[answer_from: loigiai]
+%[qa_flags: figures_redrawn]
+%[figs: FIG005]
+\textbf{Câu 4.}\quad \textbf{[4]} Cho hình chóp \(S\text{.}ABC\) có đáy \(ABC\) là tam giác đều cạnh bằng \(1\), cạnh bên \(SA=2\) và vuông góc với mặt phẳng \(\left( ABC \right)\). Thiết lập hệ trục tọa độ \(Oxyz\) như hình vẽ.
+
+{\centering \input{fig/FIG005}\par}
+
+Tìm tọa độ các điểm \(A, B, C, H, S\)(\(H\) là hình chiếu điểm \(S\) trên trục \(Oz\)).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\textbf{Trả lời:} \(A\left( 0;\frac{\sqrt{3}}{2};0 \right), B\left( -\frac{1}{2};0;0 \right), C\left( \frac{1}{2};0;0 \right), H\left( 0;0;2 \right), S\left( 0;\frac{\sqrt{3}}{2};2 \right)\).
+
+Ta có \(OA=\frac{\sqrt{3}}{2}, OB=OC=\frac{1}{2}\).
+
+Ta có \(SAOH\) là hình chữ nhật \(\Rightarrow OH=SA=2\) và \(\vec{AS}=\vec{OH}\).
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C2.4_4.TLN05}
+%[source_label: Câu 5]
+%[section: S3]
+%[question_type: tra_loi_ngan]
+%[answer: \overrightarrow{x}=(-\frac{3}{2};-\frac{9}{2};2)]
+%[answer_from: loigiai]
+\textbf{Câu 5.}\quad \textbf{[3]} Tìm tọa độ vectơ \(\overrightarrow{x}\), biết rằng \(\overrightarrow{a}+2\overrightarrow{x}=\overrightarrow{b}\) với \(\overrightarrow{a}=\left( 5;4;-1 \right)\), \(\overrightarrow{b}=\left( 2;-5;3 \right)\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\textbf{Trả lời:} \(\overrightarrow{x}=\left( -\frac{3}{2};-\frac{9}{2};2 \right)\).
+
+Gọi \(\overrightarrow{x}=\left( x;y;z \right)\Rightarrow 2\overrightarrow{x}=\left( 2x;2y;2z \right)\)
+
+Ta có \(\left\{ \begin{array}{l}\overrightarrow{a}+2\overrightarrow{x}=\left( 5+2x;4+2y;-1+2z \right) \\ \overrightarrow{b}=\left( 2;-5;3 \right)\end{array} \right.\)
+
+Vì \(\overrightarrow{a}+2\overrightarrow{x}=\overrightarrow{b}\) nên \(\left\{ \begin{array}{l}5+2x=2 \\ 4+2y=-5 \\ -1+2z=3\end{array} \right.\Leftrightarrow \left\{ \begin{array}{l}x=-\frac{3}{2} \\ y=-\frac{9}{2} \\ z=2\end{array} \right.\).
+\end{loigiai}
+\end{ex}
+
+\begin{ex}{L12.C2.4_4.TLN06}
+%[source_label: Câu 6]
+%[section: S3]
+%[question_type: tra_loi_ngan]
+%[answer: 2]
+%[answer_from: loigiai]
+\textbf{Câu 6.}\quad \textbf{[4]} Trong không gian tọa độ \(Oxyz\), cho \(A\left( 2;0;0 \right), B\left( 0;2;0 \right), C\left( 0;0;2 \right)\). Có bao nhiêu điểm \(M\) thỏa mãn \(\hat{AMB}=\hat{BMC}=\hat{CMA}=90^{\circ}\).
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+\textbf{Trả lời:} \(2\).
+
+Gọi \(M\left( x;y;z \right)\). Ta có \(\hat{AMB}=\hat{BMC}=\hat{CMA}=90^{\circ}\)
+
+\(\Leftrightarrow \left\{ \begin{array}{l}\vec{AM}\cdot \vec{BM}=0 \\ \vec{BM}\cdot \vec{CM}=0 \\ \vec{CM}\cdot \vec{AM}=0\end{array} \right.\Leftrightarrow \left\{ \begin{array}{l}x\left( x-2 \right)+y\left( y-2 \right)+z^{2}=0 \\ x^{2}+y\left( y-2 \right)+z\left( z-2 \right)=0 \\ x\left( x-2 \right)+y^{2}+z\left( z-2 \right)=0\end{array} \right.\Leftrightarrow \left\{ \begin{array}{l}x^{2}+y^{2}+z^{2}-2x-2y=0 \\ x^{2}+y^{2}+z^{2}-2y-2z=0 \\ x^{2}+y^{2}+z^{2}-2x-2z=0\end{array} \right.\)
+
+\(\Leftrightarrow \left\{ \begin{array}{l}x^{2}+y^{2}+z^{2}-2x-2y=0 \\ y=x \\ z=x\end{array} \right.\Leftrightarrow \left\{ \begin{array}{l}3x^{2}-4x=0 \\ y=x \\ z=x\end{array} \right.\)
+
+Vậy \(M\left( 0;0;0 \right), M\left( \frac{4}{3};\frac{4}{3};\frac{4}{3} \right)\).
+\end{loigiai}
+\end{ex}
+
+\end{document}
