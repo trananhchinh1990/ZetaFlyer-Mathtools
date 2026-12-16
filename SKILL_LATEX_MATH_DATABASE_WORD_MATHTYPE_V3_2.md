@@ -1,4 +1,4 @@
-# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-15 (15a)
+# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-16 (16a)
 
 File quy tắc DUY NHẤT (riêng quy tắc vẽ lại hình: `QUY_TAC_VE_HINH.md`; hình minh họa toán 2D/3D: `QUY_TAC_G0.md`). Đổi quy tắc → sửa thẳng file đó, xóa dòng cũ; không thêm lớp "ưu tiên hơn". Lệnh: `RUNBOOK.md`;
 - gặp lỗi: `python3 tra_loi.py "<dòng lỗi>"` (bảng `LOI_HAY_GAP.md` trong zip). Bẫy kỹ thuật: `CACHE_CONVERTER_MTEF.md`.
@@ -184,6 +184,7 @@ Không đổi nội dung ô.
 - **Repo GitHub là bản chuẩn DUY NHẤT của công cụ**: project chỉ giữ bản sao SKILL (đồng bộ theo mục 0), `SYNC_STATE.md`, `REVIEW_*`; RUNBOOK, QUY_TAC_VE_HINH, QUY_TAC_G0, CACHE_CONVERTER_MTEF và code/mẫu cfg chỉ có trong repo (không chép lên project — trùng lặp).
 - **`REVIEW_*` chỉ giữ trên project tới khi hết mục nhóm 2 chờ quyết** (kho project được nạp vào mọi chat, càng gọn càng đỡ token): người dùng chọn xong hết (hoặc đề không có nhóm 2) và gói đã giao → `project_delete` file REVIEW đó ngay trong lượt (xóa hẳn, không ghi thêm mục "Đã sửa" vào REVIEW); các sửa vẫn còn ở dòng `%[change A#]` của gói.
   - Không lưu tài liệu bàn giao/kế hoạch lên project quá thời gian thực hiện.
+  - **Câu chốt của người dùng: "công việc phiên này đã xong"** = mọi mục chờ quyết của các tài liệu làm TRONG PHIÊN ĐÓ đã được người dùng xử lý: không hỏi lại từng mục, `project_delete` các file REVIEW của chúng, chạy `sync_check` (1/1), cuối trả lời một dòng liệt kê file đã xóa. File REVIEW của phiên khác không xóa theo câu này — hỏi riêng.
 - Đầu chat: `git clone --depth 1 https://github.com/trananhchinh1990/ZetaFlyer-Mathtools tools` (lệnh trong RUNBOOK gọi `tools/…`), ghi lại `git -C tools rev-parse --short HEAD` (commit lúc clone). Không truy cập được repo → xin người dùng tải zip (không dựng lại công cụ từ project).
 - Vá công cụ: tăng chữ cuối phiên bản (`mathdb_tools_2026-10-31l` → `…31m`; ngày mới → `<ngày>a`) ở dòng đầu MANIFEST + tiêu đề SKILL/RUNBOOK, commit + push, đồng bộ project theo mục 0 (`sync_check.py`).
 - **Công cụ làm, model chỉ khai:** việc lặp lại (đo ảnh, khớp mô hình, so sánh, dựng hình) phải nằm trong công cụ để model cấp thấp chạy được;
