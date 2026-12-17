@@ -1,9 +1,9 @@
-# SYNC_STATE — mathdb_tools_2026-12-16a
+# SYNC_STATE — mathdb_tools_2026-12-18a
 
 Mã băm 1 tài liệu quy tắc trong bộ công cụ. Project phải trùng bảng này (SKILL mục 0). Sinh bằng `sync_check.py`.
 
 | tài liệu (project) | sha256[:12] | dòng |
 |---|---|---|
-| `claude/SKILL_LATEX_MATH_DATABASE_WORD_MATHTYPE_V3_2.md` | `2f1d751f3f35` | 205 |
+| `claude/SKILL_LATEX_MATH_DATABASE_WORD_MATHTYPE_V3_2.md` | `bbe9c42c534f` | 209 |
 
-Khớp commit: `b912bda` (repo `trananhchinh1990/ZetaFlyer-Mathtools`, nhánh `main`).
+Khớp commit: `a95bc8a` (repo `trananhchinh1990/ZetaFlyer-Mathtools`, nhánh `main`).
