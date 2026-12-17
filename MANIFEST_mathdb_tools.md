@@ -1,4 +1,4 @@
-# mathdb_tools_2026-12-16a
+# mathdb_tools_2026-12-18a
 
 > **Bản chuẩn: repo GitHub `trananhchinh1990/ZetaFlyer-Mathtools`, nhánh `main`. Khi gửi zip: luôn CẢ BỘ, không bao giờ zip chỉ gồm file cập nhật** (SKILL mục 0).
 
@@ -18,6 +18,7 @@ Zip (chỉ khi người dùng yêu cầu hoặc không push được): `git arch
 
 14d (2026-12-14): SKILL mục 11 ghi rõ — hết nhóm 2 thì xóa REVIEW_*, không ghi thêm mục "Đã sửa". Không đổi mã.
 15a (2026-12-15): +10 ca tầng 1 T1D1 (đề HSG 12, câu trả lời ngắn). Không đổi mã.
+18a (2026-12-18): công thức đứng riêng một dòng là công thức hiển thị thật — `hienthi.py` (mới, `pack.py` gọi trên bản giao: `\[…\]`, cụm liền nhau `align*`; `ve_dong` đưa ngược cho eqcheck/mathdb_index); `walk.py` nhận thêm công thức khối `m:oMathPara` và đoạn căn giữa qua kiểu. SKILL mục 8.
 16a (2026-12-16): SKILL mục 11 thêm câu chốt "công việc phiên này đã xong" (xóa REVIEW của tài liệu trong phiên). Không đổi mã.
 14c (2026-12-14): khoa_chuan.py (khóa chuẩn bằng git: ca xóa/sửa, chuẩn ghi lại, khóa miễn mới, hằng số đổi -> người dùng duyệt; kiemthu tự gọi);
   so_mien.py (sổ miễn trừ, onepass in `SỔ MIỄN`); tầng 3 chặn đầu ra onepass phình (hoiquy/<ca>/dong_in.json); sync_check kiểm tiêu đề README; SKILL mục 0 (A3-gọn).

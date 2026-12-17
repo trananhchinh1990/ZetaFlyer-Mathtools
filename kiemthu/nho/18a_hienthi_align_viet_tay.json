@@ -1,0 +1,45 @@
+{
+ "kieu": "ham",
+ "ham": "hienthi",
+ "vao": {
+  "ve": "Ta có\n\\begin{align*}\nf(x)&=\\begin{cases}\n1&x>0\\\\\n0&x<0\n\\end{cases}\\nonumber\\\\[4pt]\ng&=2\n\\end{align*}\nVậy\n\\begin{align*}\na&=1 \\\\\nb&=2.\n\\end{align*}\n\nHết"
+ },
+ "ra": {
+  "ve": [
+   "Ta có",
+   "\\begin{align*}",
+   "f(x)&=\\begin{cases}",
+   "1&x>0\\\\",
+   "0&x<0",
+   "\\end{cases}\\nonumber\\\\[4pt]",
+   "g&=2",
+   "\\end{align*}",
+   "Vậy",
+   "",
+   "{\\centering \\(a=1\\)\\par}",
+   "",
+   "{\\centering \\(b=2\\).\\par}",
+   "",
+   "Hết"
+  ],
+  "dong": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   11,
+   11,
+   11,
+   12,
+   12,
+   15
+  ]
+ },
+ "loai": "ly_thuyet",
+ "hash": "175cd816cb455af0"
+}

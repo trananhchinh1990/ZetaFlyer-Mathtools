@@ -1,0 +1,46 @@
+{
+ "kieu": "ham",
+ "ham": "hienthi",
+ "vao": {
+  "dong": 480,
+  "tex": "{\\centering \\(f_{0}=0\\)\\par}\n\n{\\centering \\(f_{1}=1\\)\\par}\n\n{\\centering \\(f_{2}=2\\)\\par}\n\n{\\centering \\(f_{3}=3\\)\\par}\n\n{\\centering \\(f_{4}=4\\)\\par}\n\n{\\centering \\(f_{5}=5\\)\\par}\n\n{\\centering \\(f_{6}=6\\)\\par}\n\n{\\centering \\(f_{7}=7\\)\\par}"
+ },
+ "ra": {
+  "moi": [
+   "\\begin{align*}",
+   "f_{0}&=0 \\\\",
+   "f_{1}&=1 \\\\",
+   "f_{2}&=2 \\\\",
+   "f_{3}&=3 \\\\",
+   "f_{4}&=4 \\\\",
+   "f_{5}&=5",
+   "\\end{align*}",
+   "\\begin{align*}",
+   "f_{6}&=6 \\\\",
+   "f_{7}&=7",
+   "\\end{align*}"
+  ],
+  "kq": {
+   "rieng": 0,
+   "gop": [
+    [
+     "f_{0}=0",
+     "f_{1}=1",
+     "f_{2}=2",
+     "f_{3}=3",
+     "f_{4}=4",
+     "f_{5}=5"
+    ],
+    [
+     "f_{6}=6",
+     "f_{7}=7"
+    ]
+   ],
+   "dai": 0,
+   "loi": null
+  },
+  "nguoc_khop": true
+ },
+ "loai": "ly_thuyet",
+ "hash": "ff58bceb2f95091c"
+}

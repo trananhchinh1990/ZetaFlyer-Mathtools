@@ -1,0 +1,35 @@
+{
+ "kieu": "ham",
+ "ham": "hienthi",
+ "vao": {
+  "dong": 480,
+  "tex": "Ta có\n\n{\\centering \\(P(A)=\\frac{8}{20}\\)\\par}\n\n{\\centering \\(P(X=1)+P(X=2)=1\\).\\par}\n\n{\\centering \\(\\Leftrightarrow x\\ge 2\\)\\par}\n\nVậy"
+ },
+ "ra": {
+  "moi": [
+   "Ta có",
+   "\\begin{align*}",
+   "P(A)&=\\frac{8}{20} \\\\",
+   "P(X=1)+P(X=2)&=1. \\\\",
+   "&\\Leftrightarrow x\\ge 2",
+   "\\end{align*}",
+   "",
+   "Vậy"
+  ],
+  "kq": {
+   "rieng": 0,
+   "gop": [
+    [
+     "P(A)=\\frac{8}{20}",
+     "P(X=1)+P(X=2)=1",
+     "\\Leftrightarrow x\\ge 2"
+    ]
+   ],
+   "dai": 0,
+   "loi": null
+  },
+  "nguoc_khop": true
+ },
+ "loai": "ly_thuyet",
+ "hash": "0ce7e2ec9021a2f3"
+}

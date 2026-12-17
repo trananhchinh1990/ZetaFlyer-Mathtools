@@ -383,7 +383,7 @@ def blocks(src):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('tex'); ap.add_argument('--out'); ap.add_argument('--json'); ap.add_argument('--bo-qua')
     a = ap.parse_args()
-    src = pathlib.Path(a.tex).read_text(encoding='utf-8')
+    import hienthi; _dg = []; src = hienthi.ve_dong(pathlib.Path(a.tex).read_text(encoding='utf-8'), _dg)   # [18a] gói đã giao: \\[…\\]/align* -> \\(…\\)
     bq = {}
     if a.bo_qua and pathlib.Path(a.bo_qua).exists():
         import cfg_yaml; bq = cfg_yaml.doc(a.bo_qua)
@@ -398,7 +398,7 @@ def main():
                 if 0 <= li < len(bl_) and VOLY.search(bl_[li]): nvl += 1; continue
                 why = next((v for k, v in bq.items() if re.sub(r'\s+', '', str(k)) in re.sub(r'\s+', '', ta) or re.sub(r'\s+', '', str(k)) in re.sub(r'\s+', '', tb)), None)   # [23c] bỏ khoảng trắng
                 if why: nbq += 1; continue
-                rows.append({'id': rid, 'nhan': labtxt, 'dong': line0 + li,
+                rows.append({'id': rid, 'nhan': labtxt, 'dong': _dg[line0 + li - 1] if _dg else line0 + li,
                              'trai': ta[-70:], 'phai': tb[:70], 'gia_tri_trai': fmt(va), 'gia_tri_phai': fmt(vb)})
     L = ['# EQ_CHECK — tính lại chuỗi bằng nhau (eqcheck.py, sympy)', '',
          f'Tổng: {nok} cặp KHỚP, {len(rows)} KHÁC' + (f', {nbq} đã khai bỏ qua (bo_qua.yaml)' if nbq else '') + (f', {nvl} sai có chủ ý (dòng ghi vô lý/loại/mâu thuẫn — không tính)' if nvl else '') + '.', '']

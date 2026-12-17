@@ -477,6 +477,42 @@ class Conv:
             res.append(tb)
         return res
 
+    # [18a] đoạn CHỈ có công thức mà Word căn giữa không qua w:jc của đoạn: công thức dạng khối m:oMathPara (theo m:jc, w:jc không tác dụng), hoặc kiểu đoạn căn giữa
+    _CHI_CT = re.compile(r'(?:\\\((?:(?!\\\)).)*\\\)|\\q?quad(?![A-Za-z])|[~\s.,;:])+')
+
+    def _ct_can_giua(self, p, jc, style, line):
+        if jc == 'center' or '\\(' not in line or not self._CHI_CT.fullmatch(line): return False
+        if any(a.tag == W + 'tc' for a in p.iterancestors()): return False   # trong ô bảng: tabnorm lo căn cột
+        M_ = '{http://schemas.openxmlformats.org/officeDocument/2006/math}'
+        khoi = p.findall(M_ + 'oMathPara')
+        if khoi:
+            j = khoi[0].find(M_ + 'oMathParaPr/' + M_ + 'jc')
+            if j is not None: return j.get(M_ + 'val') in ('center', 'centerGroup')
+            if not hasattr(self, 'def_jc'):   # mặc định của tài liệu: settings.xml m:mathPr/m:defJc (không ghi = centerGroup)
+                try: d = etree.fromstring(self.z.read('word/settings.xml')).find('.//' + M_ + 'defJc')
+                except KeyError: d = None
+                self.def_jc = d.get(M_ + 'val') if d is not None else 'centerGroup'
+            return self.def_jc in ('center', 'centerGroup')
+        return jc is None and self._style_jc(style) == 'center'
+
+    def _style_jc(self, sid):
+        if not hasattr(self, 'para_style'):
+            self.para_style = {}
+            try: st = etree.fromstring(self.z.read('word/styles.xml'))
+            except KeyError: st = None
+            for e in (st.iter(W + 'style') if st is not None else []):
+                if e.get(W + 'type') != 'paragraph': continue
+                j = e.find(W + 'pPr/' + W + 'jc'); b = e.find(W + 'basedOn')
+                self.para_style[e.get(W + 'styleId')] = (j.get(W + 'val') if j is not None else None, b.get(W + 'val') if b is not None else None)
+                if e.get(W + 'default') in ('1', 'true'): self.para_style[None] = self.para_style[e.get(W + 'styleId')]
+        seen = set()
+        while sid in self.para_style and sid not in seen:
+            seen.add(sid); j, b = self.para_style[sid]
+            if j: return j
+            if b is None: return None
+            sid = b
+        return None
+
     def paragraph(self, p):
         """Tra ve (latex_line, [textbox_blocks])."""
         out = []
@@ -535,6 +571,7 @@ class Conv:
         if lab and line.strip(): line = lab + line.lstrip()
         if style and style.lower().startswith('heading') and line.strip():
             line = r'\textbf{' + line + '}'
+        if self._ct_can_giua(p, jc, style, line): jc = 'center'   # [18a]
         if jc == 'center' and line.strip(): line = r'{\centering ' + line + r'\par}'
         elif jc in ('right', 'end') and line.strip(): line = r'\hfill ' + line
         box_blocks = list(self.floats)

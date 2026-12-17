@@ -83,7 +83,7 @@ def plain(tex):
     return re.sub(r'\s+', ' ', s).strip()
 
 def records(pkg):
-    t = pkg.text('main.tex') or ''
+    import hienthi; t = hienthi.ve_dong(pkg.text('main.tex') or '')   # [18a] gói đã giao: \\[…\\]/align* -> \\(…\\) (đề trùng giữa gói cũ và mới vẫn nhận ra)
     head = t.split('\\begin{document}', 1)[0]
     dflt = {m.group(1): m.group(2) for l in head.splitlines() if (m := META.match(l)) and m.group(1) not in HEAD_SKIP}
     secs = dict(SECDEF.findall(head))

@@ -381,7 +381,8 @@ def step_hinh_pack(a, cd, out, name, v2, ck_keep):
         t = y.read_text(encoding='utf-8')
         if re.search(r'(?m)^image_dir:', t): y.write_text(re.sub(r'(?m)^image_dir:.*$', 'image_dir: ../media/fig', t), encoding='utf-8')
     o = run([sys.executable, T / 'pack.py', v2]); js = json.loads(o[o.index('{'):])
-    print('5. pack:', {k: js.get(k) for k in ('records', 'pages', 'compile_errors', 'ok', 'zip_kb')}, js.get('warnings'))
+    print('5. pack:', {k: js.get(k) for k in ('records', 'pages', 'compile_errors', 'ok', 'zip_kb')}, js.get('warnings'), '| hienthi:', js.get('hien_thi'))
+    for g in js.get('gop_align') or []: print('   GỘP align* (người dùng duyệt):', ' ¶ '.join(x[:70] for x in g))   # [18a]
     tp = v2 / 'QA' / ('tables_%s.py' % a.code)   # [16j] PDF so sánh bảng: trích bảng mới nguyên văn từ main.tex của gói giao
     if tp.exists():
         import runpy; sys.path.insert(0, str(T))

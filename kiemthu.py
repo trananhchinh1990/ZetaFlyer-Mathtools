@@ -133,7 +133,31 @@ def _bao_loi(v):   # [10c] công cụ gặp đường dẫn sai -> LỖI + MODEL
     return [r.returncode, 'Traceback' in o, any(l.startswith('MODEL_CAN_LAM') for l in o.splitlines())]
 
 
-HAM = {'quan_he': _quan_he, 'bao_loi': _bao_loi, 'gon_tailieu': _gon_tl, 'khoi_de': _khoi_de, 'ma_thoat': _ma_thoat, 'dung_lai': _dung_lai, 'da_thu': _da_thu, 'cfg_yaml': _cfg_yaml, 'duyet_khoa': _duyet_khoa, 'mau_vat': _mau_vat, 'gocsai': _gocsai, 'goc_sai': _goc_sai, 'hinhdang': _hinhdang, 'tabnorm': _tabnorm, 'taylint': _taylint, 'oxyz': _oxyz, 'loai_cu': _loai_cu, 'sgk': _sgk, 'tln_answer': _tln, 'sol_line': _sol, 'dot_mul': _dot, 'compact': _compact, 'lint_math': _lint, 'muot': _muot, 'eqcheck': _eq, 'pacheck': _pacheck, 'mkfix_gon': _mkfix_gon, 'lint_ngat': _lint_ngat, 'pdf_nguon': _pdf_nguon, 'unicode_math': _uni}   # [23c] mkfix_gon, lint_ngat   # [22d] pacheck   # [06k] muot, eqcheck   # [06j] dot_mul, compact, lint_math
+def _hienthi(v):   # [18a] công thức riêng dòng -> \\[…\\]/align*, rồi đưa ngược; bề rộng giả: 6pt mỗi ký tự, dòng v['dong'] pt
+    import hienthi
+    if 've' in v: d = []; t = hienthi.ve_dong(v['ve'], d); return {'ve': t.split('\n'), 'dong': d}
+    t, k = hienthi.chuyen(v['tex'], do=lambda t, ds, goi=None: (v['dong'], [6 * len(x) for x in ds]))
+    return {'moi': t.split('\n'), 'kq': k, 'nguoc_khop': hienthi._chuan(hienthi.ve_dong(t)) == hienthi._chuan(v['tex'])}
+def _walk_giua(v):   # [18a] đoạn chỉ có công thức OMML: [chữ, w:jc|None, khối?, m:jc|None, kiểu?] -> dòng LaTeX của walk
+    import zipfile, io, walk
+    W, M = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main', 'http://schemas.openxmlformats.org/officeDocument/2006/math'
+    def doan(ct, jc, khoi, mjc, kieu, chu=''):
+        o = f'<m:oMath><m:r><m:t>{ct}</m:t></m:r></m:oMath>'
+        if khoi: o = '<m:oMathPara>' + (f'<m:oMathParaPr><m:jc m:val="{mjc}"/></m:oMathParaPr>' if mjc else '') + o + '</m:oMathPara>'
+        pp = (f'<w:pStyle w:val="{kieu}"/>' if kieu else '') + (f'<w:jc w:val="{jc}"/>' if jc else '')
+        return f'<w:p><w:pPr>{pp}</w:pPr>' + (f'<w:r><w:t>{chu}</w:t></w:r>' if chu else '') + o + '</w:p>'
+    td = pathlib.Path(tempfile.mkdtemp(prefix='kt_giua_'))
+    try:
+        with zipfile.ZipFile(td / 'a.docx', 'w') as z:
+            z.writestr('word/document.xml', f'<w:document xmlns:w="{W}" xmlns:m="{M}"><w:body>' + ''.join(doan(*d) for d in v) + '</w:body></w:document>')
+            z.writestr('word/styles.xml', f'<w:styles xmlns:w="{W}"><w:style w:type="paragraph" w:styleId="GOC"><w:pPr><w:jc w:val="center"/></w:pPr></w:style>'
+                       '<w:style w:type="paragraph" w:styleId="CON"><w:basedOn w:val="GOC"/></w:style></w:styles>')
+            z.writestr('word/_rels/document.xml.rels', '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"/>')
+        return walk.Conv(str(td / 'a.docx'), td / 'o').body()
+    finally: shutil.rmtree(td, ignore_errors=True)
+
+
+HAM = {'hienthi': _hienthi, 'walk_giua': _walk_giua, 'quan_he': _quan_he, 'bao_loi': _bao_loi, 'gon_tailieu': _gon_tl, 'khoi_de': _khoi_de, 'ma_thoat': _ma_thoat, 'dung_lai': _dung_lai, 'da_thu': _da_thu, 'cfg_yaml': _cfg_yaml, 'duyet_khoa': _duyet_khoa, 'mau_vat': _mau_vat, 'gocsai': _gocsai, 'goc_sai': _goc_sai, 'hinhdang': _hinhdang, 'tabnorm': _tabnorm, 'taylint': _taylint, 'oxyz': _oxyz, 'loai_cu': _loai_cu, 'sgk': _sgk, 'tln_answer': _tln, 'sol_line': _sol, 'dot_mul': _dot, 'compact': _compact, 'lint_math': _lint, 'muot': _muot, 'eqcheck': _eq, 'pacheck': _pacheck, 'mkfix_gon': _mkfix_gon, 'lint_ngat': _lint_ngat, 'pdf_nguon': _pdf_nguon, 'unicode_math': _uni}   # [23c] mkfix_gon, lint_ngat   # [22d] pacheck   # [06k] muot, eqcheck   # [06j] dot_mul, compact, lint_math
 
 
 def build_fig(d, f):

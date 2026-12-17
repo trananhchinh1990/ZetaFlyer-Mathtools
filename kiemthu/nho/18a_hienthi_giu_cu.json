@@ -1,0 +1,34 @@
+{
+ "kieu": "ham",
+ "ham": "hienthi",
+ "vao": {
+  "dong": 100,
+  "tex": "Ta có\n\n{\\centering \\(a+b+c+d+e+f+g=1234567\\)\\par}\n\n{\\centering \\(a=1\\) \\(b=2\\)\\par}\n\n\\(x=1\\)\n\n{\\centering \\textbf{Lời giải}\\par}\n\n\\begin{tabular}{c}\n{\\centering \\(y=1\\)\\par}\n\\end{tabular}"
+ },
+ "ra": {
+  "moi": [
+   "Ta có",
+   "",
+   "{\\centering \\(a+b+c+d+e+f+g=1234567\\)\\par}",
+   "",
+   "{\\centering \\(a=1\\) \\(b=2\\)\\par}",
+   "",
+   "\\(x=1\\)",
+   "",
+   "{\\centering \\textbf{Lời giải}\\par}",
+   "",
+   "\\begin{tabular}{c}",
+   "{\\centering \\(y=1\\)\\par}",
+   "\\end{tabular}"
+  ],
+  "kq": {
+   "rieng": 0,
+   "gop": [],
+   "dai": 1,
+   "loi": null
+  },
+  "nguoc_khop": true
+ },
+ "loai": "ly_thuyet",
+ "hash": "1704f57a5b9c65a4"
+}

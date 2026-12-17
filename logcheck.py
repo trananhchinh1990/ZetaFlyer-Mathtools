@@ -15,7 +15,9 @@ import re, subprocess, sys, os
 
 def main(d):
     log = open(os.path.join(d, 'main.log'), encoding='utf8', errors='replace').read()
-    tex = open(os.path.join(d, 'main.tex'), encoding='utf8').read()
+    giao = os.path.join(d, 'main_giao.tex'); co_giao = os.path.exists(giao)   # [18a] log/PDF ứng với bản giao (công thức riêng dòng đã đổi)
+    tex = open(giao if co_giao else os.path.join(d, 'main.tex'), encoding='utf8').read()
+    if co_giao: print('so dong duoi day tinh theo main_giao.tex')
     pdf = os.path.join(d, 'main.pdf')
     err = []
     e = re.findall(r'^! .*', log, re.M)

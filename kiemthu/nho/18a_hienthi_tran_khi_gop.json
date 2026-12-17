@@ -1,0 +1,23 @@
+{
+ "kieu": "ham",
+ "ham": "hienthi",
+ "vao": {
+  "dong": 130,
+  "tex": "{\\centering \\(a=1234567890123\\)\\par}\n\n{\\centering \\(a+b+c+d+e+f=1\\)\\par}"
+ },
+ "ra": {
+  "moi": [
+   "\\[a=1234567890123\\]",
+   "\\[a+b+c+d+e+f=1\\]"
+  ],
+  "kq": {
+   "rieng": 2,
+   "gop": [],
+   "dai": 0,
+   "loi": null
+  },
+  "nguoc_khop": true
+ },
+ "loai": "ly_thuyet",
+ "hash": "40c5defaee7c91ae"
+}

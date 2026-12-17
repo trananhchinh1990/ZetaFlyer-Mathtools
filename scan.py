@@ -21,6 +21,9 @@ def analyze(v1):
     with tempfile.TemporaryDirectory() as td:
         pkg = pathlib.Path(td) / 'p'
         shutil.copytree(v1, pkg, ignore=shutil.ignore_patterns('*.pdf', 'media', 'review'))
+        import hienthi; _mt = pkg / 'main.tex'   # [18a] gói đã giao: \\[…\\]/align* -> \\(…\\) trước khi đọc
+        _t = _mt.read_text(encoding='utf-8'); _t2 = hienthi.ve_dong(_t)
+        if _t2 != _t: _mt.write_text(_t2, encoding='utf-8')
         (pkg / 'QA').mkdir(exist_ok=True)
         cfg = pkg / 'QA' / 'cfg_scan.py'
         cfg.write_text("ID_PREFIX='X'; GRADE=0; CHAPTER=0; ID_SCHEME='by_kind'\n", encoding='utf-8')

@@ -1,0 +1,75 @@
+{
+ "kieu": "ham",
+ "ham": "walk_giua",
+ "vao": [
+  [
+   "a=1",
+   "center",
+   false,
+   null,
+   null
+  ],
+  [
+   "b=1",
+   null,
+   true,
+   null,
+   null
+  ],
+  [
+   "c=1",
+   "both",
+   true,
+   "centerGroup",
+   null
+  ],
+  [
+   "d=1",
+   null,
+   true,
+   "left",
+   null
+  ],
+  [
+   "e=1",
+   null,
+   false,
+   null,
+   "CON"
+  ],
+  [
+   "f=1",
+   "left",
+   false,
+   null,
+   "CON"
+  ],
+  [
+   "g=1",
+   null,
+   false,
+   null,
+   null
+  ],
+  [
+   "h=1",
+   null,
+   false,
+   null,
+   "CON",
+   "Ta có "
+  ]
+ ],
+ "ra": [
+  "{\\centering \\(a=1\\)\\par}",
+  "{\\centering \\(b=1\\)\\par}",
+  "{\\centering \\(c=1\\)\\par}",
+  "\\(d=1\\)",
+  "{\\centering \\(e=1\\)\\par}",
+  "\\(f=1\\)",
+  "\\(g=1\\)",
+  "Ta~có~\\(h=1\\)"
+ ],
+ "loai": "ly_thuyet",
+ "hash": "f0e2f9f1fb0e724e"
+}

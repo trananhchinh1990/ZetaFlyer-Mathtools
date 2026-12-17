@@ -1,0 +1,24 @@
+{
+ "kieu": "ham",
+ "ham": "hienthi",
+ "vao": {
+  "dong": 480,
+  "tex": "{\\centering \\(a+b\\)\\par}\n\n{\\centering \\(f(x=1)\\)\\par}\n\n{\\centering \\(c=d\\)\\par}"
+ },
+ "ra": {
+  "moi": [
+   "\\[a+b\\]",
+   "\\[f(x=1)\\]",
+   "\\[c=d\\]"
+  ],
+  "kq": {
+   "rieng": 3,
+   "gop": [],
+   "dai": 0,
+   "loi": null
+  },
+  "nguoc_khop": true
+ },
+ "loai": "ly_thuyet",
+ "hash": "16f68fbacff3b788"
+}

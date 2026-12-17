@@ -202,6 +202,28 @@ def build(pkg, make_zip=True, with_pdf=True, clean=True):
     if re.search(r'^%\[changes: ', (pkg / 'main.tex').read_text(encoding='utf-8'), re.M):
         warns.append("main.tex con dong %[changes: a | b] kieu cu — tach thanh %[change A#: ...] moi ma mot dong")
     if clean: clean_main(pkg)
+    # [18a] bản GIAO: công thức riêng dòng -> \\[…\\] / align* (hienthi.py); main.tex làm việc trả lại dạng \\(…\\) ở cuối (các bước kiểm đọc dạng đó)
+    import hienthi
+    lam_viec = (pkg / 'main.tex').read_text(encoding='utf-8'); giao, ht = hienthi.chuyen(lam_viec, goi=pkg)
+    try:
+        if giao != lam_viec:
+            (pkg / 'main.tex').write_text(giao, encoding='utf-8')
+            n1 = xelatex(pkg, final=False)[0]
+            if n1:   # lỗi biên dịch do đổi dạng -> giao dạng cũ, báo
+                (pkg / 'main.tex').write_text(lam_viec, encoding='utf-8')
+                if xelatex(pkg, final=False)[0] < n1: giao, ht = lam_viec, {'rieng': 0, 'gop': [], 'dai': 0, 'loi': 'đổi dạng công thức gây lỗi biên dịch -> giữ dạng cũ cả file'}
+                (pkg / 'main.tex').write_text(giao, encoding='utf-8')
+        gt = pkg / 'main_giao.tex'   # bản ứng với main.log/main.pdf (logcheck báo dòng theo file này); không vào zip
+        if giao != lam_viec: gt.write_text(giao, encoding='utf-8')
+        else: gt.unlink(missing_ok=True)
+        return _build(pkg, make_zip, with_pdf, errs, warns, ht)
+    finally:
+        (pkg / 'main.tex').write_text(lam_viec, encoding='utf-8')
+
+
+def _build(pkg, make_zip, with_pdf, errs, warns, ht):
+    import hienthi
+    if ht['loi']: warns.append('hienthi: ' + ht['loi'])
     nerr, pages = xelatex(pkg)
     # [25r] giữ main.aux/.log ở thư mục làm việc (không vào zip) -> lần pack sau nhanh hơn
     if nerr: errs.append(f'main.tex: {nerr} lỗi biên dịch')
@@ -210,7 +232,7 @@ def build(pkg, make_zip=True, with_pdf=True, clean=True):
                 if re.search(r'question_type: (trac_nghiem_4pa|dung_sai|tra_loi_ngan)', m.group(1)) and '%[answer:' not in m.group(1) and '%[canonical: no]' not in m.group(1))   # [24l] ban phu (ĐỀ) lay dap an o ban chinh
     if noans: warns.append(f'{noans} record thiếu đáp án (xem qa_flags / source_issue)')
     res = {'package': pkg.name, 'records': len(re.findall(r'^\\begin\{(?:ex|lythuyet)\}', main, re.M)), 'pages': pages,
-           'compile_errors': nerr, 'errors': errs, 'warnings': warns}
+           'compile_errors': nerr, 'errors': errs, 'warnings': warns, 'hien_thi': hienthi.tom_tat(ht), 'gop_align': ht['gop']}
     if make_zip and not errs:
         files = deliver_files(pkg, with_pdf)
         zp = pkg.parent / (pkg.name + '.zip')

@@ -1,4 +1,4 @@
-# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-16 (16a)
+# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-18 (18a)
 
 File quy tắc DUY NHẤT (riêng quy tắc vẽ lại hình: `QUY_TAC_VE_HINH.md`; hình minh họa toán 2D/3D: `QUY_TAC_G0.md`). Đổi quy tắc → sửa thẳng file đó, xóa dòng cũ; không thêm lớp "ưu tiên hơn". Lệnh: `RUNBOOK.md`;
 - gặp lỗi: `python3 tra_loi.py "<dòng lỗi>"` (bảng `LOI_HAY_GAP.md` trong zip). Bẫy kỹ thuật: `CACHE_CONVERTER_MTEF.md`.
@@ -140,7 +140,11 @@ Không đổi nội dung ô.
 - **Chưa xem hình thì chưa kết luận lỗi.**
 
 ## 8. `main.tex` và record
-- Không `~` làm cách; `{,}` thập phân; `;` trong khoảng và danh sách; nhãn `\textbf{Câu 3.9.}\quad`, `\textbf{A.}~`. Công thức `\(\)`; `\[ \]` chỉ khi đoạn Word chỉ có công thức, căn giữa. XeLaTeX. Đường dẫn tương đối. TikZ ở `fig/FIGnnn.tex` (kết thúc `%`), `main.tex` chỉ `\input{fig/FIGnnn}`.
+- Không `~` làm cách; `{,}` thập phân; `;` trong khoảng và danh sách; nhãn `\textbf{Câu 3.9.}\quad`, `\textbf{A.}~`. Công thức trong câu `\(\)`; công thức đứng riêng theo gạch đầu dòng kế. XeLaTeX. Đường dẫn tương đối. TikZ ở `fig/FIGnnn.tex` (kết thúc `%`), `main.tex` chỉ `\input{fig/FIGnnn}`.
+- Công thức đứng riêng một dòng (đoạn Word căn giữa chỉ có MỘT công thức, kể cả công thức Word dạng khối và kiểu đoạn căn giữa) → `\[…\]`; nhiều dòng liền nhau → một `align*`, thẳng hàng tại dấu quan hệ đầu tiên (tối đa 6 dòng mỗi cụm vì `align*` không ngắt trang).
+  - Máy làm (`hienthi.py`, `pack.py` tự gọi) trên BẢN GIAO; `main.tex` trong thư mục làm việc giữ `{\centering \(…\)\par}` vì các bước kiểm toán đọc dạng đó — không sửa tay, không đổi sớm hơn.
+  - Giữ dạng cũ khi: dài hơn dòng (`\[…\]` không tự xuống hàng), nhiều công thức trên một dòng, nằm trong bảng/danh sách. Đoạn Word căn trái giữ căn trái.
+  - Dòng `GỘP align*` của onepass chép vào báo cáo để người dùng duyệt (hai công thức không liên quan đứng liền nhau cũng bị gộp).
 - Hiển thị (mathdb.sty 1.5): công thức trong dòng (`\(\)`) đặt `\displaystyle` — phân số a/b, tích phân có cỡ đầy đủ như công thức rời (số mũ/chỉ số vẫn tự thu nhỏ); giãn dòng 1,18;
   - dấu `\int` luôn xếp cận trên/cận dưới trên–dưới dấu (`\limits`); không có khe giữa tên hàm và ngoặc lớn (`f(x)`). Không dùng `\dfrac` rời.
 - Xuống hàng công thức: công thức dòng NGẮN (rộng < nửa dòng) là một khối không ngắt (`f(-3)+f(3)` luôn trên một hàng; không đủ chỗ thì cả khối xuống hàng);

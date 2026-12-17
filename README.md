@@ -1,4 +1,4 @@
-# MathDB tools — 2026-12-16 (16a)
+# MathDB tools — 2026-12-18 (18a)
 
 **Model chạy công cụ (Sonnet, Haiku…): đọc `VIEC_MODEL.md` (2 trang) trước, chỉ mở SKILL/RUNBOOK/QUY_TAC khi thẻ trỏ tới.**
 
@@ -42,6 +42,7 @@ Mọi hình đi qua `figflow.py` (cửa `gate` chặn khi còn bước thiếu, 
 | Ảnh minh họa | `vec_tikz.py` (loại 11 → TikZ vector) · `scene_icons.py` (icon + toán như gốc, R1–R9: `QUY_TAC_VE_HINH.md` 4.6) · `scene_tikz.py` · `imgprint.py` (+ `models/FSRCNN_x4.pb`) |
 | Record, kiểm, giao | `mathdb_convert.py` · `check_db.py` · `v3_compact.py` · `v3_slim.py` · `export_records.py` · `verify_formulas.py` · `pack.py` · `logcheck.py` · `choice_wrap.py` · `mathdb.sty` · `approved_features.json` |
 | Nhiều gói | `mathdb_index.py` · `mathdb_get.py` |
+| Công thức riêng dòng → `\[…\]`/`align*` (bản giao) | `hienthi.py` |
 | Rà toán, REVIEW | `review_view.py` · `review_draft.py` · `pacheck.py` (phương án A–D ↔ lời giải) · `eqcheck.py` · `oxyz_check.py` · `nhancheck.py` |
 | Kiểm thử, đồng bộ | `kiemthu.py` (5 tầng, chạy sau MỖI lần sửa; cuối in `KHÓA CHUẨN` = `khoa_chuan.py`) · `so_mien.py` (sổ miễn trừ) · `kichban.py` (tầng 5: kịch bản model cấp thấp trên 4_4) · `selftest_25w.py` · `taomau.py` · `hoiquy.py` · `deps_check.py` · `sync_check.py` · `tra_loi.py` (tra dòng lỗi trong `LOI_HAY_GAP.md`) |
 | Dùng chung | `cfg_yaml.py` (đọc YAML của CFG, lỗi cú pháp báo dòng/cột) · `bao_loi.py` (lỗi chưa bắt -> `LỖI` + `MODEL_CAN_LAM`, traceback vào $TMPDIR) · `gon_tailieu.py` (tài liệu quy tắc: bỏ dấu lịch sử, tách dòng dài; sync_check tự báo) · `bo_dem.py` (cache bền phép khớp) · `bieuthuc.py` (tính biểu thức an toàn) · `ud_lib.py` · `donet.py` · `duong.py` · `thanhphan.py` |

@@ -1,0 +1,41 @@
+{
+ "kieu": "ham",
+ "ham": "hienthi",
+ "vao": {
+  "dong": 480,
+  "tex": "{\\centering \\(x=1\\\\y=2\\)\\par}\n\nA\n\n{\\centering \\(x=1\\ \\)\\par}\n\nB\n\n{\\centering \\(\\overset{def}=B\\)\\par}\n\n{\\centering \\(a=b\\)\\par}\n\nC\n\n{\\centering \\(A\\rightarrow B=C\\)\\par}\n\n{\\centering \\(M\\Rightarrow N\\)\\par}"
+ },
+ "ra": {
+  "moi": [
+   "{\\centering \\(x=1\\\\y=2\\)\\par}",
+   "",
+   "A",
+   "",
+   "{\\centering \\(x=1\\ \\)\\par}",
+   "",
+   "B",
+   "\\[\\overset{def}=B\\]",
+   "\\[a=b\\]",
+   "",
+   "C",
+   "\\begin{align*}",
+   "A&\\rightarrow B=C \\\\",
+   "M&\\Rightarrow N",
+   "\\end{align*}"
+  ],
+  "kq": {
+   "rieng": 2,
+   "gop": [
+    [
+     "A\\rightarrow B=C",
+     "M\\Rightarrow N"
+    ]
+   ],
+   "dai": 0,
+   "loi": null
+  },
+  "nguoc_khop": true
+ },
+ "loai": "ly_thuyet",
+ "hash": "2f76794e54504ca3"
+}
