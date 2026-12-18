@@ -1,4 +1,4 @@
-# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-18 (18a)
+# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-18 (18b)
 
 File quy tắc DUY NHẤT (riêng quy tắc vẽ lại hình: `QUY_TAC_VE_HINH.md`; hình minh họa toán 2D/3D: `QUY_TAC_G0.md`). Đổi quy tắc → sửa thẳng file đó, xóa dòng cũ; không thêm lớp "ưu tiên hơn". Lệnh: `RUNBOOK.md`;
 - gặp lỗi: `python3 tra_loi.py "<dòng lỗi>"` (bảng `LOI_HAY_GAP.md` trong zip). Bẫy kỹ thuật: `CACHE_CONVERTER_MTEF.md`.
@@ -203,6 +203,6 @@ Không đổi nội dung ô.
 - Tốc độ: một lượt `onepass` ~30 s, `--hinh` ~10 s → chạy foreground, không chạy nền rồi chờ. Ảnh lưới hình chỉ xem MỘT lần/hình; không đọc lại file công cụ dài khi đã có trong RUNBOOK/thẻ nhanh.
 
 ## 12. Hoàn thành khi
-Không mất chữ/công thức/hình (text-diff sạch); `logcheck.py` 0 lỗi (không Missing character / Overfull \vbox); không còn CHẶN; công thức tương đương; mọi sửa nội dung có `A#` hoặc đã được chọn; format-fix có log, lint sạch; hình theo `QUY_TAC_VE_HINH.md` (mục 6 đã kiểm hết); không còn tên tác giả;
+Không mất chữ/công thức/hình (text-diff sạch); `logcheck.py` 0 lỗi (onepass tự chạy; không Missing character / Overfull \vbox / tràn lề > 5pt); không còn CHẶN; công thức tương đương; mọi sửa nội dung có `A#` hoặc đã được chọn; format-fix có log, lint sạch; hình theo `QUY_TAC_VE_HINH.md` (mục 6 đã kiểm hết); không còn tên tác giả;
 - ảnh gốc trong `media/`; `check_db` ĐẠT; `pack.py` biên dịch được từ gói giao;
 - nếu lượt có đổi quy tắc/công cụ: `sync_check` báo project trùng repo 1/1.

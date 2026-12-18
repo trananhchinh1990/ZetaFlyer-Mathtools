@@ -1,5 +1,20 @@
 # CHANGELOG — mathdb_tools
 
+## 18b (2026-12-18)
+- à soát repo, người dùng chọn A/A — (1) onepass tự chạy `logcheck.py` sau pack (`5a. logcheck` + dòng `LOGCHECK`), lỗi bản in (ký hiệu thành ô trống, nội dung bị cắt, tràn lề > 5pt) -> mã 3 chưa được giao (trước: pack báo ok dù PDF mất ký hiệu); (2) gỡ tên tác giả trong thuộc tính 27 tệp Word mẫu, tên trong 24 dòng ghi công ở ca kiểm -> `Nguyễn Văn A` (vẫn kiểm việc xóa ghi công), số điện thoại mẫu -> `0900 000 000`; (3) kiểm thử nhanh hơn: tầng 5 dùng bộ nhớ khớp riêng trong lượt và chạy song song với tầng 3, hình nêm chỉ tinh chỉnh 3 ứng viên tốt nhất; (4) MANIFEST chỉ giữ 3 bản gần nhất (6 mục chưa có được chuyển sang CHANGELOG).
+
+## 18a (2026-12-18)
+- công thức đứng riêng một dòng là công thức hiển thị thật — `hienthi.py` (mới, `pack.py` gọi trên bản giao: `\[…\]`, cụm liền nhau `align*`; `ve_dong` đưa ngược cho eqcheck/mathdb_index); `walk.py` nhận thêm công thức khối `m:oMathPara` và đoạn căn giữa qua kiểu. SKILL mục 8.
+
+## 16a (2026-12-16)
+- SKILL mục 11 thêm câu chốt "công việc phiên này đã xong" (xóa REVIEW của tài liệu trong phiên). Không đổi mã.
+
+## 15a (2026-12-15)
+- +10 ca tầng 1 T1D1 (đề HSG 12, câu trả lời ngắn). Không đổi mã.
+
+## 14d (2026-12-14)
+- SKILL mục 11 ghi rõ — hết nhóm 2 thì xóa REVIEW_*, không ghi thêm mục "Đã sửa". Không đổi mã.
+
 ## 14c (2026-12-14)
 - Người dùng duyệt lý luận xây dựng tool, cho thực hiện cải tiến (kho mẩu đã duyệt để lần chuyển đề tới).
 - khoa_chuan.py (mới): so công cụ (kể cả chưa commit) với commit lúc clone (`origin/main` hoặc `--prev`); liệt kê ca kiểm thử bị XÓA/SỬA (gồm ghi lại chuẩn), khóa miễn MỚI trong so_mien.MIEN, hằng số VIẾT HOA đổi giá trị -> `CẦN NGƯỜI DÙNG DUYỆT`, mã 2. kiemthu.py in dòng `KHÓA CHUẨN` cuối cùng (biến môi trường `MATHDB_CLONE` = commit lúc clone, tùy chọn).
@@ -191,6 +206,12 @@ Nhật ký thay đổi (mới nhất trên cùng). KHÔNG phải quy tắc: quy 
 - `v3_compact.py`: `word_linebreak` không nối nhầm các ý `a)` `b)` `c)` / `1)` `2)` khi dòng trước kết thúc bằng `;` (lỗi: 6.19 a) b) c) bị nối thành một đoạn); lint cùng quy tắc, thêm `”` là dấu kết câu.
 - kiemthu +2 ca `OT6_1_*` (tầng 1: 245/245).
 - db.py của gói OT6_1: `HEADING` riêng tách đoạn "Sử dụng dữ kiện sau… 6.15–6.17" thành khối `lythuyet` LT02 (trước đó bị nuốt vào lời giải câu 6.14).
+
+## 16e (2026-11-16)
+- sau 19.3 — format_fix `dot_mul`: số thập phân đứng ngay trước % (`37\text{.}5\text{\%}`) giữ thập phân (trước đây thành `37\cdot 5`), `\text{\%.}` trước `\left(` là phép nhân; tích vô hướng `1.4+3.2+0.3` (0 là thành phần) vẫn là phép nhân — sửa lỗi 16d làm ca tầng 3 `4_4` KHÁC; `loi_giai_bold` nhận cả dòng "Lời giải" trần; walk.py SYMMAP Wingdings F077 = ◆; kiemthu +ca 19_3_*.
+
+## 16d (2026-11-16)
+- sau 19.2 — format_fix `dot_mul` đọc đúng số thập phân (`0\text{.}7`, `0,7.0,8`, `0.2.0.9`, `52\text{\%.}85\text{\%}`), `loi_giai_bold`, eqcheck hiểu `0\text{.}7`; kiemthu +ca 19_2_*, 3 baseline 18_4_* ghi lại có chủ ý (`0,1.0,7` trước để nguyên dấu chấm, nay `\cdot`).
 
 ## 16c (2026-11-16) — quy tắc kho project
 - SKILL mục 11: `REVIEW_*` chỉ giữ trên project tới khi hết nhóm 2 chờ quyết; tài liệu bàn giao không giữ quá thời gian thực hiện. RUNBOOK bước 6 trỏ quy tắc. Đã xoá 3 BAN_GIAO + 27 REVIEW (kho 141 KB → 61 KB). Không đổi mã.

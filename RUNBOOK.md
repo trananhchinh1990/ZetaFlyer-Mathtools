@@ -1,4 +1,4 @@
-# RUNBOOK — 2026-12-18 (18a)
+# RUNBOOK — 2026-12-18 (18b)
 
 Quy tắc: SKILL. File này chỉ nói lệnh nào, theo thứ tự nào. Model chạy công cụ: thẻ `VIEC_MODEL.md` (2 trang) trước.
 
@@ -169,7 +169,7 @@ Mục `lint` trong log sửa tay; thêm `%[depends_on: <id> (lý do)]` khi cần
 `python3 tools/pack.py OUT/<gói>` (`--no-pdf`; `--no-originals` chỉ khi người dùng yêu cầu; `--no-clean` không dọn `main.tex`). Không zip tay. Gói đã giao (chỉ có `main.tex`, `fig/`, `media/`) đóng lại được: `pack` giữ các dòng `%[change A#: …]`.
 `pack.py` đổi công thức riêng dòng sang `\[…\]`/`align*` trên bản giao (`hienthi.py`). Gói cũ: giải nén, `python3 tools/pack.py GOI` là xong; chỉ có `main.tex`: `python3 tools/hienthi.py main.tex --thu` (xem trước), bỏ `--thu` để ghi.
 `pack.py` nén ảnh gốc media/*.png (≤ 64 màu, nhỏ ≥ 20%, sai khác ≤ 3/255; `--khong-nen` tắt).
-Sau pack: `python3 tools/logcheck.py OUT/<gói>` — phải `0 lỗi` (Missing character = ký hiệu thành ô trống; Overfull \vbox = nội dung bị cắt). Overfull \hbox (tràn lề phải): bảng/ảnh trong ô tabnorm tự xử lý; còn lại thường là MỘT công thức dài liệt kê nhiều đối tượng -> luật ff.py tách thành nhiều công thức nối bằng dấu phẩy (mẫu CFG L12_LT). Cảnh báo tiêu đề mồ côi: xem ảnh trang. Phương án thẳng cột (tùy chọn): `python3 tools/choice_wrap.py OUT/<gói>/main.tex` trước pack.
+onepass tự chạy `logcheck.py` sau pack (dòng `5a. logcheck`, mỗi lỗi một dòng `LOGCHECK`; còn lỗi -> mã 3) — phải `0 lỗi` (Missing character = ký hiệu thành ô trống; Overfull \vbox = nội dung bị cắt). Overfull \hbox (tràn lề phải): bảng/ảnh trong ô tabnorm tự xử lý; còn lại thường là MỘT công thức dài liệt kê nhiều đối tượng -> luật ff.py tách thành nhiều công thức nối bằng dấu phẩy (mẫu CFG L12_LT). Cảnh báo tiêu đề mồ côi: xem ảnh trang. Phương án thẳng cột (tùy chọn): `python3 tools/choice_wrap.py OUT/<gói>/main.tex` trước pack.
 
 ## 5a. Đồng bộ project (mỗi lần đổi quy tắc / vá công cụ — SKILL mục 0; project chỉ có bản sao SKILL)
 ```

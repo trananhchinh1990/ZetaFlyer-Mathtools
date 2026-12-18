@@ -114,8 +114,11 @@ def khop(net, N, seeds=None, wr=0.4, truc=None):
     for sc, M, o in cands[:10]:
         f4 = lambda p: -(diem(*Mo(p), sg=5.0) + 0.15 * ht_(Mo(p)[0])) if p[4] < 0 else 1.0              # hai bậc: chấm mềm σ = 5 rồi σ = 2
         r = minimize(f4, np.r_[M[0, :2], M[1], o], method='Nelder-Mead', options=dict(maxiter=1500, xatol=0.05, fatol=1e-6))
-        r = minimize(f, r.x, method='Nelder-Mead', options=dict(maxiter=2500, xatol=0.02, fatol=1e-7))
-        ket.append((-r.fun, *Mo(r.x)))
+        ket.append((-f(r.x), r.x))
+    ket.sort(key=lambda c: -c[0]); k2 = []
+    for _, x_ in ket[:3]:   # [18b] tinh chỉnh chỉ 3 ứng viên tốt nhất sau dò thô (kết quả ca kiểm không đổi, 105 s -> 79 s)
+        r = minimize(f, x_, method='Nelder-Mead', options=dict(maxiter=2500, xatol=0.02, fatol=1e-7)); k2.append((-r.fun, *Mo(r.x)))
+    ket = k2
     sc, M, o = max(ket, key=lambda c: c[0])
     bo_dem.ghi('nem', kd, {'M': np.asarray(M).tolist(), 'o': np.asarray(o).tolist()})
     return _ket_khop(net, N, M, o, k, H, W)

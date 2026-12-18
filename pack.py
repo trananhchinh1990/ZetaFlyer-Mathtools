@@ -34,7 +34,7 @@ CHANGE_LINE = re.compile(r'^%\[changes?[ :]')   # %[change A#: ...] (25j) va %[c
 DROP_FILE_META = ('source_lines', 'format_fixes', 'format_fixes_total', 'latex_base', 'built_at', 'converter')
 
 
-AUTHOR_CREDIT_RE = r'(?i)\b(FB|Facebook|Fanpage|Zalo|Youtube|Tiktok)\s*(tác giả|thầy|cô|:|\.com)|fb\.com|(Tác giả|Biên soạn|Sưu tầm|Người soạn|Giáo viên soạn|GV soạn)\s*:|(SĐT|Điện thoại|Hotline)\s*:?\s*0[\d .]{8,}'   # [22d] số có dấu cách (0817 098 716)
+AUTHOR_CREDIT_RE = r'(?i)\b(FB|Facebook|Fanpage|Zalo|Youtube|Tiktok)\s*(tác giả|thầy|cô|:|\.com)|fb\.com|(Tác giả|Biên soạn|Sưu tầm|Người soạn|Giáo viên soạn|GV soạn)\s*:|(SĐT|Điện thoại|Hotline)\s*:?\s*0[\d .]{8,}'   # [22d] số có dấu cách (0900 000 000)
 
 
 def lint(pkg):

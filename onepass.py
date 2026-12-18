@@ -283,11 +283,13 @@ def main():
     return step_hinh_pack(a, cd, out, name, v2, ck_keep)
 
 
-def ma_thoat(con_viec, v2='V2'):
+def ma_thoat(con_viec, v2='V2', lc=0):
     """[10a] dòng `CON_VIEC: lint=… pa=… nhom2=… anh=…` của review_draft -> (mã thoát, các dòng in).
     3 = còn lint/phương án KHÁC (việc của MODEL, CHƯA được giao) · 2 = giao zip + hỏi người dùng (nhóm 2, hình để ảnh) · 0 = xong.
     Trước: luôn mã 0 "XONG" -> model yếu giao gói còn lỗi."""
     cv = dict((k, int(v)) for k, v in re.findall(r'(\w+)=(\d+)', con_viec or ''))
+    if lc:   # [18b] bản in lỗi (ký hiệu thành ô trống, nội dung bị cắt, tràn lề > 5pt): chưa được giao dù pack ok
+        return 3, ['CHƯA ĐƯỢC GIAO: logcheck %d lỗi bản in (dòng LOGCHECK ở trên)' % lc, 'LỆNH TIẾP: ' + BASE]
     if cv.get('lint') or cv.get('pa'):
         return 3, ['CHƯA ĐƯỢC GIAO: còn %d lint (gồm %d phương án KHÁC)' % (cv.get('lint', 0), cv.get('pa', 0)), 'LỆNH TIẾP: ' + BASE]
     d = ['MODEL_CAN_LAM: hoàn thiện %s/QA/REVIEW_DRAFT.md (chỗ TODO, ghi chú toán học) -> project_write claude/REVIEW_<mã>_TOAN_HOC.md; '
@@ -382,6 +384,12 @@ def step_hinh_pack(a, cd, out, name, v2, ck_keep):
         if re.search(r'(?m)^image_dir:', t): y.write_text(re.sub(r'(?m)^image_dir:.*$', 'image_dir: ../media/fig', t), encoding='utf-8')
     o = run([sys.executable, T / 'pack.py', v2]); js = json.loads(o[o.index('{'):])
     print('5. pack:', {k: js.get(k) for k in ('records', 'pages', 'compile_errors', 'ok', 'zip_kb')}, js.get('warnings'), '| hienthi:', js.get('hien_thi'))
+    o_lc = run([sys.executable, T / 'logcheck.py', v2], must=False)   # [18b] SKILL mục 12 bắt buộc logcheck 0 lỗi -> máy tự chạy
+    lc = len([l for l in o_lc.split('\n') if l.startswith('LOI')])
+    print('5a. logcheck:', (o_lc.strip().split('\n') or [''])[-1])
+    for l in [l for l in o_lc.split('\n') if l.startswith('LOI')][:6]: print('   LOGCHECK', l[4:].strip()[:200])
+    if lc: print('MODEL_CAN_LAM: sửa từng dòng LOGCHECK — Missing character: đổi ký tự Unicode thành lệnh LaTeX (luật ff.py); '
+                 'Overfull \\hbox: ngắt công thức dài tại dấu quan hệ (=, ⇔, ⇒) bằng luật ff.py; Overfull \\vbox: dùng mdbkhung. Số dòng tính theo main_giao.tex')
     for g in js.get('gop_align') or []: print('   GỘP align* (người dùng duyệt):', ' ¶ '.join(x[:70] for x in g))   # [18a]
     tp = v2 / 'QA' / ('tables_%s.py' % a.code)   # [16j] PDF so sánh bảng: trích bảng mới nguyên văn từ main.tex của gói giao
     if tp.exists():
@@ -409,7 +417,7 @@ def step_hinh_pack(a, cd, out, name, v2, ck_keep):
     if _m and int(_m.group(1)):   # [06j] lint máy phát hiện: việc bắt buộc trước khi giao (model yếu hay bỏ sót)
         print('MODEL_CAN_LAM: %s lint cần xem (mục "Máy phát hiện" của %s/QA/REVIEW_DRAFT.md): mỗi dòng -> lỗi thật: mkfix.py (A#) hoặc luật ff.py '
               '(trình bày); máy báo nhầm: thêm vào CFG/bo_qua.yaml dòng `"<chuỗi con trong `…` của dòng đó>": "lý do"`. Chạy lại đến khi TÓM TẮT báo 0 lint.' % (_m.group(1), v2))
-    ma, dong = ma_thoat(next((l for l in o.split('\n') if l.startswith('CON_VIEC:')), ''), v2)
+    ma, dong = ma_thoat(next((l for l in o.split('\n') if l.startswith('CON_VIEC:')), ''), v2, lc)
     print('\n'.join(dong))
     if ma: sys.exit(ma)
 

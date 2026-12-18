@@ -355,6 +355,14 @@ def song_song(t, only, cap, jobs):
     return sorted(res, key=lambda r: r[0])
 
 
+def _tang_im(t, only, cap):
+    """[18b] chạy một tầng trong tiến trình con, gom chữ in ra để in sau (tầng 5 chạy song song với tầng 3)."""
+    import io, contextlib
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf): r = {'3': tang3, '5': tang5}[t](only, cap)
+    return r, buf.getvalue()
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--tang', default='1,2,3,4,5'); ap.add_argument('--ca'); ap.add_argument('--cap-nhat')
     ap.add_argument('--jobs', type=int, default=os.cpu_count() or 1); ap.add_argument('--dem', action='store_true')
@@ -365,9 +373,16 @@ def main():
     only = set(a.ca.split(',')) if a.ca else set(); cap = set(a.cap_nhat.split(',')) if a.cap_nhat else set()
     if cap: only |= cap
     tangs = a.tang.split(','); bad = 0; thieu = []
+    nen5 = None
     for t, fn in (('1', tang1), ('2', tang2), ('3', tang3), ('4', tang4), ('5', tang5)):
         if t not in tangs: continue
-        r = song_song(t, only, cap, a.jobs) if t in ('1', '2') and a.jobs > 1 else fn(only, cap)
+        if t == '3' and a.jobs > 1 and '5' in tangs:   # [18b] tầng 5 (kịch bản) chạy nền cùng lúc tầng 3 (sau tầng 1–2): ~220 s -> ~110 s
+            from concurrent.futures import ProcessPoolExecutor
+            ex5 = ProcessPoolExecutor(max_workers=1); nen5 = ex5.submit(_tang_im, '5', only, cap)
+        if t == '5' and nen5 is not None:
+            r, chu = nen5.result(); ex5.shutdown(); print(chu, end='')
+        else:
+            r = song_song(t, only, cap, a.jobs) if t in ('1', '2') and a.jobs > 1 else fn(only, cap)
         if t == '3': r, thieu = r
         ok = sum(1 for _, s, _ in r if s in ('KHỚP', 'GHI CHUẨN'))
         print(f'Tầng {t}: {ok}/{len(r)} KHỚP')

@@ -28,7 +28,9 @@ PY = sys.executable
 
 
 def chay(cmd, cwd):
-    r = subprocess.run([str(c) for c in cmd], cwd=cwd, capture_output=True, text=True)
+    import os   # [18b] bộ nhớ khớp riêng cho lượt kịch bản (thư mục tạm, mới mỗi lần) -> các bước sau không khớp lại cùng hình (138 s -> 97 s)
+    env = {**os.environ, 'MATHDB_KHOP_DEM': '1', 'MATHDB_CACHE': str(pathlib.Path(cwd) / '_cache_kichban')}
+    r = subprocess.run([str(c) for c in cmd], cwd=cwd, capture_output=True, text=True, env=env)
     return r.returncode, (r.stdout or '') + (r.stderr or '')
 
 
