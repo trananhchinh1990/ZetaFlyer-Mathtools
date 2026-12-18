@@ -1,5 +1,8 @@
 # CHANGELOG — mathdb_tools
 
+## 18d (2026-12-18)
+- hỉ tài liệu — SKILL mục 0 ghi việc chờ tài liệu mới: ca đầy đủ loại `bai_tap` và ca hình `khoi_td`/`tron_xoay` sẽ tự thêm khi chuyển đề có nội dung đó (người dùng chọn chờ tài liệu thật, không dùng ảnh tổng hợp/tệp ghép).
+
 ## 18c (2026-12-18)
 - 12 ca tầng 1 `18c_*` (ca hàm `ve_so_lieu` trong kiemthu): bảng tab_tex (2 bộ bảng mẫu 3B, 4B_OnTap + bảng ô chéo sai tổng/tích lũy), biểu đồ cột hist_tikz (đúng; sai n + hở cột + vượt trục; cột hai dãy sai n), đồ thị graph_tikz (bậc 3, hữu tỉ có tiệm cận, bám gốc đúng / điểm chấm lệch đồ thị), BBT bbt_tikz (đúng / sai dấu f′). Độ phủ: graph_tikz 3% → 79%, hist_tikz 0% → 64%, tab_tex 0% → 40%, bbt_tikz → 82%. Không đổi mã công cụ.
 

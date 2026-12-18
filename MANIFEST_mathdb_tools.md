@@ -1,4 +1,4 @@
-# mathdb_tools_2026-12-18c
+# mathdb_tools_2026-12-18d
 
 > **Bản chuẩn: repo GitHub `trananhchinh1990/ZetaFlyer-Mathtools`, nhánh `main`. Khi gửi zip: luôn CẢ BỘ, không bao giờ zip chỉ gồm file cập nhật** (SKILL mục 0).
 
@@ -16,8 +16,8 @@ Zip (chỉ khi người dùng yêu cầu hoặc không push được): `git arch
 
 ## Nhật ký (chi tiết: `CHANGELOG.md`)
 
+18d (2026-12-18): chỉ tài liệu — SKILL mục 0 ghi việc chờ tài liệu mới: ca đầy đủ loại `bai_tap` và ca hình `khoi_td`/`tron_xoay` sẽ tự thêm khi chuyển đề có nội dung đó (người dùng chọn chờ tài liệu thật, không dùng ảnh tổng hợp/tệp ghép).
 18c (2026-12-18): +12 ca tầng 1 `18c_*` (ca hàm `ve_so_lieu` trong kiemthu): bảng tab_tex (2 bộ bảng mẫu 3B, 4B_OnTap + bảng ô chéo sai tổng/tích lũy), biểu đồ cột hist_tikz (đúng; sai n + hở cột + vượt trục; cột hai dãy sai n), đồ thị graph_tikz (bậc 3, hữu tỉ có tiệm cận, bám gốc đúng / điểm chấm lệch đồ thị), BBT bbt_tikz (đúng / sai dấu f′). Độ phủ: graph_tikz 3% → 79%, hist_tikz 0% → 64%, tab_tex 0% → 40%, bbt_tikz → 82%. Không đổi mã công cụ.
 18b (2026-12-18): rà soát repo, người dùng chọn A/A — (1) onepass tự chạy `logcheck.py` sau pack (`5a. logcheck` + dòng `LOGCHECK`), lỗi bản in (ký hiệu thành ô trống, nội dung bị cắt, tràn lề > 5pt) -> mã 3 chưa được giao (trước: pack báo ok dù PDF mất ký hiệu); (2) gỡ tên tác giả trong thuộc tính 27 tệp Word mẫu, tên trong 24 dòng ghi công ở ca kiểm -> `Nguyễn Văn A` (vẫn kiểm việc xóa ghi công), số điện thoại mẫu -> `0900 000 000`; (3) kiểm thử nhanh hơn: tầng 5 dùng bộ nhớ khớp riêng trong lượt và chạy song song với tầng 3, hình nêm chỉ tinh chỉnh 3 ứng viên tốt nhất; (4) MANIFEST chỉ giữ 3 bản gần nhất (6 mục chưa có được chuyển sang CHANGELOG).
-18a (2026-12-18): công thức đứng riêng một dòng là công thức hiển thị thật — `hienthi.py` (mới, `pack.py` gọi trên bản giao: `\[…\]`, cụm liền nhau `align*`; `ve_dong` đưa ngược cho eqcheck/mathdb_index); `walk.py` nhận thêm công thức khối `m:oMathPara` và đoạn căn giữa qua kiểu. SKILL mục 8.
 
 Các bản trước: `CHANGELOG.md`.

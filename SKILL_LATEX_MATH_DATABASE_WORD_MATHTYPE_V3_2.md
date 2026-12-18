@@ -1,4 +1,4 @@
-# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-18 (18c)
+# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-18 (18d)
 
 File quy tắc DUY NHẤT (riêng quy tắc vẽ lại hình: `QUY_TAC_VE_HINH.md`; hình minh họa toán 2D/3D: `QUY_TAC_G0.md`). Đổi quy tắc → sửa thẳng file đó, xóa dòng cũ; không thêm lớp "ưu tiên hơn". Lệnh: `RUNBOOK.md`;
 - gặp lỗi: `python3 tra_loi.py "<dòng lỗi>"` (bảng `LOI_HAY_GAP.md` trong zip). Bẫy kỹ thuật: `CACHE_CONVERTER_MTEF.md`.
@@ -30,6 +30,8 @@ File quy tắc DUY NHẤT (riêng quy tắc vẽ lại hình: `QUY_TAC_VE_HINH.m
   - **Mỗi đề chuyển xong → `python3 taomau.py tudong --docx SRC --goi OUT/<tên>_V2 --ma <mã>`** (máy chọn câu có sửa nguồn/cờ lạ/nhãn nổi, câu đầu mỗi loại, mọi hình loại 6).
   - Có ca mới → tăng chữ phiên bản công cụ (chỉ thêm `kiemthu/` + dòng MANIFEST), commit + push.
   - Loại tài liệu chưa có ca đầy đủ → thêm bằng `hoiquy.py --them` (chọn đề ngắn nhất của loại đó).
+  - **Việc chờ tài liệu mới (tự làm, không hỏi lại):** hiện chưa có ca đầy đủ loại `bai_tap` và chưa có ca hình mẫu `khoi_td`, `tron_xoay` (cần ảnh gốc thật).
+    Đề đang chuyển là loại `bai_tap` → `hoiquy.py --them`; đề có hình đi mẫu `khoi_td`/`tron_xoay` → thêm ca tầng 2 từ hình đó (kèm ảnh gốc). Làm xong thì xóa mục tương ứng khỏi dòng này.
 
 ## 1. Quy trình một lượt
 0. **Nguồn chỉ có PDF (không có .docx)**: cùng `onepass`, tham số nguồn là PDF (`onepass SRC.pdf SRC.pdf …`).
