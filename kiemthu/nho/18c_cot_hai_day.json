@@ -1,0 +1,87 @@
+{
+ "ham": "ve_so_lieu",
+ "vao": {
+  "loai": "cot",
+  "tham": {
+   "cats": [
+    "[150;155)",
+    "[155;160)",
+    "[160;165)"
+   ],
+   "series": [
+    {
+     "name": "Trường A",
+     "values": [
+      4,
+      5,
+      3
+     ],
+     "color": "D7E4A1"
+    },
+    {
+     "name": "Trường B",
+     "values": [
+      3,
+      6,
+      2
+     ],
+     "color": "4B5A9E"
+    }
+   ],
+   "n": [
+    12,
+    10
+   ],
+   "ymax": 8,
+   "ystep": 1
+  }
+ },
+ "ra": {
+  "tex": [
+   "\\begin{tikzpicture}[x=1cm,y=0.420cm,font=\\small]",
+   "\\definecolor{bara}{HTML}{D7E4A1}",
+   "\\definecolor{barb}{HTML}{4B5A9E}",
+   "\\draw[gray!35,line width=0.5pt] (0,0)--(6.6,0);",
+   "\\node[left=3pt] at (0,0) {0};",
+   "\\draw[gray!35,line width=0.5pt] (0,1)--(6.6,1);",
+   "\\node[left=3pt] at (0,1) {1};",
+   "\\draw[gray!35,line width=0.5pt] (0,2)--(6.6,2);",
+   "\\node[left=3pt] at (0,2) {2};",
+   "\\draw[gray!35,line width=0.5pt] (0,3)--(6.6,3);",
+   "\\node[left=3pt] at (0,3) {3};",
+   "\\draw[gray!35,line width=0.5pt] (0,4)--(6.6,4);",
+   "\\node[left=3pt] at (0,4) {4};",
+   "\\draw[gray!35,line width=0.5pt] (0,5)--(6.6,5);",
+   "\\node[left=3pt] at (0,5) {5};",
+   "\\draw[gray!35,line width=0.5pt] (0,6)--(6.6,6);",
+   "\\node[left=3pt] at (0,6) {6};",
+   "\\draw[gray!35,line width=0.5pt] (0,7)--(6.6,7);",
+   "\\node[left=3pt] at (0,7) {7};",
+   "\\draw[gray!35,line width=0.5pt] (0,8)--(6.6,8);",
+   "\\node[left=3pt] at (0,8) {8};",
+   "\\draw[gray!60,line width=0.6pt] (0,0)--(6.6,0);",
+   "\\fill[bara] (0.748,0) rectangle (1.1,4);",
+   "\\fill[barb] (1.1,0) rectangle (1.452,3);",
+   "\\node[below=4pt] at (1.1,0) {[150;155)};",
+   "\\fill[bara] (2.948,0) rectangle (3.3,5);",
+   "\\fill[barb] (3.3,0) rectangle (3.652,6);",
+   "\\node[below=4pt] at (3.3,0) {[155;160)};",
+   "\\fill[bara] (5.148,0) rectangle (5.5,3);",
+   "\\fill[barb] (5.5,0) rectangle (5.852,2);",
+   "\\node[below=4pt] at (5.5,0) {[160;165)};",
+   "\\end{tikzpicture}"
+  ],
+  "issues": [
+   [
+    "GHI CHÚ",
+    "sum_n",
+    "Trường A: tổng 12 = n = 12"
+   ],
+   [
+    "LỖI",
+    "sum_n",
+    "Trường B: tổng 11 ≠ n = 10"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "ham": "ve_so_lieu",
+ "vao": {
+  "loai": "hist",
+  "tham": {
+   "bars": [
+    [
+     1,
+     6,
+     14
+    ],
+    [
+     6,
+     11,
+     30
+    ],
+    [
+     11,
+     16,
+     25
+    ],
+    [
+     16,
+     21,
+     18
+    ],
+    [
+     21,
+     26,
+     5
+    ]
+   ],
+   "n": 92,
+   "title": "Số lượt khách hàng đặt bàn trực tuyến",
+   "ylabel": "Số ngày",
+   "xlabel": "Số lượt đặt bàn",
+   "ymax": 35,
+   "ystep": 5,
+   "x0": -3
+  }
+ },
+ "ra": {
+  "tex": [
+   "\\begin{tikzpicture}[x=0.360cm,y=0.170cm,font=\\small]",
+   "\\definecolor{histblue}{HTML}{4B5A9E}",
+   "\\draw[gray!55,line width=0.4pt] (-3,5)--(29,5);",
+   "\\draw[gray!55,line width=0.4pt] (-3,10)--(29,10);",
+   "\\draw[gray!55,line width=0.4pt] (-3,15)--(29,15);",
+   "\\draw[gray!55,line width=0.4pt] (-3,20)--(29,20);",
+   "\\draw[gray!55,line width=0.4pt] (-3,25)--(29,25);",
+   "\\draw[gray!55,line width=0.4pt] (-3,30)--(29,30);",
+   "\\draw[gray!55,line width=0.4pt] (-3,35)--(29,35);",
+   "\\filldraw[fill=histblue,draw=histblue!70!black,line width=0.4pt] (1,0) rectangle (6,14);",
+   "\\filldraw[fill=histblue,draw=histblue!70!black,line width=0.4pt] (6,0) rectangle (11,30);",
+   "\\filldraw[fill=histblue,draw=histblue!70!black,line width=0.4pt] (11,0) rectangle (16,25);",
+   "\\filldraw[fill=histblue,draw=histblue!70!black,line width=0.4pt] (16,0) rectangle (21,18);",
+   "\\filldraw[fill=histblue,draw=histblue!70!black,line width=0.4pt] (21,0) rectangle (26,5);",
+   "\\node[above=1pt] at (3.5,14) {14};",
+   "\\node[above=1pt] at (8.5,30) {30};",
+   "\\node[above=1pt] at (13.5,25) {25};",
+   "\\node[above=1pt] at (18.5,18) {18};",
+   "\\node[above=1pt] at (23.5,5) {5};",
+   "\\draw[-{Stealth[length=2.2mm]},line width=0.7pt,color=histblue!60!black] (-3,0)--(-3,38.2);",
+   "\\draw[-{Stealth[length=2.2mm]},line width=0.7pt,color=histblue!60!black] (-3,0)--(30.2,0);",
+   "\\node[left=2pt] at (-3,0) {$0$};",
+   "\\node[left=2pt] at (-3,5) {$5$};",
+   "\\node[left=2pt] at (-3,10) {$10$};",
+   "\\node[left=2pt] at (-3,15) {$15$};",
+   "\\node[left=2pt] at (-3,20) {$20$};",
+   "\\node[left=2pt] at (-3,25) {$25$};",
+   "\\node[left=2pt] at (-3,30) {$30$};",
+   "\\node[left=2pt] at (-3,35) {$35$};",
+   "\\node[below=2pt] at (1,0) {$1$};",
+   "\\node[below=2pt] at (6,0) {$6$};",
+   "\\node[below=2pt] at (11,0) {$11$};",
+   "\\node[below=2pt] at (16,0) {$16$};",
+   "\\node[below=2pt] at (21,0) {$21$};",
+   "\\node[below=2pt] at (26,0) {$26$};",
+   "\\node[anchor=south west] at (-6.2,38.6) {Số ngày};",
+   "\\node[anchor=north west] at (23.7,-2.6) {Số lượt đặt bàn};",
+   "\\node[anchor=south,font=\\bfseries] at (15.5,38.6) {Số lượt khách hàng đặt bàn trực tuyến};",
+   "\\end{tikzpicture}"
+  ],
+  "issues": [
+   [
+    "GHI CHÚ",
+    "sum_n",
+    "tổng tần số 92 = n"
+   ]
+  ]
+ }
+}

@@ -157,7 +157,35 @@ def _walk_giua(v):   # [18a] đoạn chỉ có công thức OMML: [chữ, w:jc|N
     finally: shutil.rmtree(td, ignore_errors=True)
 
 
-HAM = {'hienthi': _hienthi, 'walk_giua': _walk_giua, 'quan_he': _quan_he, 'bao_loi': _bao_loi, 'gon_tailieu': _gon_tl, 'khoi_de': _khoi_de, 'ma_thoat': _ma_thoat, 'dung_lai': _dung_lai, 'da_thu': _da_thu, 'cfg_yaml': _cfg_yaml, 'duyet_khoa': _duyet_khoa, 'mau_vat': _mau_vat, 'gocsai': _gocsai, 'goc_sai': _goc_sai, 'hinhdang': _hinhdang, 'tabnorm': _tabnorm, 'taylint': _taylint, 'oxyz': _oxyz, 'loai_cu': _loai_cu, 'sgk': _sgk, 'tln_answer': _tln, 'sol_line': _sol, 'dot_mul': _dot, 'compact': _compact, 'lint_math': _lint, 'muot': _muot, 'eqcheck': _eq, 'pacheck': _pacheck, 'mkfix_gon': _mkfix_gon, 'lint_ngat': _lint_ngat, 'pdf_nguon': _pdf_nguon, 'unicode_math': _uni}   # [23c] mkfix_gon, lint_ngat   # [22d] pacheck   # [06k] muot, eqcheck   # [06j] dot_mul, compact, lint_math
+def _ve_so_lieu(v):   # [18c] dựng từ SỐ LIỆU (không ảnh): bảng tab_tex, biểu đồ cột hist_tikz, đồ thị graph_tikz, BBT bbt_tikz -> TikZ/tabular + issues
+    import sympy as sp
+    x = sp.symbols('x'); L = v['loai']; iss = lambda o: [[i['level'], i['code'], i['msg']] for i in getattr(o, 'issues', [])]
+    if L == 'bang':
+        import tab_tex, runpy
+        tabs = runpy.run_path(str(T / v['tep']))['TABLES'] if 'tep' in v else v['bang']
+        kiem = {'sum': tab_tex.chk_sum, 'cum': tab_tex.chk_cum, 'mid': tab_tex.chk_mid}
+        out = []
+        for t in tabs:
+            ck = [f() for _, f in t.get('checks', [])] + [kiem[k](*a) for k, *a in t.get('kiem', [])]
+            out.append({'fig': t['fig'], 'tex': tab_tex.render(t).split('\n'), 'kiem': ck})
+        return out
+    if L == 'hist':
+        import hist_tikz; o = hist_tikz.hist_src(**v['tham']); return {'tex': str(o).split('\n'), 'issues': iss(o)}
+    if L == 'cot':
+        import hist_tikz; o = hist_tikz.bars_src(**v['tham']); return {'tex': str(o).split('\n'), 'issues': iss(o)}
+    if L in ('dothi', 'dothi_goc'):
+        import graph_tikz; k = dict(v['tham']); f = sp.sympify(k.pop('f'))
+        o = graph_tikz.graph(f, **k) if L == 'dothi' else graph_tikz.graph_src(f, **k)
+        return {'tex': str(o).split('\n'), 'issues': iss(o)}
+    if L == 'bbt':
+        import bbt_tikz as B
+        rows = [getattr(B, r[0])(*r[1:]) for r in v['hang']]
+        o = B.table(v['xs'], rows, fn=sp.sympify(v['fn']) if v.get('fn') else None)
+        return {'tex': str(o).split('\n'), 'issues': iss(o)}
+    raise ValueError('loai ' + L)
+
+
+HAM = {'ve_so_lieu': _ve_so_lieu, 'hienthi': _hienthi, 'walk_giua': _walk_giua, 'quan_he': _quan_he, 'bao_loi': _bao_loi, 'gon_tailieu': _gon_tl, 'khoi_de': _khoi_de, 'ma_thoat': _ma_thoat, 'dung_lai': _dung_lai, 'da_thu': _da_thu, 'cfg_yaml': _cfg_yaml, 'duyet_khoa': _duyet_khoa, 'mau_vat': _mau_vat, 'gocsai': _gocsai, 'goc_sai': _goc_sai, 'hinhdang': _hinhdang, 'tabnorm': _tabnorm, 'taylint': _taylint, 'oxyz': _oxyz, 'loai_cu': _loai_cu, 'sgk': _sgk, 'tln_answer': _tln, 'sol_line': _sol, 'dot_mul': _dot, 'compact': _compact, 'lint_math': _lint, 'muot': _muot, 'eqcheck': _eq, 'pacheck': _pacheck, 'mkfix_gon': _mkfix_gon, 'lint_ngat': _lint_ngat, 'pdf_nguon': _pdf_nguon, 'unicode_math': _uni}   # [23c] mkfix_gon, lint_ngat   # [22d] pacheck   # [06k] muot, eqcheck   # [06j] dot_mul, compact, lint_math
 
 
 def build_fig(d, f):

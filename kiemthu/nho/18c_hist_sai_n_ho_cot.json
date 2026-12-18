@@ -1,0 +1,79 @@
+{
+ "ham": "ve_so_lieu",
+ "vao": {
+  "loai": "hist",
+  "tham": {
+   "bars": [
+    [
+     1,
+     6,
+     14
+    ],
+    [
+     7,
+     11,
+     40
+    ],
+    [
+     11,
+     16,
+     25
+    ]
+   ],
+   "n": 70,
+   "ymax": 35,
+   "ystep": 5
+  }
+ },
+ "ra": {
+  "tex": [
+   "\\begin{tikzpicture}[x=0.360cm,y=0.170cm,font=\\small]",
+   "\\definecolor{histblue}{HTML}{4B5A9E}",
+   "\\draw[gray!55,line width=0.4pt] (-3,5)--(19,5);",
+   "\\draw[gray!55,line width=0.4pt] (-3,10)--(19,10);",
+   "\\draw[gray!55,line width=0.4pt] (-3,15)--(19,15);",
+   "\\draw[gray!55,line width=0.4pt] (-3,20)--(19,20);",
+   "\\draw[gray!55,line width=0.4pt] (-3,25)--(19,25);",
+   "\\draw[gray!55,line width=0.4pt] (-3,30)--(19,30);",
+   "\\draw[gray!55,line width=0.4pt] (-3,35)--(19,35);",
+   "\\filldraw[fill=histblue,draw=histblue!70!black,line width=0.4pt] (1,0) rectangle (6,14);",
+   "\\filldraw[fill=histblue,draw=histblue!70!black,line width=0.4pt] (7,0) rectangle (11,40);",
+   "\\filldraw[fill=histblue,draw=histblue!70!black,line width=0.4pt] (11,0) rectangle (16,25);",
+   "\\node[above=1pt] at (3.5,14) {14};",
+   "\\node[above=1pt] at (9,40) {40};",
+   "\\node[above=1pt] at (13.5,25) {25};",
+   "\\draw[-{Stealth[length=2.2mm]},line width=0.7pt,color=histblue!60!black] (-3,0)--(-3,38.2);",
+   "\\draw[-{Stealth[length=2.2mm]},line width=0.7pt,color=histblue!60!black] (-3,0)--(20.2,0);",
+   "\\node[left=2pt] at (-3,0) {$0$};",
+   "\\node[left=2pt] at (-3,5) {$5$};",
+   "\\node[left=2pt] at (-3,10) {$10$};",
+   "\\node[left=2pt] at (-3,15) {$15$};",
+   "\\node[left=2pt] at (-3,20) {$20$};",
+   "\\node[left=2pt] at (-3,25) {$25$};",
+   "\\node[left=2pt] at (-3,30) {$30$};",
+   "\\node[left=2pt] at (-3,35) {$35$};",
+   "\\node[below=2pt] at (1,0) {$1$};",
+   "\\node[below=2pt] at (6,0) {$6$};",
+   "\\node[below=2pt] at (11,0) {$11$};",
+   "\\node[below=2pt] at (16,0) {$16$};",
+   "\\end{tikzpicture}"
+  ],
+  "issues": [
+   [
+    "LỖI",
+    "bar_gap",
+    "cột 2 không liền cột trước (6 ≠ 7)"
+   ],
+   [
+    "LỖI",
+    "bar_over",
+    "cột 2 cao 40 vượt trục (ymax 35)"
+   ],
+   [
+    "LỖI",
+    "sum_n",
+    "tổng tần số 79 ≠ n = 70"
+   ]
+  ]
+ }
+}
