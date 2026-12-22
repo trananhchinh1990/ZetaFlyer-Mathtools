@@ -1,0 +1,66 @@
+{
+ "ham": "eqbien",
+ "vao": "Đề.\n\n{\\centering \\textbf{Lời giải}\\par}\n\n\\(\\int \\cos 2x\\mathrm{d}x=\\sin 2x+C\\)\n\n\\(\\int \\sin ax\\mathrm{d}x=-\\cos ax+C\\)\n\n\\(\\log x=2\\Leftrightarrow x=10\\)\n\n\\(2x-4=0\\Leftrightarrow x=3\\)\n\n\\(f\\left( x \\right)=\\left| x-1 \\right|=2x-5\\)\n\n\\(0{,}5x=2\\Leftrightarrow x=5\\)\n\n\\(f\\left( x \\right)=\\left( x+1 \\right)^{2}=x^{2}+1\\)\n\n\\(\\int x\\ln x\\mathrm{d}x=\\frac{x^{2}}{2}\\ln x-\\int x\\mathrm{d}x\\)\n\n\\(\\int_{0}^{m}x\\mathrm{d}x=2\\Leftrightarrow m=3\\)\n\n\\(\\int \\sqrt{x}\\mathrm{d}x=\\frac{1}{3}x\\sqrt{x}+C\\)",
+ "ra": [
+  [
+   false,
+   "the_nghiem",
+   "\\log x=2",
+   "x=10"
+  ],
+  [
+   false,
+   "the_nghiem",
+   "2x-4=0",
+   "x=3"
+  ],
+  [
+   false,
+   "the_nghiem",
+   "0{,}5x=2",
+   "x=5"
+  ],
+  [
+   false,
+   "the_nghiem",
+   "\\int_{0}^{m}x\\mathrm{d}x=2",
+   "m=3"
+  ],
+  [
+   false,
+   "nguyen_ham",
+   "\\int \\cos 2x\\mathrm{d}x",
+   "\\sin 2x+C"
+  ],
+  [
+   false,
+   "nguyen_ham",
+   "\\int \\sin ax\\mathrm{d}x",
+   "-\\cos ax+C"
+  ],
+  [
+   false,
+   "dong_nhat",
+   "\\left| x-1 \\right|",
+   "2x-5"
+  ],
+  [
+   false,
+   "dong_nhat",
+   "\\left( x+1 \\right)^{2}",
+   "x^{2}+1"
+  ],
+  [
+   false,
+   "nguyen_ham",
+   "\\int x\\ln x\\mathrm{d}x",
+   "\\frac{x^{2}}{2}\\ln x-\\int x\\mathrm{d}x"
+  ],
+  [
+   false,
+   "nguyen_ham",
+   "\\int \\sqrt{x}\\mathrm{d}x",
+   "\\frac{1}{3}x\\sqrt{x}+C"
+  ]
+ ]
+}

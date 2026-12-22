@@ -1,0 +1,12 @@
+{
+ "ham": "review_chan",
+ "vao": {
+  "qa": {
+   "eq_check.json": "{\"khop\": 1, \"khac\": [], \"bo_qua\": 0}",
+   "OXYZ_CHECK.md": "# OXYZ\n\nTổng: 1 đẳng thức KHỚP, 0 KHÁC.\n"
+  }
+ },
+ "ra": [
+  "CON_VIEC: lint=0 pa=0 nhom2=0 anh=0"
+ ]
+}

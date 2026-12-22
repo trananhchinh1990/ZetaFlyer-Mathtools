@@ -8,7 +8,7 @@ Mọi lần dừng, onepass in `MODEL_CAN_LAM:` (việc) và `LỆNH TIẾP:` (c
 | 0 | xong, giao được | báo cáo (mục 6) |
 | 1 | còn việc của model | làm MODEL_CAN_LAM, chạy LỆNH TIẾP |
 | 2 | CHỜ NGƯỜI DÙNG (`LỆNH TIẾP: (không có …)`) | DỪNG, gửi zip/PDF, hỏi; dòng `LỆNH_NGƯỜI_DÙNG:` chỉ chạy SAU khi người dùng trả lời |
-| 3 | gói đã đóng nhưng CHƯA được giao (còn lint / phương án KHÁC / dòng `LOGCHECK` lỗi bản in) | xử lý mục "Máy phát hiện" và từng dòng `LOGCHECK`, chạy LỆNH TIẾP |
+| 3 | gói đã đóng nhưng CHƯA được giao (còn lint / phương án KHÁC / tọa độ KHÁC / máy kiểm hỏng `kiem_hong` / dòng `LOGCHECK` lỗi bản in) | xử lý mục "Máy phát hiện" và từng dòng `LOGCHECK`, chạy LỆNH TIẾP |
 
 Thư mục `tools/`: file `*.py` ở gốc = công cụ (chỉ chạy, không sửa) · `mau/` = file mẫu để CHÉP sang `CFG/` rồi sửa ·
 `kiemthu/`, `hoiquy/` = dữ liệu kiểm thử (không động tới). Gặp dòng lỗi lạ: `python3 tools/tra_loi.py "<dòng lỗi>"`.

@@ -1,0 +1,9 @@
+{
+ "ham": "ma_thoat",
+ "vao": "",
+ "ra": [
+  3,
+  "CHƯA ĐƯỢC GIAO: review_draft không chạy được (không có dòng CON_VIEC) — chạy `python3 review_draft.py V2 --cfg CFG` xem lỗi",
+  "LỆNH TIẾP: LENH"
+ ]
+}

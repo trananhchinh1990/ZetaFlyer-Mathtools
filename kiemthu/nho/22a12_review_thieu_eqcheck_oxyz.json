@@ -1,0 +1,11 @@
+{
+ "ham": "review_chan",
+ "vao": {
+  "qa": {}
+ },
+ "ra": [
+  "CON_VIEC: lint=2 pa=0 nhom2=0 anh=0",
+  "- MÁY · kiem_hong: `eqcheck không ra kết quả (thiếu QA/eq_check.json) — chạy lại onepass, còn thì chạy riêng eqcheck.py xem lỗi`",
+  "- MÁY · kiem_hong: `oxyz_check không ra kết quả (thiếu QA/OXYZ_CHECK.md) — chạy lại onepass, còn thì chạy riêng oxyz_check.py xem lỗi`"
+ ]
+}

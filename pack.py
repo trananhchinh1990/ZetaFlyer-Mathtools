@@ -137,9 +137,11 @@ def xelatex(d, final=True):
     env = {**os.environ, 'TEXINPUTS': f'{TOOLS}{os.pathsep}' + os.environ.get('TEXINPUTS', '')}
     logp = pathlib.Path(d) / 'main.log'
     for i in range(3 if final else 1):
-        subprocess.run(['xelatex', '-interaction=nonstopmode', 'main.tex'], cwd=d, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        (pathlib.Path(d) / 'main.pdf').unlink(missing_ok=True)   # [22a-12] không để PDF cũ lọt vào gói khi xelatex hỏng/treo
+        try: subprocess.run(['xelatex', '-interaction=nonstopmode', 'main.tex'], cwd=d, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL, timeout=300)
+        except subprocess.TimeoutExpired: break
         if not final or not RERUN.search(logp.read_text(errors='ignore') if logp.exists() else ''): break
-    log = logp.read_text(errors='ignore')
+    log = logp.read_text(errors='ignore') if logp.exists() else ''
     pdf = pathlib.Path(d) / 'main.pdf'
     pages = 0
     if pdf.exists():
@@ -227,6 +229,8 @@ def _build(pkg, make_zip, with_pdf, errs, warns, ht):
     nerr, pages = xelatex(pkg)
     # [25r] giữ main.aux/.log ở thư mục làm việc (không vào zip) -> lần pack sau nhanh hơn
     if nerr: errs.append(f'main.tex: {nerr} lỗi biên dịch')
+    if not pages:   # [22a-12] xelatex sập (vd. thiếu tệp ảnh) không để lại dòng '!' -> trước đây vẫn ok=True với PDF 0 trang
+        import logcheck; errs.append('main.pdf không có trang nào' + logcheck._thieu_anh(str(pkg), (pkg / 'main.tex').read_text(encoding='utf-8')))
     main = (pkg / 'main.tex').read_text(encoding='utf-8')
     noans = sum(1 for m in re.finditer(r'\\begin\{ex\}\{[^}]*\}\n(.*?)\\end\{ex\}', main, re.S)
                 if re.search(r'question_type: (trac_nghiem_4pa|dung_sai|tra_loi_ngan)', m.group(1)) and '%[answer:' not in m.group(1) and '%[canonical: no]' not in m.group(1))   # [24l] ban phu (ĐỀ) lay dap an o ban chinh
@@ -241,8 +245,9 @@ def _build(pkg, make_zip, with_pdf, errs, warns, ht):
         with tempfile.TemporaryDirectory() as td:
             zipfile.ZipFile(zp).extractall(td); cp = pathlib.Path(td) / pkg.name; (cp / 'main.pdf').unlink(missing_ok=True)
             e2, p2 = xelatex(cp, final=False)
-            res.update(zip=str(zp), files=files, zip_kb=round(zp.stat().st_size / 1024), clean_build_ok=(e2 == 0 and p2 == pages))
+            res.update(zip=str(zp), files=files, zip_kb=round(zp.stat().st_size / 1024), clean_build_ok=(e2 == 0 and p2 == pages and p2 > 0))
             if not res['clean_build_ok']: errs.append(f'giải nén ở thư mục sạch biên dịch lỗi ({e2} lỗi, {p2} trang)')
+    if errs and make_zip: (pkg.parent / (pkg.name + '.zip')).unlink(missing_ok=True)   # [22a-12] gói lỗi -> không để lại zip
     res['ok'] = not errs
     return res
 

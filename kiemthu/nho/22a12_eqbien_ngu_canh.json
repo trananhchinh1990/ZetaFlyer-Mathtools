@@ -1,0 +1,5 @@
+{
+ "ham": "eqbien",
+ "vao": "Đề.\n\n{\\centering \\textbf{Lời giải}\\par}\n\n\\(f\\left( x \\right)=x^{2}-2x=2x-3\\) \\(\\Leftrightarrow x^{2}-4x+3=0\\)\n\n\\(f\\left( x \\right)=x^{2}-2x=x\\) khi \\(x=3\\)\n\nNếu viết \\(\\int \\cos 2x\\mathrm{d}x=\\sin 2x+C\\) thì sai.",
+ "ra": []
+}

@@ -1,0 +1,336 @@
+{
+ "ham": "eqbien",
+ "vao": "Đề.\n\n{\\centering \\textbf{Lời giải}\\par}\n\n\\(\\int \\frac{1}{x}\\mathrm{d}x=\\ln \\left| x \\right|+C\\)\n\n\\(\\int \\tan x\\mathrm{d}x=-\\ln \\left| \\cos x \\right|+C\\)\n\n\\(\\int \\frac{1}{\\cos ^{2}x}\\mathrm{d}x=\\tan x+C\\)\n\n\\(\\int \\sin ^{2}x\\mathrm{d}x=\\int \\frac{1-\\cos 2x}{2}\\mathrm{d}x=\\frac{x}{2}-\\frac{\\sin 2x}{4}+C\\)\n\n\\(\\int 2^{x}\\mathrm{d}x=\\frac{2^{x}}{\\ln 2}+C\\)\n\n\\(\\int \\sqrt{x}\\mathrm{d}x=\\frac{2}{3}x\\sqrt{x}+C\\)\n\n\\(\\int x\\ln x\\mathrm{d}x=\\frac{x^{2}}{2}\\ln x-\\int \\frac{x}{2}\\mathrm{d}x\\)\n\n\\(\\int \\log x\\mathrm{d}x=x\\log x-\\frac{x}{\\ln 10}+C\\)\n\n\\(f\\left( x \\right)=\\log _{2}x=\\frac{\\ln x}{\\ln 2}\\)\n\n\\(f\\left( x \\right)=\\log x=\\frac{\\ln x}{\\ln 10}\\)\n\n\\(x^{2}-3x+2=0\\Leftrightarrow x=1\\)\n\n\\(\\sqrt{x-1}=x-3\\Leftrightarrow x=5\\)\n\n\\(\\ln x=1\\Leftrightarrow x=e\\)\n\n\\(\\log x=2\\Leftrightarrow x=100\\)\n\n\\(2^{x}=5\\Leftrightarrow x=\\log _{2}5\\)\n\n\\(m+1=2m\\Leftrightarrow m=1\\)\n\n\\(x+y=3\\Leftrightarrow x=2\\)\n\n\\(2x=\\frac{1}{3}\\Leftrightarrow x=0{,}17\\)\n\n\\(f\\left( x \\right)=x^{2}=4\\Leftrightarrow x=2\\)\n\n\\(f\\left( x \\right)=3x^{2}-6x=0\\)\n\n\\(\\int \\mathrm{d}x=x+C\\)\n\n\\(\\int e^{-2x}\\mathrm{d}x=-\\frac{1}{2}e^{-2x}+C\\)\n\n\\(\\int \\left( 2x+1 \\right)^{5}\\mathrm{d}x=\\frac{\\left( 2x+1 \\right)^{6}}{12}+C\\)\n\n\\(f\\left( x \\right)=x^{2}+1, f\\left( 1 \\right)=2\\)\n\n\\(\\int 3\\cos x\\mathrm{d}x=3\\int \\cos x\\mathrm{d}x=3\\sin x+C\\)\n\n\\(\\sin x=1\\Leftrightarrow x=\\frac{\\pi }{2}+k2\\pi\\)\n\n\\(f\\left( x \\right)=x^{2}-2x+m=\\left( x-1 \\right)^{2}+m-1\\)\n\n\\(\\int \\frac{2x}{x^{2}+1}\\mathrm{d}x=\\ln \\left( x^{2}+1 \\right)+C\\)\n\n\\(\\int \\frac{x+2}{x+1}\\mathrm{d}x=\\int \\left( 1+\\frac{1}{x+1} \\right)\\mathrm{d}x=x+\\ln \\left| x+1 \\right|+C\\)\n\n\\(V\\left( t \\right)=\\int \\left( 3t^{2}+1 \\right)\\mathrm{d}t=t^{3}+t+C\\)\n\n\\(f\\left( x \\right)=\\sin 2x=2\\sin x\\cos x\\)\n\n\\(f\\left( x \\right)=2x+1=5\\)\n\n\\(\\left( x-1 \\right)^{2}=4\\Leftrightarrow x-1=2\\Leftrightarrow x=3\\)\n\n\\(\\int x^{2}\\mathrm{d}x-\\int 2x\\mathrm{d}x=\\frac{x^{3}}{3}-x^{2}+C\\)\n\n\\(P\\left( x \\right)=0{,}5x+0{,}3=\\frac{x}{2}+\\frac{3}{10}\\)\n\n\\(\\int \\cot x\\mathrm{d}x=\\ln \\left| \\sin x \\right|+C\\)\n\n\\(\\left\\{ \\begin{array}{l}x+y=3 \\\\ x-y=1\\end{array} \\right.\\Leftrightarrow \\left\\{ \\begin{array}{l}x=2 \\\\ y=1\\end{array} \\right.\\)\n\n\\(\\int \\sqrt[3]{x}\\mathrm{d}x=\\frac{3}{4}\\sqrt[3]{x^{4}}+C\\)\n\n\\(\\cos x=\\cos \\frac{\\pi }{3}\\Leftrightarrow x=\\frac{\\pi }{3}\\)\n\n\\(\\int \\frac{1}{\\sin ^{2}x}\\mathrm{d}x=-\\cot x+C\\)\n\n\\(\\int x\\cdot \\sin x\\mathrm{d}x=-x\\cos x+\\sin x+C\\)\n\n\\(\\log x=2\\Leftrightarrow x=100\\)\n\n\\(\\log \\left( x-1 \\right)=2\\Leftrightarrow x=101\\)\n\n\\(\\log x+\\log \\left( x-3 \\right)=1\\Leftrightarrow x=5\\)\n\n\\(f\\left( x \\right)=\\log \\left( 10x \\right)=1+\\log x\\)\n\n\\(S\\left( x \\right)=xy=x\\left( 20-x \\right)\\)\n\n\\(V\\left( x \\right)=x^{2}y=x^{2}\\left( 12-2x \\right)\\)\n\n\\(S\\left( x \\right)=x^{2}+4xy=x^{2}+\\frac{128}{x}\\)\n\n\\(f\\left( t \\right)=xt+1=t^{2}+1\\)\n\n\\(\\int y\\mathrm{d}x=\\int x^{2}\\mathrm{d}x\\)\n\n\\(\\int 2x\\sqrt{u}\\mathrm{d}x=\\int 2x\\sqrt{x^{2}+1}\\mathrm{d}x\\)\n\n\\(\\int \\sin ax\\mathrm{d}x=-\\frac{1}{a}\\cos ax+C\\)\n\n\\(\\int \\cos kx\\mathrm{d}x=\\frac{1}{k}\\sin kx+C\\)\n\n\\(\\int \\cos \\left( mx \\right)\\mathrm{d}x=\\frac{1}{m}\\sin mx+C\\)\n\n\\(f\\left( x \\right)=2x=x+1\\Rightarrow x=1\\)\n\n\\(f\\left( x \\right)=\\left| x-1 \\right|=x-1\\)\n\n\\(f\\left( x \\right)=\\sqrt{x^{2}-2x+1}=x-1\\)\n\n\\(\\int \\sqrt{\\left( x-1 \\right)^{2}}\\mathrm{d}x=\\int \\left( x-1 \\right)\\mathrm{d}x\\)\n\n\\(\\int_{0}^{m}\\left| x-1 \\right|\\mathrm{d}x=1\\Leftrightarrow m=2\\)\n\n\\(e^{0{,}0693t}=2\\Leftrightarrow t=10\\)\n\n\\(0{,}33x=1\\Leftrightarrow x=3\\)\n\n\\(1{,}414x=2\\Leftrightarrow x=\\sqrt{2}\\)\n\n\\(\\pi x^{2}=314\\Leftrightarrow x=10\\)\n\n\\(200\\cdot 1{,}07^{n}=400\\Leftrightarrow n=10\\)\n\n\\(f\\left( x \\right)=\\frac{1}{3}x=0{,}3x\\)\n\n\\(\\sin x=\\frac{1}{2}\\Leftrightarrow x=30^{0}\\)\n\n\\(\\tan x=1\\Leftrightarrow x=45^{0}\\)\n\n\\(\\int x\\mathrm{d}x=\\frac12x^{2}+C\\)\n\n\\(\\frac12x=3\\Leftrightarrow x=6\\)\n\n\\(\\int \\sin^22x\\mathrm{d}x=\\frac{x}{2}-\\frac{\\sin 4x}{8}+C\\)\n\n\\(9^{9^{9}}=x\\Leftrightarrow x=1\\)",
+ "ra": [
+  [
+   true,
+   "the_nghiem",
+   "x^{2}-3x+2=0",
+   "x=1"
+  ],
+  [
+   true,
+   "the_nghiem",
+   "\\sqrt{x-1}=x-3",
+   "x=5"
+  ],
+  [
+   true,
+   "the_nghiem",
+   "\\ln x=1",
+   "x=e"
+  ],
+  [
+   true,
+   "the_nghiem",
+   "\\log x=2",
+   "x=100"
+  ],
+  [
+   true,
+   "the_nghiem",
+   "2^{x}=5",
+   "x=\\log _{2}5"
+  ],
+  [
+   true,
+   "the_nghiem",
+   "m+1=2m",
+   "m=1"
+  ],
+  [
+   true,
+   "the_nghiem",
+   "2x=\\frac{1}{3}",
+   "x=0{,}17"
+  ],
+  [
+   true,
+   "the_nghiem",
+   "x-1=2",
+   "x=3"
+  ],
+  [
+   true,
+   "the_nghiem",
+   "x+y=3",
+   "x=2; y=1"
+  ],
+  [
+   true,
+   "the_nghiem",
+   "x-y=1",
+   "x=2; y=1"
+  ],
+  [
+   true,
+   "the_nghiem",
+   "\\cos x=\\cos \\frac{\\pi }{3}",
+   "x=\\frac{\\pi }{3}"
+  ],
+  [
+   true,
+   "the_nghiem",
+   "\\log x=2",
+   "x=100"
+  ],
+  [
+   true,
+   "the_nghiem",
+   "\\log \\left( x-1 \\right)=2",
+   "x=101"
+  ],
+  [
+   true,
+   "the_nghiem",
+   "\\log x+\\log \\left( x-3 \\right)=1",
+   "x=5"
+  ],
+  [
+   true,
+   "the_nghiem",
+   "\\int_{0}^{m}\\left| x-1 \\right|\\mathrm{d}x=1",
+   "m=2"
+  ],
+  [
+   true,
+   "the_nghiem",
+   "e^{0{,}0693t}=2",
+   "t=10"
+  ],
+  [
+   true,
+   "the_nghiem",
+   "0{,}33x=1",
+   "x=3"
+  ],
+  [
+   true,
+   "the_nghiem",
+   "1{,}414x=2",
+   "x=\\sqrt{2}"
+  ],
+  [
+   true,
+   "the_nghiem",
+   "\\pi x^{2}=314",
+   "x=10"
+  ],
+  [
+   true,
+   "the_nghiem",
+   "200\\cdot 1{,}07^{n}=400",
+   "n=10"
+  ],
+  [
+   true,
+   "the_nghiem",
+   "\\frac12x=3",
+   "x=6"
+  ],
+  [
+   true,
+   "nguyen_ham",
+   "\\int \\frac{1}{\\cos ^{2}x}\\mathrm{d}x",
+   "\\tan x+C"
+  ],
+  [
+   true,
+   "nguyen_ham",
+   "\\int \\sin ^{2}x\\mathrm{d}x",
+   "\\int \\frac{1-\\cos 2x}{2}\\mathrm{d}x"
+  ],
+  [
+   true,
+   "nguyen_ham",
+   "\\int \\frac{1-\\cos 2x}{2}\\mathrm{d}x",
+   "\\frac{x}{2}-\\frac{\\sin 2x}{4}+C"
+  ],
+  [
+   true,
+   "nguyen_ham",
+   "\\int 2^{x}\\mathrm{d}x",
+   "\\frac{2^{x}}{\\ln 2}+C"
+  ],
+  [
+   true,
+   "nguyen_ham",
+   "\\int \\sqrt{x}\\mathrm{d}x",
+   "\\frac{2}{3}x\\sqrt{x}+C"
+  ],
+  [
+   true,
+   "nguyen_ham",
+   "\\int x\\ln x\\mathrm{d}x",
+   "\\frac{x^{2}}{2}\\ln x-\\int \\frac{x}{2}\\mathrm{d}x"
+  ],
+  [
+   true,
+   "nguyen_ham",
+   "\\int \\log x\\mathrm{d}x",
+   "x\\log x-\\frac{x}{\\ln 10}+C"
+  ],
+  [
+   true,
+   "dong_nhat",
+   "\\log _{2}x",
+   "\\frac{\\ln x}{\\ln 2}"
+  ],
+  [
+   true,
+   "dong_nhat",
+   "\\log x",
+   "\\frac{\\ln x}{\\ln 10}"
+  ],
+  [
+   true,
+   "nguyen_ham",
+   "\\int \\mathrm{d}x",
+   "x+C"
+  ],
+  [
+   true,
+   "nguyen_ham",
+   "\\int e^{-2x}\\mathrm{d}x",
+   "-\\frac{1}{2}e^{-2x}+C"
+  ],
+  [
+   true,
+   "nguyen_ham",
+   "\\int \\left( 2x+1 \\right)^{5}\\mathrm{d}x",
+   "\\frac{\\left( 2x+1 \\right)^{6}}{12}+C"
+  ],
+  [
+   true,
+   "nguyen_ham",
+   "\\int 3\\cos x\\mathrm{d}x",
+   "3\\int \\cos x\\mathrm{d}x"
+  ],
+  [
+   true,
+   "nguyen_ham",
+   "3\\int \\cos x\\mathrm{d}x",
+   "3\\sin x+C"
+  ],
+  [
+   true,
+   "dong_nhat",
+   "x^{2}-2x+m",
+   "\\left( x-1 \\right)^{2}+m-1"
+  ],
+  [
+   true,
+   "nguyen_ham",
+   "\\int \\frac{2x}{x^{2}+1}\\mathrm{d}x",
+   "\\ln \\left( x^{2}+1 \\right)+C"
+  ],
+  [
+   true,
+   "nguyen_ham",
+   "\\int \\frac{x+2}{x+1}\\mathrm{d}x",
+   "\\int \\left( 1+\\frac{1}{x+1} \\right)\\mathrm{d}x"
+  ],
+  [
+   true,
+   "nguyen_ham",
+   "\\int \\left( 3t^{2}+1 \\right)\\mathrm{d}t",
+   "t^{3}+t+C"
+  ],
+  [
+   true,
+   "dong_nhat",
+   "\\sin 2x",
+   "2\\sin x\\cos x"
+  ],
+  [
+   true,
+   "nguyen_ham",
+   "\\int x^{2}\\mathrm{d}x-\\int 2x\\mathrm{d}x",
+   "\\frac{x^{3}}{3}-x^{2}+C"
+  ],
+  [
+   true,
+   "dong_nhat",
+   "0{,}5x+0{,}3",
+   "\\frac{x}{2}+\\frac{3}{10}"
+  ],
+  [
+   true,
+   "nguyen_ham",
+   "\\int \\sqrt[3]{x}\\mathrm{d}x",
+   "\\frac{3}{4}\\sqrt[3]{x^{4}}+C"
+  ],
+  [
+   true,
+   "nguyen_ham",
+   "\\int \\frac{1}{\\sin ^{2}x}\\mathrm{d}x",
+   "-\\cot x+C"
+  ],
+  [
+   true,
+   "nguyen_ham",
+   "\\int x\\cdot \\sin x\\mathrm{d}x",
+   "-x\\cos x+\\sin x+C"
+  ],
+  [
+   true,
+   "dong_nhat",
+   "\\log \\left( 10x \\right)",
+   "1+\\log x"
+  ],
+  [
+   true,
+   "nguyen_ham",
+   "\\int \\sin ax\\mathrm{d}x",
+   "-\\frac{1}{a}\\cos ax+C"
+  ],
+  [
+   true,
+   "nguyen_ham",
+   "\\int \\cos kx\\mathrm{d}x",
+   "\\frac{1}{k}\\sin kx+C"
+  ],
+  [
+   true,
+   "nguyen_ham",
+   "\\int \\cos \\left( mx \\right)\\mathrm{d}x",
+   "\\frac{1}{m}\\sin mx+C"
+  ],
+  [
+   true,
+   "dong_nhat",
+   "\\left| x-1 \\right|",
+   "x-1"
+  ],
+  [
+   true,
+   "dong_nhat",
+   "\\sqrt{x^{2}-2x+1}",
+   "x-1"
+  ],
+  [
+   true,
+   "nguyen_ham",
+   "\\int \\sqrt{\\left( x-1 \\right)^{2}}\\mathrm{d}x",
+   "\\int \\left( x-1 \\right)\\mathrm{d}x"
+  ],
+  [
+   true,
+   "dong_nhat",
+   "\\frac{1}{3}x",
+   "0{,}3x"
+  ],
+  [
+   true,
+   "nguyen_ham",
+   "\\int x\\mathrm{d}x",
+   "\\frac12x^{2}+C"
+  ],
+  [
+   true,
+   "nguyen_ham",
+   "\\int \\sin^22x\\mathrm{d}x",
+   "\\frac{x}{2}-\\frac{\\sin 4x}{8}+C"
+  ]
+ ]
+}

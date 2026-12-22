@@ -13,6 +13,12 @@ Ma thoat 1 neu co loi nhom 1-4; nhom 5 chi canh bao.
 """
 import re, subprocess, sys, os
 
+def _thieu_anh(d, tex):
+    t = tex + ''.join(open(os.path.join(d, 'fig', f), encoding='utf8').read() for f in (os.listdir(os.path.join(d, 'fig')) if os.path.isdir(os.path.join(d, 'fig')) else []) if f.endswith('.tex'))
+    a = sorted({u for u in re.findall(r'\\includegraphics\*?(?:\[[^\]]*\])?\{([^}#\\]*)\}', t) if not any(os.path.isfile(os.path.join(d, u + e)) for e in ('', '.png', '.jpg', '.jpeg', '.pdf'))})
+    return ' — thieu tep anh: ' + ', '.join(a[:6]) if a else ' (xem cuoi main.log)'
+
+
 def main(d):
     log = open(os.path.join(d, 'main.log'), encoding='utf8', errors='replace').read()
     giao = os.path.join(d, 'main_giao.tex'); co_giao = os.path.exists(giao)   # [18a] log/PDF ứng với bản giao (công thức riêng dòng đã đổi)
@@ -29,8 +35,11 @@ def main(d):
         err.append('Missing character %s (font %s) x%d -> o trong tren PDF; dung lenh LaTeX (\\perp, \\parallel, \\gamma ...)' % (ch, font, n))
     for v, lines in re.findall(r'Overfull \\vbox \(([\d.]+)pt too high\)(.*)', log):
         err.append('Overfull \\vbox %spt -> khoi cao hon trang, noi dung bi cat (khung tabular 1 o? dung mdbkhung)' % v)
-    for v, a, b in re.findall(r'Overfull \\hbox \(([\d.]+)pt too wide\) in paragraph at lines (\d+)--(\d+)', log):
-        if float(v) > 5: err.append('Overfull \\hbox %spt (dong %s-%s)' % (v, a, b))
+    # [22a-12] đủ mọi dạng: in paragraph / in alignment at lines a--b, detected at line n (\\[..\\], align*, hộp), while \\output is active
+    for v, o in re.findall(r'Overfull \\hbox \(([\d.]+)pt too wide\)([^\n]*)', log):
+        so = re.findall(r'\d+', o)
+        if float(v) > 5: err.append('Overfull \\hbox %spt (dong %s)' % (v, '-'.join((so * 2)[:2]) if so else '?'))
+    if 'Output written on' not in log: err.append('KHONG RA PDF: xelatex dung giua chung%s' % _thieu_anh(d, tex))   # [22a-12]
     for m in re.finditer('[-]', tex):
         err.append('Ky tu PUA U+%04X o dong %d' % (ord(m.group()), tex.count('\n', 0, m.start()) + 1))
     warn = []

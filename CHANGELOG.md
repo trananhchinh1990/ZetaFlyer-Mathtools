@@ -1,5 +1,8 @@
 # CHANGELOG — mathdb_tools
 
+## 22a (2026-12-22)
+- rà soát bằng tiêm lỗi, người dùng chọn A — (1) cửa chặn giao gói: logcheck bắt mọi dạng tràn lề (công thức riêng dòng, `align*`, bảng) và PDF không ra; pack coi 0 trang là lỗi; logcheck / review_draft / eqcheck / oxyz_check / pacheck hỏng → chưa được giao (`kiem_hong`, mã 3); tọa độ KHÁC thành lint `oxyz_KHAC`; (2) `eqbien.py` (mới): đẳng thức có biến trong lời giải — nguyên hàm, đồng nhất thức, thế nghiệm; đổi ngẫu nhiên một chữ số: 4_4 bắt 14 → 25/60, 3B 0 → 11/50; 210 tệp mẫu báo 2 chỗ, đều là lỗi thật của nguồn; (3) dấu phẩy liệt kê `{1,2,3}` không còn bị đổi thành thập phân; (4) sửa lỗi có sẵn: `\log x` bị đọc thành ln (nay cơ số 10, đọc cả `\log _{a}`), `30^{0}` là độ, `\frac12x`, lũy thừa quá lớn làm treo; công cụ treo tự dừng (kiểm 180 s, xelatex 300 s); PDF so sánh hình hỏng → chưa được giao; gói lỗi không để lại zip; khóa `bo_qua` nhận cả `trái = phải`; agent độc lập đã rà; +27 ca `22a12_*`, chuẩn cũ không đổi.
+
 ## 18d (2026-12-18)
 - hỉ tài liệu — SKILL mục 0 ghi việc chờ tài liệu mới: ca đầy đủ loại `bai_tap` và ca hình `khoi_td`/`tron_xoay` sẽ tự thêm khi chuyển đề có nội dung đó (người dùng chọn chờ tài liệu thật, không dùng ảnh tổng hợp/tệp ghép).
 

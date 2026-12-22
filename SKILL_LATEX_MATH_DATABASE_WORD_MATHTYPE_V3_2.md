@@ -1,4 +1,4 @@
-# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-18 (18d)
+# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-22 (22a)
 
 File quy tắc DUY NHẤT (riêng quy tắc vẽ lại hình: `QUY_TAC_VE_HINH.md`; hình minh họa toán 2D/3D: `QUY_TAC_G0.md`). Đổi quy tắc → sửa thẳng file đó, xóa dòng cũ; không thêm lớp "ưu tiên hơn". Lệnh: `RUNBOOK.md`;
 - gặp lỗi: `python3 tra_loi.py "<dòng lỗi>"` (bảng `LOI_HAY_GAP.md` trong zip). Bẫy kỹ thuật: `CACHE_CONVERTER_MTEF.md`.
@@ -50,7 +50,7 @@ File quy tắc DUY NHẤT (riêng quy tắc vẽ lại hình: `QUY_TAC_VE_HINH.m
   - mã thoát (mọi công cụ): 0 = xong, giao được · 1 = sửa CFG rồi chạy `LỆNH TIẾP` · 2 = CHỜ NGƯỜI DÙNG (`LỆNH TIẾP` để trống; lệnh duyệt hình in ở `LỆNH_NGƯỜI_DÙNG`, chỉ chạy sau khi người dùng trả lời) · 3 = gói đã đóng nhưng còn lint/phương án KHÁC (chưa được giao).
   - Làm đúng dòng đó, không tự suy quy trình (dừng ở hình: người dùng duyệt rồi `onepass --hinh`).
   - Giao zip + PDF duyệt hình `<tên>_so_sanh_hinh.pdf` (gốc | mới, onepass tự xuất — người dùng yêu cầu; hình nào gốc khác đề đều có khung đỏ "HÌNH GỐC VẼ KHÔNG ĐÚNG, NÊN VẼ THEO NỘI DUNG TOÁN." + lý do rõ, trang đầu liệt kê — QUY_TAC_VE_HINH mục 1) + MỘT danh sách: các sửa `A#` và mục nhóm 2 kèm phương án.
-5. Mục **"Máy phát hiện — CẦN XEM"** của `REVIEW_DRAFT.md` (lint `text_in_math`, `int_no_d`, `word_linebreak` (đoạn sau viết thường; đoạn sau viết HOA = `lint_thieu_dau_cau`, chỉ báo), `dot_ambiguous` còn lại, `eqcheck_KHAC`, **`pacheck_KHAC` — phương án A–D so với kết quả lời giải, BẮT BUỘC kiểm trước khi giao**) phải về 0 trước khi giao: lỗi thật → `mkfix.py` (A#) hoặc luật `ff.py` (trình bày);
+5. Mục **"Máy phát hiện — CẦN XEM"** của `REVIEW_DRAFT.md` (lint `text_in_math`, `int_no_d`, `word_linebreak` (đoạn sau viết thường; đoạn sau viết HOA = `lint_thieu_dau_cau`, chỉ báo), `dot_ambiguous` còn lại, `eqcheck_KHAC`, `oxyz_KHAC`, `kiem_hong` (máy kiểm không ra kết quả = chưa kiểm), **`pacheck_KHAC` — phương án A–D so với kết quả lời giải, BẮT BUỘC kiểm trước khi giao**) phải về 0 trước khi giao: lỗi thật → `mkfix.py` (A#) hoặc luật `ff.py` (trình bày);
   - máy báo nhầm → `CFG/bo_qua.yaml` `"<chuỗi con của dòng đó>": "lý do"` (máy chuyển sang "đã xem, báo nhầm"). TÓM TẮT in `N lint cần xem`; còn lint thì onepass thoát mã 3 (chưa được giao).
 6. Lưu `claude/REVIEW_<mã>_TOAN_HOC.md`: hoàn thiện bản nháp máy sinh `V2/QA/REVIEW_DRAFT.md` (chỉ thêm phương án A/B còn TODO và ghi chú toán học); câu trả lời dùng dòng `TÓM TẮT:` onepass in ra.
 - Mục CHẶN (mất nội dung, cắt nhầm hình, phần tử Word lạ) tự xử lý trước khi giao. Vị trí báo theo **Câu/Bài N, trang P bản in Word**.
@@ -135,14 +135,15 @@ Không đổi nội dung ô.
 ## 7. Rà toán từng câu
 Đơn vị là một câu (đề + mọi lời giải + hình).
 - **`eqcheck.py`** (onepass bước 3c, sympy) tính lại MỌI chuỗi bằng nhau có số (phân số, căn, lũy thừa, ln/sin/e, |..|, tích phân xác định, `\left. F \right|_a^b`, chuỗi viết nhiều dòng `=` trong lời giải) → `V1/QA/EQ_CHECK.md`, dòng KHÁC vào "Máy phát hiện";
-- vế có ký hiệu lạ (f(x), S, C, x₀) hoặc phương trình chứa biến → bỏ qua (không đoán); máy đọc sai → `CFG/bo_qua.yaml {"chuỗi con": "lý do"}`.
+- đẳng thức có biến trong LỜI GIẢI (`eqbien.py`, eqcheck tự gọi): nguyên hàm (đạo hàm hai vế), `f(x) = A = B`, nghiệm thế ngược vào hệ/phương trình; phần đề (ý cố ý sai) không kiểm;
+- vế có ký hiệu lạ (S, x₀, f′) → bỏ qua (không đoán), nên model vẫn phải đọc từng câu; máy đọc sai → `CFG/bo_qua.yaml {"chuỗi con": "lý do"}`.
 - Máy không bắt được số liệu vô lý mà vẫn tự nhất quán (Bài 4.16: hệ số 1723) → vẫn phải xem đề.
-- `oxyz_check.py` (sympy) tính lại mọi đẳng thức có vế trái là vectơ/điểm đã biết tọa độ (`\vec{AB}`, tổ hợp, `[\vec a,\vec b]`, tích vô hướng, độ dài) → dòng KHÁC là việc phải xem; dòng KHỚP không cần tính lại.
+- `oxyz_check.py` (sympy) tính lại mọi đẳng thức có vế trái là vectơ/điểm đã biết tọa độ (`\vec{AB}`, tổ hợp, `[\vec a,\vec b]`, tích vô hướng, độ dài) → dòng KHÁC phải xử lý trước khi giao (`oxyz_KHAC`); dòng KHỚP không cần tính lại.
 - **Câu TN: `pacheck.py` (review_draft tự gọi) so 4 phương án với kết quả lời giải (chuỗi, phương trình tương đương bằng sympy, số) → `QA/PA_CHECK.md`; KHÁC (đáp án ≠ phương án lời giải ra, hoặc lời giải ra kết quả khác cả 4 phương án) phải tính lại và xử lý (nhóm 1/2) trước khi giao; câu máy không kiểm được (phương án chữ) model tự đối chiếu.** Tính lại đại số, giá trị đọc từ hình, BBT (x tăng, dấu f′ khớp mũi tên), đáp án khớp lời giải (`numcheck` + Python).
 - **Chưa xem hình thì chưa kết luận lỗi.**
 
 ## 8. `main.tex` và record
-- Không `~` làm cách; `{,}` thập phân; `;` trong khoảng và danh sách; nhãn `\textbf{Câu 3.9.}\quad`, `\textbf{A.}~`. Công thức trong câu `\(\)`; công thức đứng riêng theo gạch đầu dòng kế. XeLaTeX. Đường dẫn tương đối. TikZ ở `fig/FIGnnn.tex` (kết thúc `%`), `main.tex` chỉ `\input{fig/FIGnnn}`.
+- Không `~` làm cách; `{,}` thập phân (tập hợp có từ hai dấu phẩy `\{1,2,3\}` và dãy số nguyên tăng `i=1,2,3` là liệt kê: giữ dấu phẩy thường, onepass in dòng `4b. dấu phẩy liệt kê`); `;` trong khoảng và danh sách; nhãn `\textbf{Câu 3.9.}\quad`, `\textbf{A.}~`. Công thức trong câu `\(\)`; công thức đứng riêng theo gạch đầu dòng kế. XeLaTeX. Đường dẫn tương đối. TikZ ở `fig/FIGnnn.tex` (kết thúc `%`), `main.tex` chỉ `\input{fig/FIGnnn}`.
 - Công thức đứng riêng một dòng (đoạn Word căn giữa chỉ có MỘT công thức, kể cả công thức Word dạng khối và kiểu đoạn căn giữa) → `\[…\]`; nhiều dòng liền nhau → một `align*`, thẳng hàng tại dấu quan hệ đầu tiên (tối đa 6 dòng mỗi cụm vì `align*` không ngắt trang).
   - Máy làm (`hienthi.py`, `pack.py` tự gọi) trên BẢN GIAO; `main.tex` trong thư mục làm việc giữ `{\centering \(…\)\par}` vì các bước kiểm toán đọc dạng đó — không sửa tay, không đổi sớm hơn.
   - Giữ dạng cũ khi: dài hơn dòng (`\[…\]` không tự xuống hàng), nhiều công thức trên một dòng, nằm trong bảng/danh sách. Đoạn Word căn trái giữ căn trái.

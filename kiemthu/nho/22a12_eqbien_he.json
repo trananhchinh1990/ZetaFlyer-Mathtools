@@ -1,0 +1,18 @@
+{
+ "ham": "eqbien",
+ "vao": "Tìm.\n\n{\\centering \\textbf{Lời giải}\\par}\n\n\\(\\left\\{ \\begin{array}{l}5+2x=2 \\\\ 4+2y=-5\\end{array} \\right.\\Leftrightarrow \\left\\{ \\begin{array}{l}x=-\\frac{3}{2} \\\\ y=-\\frac{7}{2}\\end{array} \\right.\\)",
+ "ra": [
+  [
+   true,
+   "the_nghiem",
+   "5+2x=2",
+   "x=-\\frac{3}{2}; y=-\\frac{7}{2}"
+  ],
+  [
+   false,
+   "the_nghiem",
+   "4+2y=-5",
+   "x=-\\frac{3}{2}; y=-\\frac{7}{2}"
+  ]
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "ham": "review_chan",
+ "vao": {
+  "qa": {
+   "eq_check.json": "{\"khop\": 1, \"khac\": [], \"bo_qua\": 0}",
+   "OXYZ_CHECK.md": "# OXYZ\n\n## Bài 1 (TL01, dòng 5)\n- KHÁC: `\\vec{AB} = (1;2;3)` — máy tính ra `(1;2;4)`\n\nTổng: 1 đẳng thức KHỚP, 1 KHÁC.\n"
+  }
+ },
+ "ra": [
+  "CON_VIEC: lint=1 pa=0 nhom2=0 anh=0",
+  "- TL01 · oxyz_KHAC: ``\\vec{AB} = (1;2;3)` — máy tính ra `(1;2;4)``"
+ ]
+}

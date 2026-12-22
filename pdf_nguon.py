@@ -379,9 +379,10 @@ def parse_nguon(path):
 
 
 def m_inline(t):
+    from v3_compact import dau_phay
     t = re.sub(r'\$\$(.+?)\$\$', lambda m: '\n\\[' + m.group(1).strip() + '\\]\n', t)
-    t = re.sub(r'\\\[(.+?)\\\]', lambda m: '\\[' + re.sub(r'(?<=\d),(?=\d)', '{,}', m.group(1)) + '\\]', t, flags=re.S)
-    return re.sub(r'\$([^$]+)\$', lambda m: '\\(' + re.sub(r'(?<=\d),(?=\d)', '{,}', m.group(1)) + '\\)', t)   # phẩy thập phân {,}
+    t = re.sub(r'\\\[(.+?)\\\]', lambda m: '\\[' + dau_phay(m.group(1)) + '\\]', t, flags=re.S)
+    return re.sub(r'\$([^$]+)\$', lambda m: '\\(' + dau_phay(m.group(1)) + '\\)', t)   # phẩy thập phân {,}
 
 
 def blocks(lines, figref):

@@ -23,6 +23,8 @@ import yaml, argparse, os, pathlib, re, shutil, subprocess, sys, json
 T = pathlib.Path(__file__).resolve().parent
 
 
+MA = {}   # [22a-12] mã thoát lần chạy cuối của từng công cụ
+KIEM = {'eqcheck', 'oxyz_check', 'pacheck', 'logcheck', 'review_draft', 'check_db'}
 TG = {}   # [31c] thời gian từng công cụ (giây) -> in cuối lượt
 BASE = ''  # [31h] lệnh onepass đầy đủ (để in LỆNH TIẾP)
 # [10a] mã thoát (MỌI công cụ cho model): 0 = xong, giao được · 1 = model sửa CFG theo MODEL_CAN_LAM rồi chạy LỆNH TIẾP ·
@@ -77,7 +79,10 @@ def stop(msg, todo, nxt=None, code=1):
 
 def run(cmd, cwd=None, must=True):
     import time; t0 = time.time()
-    r = subprocess.run([str(c) for c in cmd], cwd=cwd, capture_output=True, text=True)
+    han = int(os.environ.get('MATHDB_HAN', 180 if pathlib.Path(str(cmd[1])).stem in KIEM else 1500))   # [22a-12] công cụ treo -> dừng, coi như hỏng
+    try: r = subprocess.run([str(c) for c in cmd], cwd=cwd, capture_output=True, text=True, timeout=han)
+    except subprocess.TimeoutExpired: r = subprocess.CompletedProcess(cmd, 124, '', 'LỖI: %s chạy quá %d giây (treo) -> đã dừng\n' % (pathlib.Path(str(cmd[1])).name, han)); print('   ', r.stderr.strip())
+    MA[pathlib.Path(str(cmd[1])).stem + (' ' + str(cmd[2]) if pathlib.Path(str(cmd[1])).stem == 'figflow' else '')] = r.returncode
     k = pathlib.Path(str(cmd[1])).stem + ('_' + str(cmd[2]) if pathlib.Path(str(cmd[1])).stem == 'figflow' else '')
     TG[k] = TG.get(k, 0) + time.time() - t0
     out = (r.stdout or '') + (r.stderr or '')
@@ -115,6 +120,7 @@ def chon_a(cd, sel):
 
 def eq_run(v1, cd, tag):
     """[06k] eqcheck: tính lại chuỗi bằng nhau trong V1/main.tex (số dòng = số dòng mkfix --line) -> V1/QA/EQ_CHECK.md; trả số KHÁC"""
+    for f in ('EQ_CHECK.md', 'eq_check.json'): (v1 / 'QA' / f).unlink(missing_ok=True)   # [22a-12] máy hỏng -> không còn kết quả cũ -> review_draft chặn
     o = run([sys.executable, T / 'eqcheck.py', v1 / 'main.tex', '--out', v1 / 'QA' / 'EQ_CHECK.md', '--json', v1 / 'QA' / 'eq_check.json',
              '--bo-qua', cd / 'bo_qua.yaml'], must=False)
     tong = [l for l in o.split('\n') if l.startswith('eqcheck:')]
@@ -254,7 +260,8 @@ def main():
             if (cd / f).exists(): shutil.copy(cd / f, v1 / 'QA' / f)
         o = run([sys.executable, T / 'fix_source.py', sp, v1, '--dry-run']); print('3. fix_source dry-run:', o.strip().split('\n')[-1])
         o = run([sys.executable, T / 'fix_source.py', sp, v1, '--build']); print('   build:', o.strip().split('\n')[0][:140])
-    # 3b. [31i] kiểm số học Oxyz bằng sympy trên bản đã sửa nguồn (chỉ báo, không chặn)
+    # 3b. [31i] kiểm số học Oxyz bằng sympy trên bản đã sửa nguồn (KHÁC -> lint phải xử lý trước khi giao, review_draft)
+    (v1 / 'QA' / 'OXYZ_CHECK.md').unlink(missing_ok=True)   # [22a-12] như eq_run
     o = run([sys.executable, T / 'oxyz_check.py', v1, '--bo-qua', cd / 'bo_qua.yaml'], must=False)   # [22c] bo_qua chung với eqcheck
     tong = [l for l in o.split('\n') if l.startswith('Tổng:')]
     if tong: print('3b. oxyz_check:', tong[0], '(chi tiết V1/QA/OXYZ_CHECK.md)' if 'KHÁC' in o else '')
@@ -275,7 +282,9 @@ def main():
     # 4b. gọn V3 + dấu phẩy thập phân
     o = run([sys.executable, T / 'v3_compact.py', v2 / 'main.tex', '--log', v2 / 'QA' / 'compact_log.json']); print('4b. v3_compact:', o.strip().split('\n')[0][:140])
     p = v2 / 'main.tex'; t = p.read_text(encoding='utf-8')
-    t = re.sub(r'\\\(.*?\\\)', lambda m: re.sub(r'(?<=\d),(?=\d)', '{,}', m.group(0)), t)
+    import v3_compact; lk = []
+    t = re.sub(r'\\\(.*?\\\)', lambda m: v3_compact.dau_phay(m.group(0), lk), t)
+    if lk: print('4b. dấu phẩy liệt kê giữ nguyên (không phải thập phân): %d chỗ, vd. %s' % (len(lk), ' · '.join(dict.fromkeys(lk[:3]))))
     if not a.no_tabnorm:      # 4c. bảng: một kiểu hiển thị thống nhất (tabnorm.py + \\mdtabbegin trong mathdb.sty), không đổi nội dung ô
         import tabnorm
         t, nt, sk = tabnorm.normalize(t); print('4c. tabnorm: %d bảng' % nt + ('; bỏ qua (multicolumn/lồng) dòng %s' % sk if sk else ''))
@@ -288,8 +297,10 @@ def ma_thoat(con_viec, v2='V2', lc=0):
     3 = còn lint/phương án KHÁC (việc của MODEL, CHƯA được giao) · 2 = giao zip + hỏi người dùng (nhóm 2, hình để ảnh) · 0 = xong.
     Trước: luôn mã 0 "XONG" -> model yếu giao gói còn lỗi."""
     cv = dict((k, int(v)) for k, v in re.findall(r'(\w+)=(\d+)', con_viec or ''))
+    if not cv:   # [22a-12] review_draft hỏng / không in CON_VIEC -> không được coi là xong
+        return 3, ['CHƯA ĐƯỢC GIAO: review_draft không chạy được (không có dòng CON_VIEC) — chạy `python3 review_draft.py %s --cfg CFG` xem lỗi' % v2, 'LỆNH TIẾP: ' + BASE]
     if lc:   # [18b] bản in lỗi (ký hiệu thành ô trống, nội dung bị cắt, tràn lề > 5pt): chưa được giao dù pack ok
-        return 3, ['CHƯA ĐƯỢC GIAO: logcheck %d lỗi bản in (dòng LOGCHECK ở trên)' % lc, 'LỆNH TIẾP: ' + BASE]
+        return 3, ['CHƯA ĐƯỢC GIAO: %d lỗi bản in (dòng LOGCHECK / SO SÁNH HÌNH ở trên)' % lc, 'LỆNH TIẾP: ' + BASE]
     if cv.get('lint') or cv.get('pa'):
         return 3, ['CHƯA ĐƯỢC GIAO: còn %d lint (gồm %d phương án KHÁC)' % (cv.get('lint', 0), cv.get('pa', 0)), 'LỆNH TIẾP: ' + BASE]
     d = ['MODEL_CAN_LAM: hoàn thiện %s/QA/REVIEW_DRAFT.md (chỗ TODO, ghi chú toán học) -> project_write claude/REVIEW_<mã>_TOAN_HOC.md; '
@@ -329,6 +340,7 @@ def init_cfg(a, cd, v1):
             (cd / 'nhap').mkdir(exist_ok=True)
             run([sys.executable, T / 'geo_tikz.py', 'detect'] + [v1 / 'media' / 'fig' / f'{f}.png' for f in figs] + ['--out', cd / 'nhap'], must=False)
             made.append('nhap/ (spec nháp detect, %d hình)' % len(figs))
+    (v1 / 'QA' / 'OXYZ_CHECK.md').unlink(missing_ok=True)   # [22a-12] như eq_run
     o = run([sys.executable, T / 'oxyz_check.py', v1, '--bo-qua', cd / 'bo_qua.yaml'], must=False)   # [22c] bo_qua chung với eqcheck
     tong = [l for l in o.split('\n') if l.startswith('Tổng:')]
     print('oxyz_check:', tong[0] if tong else '(không chạy được)', '-> QA/OXYZ_CHECK.md')
@@ -386,6 +398,7 @@ def step_hinh_pack(a, cd, out, name, v2, ck_keep):
     print('5. pack:', {k: js.get(k) for k in ('records', 'pages', 'compile_errors', 'ok', 'zip_kb')}, js.get('warnings'), '| hienthi:', js.get('hien_thi'))
     o_lc = run([sys.executable, T / 'logcheck.py', v2], must=False)   # [18b] SKILL mục 12 bắt buộc logcheck 0 lỗi -> máy tự chạy
     lc = len([l for l in o_lc.split('\n') if l.startswith('LOI')])
+    if not re.search(r'(?m)^logcheck: \d+ loi', o_lc): lc = max(lc, 1); print('   LOGCHECK không chạy được -> chưa được giao:', o_lc.strip()[-200:].replace('\n', ' ¶ '))   # [22a-12]
     print('5a. logcheck:', (o_lc.strip().split('\n') or [''])[-1])
     for l in [l for l in o_lc.split('\n') if l.startswith('LOI')][:6]: print('   LOGCHECK', l[4:].strip()[:200])
     if lc: print('MODEL_CAN_LAM: sửa từng dòng LOGCHECK — Missing character: đổi ký tự Unicode thành lệnh LaTeX (luật ff.py); '
@@ -400,6 +413,7 @@ def step_hinh_pack(a, cd, out, name, v2, ck_keep):
     if (v2 / 'media' / 'fig').exists() and any((v2 / 'media' / 'fig').iterdir()):   # [14d] PDF duyệt hình gốc | mới, gửi kèm zip
         o_ = run([sys.executable, T / 'figflow.py', 'sosanh', v2, '--out', out / (name + '_so_sanh_hinh.pdf')], must=False)
         print('\n'.join(l for l in o_.split('\n') if l.startswith('sosanh')))
+        if MA.get('figflow sosanh'): lc += 1; print('   SO SÁNH HÌNH không xuất được PDF -> chưa được giao:', o_.strip()[-200:].replace('\n', ' ¶ '))   # [22a-12]
     o = run([sys.executable, T / 'review_draft.py', v2, '--cfg', cd, '--code', name], must=False)   # [31i] REVIEW nháp + TÓM TẮT
     print('\n'.join(l for l in o.split('\n') if l.startswith(('TÓM TẮT', 'REVIEW nháp'))))
     try:   # [14c] sổ miễn: mọi cửa kiểm bị miễn trong CFG của gói (1 dòng; báo cáo cuối chép nguyên dòng này)

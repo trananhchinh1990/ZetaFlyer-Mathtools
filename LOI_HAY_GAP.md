@@ -78,6 +78,9 @@
 | `deps_check: THIẾU gói Python` / `KIỂM THỬ: DỪNG — môi trường thiếu` | chạy đúng lệnh `pip` được in (13e: kiemthu tự gọi deps_check; trước đó thiếu sympy hiện thành 6 ca LỖI `UD1B_eq_*`, `3B`, `4_4`) |
 | `không thấy \includegraphics` khi vẽ lại BBT | `redraw.py` (tên cố định, cạnh `spec.yaml` có `redraw: redraw.py`); script vẽ tay loại 11 đặt tên khác |
 | `imgprint: BỎ QUA` | cài `opencv-contrib-python-headless<5 vtracer cairosvg`, kiểm `models/FSRCNN_x4.pb` |
+| `kiem_hong` | máy kiểm (eqcheck / oxyz_check / pacheck) không ra kết quả: chạy riêng công cụ đó xem lỗi; không khai `bo_qua` |
+| `KHONG RA PDF` / `main.pdf không có trang nào` | xelatex dừng giữa chừng, thường do thiếu tệp ảnh (tên ảnh in kèm) |
+| `đạo hàm vế trái ≠ vế phải` / `thay số vào vế trái ≠` / `thế nghiệm vào vế trái ≠` | eqbien: tính lại đẳng thức đó; lỗi nguồn → mkfix / SOURCE_ISSUES; máy đọc sai → `bo_qua.yaml` |
 
 ## Lỗi hình đã gặp (G0)
 | Lỗi | Ví dụ | Quy tắc |

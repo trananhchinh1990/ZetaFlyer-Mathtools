@@ -104,18 +104,42 @@ def main():
     ej = pkg / 'QA' / 'eq_check.json'
     eq = json.loads(ej.read_text(encoding='utf-8')) if ej.exists() else {}
     rev = {v.replace('~', ' ').rstrip('.:'): k for k, v in lab.items()}
-    n2 = {r['id'] for r in eq.get('khac', []) if rev.get(r['id'], r['id']) in issues or rev.get(r['id'], r['id']).split('.')[-1] in issues}
-    if n2: da_xem += [({'ma': 'eqcheck_KHAC', 'doan': x}, 'đã ghi nhóm 2 (SOURCE_ISSUES), chờ người dùng chọn') for x in sorted(n2)]
+    def _ma(r):   # [22a-12] nhãn "Câu 1" lặp ở nhiều mục -> chọn câu cùng nhãn có chứa đẳng thức đó; không tìm thấy -> theo nhãn như cũ
+        import eqcheck as _E
+        ch = lambda t: re.sub(r'\\DOT|\\text\{\.\}|[\s~]', '', _E.clean(str(t)))
+        a, b = ch(r['trai'])[-25:], ch(r['phai'])[:25]
+        cung = [i for i, v in lab.items() if v.replace('~', ' ').rstrip('.:') == r['id']]
+        co = [x['id'] for x in ex if x['id'] in cung and a in ch(x.get('solution_tex')) and b in ch(x.get('solution_tex'))]
+        return co or ([rev[r['id']]] if len(cung) == 1 else [r['id']])
+    for r in eq.get('khac', []): r['ma_cau'] = _ma(r)
+    n2 = {id(r) for r in eq.get('khac', []) if all(i in issues or i.split('.')[-1] in issues for i in r['ma_cau'])}
+    da_xem += [({'ma': 'eqcheck_KHAC', 'doan': f"{', '.join(i.split('.')[-1] for i in r['ma_cau'])}: {r['trai']} = {r['phai']}"}, 'đã ghi nhóm 2 (SOURCE_ISSUES), chờ người dùng chọn')
+               for r in eq.get('khac', []) if id(r) in n2]
     must += [{'id': r['id'], 'ma': 'eqcheck_KHAC', 'doan': f"dòng {r['dong']} (V1/main.tex): {r['trai']} = {r['phai']} → {r['gia_tri_trai']} ≠ {r['gia_tri_phai']}"}
-             for r in eq.get('khac', []) if r['id'] not in n2]
+             for r in eq.get('khac', []) if id(r) not in n2]
+    # [22a-12] máy kiểm không ra kết quả -> chặn; đẳng thức tọa độ KHÁC -> lint như eqcheck (trước: chỉ ghi ở TÓM TẮT, vẫn giao được)
+    if 'khac' not in eq: must.append({'id': 'MÁY', 'ma': 'kiem_hong', 'doan': 'eqcheck không ra kết quả (thiếu QA/eq_check.json) — chạy lại onepass, còn thì chạy riêng eqcheck.py xem lỗi'})
+    if not oxs: must.append({'id': 'MÁY', 'ma': 'kiem_hong', 'doan': 'oxyz_check không ra kết quả (thiếu QA/OXYZ_CHECK.md) — chạy lại onepass, còn thì chạy riêng oxyz_check.py xem lỗi'})
+    else:
+        cau = ''
+        for l in ox.read_text(encoding='utf-8').split('\n'):
+            if l.startswith('## '): cau = (re.search(r'\((\w+), dòng', l) or [0, l[3:]])[1]
+            elif l.startswith('- KHÁC:'):
+                nh2 = any(k.split('.')[-1] == cau for k in issues)
+                (da_xem if nh2 else must).append(({'ma': 'oxyz_KHAC', 'doan': f'{cau}: {l[8:]}'}, 'đã ghi nhóm 2 (SOURCE_ISSUES), chờ người dùng chọn') if nh2
+                                                 else {'id': cau, 'ma': 'oxyz_KHAC', 'doan': l[8:].strip()})
     # [22d] pacheck: so phương án A–D với kết quả lời giải — BẮT BUỘC về 0 (hoặc đã ghi nhóm 2 / bo_qua) trước khi giao
     try:
         import pacheck as _PA; _pa = _PA.main(pkg, cfg / 'bo_qua.yaml')
     except Exception as _e:
-        _pa = []; notes.append(f'- pacheck không chạy được: {_e}')
+        _pa = []; must.append({'id': 'MÁY', 'ma': 'kiem_hong', 'doan': f'pacheck không chạy được: {_e}'})   # [22a-12] máy kiểm hỏng = chưa kiểm, không giao
     for x in _pa:
         if x['id'].split('.')[-1] in issues or x['id'] in issues: da_xem.append(({'ma': 'pacheck_KHAC', 'doan': x['nhan']}, 'đã ghi nhóm 2 (SOURCE_ISSUES), chờ người dùng chọn'))
         else: must.append({'id': x['id'], 'ma': 'pacheck_KHAC', 'doan': x['ghi_chu']})
+    o = ''
+    if (cfg / 'figplan.yaml').exists():
+        _r = subprocess.run([sys.executable, str(T / 'figflow.py'), 'report', str(pkg), '--cfg', str(cfg)], capture_output=True, text=True); o = _r.stdout
+        if _r.returncode: must.append({'id': 'MÁY', 'ma': 'kiem_hong', 'doan': 'figflow report không chạy được: ' + (_r.stdout + _r.stderr).strip()[-120:].replace('\n', ' ')})   # [22a-12]
     mat = collections.Counter(x['id'].split('.')[-1] for x in lt if x['ma'] == 'lint_math_as_text')
     fm = pkg / 'QA' / 'FORMAT_FIXES.md'
     amb = [l for l in fm.read_text(encoding='utf-8').splitlines() if '| dot_ambiguous |' in l] if fm.exists() else []
@@ -132,8 +156,6 @@ def main():
     if _tdc: L.append('- lint_thieu_dau_cau (cuối đoạn thiếu dấu chấm, thường vô hại; muốn thêm dấu -> mkfix): ' + ', '.join(f"{x['id'].split('.')[-1]}: `{x['doan']}`" for x in _tdc[:8]))
     if mat: L.append('- lint_math_as_text (số ngoài công thức, thường vô hại): ' + ', '.join(f'{k}×{n}' for k, n in sorted(mat.items())))
     if not (must or amb or mat or eq): L.append('Không có.')
-    o = subprocess.run([sys.executable, str(T / 'figflow.py'), 'report', str(pkg), '--cfg', str(cfg)], capture_output=True, text=True).stdout \
-        if (cfg / 'figplan.yaml').exists() else ''
     figl = [l for l in o.split('\n') if l.startswith('- FIG')]
     L += ['', f'## Hình ({len(figl)})', ''] + (figl or ['Không có hình vẽ lại.'])
     L += ['', '<!-- model: bổ sung phương án A/B còn TODO, ghi chú toán học máy không biết; rồi project_write claude/REVIEW_<mã>_TOAN_HOC.md -->']

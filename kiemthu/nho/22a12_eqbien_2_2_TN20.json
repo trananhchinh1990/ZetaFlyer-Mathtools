@@ -1,0 +1,12 @@
+{
+ "ham": "eqbien",
+ "vao": "Viết.\n\n{\\centering \\textbf{Lời giải}\\par}\n\n\\(\\Leftrightarrow 2\\left( 1+2t \\right)-2+t+t=0\\Leftrightarrow t=\\frac{2}{3}\\)",
+ "ra": [
+  [
+   false,
+   "the_nghiem",
+   "2\\left( 1+2t \\right)-2+t+t=0",
+   "t=\\frac{2}{3}"
+  ]
+ ]
+}

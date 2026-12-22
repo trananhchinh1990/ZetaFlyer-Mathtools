@@ -1,0 +1,10 @@
+{
+ "ham": "logcheck",
+ "vao": {
+  "log": "Overfull \\hbox (36.24707pt too wide) in paragraph at lines 465--465\nOutput written on main.pdf (1 page).\n"
+ },
+ "ra": [
+  1,
+  "LOI    Overfull \\hbox 36.24707pt (dong 465-465)"
+ ]
+}

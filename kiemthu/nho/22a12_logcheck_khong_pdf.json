@@ -1,0 +1,11 @@
+{
+ "ham": "logcheck",
+ "vao": {
+  "log": "(./main.tex [1] [2",
+  "tex": "\\includegraphics[width=3cm]{fig/KHONGCO.png}"
+ },
+ "ra": [
+  1,
+  "LOI    KHONG RA PDF: xelatex dung giua chung — thieu tep anh: fig/KHONGCO.png"
+ ]
+}

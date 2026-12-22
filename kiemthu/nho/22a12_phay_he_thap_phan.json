@@ -1,0 +1,9 @@
+{
+ "ham": "dau_phay",
+ "vao": "\\left\\{ \\begin{array}{l}x=1,5 \\\\ y=2,5 \\\\ z=3,5\\end{array} \\right.",
+ "ra": {
+  "moi": "\\(\\left\\{ \\begin{array}{l}x=1{,}5 \\\\ y=2{,}5 \\\\ z=3{,}5\\end{array} \\right.\\)",
+  "liet_ke": [],
+  "lap_on": true
+ }
+}

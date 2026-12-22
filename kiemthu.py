@@ -185,7 +185,26 @@ def _ve_so_lieu(v):   # [18c] dựng từ SỐ LIỆU (không ảnh): bảng tab
     raise ValueError('loai ' + L)
 
 
-HAM = {'ve_so_lieu': _ve_so_lieu, 'hienthi': _hienthi, 'walk_giua': _walk_giua, 'quan_he': _quan_he, 'bao_loi': _bao_loi, 'gon_tailieu': _gon_tl, 'khoi_de': _khoi_de, 'ma_thoat': _ma_thoat, 'dung_lai': _dung_lai, 'da_thu': _da_thu, 'cfg_yaml': _cfg_yaml, 'duyet_khoa': _duyet_khoa, 'mau_vat': _mau_vat, 'gocsai': _gocsai, 'goc_sai': _goc_sai, 'hinhdang': _hinhdang, 'tabnorm': _tabnorm, 'taylint': _taylint, 'oxyz': _oxyz, 'loai_cu': _loai_cu, 'sgk': _sgk, 'tln_answer': _tln, 'sol_line': _sol, 'dot_mul': _dot, 'compact': _compact, 'lint_math': _lint, 'muot': _muot, 'eqcheck': _eq, 'pacheck': _pacheck, 'mkfix_gon': _mkfix_gon, 'lint_ngat': _lint_ngat, 'pdf_nguon': _pdf_nguon, 'unicode_math': _uni}   # [23c] mkfix_gon, lint_ngat   # [22d] pacheck   # [06k] muot, eqcheck   # [06j] dot_mul, compact, lint_math
+def _eqbien(v):   # [22a-12] đẳng thức có biến trong lời giải: nội dung một câu -> [đúng?, loại, trái, phải]
+    import eqbien; return [[r[0], r[1], r[2].strip(), r[3].strip()] for r in eqbien.kiem(v)]
+def _dau_phay(v):   # [22a-12] dấu phẩy thập phân / liệt kê (compact rồi dau_phay, như onepass 4b)
+    import v3_compact as V; g = []; m = V.dau_phay(V.compact('\\(' + v + '\\)'), g); return {'moi': m, 'liet_ke': g, 'lap_on': V.dau_phay(m) == m}
+def _logcheck(v):   # [22a-12] main.log giả -> dòng LOI của logcheck
+    td = pathlib.Path(tempfile.mkdtemp(prefix='kt_lc_')); (td / 'main.log').write_text(v['log'], encoding='utf-8'); (td / 'main.tex').write_text(v.get('tex', ''), encoding='utf-8')
+    r = subprocess.run([sys.executable, str(T / 'logcheck.py'), str(td)], capture_output=True, text=True); shutil.rmtree(td, ignore_errors=True)
+    return [r.returncode] + [l for l in r.stdout.split('\n') if l.startswith('LOI')]
+def _review_chan(v):   # [22a-12] review_draft: máy kiểm thiếu kết quả / tọa độ KHÁC -> lint (mã 3); gói tối thiểu một câu
+    td = pathlib.Path(tempfile.mkdtemp(prefix='kt_rv_')); g = td / 'X_V2'; (g / 'QA').mkdir(parents=True); (td / 'CFG').mkdir()
+    (td / 'CFG' / 'db.py').write_text("ID_PREFIX='X'; GRADE=12; CHAPTER=1; ID_SCHEME='by_kind'\n" + v.get('db', ''), encoding='utf-8')
+    (g / 'main.tex').write_text('\\documentclass{article}\n\\usepackage{mathdb}\n\\begin{document}\n\\begin{ex}{X.TL01}\n%[source_label: Bài 1]\nTính.\n\\begin{loigiai}\nXong.\n\\end{loigiai}\n\\end{ex}\n\\end{document}\n', encoding='utf-8')
+    (g / 'records.json').write_text(json.dumps([{'kind': 'ex', 'id': 'X.TL01', 'source_label': 'Bài 1', 'question_type': 'tu_luan', 'stem_tex': 'Tính.', 'solution_tex': 'Xong.'}]), encoding='utf-8')
+    for f, t in v['qa'].items(): (g / 'QA' / f).write_text(t, encoding='utf-8')
+    r = subprocess.run([sys.executable, str(T / 'review_draft.py'), str(g), '--cfg', str(td / 'CFG')], capture_output=True, text=True)
+    rv = g / 'QA' / 'REVIEW_DRAFT.md'; t = rv.read_text(encoding='utf-8') if rv.exists() else r.stdout + r.stderr; shutil.rmtree(td, ignore_errors=True)
+    return [l for l in r.stdout.split('\n') if l.startswith('CON_VIEC')] + [l for l in t.split('\n') if 'kiem_hong' in l or 'oxyz_KHAC' in l]
+
+
+HAM = {'eqbien': _eqbien, 'dau_phay': _dau_phay, 'logcheck': _logcheck, 'review_chan': _review_chan, 've_so_lieu': _ve_so_lieu, 'hienthi': _hienthi, 'walk_giua': _walk_giua, 'quan_he': _quan_he, 'bao_loi': _bao_loi, 'gon_tailieu': _gon_tl, 'khoi_de': _khoi_de, 'ma_thoat': _ma_thoat, 'dung_lai': _dung_lai, 'da_thu': _da_thu, 'cfg_yaml': _cfg_yaml, 'duyet_khoa': _duyet_khoa, 'mau_vat': _mau_vat, 'gocsai': _gocsai, 'goc_sai': _goc_sai, 'hinhdang': _hinhdang, 'tabnorm': _tabnorm, 'taylint': _taylint, 'oxyz': _oxyz, 'loai_cu': _loai_cu, 'sgk': _sgk, 'tln_answer': _tln, 'sol_line': _sol, 'dot_mul': _dot, 'compact': _compact, 'lint_math': _lint, 'muot': _muot, 'eqcheck': _eq, 'pacheck': _pacheck, 'mkfix_gon': _mkfix_gon, 'lint_ngat': _lint_ngat, 'pdf_nguon': _pdf_nguon, 'unicode_math': _uni}   # [23c] mkfix_gon, lint_ngat   # [22d] pacheck   # [06k] muot, eqcheck   # [06j] dot_mul, compact, lint_math
 
 
 def build_fig(d, f):

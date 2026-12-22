@@ -125,7 +125,48 @@ def lint(rid, b, out):
         if a_ and c_ and not last.startswith(('%', '{', '\\begin', '\\end', '\\hline')) and a_[-1] not in '.:?!;”})' and re.match(r'[a-zà-ỹđA-ZÀ-ỸĐ]', c_) and not re.match(r'(?:[a-zà-ỹđ]|\d{1,2})\)', c_):   # [16f] kết thúc bằng ; hoặc ” và nhãn ý a) b) 1) là xuống dòng chủ ý
             out.append({'id': rid, 'ma': 'lint_word_linebreak' if not re.match(r'[A-ZÀ-ỸĐ]', c_) else 'lint_thieu_dau_cau', 'doan': a_[-40:] + ' ¶ ' + c_[:40]})   # [23c] đoạn sau viết HOA = câu mới, nguồn chỉ thiếu dấu chấm (chỉ báo, không phải ngắt dòng Word)
 
+_PHAY = r'(?:,|\{,\}|\\text\{,\})'
+CHUOI_PHAY = re.compile(r'(?<![\d,}])\d+(?:%s\d+){2,}(?!\d)' % _PHAY)
+TAP = re.compile(r'\\\{((?:(?!\\\{|\\\}|\\begin|;).)*?)(?=\\right\s*\\\}|\\\})')   # {…} không lồng, không có dấu ; (có ; thì dấu phẩy là thập phân)
+
+
+def _tap(m, ghi):
+    s = m.group(0); k = re.findall(_PHAY, s)
+    if len(k) < 2 or len({x for x in k if x != ','} | ({','} if re.search(r'\d,\d', s) else set())) > 1: return s
+    if not re.search(r'\d%s\d' % _PHAY, s): return s
+    t = re.sub(_PHAY, ',', s)
+    if ghi is not None: ghi.append(t[2:])
+    return t
+
+
+def phay_liet_ke(f, ghi=None):
+    """[22a-12] dấu phẩy LIỆT KÊ -> dấu phẩy thường: trong tập hợp \\{…\\} có ≥ 2 dấu phẩy; hoặc ≥ 3 số nguyên tăng dần (i=1,2,3).
+    Dạng khác (1,5,2,5; 1,000,000) nhập nhằng -> giữ cách cũ."""
+    def g(m):
+        s = m.group(0); k = re.findall(_PHAY, s); n = re.split(_PHAY, s)
+        if len(set(k)) > 1 or any(len(x) > 1 and x[0] == '0' for x in n): return s
+        v = [int(x) for x in n]
+        if not all(a < b for a, b in zip(v, v[1:])): return s
+        t = ','.join(n)
+        if ghi is not None and k[0] is not None: ghi.append(t)
+        return t
+    f = TAP.sub(lambda m: _tap(m, ghi), f); tap = [m.span() for m in TAP.finditer(f)]
+    return CHUOI_PHAY.sub(lambda m: m.group(0) if any(a <= m.start() < b for a, b in tap) else g(m), f)
+
+
+def dau_phay(f, ghi=None):
+    """dấu phẩy giữa hai chữ số trong công thức -> {,} (thập phân), trừ dấu phẩy liệt kê (phay_liet_ke)"""
+    f = phay_liet_ke(f, ghi); che = lambda m: re.sub(r'(?<=\d),(?=\d)', '\x00', m.group(0))
+    f = TAP.sub(lambda m: che(m) if len(re.findall(_PHAY, m.group(0))) >= 2 else m.group(0), f)
+    def h(m):
+        n = m.group(0).split(',')
+        return che(m) if all(x.isdigit() for x in n) and not any(len(x) > 1 and x[0] == '0' for x in n) and all(int(a) < int(b) for a, b in zip(n, n[1:])) else m.group(0)
+    f = CHUOI_PHAY.sub(h, f)
+    return re.sub(r'(?<=\d),(?=\d)', '{,}', f).replace('\x00', ',')
+
+
 def compact(s):
+    s = re.sub(r'\\\((.*?)\\\)', lambda m: '\\(' + phay_liet_ke(m.group(1)) + '\\)', s)   # [22a-12] trước khi \text{,} -> {,}
     s = re.sub(r'\\def~\{ \}%[^\n]*\n', '', s)
     s = s.replace('\\text{,}', '{,}').replace('\\text{;}', ';').replace('~', ' ')
     s = re.sub(r'(?<=\S) {2,}', ' ', s)

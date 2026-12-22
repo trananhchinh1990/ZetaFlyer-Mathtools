@@ -8,7 +8,7 @@ r"""eqcheck.py — [06k] tính lại mọi chuỗi bằng nhau trong main.tex (s
 F\Big|_a^b, biến x t u y z. Chuỗi trong lời giải viết nhiều dòng (dòng sau bắt đầu bằng "=") được nối với công thức trước.
 Một vế có ký hiệu máy không hiểu (f(x), S, C, x_0, f', °, tích phân không cận …) -> bỏ qua vế đó (không đoán).
 So sánh: hai vế đều là số -> sai số theo số chữ số thập phân ghi trong vế (≈ thì nới theo chữ số làm tròn);
-hai vế chứa biến -> thay 3 giá trị ngẫu nhiên. Chỉ BÁO (mã thoát 0); dòng KHÁC là việc model phải xem:
+hai vế chứa biến -> eqbien.py (nguyên hàm, đồng nhất thức sau f(x)=, thế nghiệm; chỉ trong lời giải). Chỉ BÁO (mã thoát 0); dòng KHÁC là việc model phải xem:
 lỗi nguồn -> mkfix (nhóm 1) / SOURCE_ISSUES (nhóm 2); máy đọc sai -> khai CFG/bo_qua.yaml {"chuỗi con": "lý do"}.
 """
 import re, sys, json, argparse, pathlib, random
@@ -67,6 +67,8 @@ def tokenize(f):
 
 # ---------------------------------------------------------------- parser
 class P:
+    THAM = frozenset()
+    TEN = VARS   # tên biến được nối vào đối số không ngoặc (\\sin 2x); eqbien thêm tham số
     def __init__(s, toks): s.t, s.i = toks, 0
     def peek(s, k=0): return s.t[s.i + k] if s.i + k < len(s.t) else ('eof', '')
     def take(s): tk = s.peek(); s.i += 1; return tk
@@ -79,6 +81,9 @@ class P:
         """{...} hoặc một token"""
         if s.isv('{'):
             s.take(); e = s.expr(stop=('}',)); s.expect('}'); return e
+        k, v = s.peek()
+        if k == 'num' and len(v) > 1:   # [22a-12] \\frac12x, \\sin^22x: không ngoặc -> TeX chỉ lấy MỘT chữ số
+            s.t[s.i] = ('num', v[1:]); return sp.Integer(v[0])
         return s.atom()
 
     def expr(s, stop=()):
@@ -132,6 +137,8 @@ class P:
             if s.isv('°') or (s.isv('{') and s.isv('°', 1)): raise Opaque('độ')
             ex = s.group()
             if base is sp.E: return sp.exp(ex)
+            if base.is_Number and ex == 0 and base >= 15 and base % 5 == 0: raise Opaque('độ')   # [22a-12] 30^{0} = 30 độ
+            if ex.is_number and abs(ex.evalf(6)) > 2000: raise Opaque('lũy thừa quá lớn')   # [22a-12] 9^{9^{9}} làm treo
             return base ** ex
         if s.isv('_'): raise Opaque('chỉ số')
         return base
@@ -167,9 +174,13 @@ class P:
             if v == r'\infty': raise Opaque('∞')
             if v[1:] in FUNCS:
                 fn = FUNCS[v[1:]]; pw = None
+                if v == r'\log':   # [22a-12] \log x là cơ số 10 (SGK), \log _{a}x cơ số a — trước đây đọc nhầm thành ln
+                    cs = sp.Integer(10)
+                    if s.isv('_'): s.take(); cs = s.group()
+                    fn = lambda z, cs=cs: sp.log(z) / sp.log(cs)
                 if s.isv('^'): s.take(); pw = s.group()
                 arg = s.factor()
-                while arg.is_number and (s.peek()[0] == 'ch' and s.peek()[1] in VARS or s.isv(r'\pi')):   # [14d] \cos 2x = cos(2x), \sin 3\pi x
+                while not (arg.free_symbols - s.THAM) and (s.peek()[0] == 'ch' and s.peek()[1] in s.TEN or s.isv(r'\pi')):   # [14d] \cos 2x = cos(2x), \sin 3\pi x
                     arg = arg * s.factor()
                 r = fn(arg)
                 return r ** pw if pw is not None else r
@@ -389,19 +400,28 @@ def main():
         import cfg_yaml; bq = cfg_yaml.doc(a.bo_qua)
     rows, nok, nbq = [], 0, 0
     VOLY = re.compile(r'v[ôo]\W*l[ýíyi]|không\W+thỏa|mâu\W+thuẫn|\(loại\)|\(sai\)', re.I)   # [22c] chuỗi SAI CÓ CHỦ Ý (phản chứng, ý sai của Đúng/Sai)
-    nvl = 0
+    nvl = nbien = 0
+    import eqbien
     for rid, labtxt, line0, body in blocks(src):
         bl_ = body.split('\n')
         for li, f in chains_of_record(body):
             for ok, ta, tb, va, vb in check_chain(f):
                 if ok: nok += 1; continue
                 if 0 <= li < len(bl_) and VOLY.search(bl_[li]): nvl += 1; continue
-                why = next((v for k, v in bq.items() if re.sub(r'\s+', '', str(k)) in re.sub(r'\s+', '', ta) or re.sub(r'\s+', '', str(k)) in re.sub(r'\s+', '', tb)), None)   # [23c] bỏ khoảng trắng
+                why = next((v for k, v in bq.items() if re.sub(r'\s+', '', str(k)) in re.sub(r'\s+', '', ta + '=' + tb)), None)   # [23c] bỏ khoảng trắng
                 if why: nbq += 1; continue
                 rows.append({'id': rid, 'nhan': labtxt, 'dong': _dg[line0 + li - 1] if _dg else line0 + li,
                              'trai': ta[-70:], 'phai': tb[:70], 'gia_tri_trai': fmt(va), 'gia_tri_phai': fmt(vb)})
+        for ok, loai, ta, tb, li in eqbien.kiem(body):   # [22a-12] đẳng thức có biến trong lời giải
+            if ok: nbien += 1; continue
+            if 0 <= li < len(bl_) and VOLY.search(bl_[li]): nvl += 1; continue
+            why = next((v for k, v in bq.items() if re.sub(r'\s+', '', str(k)) in re.sub(r'\s+', '', ta + '=' + tb)), None)
+            if why: nbq += 1; continue
+            rows.append({'id': rid, 'nhan': labtxt, 'dong': _dg[line0 + li - 1] if _dg else line0 + li, 'trai': ta[-70:], 'phai': tb[:70],
+                         'gia_tri_trai': {'nguyen_ham': 'đạo hàm vế trái', 'dong_nhat': 'thay số vào vế trái', 'the_nghiem': 'thế nghiệm vào vế trái'}[loai], 'gia_tri_phai': 'vế phải'})
+    nok += nbien
     L = ['# EQ_CHECK — tính lại chuỗi bằng nhau (eqcheck.py, sympy)', '',
-         f'Tổng: {nok} cặp KHỚP, {len(rows)} KHÁC' + (f', {nbq} đã khai bỏ qua (bo_qua.yaml)' if nbq else '') + (f', {nvl} sai có chủ ý (dòng ghi vô lý/loại/mâu thuẫn — không tính)' if nvl else '') + '.', '']
+         f'Tổng: {nok} cặp KHỚP ({nbien} có biến), {len(rows)} KHÁC' + (f', {nbq} đã khai bỏ qua (bo_qua.yaml)' if nbq else '') + (f', {nvl} sai có chủ ý (dòng ghi vô lý/loại/mâu thuẫn — không tính)' if nvl else '') + '.', '']
     if rows:
         L += ['| Câu | dòng | vế trái | vế phải | trái = | phải = |', '|---|---|---|---|---|---|']
         for r in rows:
@@ -411,7 +431,7 @@ def main():
     txt = '\n'.join(L) + '\n'
     if a.out: pathlib.Path(a.out).write_text(txt, encoding='utf-8')
     if a.json: pathlib.Path(a.json).write_text(json.dumps({'khop': nok, 'khac': rows, 'bo_qua': nbq}, ensure_ascii=False, indent=1), encoding='utf-8')
-    print(f'eqcheck: Tổng: {nok} cặp KHỚP, {len(rows)} KHÁC' + (f', {nbq} bỏ qua' if nbq else ''))
+    print(f'eqcheck: Tổng: {nok} cặp KHỚP ({nbien} có biến), {len(rows)} KHÁC' + (f', {nbq} bỏ qua' if nbq else ''))
     for r in rows[:30]:
         print(f"  KHÁC {r['nhan']} dòng {r['dong']}: {r['trai'][-40:]} = {r['phai'][:40]}  ({r['gia_tri_trai']} ≠ {r['gia_tri_phai']})")
 

@@ -1,0 +1,14 @@
+{
+ "ham": "review_chan",
+ "vao": {
+  "db": "SOURCE_ISSUES={'TL01':'sai tọa độ. Đề xuất: A = sửa'}\n",
+  "qa": {
+   "eq_check.json": "{\"khop\": 1, \"khac\": [], \"bo_qua\": 0}",
+   "OXYZ_CHECK.md": "# OXYZ\n\n## Bài 1 (TL01, dòng 5)\n- KHÁC: `\\vec{AB} = (1;2;3)` — máy tính ra `(1;2;4)`\n\nTổng: 1 đẳng thức KHỚP, 1 KHÁC.\n"
+  }
+ },
+ "ra": [
+  "CON_VIEC: lint=0 pa=0 nhom2=1 anh=0",
+  "- (đã xem, báo nhầm) oxyz_KHAC: `TL01: `\\vec{AB} = (1;2;3)` — máy tính ra `(1;2;4)`` — đã ghi nhóm 2 (SOURCE_ISSUES), chờ người dùng chọn"
+ ]
+}

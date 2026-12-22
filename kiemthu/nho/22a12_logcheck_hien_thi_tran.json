@@ -1,0 +1,11 @@
+{
+ "ham": "logcheck",
+ "vao": {
+  "log": "Overfull \\hbox (227.6614pt too wide) detected at line 57\nOverfull \\hbox (9.5pt too wide) in alignment at lines 3--9\nOverfull \\hbox (2.0pt too wide) detected at line 60\nOutput written on main.pdf (1 page).\n"
+ },
+ "ra": [
+  1,
+  "LOI    Overfull \\hbox 227.6614pt (dong 57-57)",
+  "LOI    Overfull \\hbox 9.5pt (dong 3-9)"
+ ]
+}

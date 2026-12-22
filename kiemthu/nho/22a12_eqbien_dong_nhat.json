@@ -1,0 +1,18 @@
+{
+ "ham": "eqbien",
+ "vao": "Tính.\n\n{\\centering \\textbf{Lời giải}\\par}\n\n\\(f\\left( x \\right)=x^{3}-3x+2=\\left( x-1 \\right)^{2}\\left( x+2 \\right)\\)\n\n\\(f\\left( x \\right)=\\left( x+1 \\right)^{2}=x^{2}+x+1\\)",
+ "ra": [
+  [
+   true,
+   "dong_nhat",
+   "x^{3}-3x+2",
+   "\\left( x-1 \\right)^{2}\\left( x+2 \\right)"
+  ],
+  [
+   false,
+   "dong_nhat",
+   "\\left( x+1 \\right)^{2}",
+   "x^{2}+x+1"
+  ]
+ ]
+}
