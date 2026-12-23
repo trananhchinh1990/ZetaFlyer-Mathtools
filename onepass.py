@@ -190,11 +190,13 @@ def main():
             r_ = subprocess.run([sys.executable, str(T / 'pdf_nguon.py'), 'quet', a.docx, str(wk)], capture_output=True, text=True)
             print((r_.stdout or '') + (r_.stderr or '')[-1500:])
             if r_.returncode == 2: stop('CHỜ NGƯỜI DÙNG: %s/QUET.md mục CÂU HỎI CHO NGƯỜI DÙNG' % wk, 'hỏi người dùng giữ/bỏ phần ĐỀ trùng, dừng chờ trả lời', code=2)
+            if r_.returncode == 4: stop('PDF ảnh quét: chưa khai vị trí câu', 'viết %s/khai_anh.yaml (mẫu khai_anh.mau.yaml), chạy `python3 tools/pdf_nguon.py khai %s %s`' % (wk, a.docx, wk))   # [23b]
             if r_.returncode: stop('LỖI pdf_nguon quet', 'đọc thông báo lỗi ở trên')
         if not (cd / 'nguon.txt').exists():
             cd.mkdir(parents=True, exist_ok=True)
             k_ = re.sub(r'\D', '', a.code)[-2:].zfill(2) if re.search(r'\d', a.code) else '01'
             kh = wk / 'khung' / ('D%s.txt' % k_)
+            if not kh.exists() and len(list((wk / 'khung').glob('D*.txt'))) == 1: kh = next((wk / 'khung').glob('D*.txt')); k_ = kh.stem[1:]   # [23b] file một khối
             if kh.exists(): shutil.copy(kh, cd / 'nguon.txt')
             stop('PDF: chưa có %s (đã chép khung %s)' % (cd / 'nguon.txt', kh.name if kh.exists() else '—'),
                  'viết CFG/nguon.txt bằng LaTeX khi NHÌN %s/cau/D%s_*.png (cú pháp: đầu pdf_nguon.py; xoá mọi dòng %%%%); '

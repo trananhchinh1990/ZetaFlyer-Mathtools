@@ -259,10 +259,74 @@ def render(pdf, page, box, out, dpi=200):
 
 
 # ---------------------------------------------------------------- quet
+def trang_anh(pdf_path):
+    """[23b] trang ẢNH QUÉT: không có chữ nào và có ảnh phủ > 20% trang"""
+    import pdfplumber
+    with pdfplumber.open(pdf_path) as pdf:
+        return [i for i, pg in enumerate(pdf.pages, 1) if not pg.extract_words()
+                and sum((m['x1'] - m['x0']) * (m['bottom'] - m['top']) for m in pg.images) > 0.2 * float(pg.width) * float(pg.height)]
+
+
+MAU_KHAI = """# Trang ảnh quét: khai tay vị trí từng câu và hình, tọa độ PIXEL đọc trên anh/Pnn.png (100 dpi). Xong: chép thành khai_anh.yaml
+khoi: '01'
+cau:            # [loại TN|DS|TLN|TL, số câu, trang, y mép trên câu] theo thứ tự đề
+- [TN, 1, 1, 300]
+het: [1, 1100]  # [trang, y] chỗ hết đề
+hinh: {}        # ten: {trang: 2, box: [x0, y0, x1, y1]}
+"""
+
+
+def quet_anh(pdf_path, W, trang):
+    """[23b] ảnh từng trang quét + mẫu khai; không ghi cau.json để onepass còn dừng ở đây"""
+    (W / 'anh').mkdir(parents=True, exist_ok=True)
+    for p in trang:
+        subprocess.run(['pdftoppm', '-f', str(p), '-l', str(p), '-r', '100', '-png', '-singlefile', str(pdf_path), str(W / 'anh' / ('P%02d' % p))], check=True)
+    (W / 'khai_anh.mau.yaml').write_text(MAU_KHAI, encoding='utf-8')
+    print('PDF ẢNH QUÉT: %d trang không có lớp chữ (%s)' % (len(trang), ', '.join(map(str, trang))))
+    print('MODEL_CAN_LAM: nhìn %s/anh/P*.png, viết %s/khai_anh.yaml theo khai_anh.mau.yaml, chạy `python3 tools/pdf_nguon.py khai %s %s`, rồi chạy lại onepass'
+          % (W, W, pdf_path, W))
+
+
+def cmd_khai(a):
+    """[23b] khai_anh.yaml -> cau.json, hinh.yaml, cau/*.png, khung/D<nn>.txt, HINH.png"""
+    import yaml
+    W = pathlib.Path(a.work); d = yaml.safe_load((W / 'khai_anh.yaml').read_text(encoding='utf-8'))
+    (W / 'cau').mkdir(exist_ok=True); (W / 'khung').mkdir(exist_ok=True)
+    k = str(d.get('khoi', '01')).zfill(2); K = 0.72; q = d['cau']; allq = {}
+    khung = ['#khoi %s' % k, '#tieude …']
+    for s in ('S1', 'S2', 'S3', 'S4'): khung.append('#%s \\textbf{PHẦN %s.} …' % (s, ['I', 'II', 'III', 'IV'][int(s[1]) - 1]))
+    import pdfplumber
+    with pdfplumber.open(a.pdf) as pdf: kt = [(float(p.width), float(p.height)) for p in pdf.pages]
+    for i, (kind, n, p, y) in enumerate(q):
+        if kind not in KINDS: sys.exit('CHẶN: khai_anh.yaml loại câu lạ %r (TN|DS|TLN|TL)' % kind)
+        ke = q[i + 1][2:] if i + 1 < len(q) else d['het']
+        start, end = [p, y * K], [ke[0], ke[1] * K]
+        if tuple(end) <= tuple(start): sys.exit('CHẶN: khai_anh.yaml %s %s: câu sau đứng trước câu này' % (kind, n))
+        qid = 'D%s_%s%02d' % (k, kind, n)
+        if qid in allq: sys.exit('CHẶN: khai_anh.yaml trùng câu %s' % qid)
+        segs = []
+        for t in range(start[0], end[0] + 1):
+            y0 = start[1] - 4 if t == start[0] else 0.05 * kt[t - 1][1]
+            y1 = end[1] - 2 if t == end[0] else 0.95 * kt[t - 1][1]
+            if y1 - y0 > 8: segs.append((t, [0, max(0, y0), kt[t - 1][0], y1]))
+        for j, (t, b) in enumerate(segs): render(a.pdf, t, b, W / 'cau' / ('%s%s.png' % (qid, '' if len(segs) == 1 else '_%d' % (j + 1))))
+        allq[qid] = {'khoi': k, 'kind': kind, 'n': n, 'start': start, 'lg': None, 'end': end, 'trang': [t for t, _ in segs], 'dap_an_may': '', 'dap_an_bang': ''}
+        khung.append('@%s %d' % (kind, n))
+    hinh = {t: {'trang': h['trang'], 'box': [round(v * K, 1) for v in h['box']], 'pad': [0, 0, 0, 0], 'phan': h.get('phan', 'de')} for t, h in (d.get('hinh') or {}).items()}
+    (W / 'hinh.yaml').write_text(yaml.safe_dump(hinh, allow_unicode=True, sort_keys=False, default_flow_style=None), encoding='utf-8')
+    (W / 'cau.json').write_text(json.dumps(allq, ensure_ascii=False, indent=0), encoding='utf-8')
+    (W / 'khung' / ('D%s.txt' % k)).write_text('\n'.join(khung) + '\n', encoding='utf-8')
+    to_hinh(a.pdf, hinh, W)
+    print('khai: %d câu, %d hình -> %s' % (len(allq), len(hinh), W))
+
+
 def cmd_quet(a):
     W = pathlib.Path(a.work); (W / 'cau').mkdir(parents=True, exist_ok=True); (W / 'khung').mkdir(exist_ok=True)
     ev, figs, pages = scan(a.pdf)
     occ = structure(ev)
+    anh = trang_anh(a.pdf)
+    if anh and not any(o['cau'] for o in occ):
+        quet_anh(a.pdf, W, anh); sys.exit(4)          # [23b] chỉ khi đường cũ không tách được câu nào trên trang quét
     cnt = collections.Counter(o['khoi'] for o in occ)
     giu = [o for o in occ if o['co_loi_giai'] or cnt[o['khoi']] == 1]
     trung = [o for o in occ if not o['co_loi_giai'] and cnt[o['khoi']] > 1]
@@ -626,8 +690,9 @@ def main():
     v = sp.add_parser('v1'); v.add_argument('pdf'); v.add_argument('cfg'); v.add_argument('v1'); v.add_argument('--work', required=True)
     k = sp.add_parser('kiem'); k.add_argument('pdf'); k.add_argument('goi'); k.add_argument('--khoi', required=True)
     k.add_argument('--work', required=True); k.add_argument('--bo-qua')
+    h = sp.add_parser('khai'); h.add_argument('pdf'); h.add_argument('work')
     a = ap.parse_args()
-    {'quet': cmd_quet, 'v1': cmd_v1, 'kiem': cmd_kiem}[a.cmd](a)
+    {'quet': cmd_quet, 'v1': cmd_v1, 'kiem': cmd_kiem, 'khai': cmd_khai}[a.cmd](a)
 
 
 if __name__ == '__main__':

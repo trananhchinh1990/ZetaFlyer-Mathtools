@@ -1,0 +1,12 @@
+{
+ "ham": "kiem_de",
+ "vao": "TN01: {cho: [\"a=3\", \"b=4\"], tim: \"sqrt(a*a+b*b)\", pa: [\"5\", \"6\", \"7\", \"8\"], da: A}\nTN02: {tim: \"2+2\", pa: [\"4\", \"8/2\", \"5\", \"6\"], da: A}\nTN03: {cho: [\"a=1\", \"b=2\", \"c=9\"], kiem: [\"tg(a,b,c)\"], tim: \"a\", pa: [\"1\", \"2\", \"3\", \"4\"], da: A}\nTN04: {an: [x], pt: [\"x == 1\", \"x == 2\"], tim: \"x\", pa: [\"1\", \"2\", \"3\", \"4\"], da: A}\nTN05: {an: [x], pt: [\"x**2 == 4\"], tim: \"x\", pa: [\"2\", \"-2\", \"0\", \"1\"], da: A}\nTN06: {cho: [\"A=(0,0)\", \"B=(1,2)\"], sai: [\"vec(A,B) == (1,2)\", \"vec(B,A) == (-1,-2)\", \"kc(A,B) == 3\", \"td(A,B) == (0.5,1)\"], da: C}\nDS01: {y: [\"1+1 == 2\", \"2 > 3\", \"sqrt(8) == 2*sqrt(2)\", \"cos(60) != 0.5\"], da: \"ĐSĐS\"}\nTLN01: {tim: \"tv(ds(4,1,3,2))\", da: \"2,5\"}\nTLN02: {an: [t], dk: [\"t > 0\"], pt: [\"t**2 == 9\"], tim: \"2*t\", da: 7}\nTL01: {bo: \"lời\"}\n",
+ "ra": [
+  "LỖI TN02: số phương án thỏa yêu cầu = 2 ['A', 'B'] (phải đúng 1)",
+  "LỖI TN03: dữ kiện không khớp nhau: tg(a,b,c)",
+  "LỖI TN04: dữ kiện mâu thuẫn: không có giá trị nào thỏa đề",
+  "LỖI TN05: phương án không xác định duy nhất",
+  "LỖI TLN02: máy tính 6, đề ghi 7",
+  "kiem_de: 4 ĐẠT, 5 LỖI, 1 xem tay (TL01), 0 chưa khai"
+ ]
+}

@@ -1172,7 +1172,8 @@ def sosanh_pdf(pkg, out_pdf, figs=None):
     goc = {p.stem: p for p in sorted((pkg / 'media' / 'fig').glob('FIG*.*'))}
     figs = figs or sorted(f for f in goc if f in cau or anh_moi(pkg, f) or (pkg / 'fig' / f'{f}.tex').exists())   # [22c] MỌI hình (cả imgprint, loại 10)
     td = pathlib.Path(tempfile.mkdtemp(prefix='sosanh_'))
-    for d in ('fig', 'media'): (td / d).symlink_to(pkg / d)
+    for d in ('fig', 'media'):                                            # [23b] chép thật: xelatex chạy cách ly không đọc qua liên kết tắt
+        if (pkg / d).is_dir(): shutil.copytree(pkg / d, td / d)
     sty = pkg / 'mathdb.sty' if (pkg / 'mathdb.sty').exists() else T / 'mathdb.sty'; shutil.copy(sty, td / 'mathdb.sty')
     try: kq = yaml.safe_load((pkg / 'QA' / 'dung' / 'ket_qua.yaml').read_text(encoding='utf-8')) or {}
     except Exception: kq = {}

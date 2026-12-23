@@ -1,4 +1,4 @@
-# RUNBOOK — 2026-12-23 (23a)
+# RUNBOOK — 2026-12-23 (23b)
 
 Quy tắc: SKILL. File này chỉ nói lệnh nào, theo thứ tự nào. Model chạy công cụ: thẻ `VIEC_MODEL.md` (2 trang) trước.
 
@@ -41,6 +41,10 @@ Sau khi chạy: xem PDF (bảng không tràn lề) và `QA/figflow/SO_SANH_*.png
 3. Chạy lại → `pdf_nguon.py v1` dựng `V1` (định dạng walk.py, `media/fig/FIGnnn.png` 300 dpi — ảnh nhúng ở dpi gốc, `QA/fig_crops.json`), biên dịch, chạy `kiem` → `V1/QA/PDF_KIEM.md`.
   - CHẶN: còn dòng `%%`, thiếu phương án/ans, DS kết luận ≠ ans, lỗi biên dịch, câu lệch PDF_KIEM chưa khai.
   - Lệch do sửa nguồn (A#/B#) hoặc máy đọc lệch → `CFG/bo_qua.yaml` `"KIEM TN03": "lý do"`.
+- **Đề ảnh quét** (không tách được câu nào): bước 1 xuất `OUT/_pdf_<tên>/anh/Pnn.png` + `khai_anh.mau.yaml` rồi dừng. Model viết `khai_anh.yaml` (vị trí câu, khung hình), chạy `python3 tools/pdf_nguon.py khai SRC.pdf OUT/_pdf_<tên>`, chạy lại onepass. Chữ đề chỉ kiểm bằng mắt: khai từng câu `"KIEM <loại><nn>"` trong `bo_qua.yaml` và báo người dùng.
+- **Đề đúng toán** (đề mới/đề đã sửa, tiết kiệm token): viết `CFG/kiem_de.yaml` (cú pháp: đầu `kiem_de.py`), chạy `python3 tools/kiem_de.py CFG/kiem_de.yaml --goi OUT/<gói>`; chỉ đọc lại câu báo LỖI. Máy không so với bản gốc.
+- **Bản đề cho học sinh** (khi người dùng yêu cầu): `python3 tools/de_hoc_sinh.py OUT/<gói> [--ma-de 3112] [-o DE.pdf]`.
+
 4. Từ đây như mục 0 bước 2–9 (db.py, rà toán, figplan vẽ lại hình, duyệt, pack). `kiem` gọi riêng: `python3 tools/pdf_nguon.py kiem SRC.pdf OUT/<tên>_V1 --khoi 01 --work OUT/_pdf_<tên> [--bo-qua CFG/bo_qua.yaml]`.
 
 ## 1. run_all

@@ -104,6 +104,48 @@ def _pdf_nguon(v):   # [09a] nguồn chỉ có PDF: quet -> v1 -> kiem (PDF nh�
     import pdf_nguon; return pdf_nguon.selftest(in_kq=False)
 
 
+def _pdf_anh(v):   # [23b] PDF ảnh quét: quet dừng mã 4 (không ghi cau.json) -> khai -> cau.json + khung
+    import json, sys, subprocess, tempfile, pathlib, shutil
+    from PIL import Image
+    td = pathlib.Path(tempfile.mkdtemp(prefix='kt_anh_')); Image.new('RGB', (827, 1169), 'white').save(td / 's.pdf', resolution=100)
+    run = lambda lenh: subprocess.run([sys.executable, str(T / 'pdf_nguon.py'), lenh, str(td / 's.pdf'), str(td / 'W')], capture_output=True, text=True)
+    r = run('quet'); out = ['quet %d, cau.json %s' % (r.returncode, (td / 'W' / 'cau.json').exists())]
+    (td / 'W' / 'khai_anh.yaml').write_text(v, encoding='utf-8')
+    r = run('khai'); q = json.loads((td / 'W' / 'cau.json').read_text(encoding='utf-8'))
+    out += ['khai %d: %s' % (r.returncode, ','.join(q)), (td / 'W' / 'khung' / 'D01.txt').read_text(encoding='utf-8').split('\n')[-3]]
+    shutil.rmtree(td, ignore_errors=True)
+    return out
+
+
+def _sosanh(v):   # [23b] PDF so sánh hình phải ra được (không dùng liên kết tắt)
+    import sys, tempfile, pathlib, shutil
+    from PIL import Image
+    import figflow
+    td = pathlib.Path(tempfile.mkdtemp(prefix='kt_ss_')); (td / 'g' / 'media' / 'fig').mkdir(parents=True); (td / 'g' / 'fig').mkdir()
+    Image.new('RGB', (60, 40), 'white').save(td / 'g' / 'media' / 'fig' / 'FIG001.png')
+    (td / 'g' / 'fig' / 'FIG001.tex').write_text(v, encoding='utf-8')
+    (td / 'g' / 'main.tex').write_text('\\documentclass{article}\n\\usepackage{fontspec,graphicx,tikz}\n\\begin{document}\n\\end{document}\n', encoding='utf-8')
+    figflow.sosanh_pdf(td / 'g', td / 'ss.pdf', ['FIG001']); ok = (td / 'ss.pdf').exists()
+    shutil.rmtree(td, ignore_errors=True)
+    return ok
+
+
+def _de_hs(v):   # [23b] bản đề học sinh: bỏ lời giải, gạch chân đáp án
+    import de_hoc_sinh
+    t, loi = de_hoc_sinh.tao(v)
+    return {'tex': t.split('\n'), 'loi': loi}
+
+
+def _de_hs_lo(v):   # [23b] mỗi dòng một kiểu lộ đáp án (dòng cuối là dòng sạch)
+    import de_hoc_sinh
+    return [de_hoc_sinh.tao('\\begin{document}\n\\textbf{Câu 1.} Hỏi?\n\n' + x + '\n\\end{document}')[1] for x in v.split('\n')]
+
+
+def _kiem_de(v):   # [23b] đề đúng toán: bắt hai phương án đúng, dữ kiện mâu thuẫn, sai đáp án, không duy nhất
+    import yaml, kiem_de
+    return kiem_de.chay(yaml.safe_load(v))[0]
+
+
 def _khoi_de(v):   # [10a] đề -> khung dung.yaml oxyz điền sẵn (tọa độ, khối, đỉnh suy được)
     import khoi_de; return khoi_de.khung_oxyz(v.get('de', ''), v.get('dap_an', ''))[0].split('\n')
 def _ma_thoat(v):   # [10a] onepass: CON_VIEC -> mã thoát + dòng in
@@ -206,7 +248,7 @@ def _review_chan(v):   # [22a-12] review_draft: máy kiểm thiếu kết quả 
     return [l for l in r.stdout.split('\n') if l.startswith('CON_VIEC')] + [l for l in t.split('\n') if 'kiem_hong' in l or 'oxyz_KHAC' in l]
 
 
-HAM = {'tach_node': _tach_node, 'eqbien': _eqbien, 'dau_phay': _dau_phay, 'logcheck': _logcheck, 'review_chan': _review_chan, 've_so_lieu': _ve_so_lieu, 'hienthi': _hienthi, 'walk_giua': _walk_giua, 'quan_he': _quan_he, 'bao_loi': _bao_loi, 'gon_tailieu': _gon_tl, 'khoi_de': _khoi_de, 'ma_thoat': _ma_thoat, 'dung_lai': _dung_lai, 'da_thu': _da_thu, 'cfg_yaml': _cfg_yaml, 'duyet_khoa': _duyet_khoa, 'mau_vat': _mau_vat, 'gocsai': _gocsai, 'goc_sai': _goc_sai, 'hinhdang': _hinhdang, 'tabnorm': _tabnorm, 'taylint': _taylint, 'oxyz': _oxyz, 'loai_cu': _loai_cu, 'sgk': _sgk, 'tln_answer': _tln, 'sol_line': _sol, 'dot_mul': _dot, 'compact': _compact, 'lint_math': _lint, 'muot': _muot, 'eqcheck': _eq, 'pacheck': _pacheck, 'mkfix_gon': _mkfix_gon, 'lint_ngat': _lint_ngat, 'pdf_nguon': _pdf_nguon, 'unicode_math': _uni}   # [23c] mkfix_gon, lint_ngat   # [22d] pacheck   # [06k] muot, eqcheck   # [06j] dot_mul, compact, lint_math
+HAM = {'tach_node': _tach_node, 'eqbien': _eqbien, 'dau_phay': _dau_phay, 'logcheck': _logcheck, 'review_chan': _review_chan, 've_so_lieu': _ve_so_lieu, 'hienthi': _hienthi, 'walk_giua': _walk_giua, 'quan_he': _quan_he, 'bao_loi': _bao_loi, 'gon_tailieu': _gon_tl, 'khoi_de': _khoi_de, 'ma_thoat': _ma_thoat, 'dung_lai': _dung_lai, 'da_thu': _da_thu, 'cfg_yaml': _cfg_yaml, 'duyet_khoa': _duyet_khoa, 'mau_vat': _mau_vat, 'gocsai': _gocsai, 'goc_sai': _goc_sai, 'hinhdang': _hinhdang, 'tabnorm': _tabnorm, 'taylint': _taylint, 'oxyz': _oxyz, 'loai_cu': _loai_cu, 'sgk': _sgk, 'tln_answer': _tln, 'sol_line': _sol, 'dot_mul': _dot, 'compact': _compact, 'lint_math': _lint, 'muot': _muot, 'eqcheck': _eq, 'pacheck': _pacheck, 'mkfix_gon': _mkfix_gon, 'lint_ngat': _lint_ngat, 'pdf_nguon': _pdf_nguon, 'unicode_math': _uni, 'pdf_anh': _pdf_anh, 'sosanh': _sosanh, 'de_hs': _de_hs, 'kiem_de': _kiem_de, 'de_hs_lo': _de_hs_lo}   # [23c] mkfix_gon, lint_ngat   # [22d] pacheck   # [06k] muot, eqcheck   # [06j] dot_mul, compact, lint_math
 
 
 def build_fig(d, f):

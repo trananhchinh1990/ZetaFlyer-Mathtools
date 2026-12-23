@@ -1,5 +1,8 @@
 # CHANGELOG — mathdb_tools
 
+## 23b (2026-12-23)
+- vướng ở đề THPT Việt Đức (PDF đề là ảnh quét) — (1) PDF so sánh hình không ra khi xelatex chạy cách ly (liên kết tắt) → chép thư mục thật; (2) `pdf_nguon.py`: đề ảnh quét (không tách được câu nào) → xuất ảnh trang + mẫu `khai_anh.yaml`, lệnh mới `khai`; chữ đề vẫn do model chép theo ảnh, máy không đối chiếu được, mỗi câu khai `bo_qua` KIEM; (3) `de_hoc_sinh.py` (mới): gói → PDF đề không lời giải, không đánh dấu đáp án, còn lộ thì chặn; (4) `kiem_de.py` (mới): đề đúng toán — model khai dữ kiện từng câu trong YAML, máy giải, kiểm dữ kiện khớp nhau, đúng một phương án, so đáp án in trong đề; ca `23b_*`.
+
 ## 23a (2026-12-23)
 - rà soát quy tắc hình sau khi làm Sổ tay Hình học THCS — (1) `nhancheck`: biểu thức đọc nhãn cũ chỉ khớp tọa độ số nên hình đặt nhãn theo tên điểm (`at (A)`) bị bỏ qua mà vẫn báo ĐẠT (sổ tay: 60/129 hình không đọc được nhãn nào, 37 hình đọc thiếu); thay bằng bộ quét ngoặc `tach_node`, hình không biên dịch được / node không đọc được → `KHÔNG KIỂM ĐƯỢC`, mã thoát 1; chép mọi `.sty` của gói; chạy được khi không có ảnh gốc; (2) QUY_TAC_VE_HINH: thêm G22 (hình phẳng tài liệu học, sổ tay), G2 ghi rõ phạm vi, G18.1; (3) README bước 4 ghi thứ bậc ngoài mẫu ngược với G13 → sửa theo G13; (4) mẫu `mau/hinh_tai_lieu.sty` + `mau/hinh_tai_lieu_example.tex`; (5) LOI_HAY_GAP: mục lỗi hình tài liệu học; ca `23a_tach_node_*`.
 

@@ -1,0 +1,30 @@
+{
+ "ham": "de_hs",
+ "vao": "\\documentclass{article}\n\\usepackage{mathdb}\n\\begin{document}\n{\\centering \\textbf{ĐỀ}\\par}\n\n\\textbf{PHẦN I.} Chọn một phương án.\n\n\\begin{ex}{X.TN01}\n%[answer: C]\n\\textbf{Câu 1.}\\quad Hỏi?\n\n\\textbf{A.} 1.\n\n\\textbf{B.} 2.\n\n\\underline{\\textbf{C}}\\textbf{.} 3.\n\n\\textbf{D.} 4.\n\n\\begin{loigiai}\nChọn C.\n\\end{loigiai}\n\\end{ex}\n\\end{document}\n",
+ "ra": {
+  "tex": [
+   "\\documentclass{article}",
+   "\\usepackage{mathdb}",
+   "\\begin{document}",
+   "{\\centering \\textbf{ĐỀ}\\par}",
+   "",
+   "\\noindent Họ và tên thí sinh: \\makebox[6.2cm]{\\dotfill}\\ SBD: \\makebox[2.2cm]{\\dotfill}\\par",
+   "",
+   "\\noindent\\begin{minipage}{\\linewidth}\\setlength{\\parskip}{5pt}",
+   "\\textbf{PHẦN I.} Chọn một phương án.",
+   "",
+   "\\textbf{Câu 1.}\\quad Hỏi?",
+   "",
+   "\\choice{\\textbf{A.} 1.}",
+   "{\\textbf{B.} 2.}",
+   "{\\textbf{C.} 3.}",
+   "{\\textbf{D.} 4.}",
+   "\\end{minipage}\\par\\smallskip",
+   "",
+   "{\\centering -------- \\textbf{HẾT} --------\\par}",
+   "\\end{document}",
+   ""
+  ],
+  "loi": []
+ }
+}

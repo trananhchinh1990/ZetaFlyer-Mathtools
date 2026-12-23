@@ -1,4 +1,4 @@
-# MathDB tools — 2026-12-23 (23a)
+# MathDB tools — 2026-12-23 (23b)
 
 **Model chạy công cụ (Sonnet, Haiku…): đọc `VIEC_MODEL.md` (2 trang) trước, chỉ mở SKILL/RUNBOOK/QUY_TAC khi thẻ trỏ tới.**
 
@@ -29,7 +29,7 @@ Mọi hình của gói MathDB đi qua `figflow.py` (cửa `gate` chặn khi còn
 | Việc | File |
 |---|---|
 | Một lệnh | `onepass.py` (`--scan`: `scan.py`) |
-| Nguồn chỉ có PDF | `pdf_nguon.py` (`quet` · `v1` · `kiem`; onepass tự gọi khi nguồn là .pdf; `selftest`) |
+| Nguồn chỉ có PDF | `pdf_nguon.py` (`quet` · `khai` (đề ảnh quét) · `v1` · `kiem`; onepass tự gọi khi nguồn là .pdf; `selftest`) |
 | Chuyển đổi | `run_all.py` · `walk.py` · `omml.py` · `mtef_conv.py` · `wmf_mtef.py` · `pdfclips.py` · `fix_progid.py` · `format_fix.py` |
 | Sửa nguồn | `fix_source.py` · `numcheck.py` |
 | Bảng | `tab_tex.py` · `tabnorm.py` |
@@ -42,7 +42,7 @@ Mọi hình của gói MathDB đi qua `figflow.py` (cửa `gate` chặn khi còn
 | Hình học | `geo_tikz.py` · `geo_regularize.py` · `coord_check.py` · `dukien.py` (`GEO_TIKZ_AI_PLAYBOOK.md`, `GEO_TIKZ_SPEC_FORMAT.md`, `geo_tikz_toolkit/`) |
 | Vẽ tay (loại 11) | `tay.py` |
 | Ảnh minh họa | `vec_tikz.py` (loại 11 → TikZ vector) · `scene_icons.py` (icon + toán như gốc, R1–R9: `QUY_TAC_VE_HINH.md` 4.6) · `scene_tikz.py` · `imgprint.py` (+ `models/FSRCNN_x4.pb`) |
-| Record, kiểm, giao | `mathdb_convert.py` · `check_db.py` · `v3_compact.py` · `v3_slim.py` · `export_records.py` · `verify_formulas.py` · `pack.py` · `logcheck.py` · `choice_wrap.py` · `mathdb.sty` · `approved_features.json` |
+| Record, kiểm, giao | `mathdb_convert.py` · `check_db.py` · `v3_compact.py` · `v3_slim.py` · `export_records.py` · `verify_formulas.py` · `pack.py` · `logcheck.py` · `choice_wrap.py` · `de_hoc_sinh.py` (bản đề không lời giải) · `kiem_de.py` (đề đúng toán) · `mathdb.sty` · `approved_features.json` |
 | Nhiều gói | `mathdb_index.py` · `mathdb_get.py` |
 | Công thức riêng dòng → `\[…\]`/`align*` (bản giao) | `hienthi.py` |
 | Rà toán, REVIEW | `review_view.py` · `review_draft.py` · `pacheck.py` (phương án A–D ↔ lời giải) · `eqcheck.py` · `oxyz_check.py` · `nhancheck.py` |

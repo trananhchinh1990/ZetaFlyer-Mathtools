@@ -1,0 +1,9 @@
+{
+ "ham": "pdf_anh",
+ "vao": "khoi: '01'\ncau:\n- [TN, 1, 1, 200]\n- [TL, 1, 1, 500]\nhet: [1, 900]\n",
+ "ra": [
+  "quet 4, cau.json False",
+  "khai 0: D01_TN01,D01_TL01",
+  "@TN 1"
+ ]
+}
