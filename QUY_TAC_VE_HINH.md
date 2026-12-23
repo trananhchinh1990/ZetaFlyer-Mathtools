@@ -343,6 +343,8 @@ Lệnh vẽ dùng chung: `mau/hinh_tai_lieu.sty`; mẫu chạy được: `mau/hi
   - Mở đúng trang SGK rồi mới vẽ; không vẽ theo trí nhớ.
 2. **Giống SGK về hình dạng.** Giữ tỉ lệ các cạnh, hướng, thứ tự tên đỉnh, nét liền/đứt.
   - Kiến thức cho hình bất kì → vẽ hình không đặc biệt (tam giác không cân, không vuông), trừ khi SGK vẽ khác.
+  - Hình chỉ chứa yếu tố của ý đang nói; không lấy hình của ví dụ, của phần chứng minh trong SGK làm hình định lí.
+    Ví dụ: dấu hiệu nhận biết tiếp tuyến → một tiếp tuyến; định lí Pythagore → tam giác vuông không kẻ đường cao.
   - Đường thẳng phải kéo dài qua các giao điểm; chỉ đoạn thẳng mới dừng ở đầu mút.
 3. **Ký hiệu phải làm nổi đúng ý đang nói.** Đọc câu chữ cạnh hình: mỗi yếu tố được nhắc phải thấy được trên hình.
 

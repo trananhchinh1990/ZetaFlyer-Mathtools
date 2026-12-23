@@ -105,6 +105,7 @@
 |---|---|---|
 | Hình không giống SGK: sai tỉ lệ, đoạn thẳng thay cho đường thẳng | hình bằng nhau, hình đồng dạng, định lí Thalès | G22.1, G22.2 |
 | Thiếu ký hiệu nên không nổi ý: góc nội tiếp không có cung góc, tam giác đều không có vạch, tâm ngoại tiếp chỉ vẽ một đường | góc nội tiếp, tam giác đều, đường tròn ngoại tiếp / nội tiếp, tứ giác nội tiếp | G22.3 |
+| Lấy hình ví dụ / chứng minh làm hình định lí nên thừa yếu tố | dấu hiệu nhận biết tiếp tuyến vẽ hai tiếp tuyến; Pythagore vẽ cả đường cao | G22.2 |
 | Cung góc, dấu góc vuông quá to so với hình | tính chất tia phân giác, đường vuông góc | G22.4 |
 | Hình cùng hàng lệch cao thấp vì căn theo khung bao có nhãn | 49 hàng hình, bản v13 | G22.5 |
 | Ý phải hình dung mà chỉ có chữ; hình ví dụ bài tập lẫn vào phần tóm tắt | góc và các yếu tố, trục đối xứng, tiên đề Euclid | G22.6 |
