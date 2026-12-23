@@ -12,14 +12,14 @@
 \newcommand{\goc}[4][3.2mm]{\gocdat{#2}{#3}{#4}\pic[draw,line width=0.4pt,angle radius=#1]{angle=gA--gO--gB};}
 \newcommand{\gocc}[4][3mm]{\gocdat{#2}{#3}{#4}\pic[draw,line width=0.4pt,angle radius=#1]{angle=gA--gO--gB};
   \pic[draw,line width=0.4pt,angle radius=#1+0.8mm]{angle=gA--gO--gB};}
-% vach bang nhau: mot vach, hai vach, dau x
-\newcommand{\vach}[2]{\draw[line width=0.4pt] ($($(#1)!0.5!(#2)$)!1.3mm!90:(#2)$) -- ($($(#1)!0.5!(#2)$)!1.3mm!-90:(#2)$);}
+% vach bang nhau (dai 1,7 mm): mot vach, hai vach, dau x
+\newcommand{\vach}[2]{\draw[line width=0.4pt] ($($(#1)!0.5!(#2)$)!0.85mm!90:(#2)$) -- ($($(#1)!0.5!(#2)$)!0.85mm!-90:(#2)$);}
 \newcommand{\vachh}[2]{\draw[line width=0.4pt]
-  ($($(#1)!0.5!(#2)$)!0.6mm!(#1)$) coordinate (tmA) ($($(#1)!0.5!(#2)$)!0.6mm!(#2)$) coordinate (tmB);
-  \draw[line width=0.4pt] ($(tmA)!1.3mm!90:(#2)$) -- ($(tmA)!1.3mm!-90:(#2)$) ($(tmB)!1.3mm!90:(#1)$) -- ($(tmB)!1.3mm!-90:(#1)$);}
+  ($($(#1)!0.5!(#2)$)!0.4mm!(#1)$) coordinate (tmA) ($($(#1)!0.5!(#2)$)!0.4mm!(#2)$) coordinate (tmB);
+  \draw[line width=0.4pt] ($(tmA)!0.85mm!90:(#2)$) -- ($(tmA)!0.85mm!-90:(#2)$) ($(tmB)!0.85mm!90:(#1)$) -- ($(tmB)!0.85mm!-90:(#1)$);}
 % dau x tren canh (loai bang nhau thu ba)
 \newcommand{\vachx}[2]{\coordinate (tmM) at ($(#1)!0.5!(#2)$);
-  \draw[line width=0.4pt] ($(tmM)!1.1mm!45:(#2)$) -- ($(tmM)!1.1mm!225:(#2)$) ($(tmM)!1.1mm!-45:(#2)$) -- ($(tmM)!1.1mm!135:(#2)$);}
+  \draw[line width=0.4pt] ($(tmM)!0.75mm!45:(#2)$) -- ($(tmM)!0.75mm!225:(#2)$) ($(tmM)!0.75mm!-45:(#2)$) -- ($(tmM)!0.75mm!135:(#2)$);}
 % \hanghinh{\hc{hinh}{chu thich}\hspace{8mm}\hc{hinh}{chu thich}}: hinh cung moc, chu thich cung mot dong
 \newdimen\hcsau \newif\ifhchang \newif\ifhcdo \newsavebox{\hchinh}\newsavebox{\hcdong}
 \newcommand{\hc}[2]{\ifhchang

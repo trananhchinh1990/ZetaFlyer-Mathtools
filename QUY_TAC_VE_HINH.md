@@ -355,7 +355,7 @@ Lệnh vẽ dùng chung: `mau/hinh_tai_lieu.sty`; mẫu chạy được: `mau/hi
 | Tổng hai góc đối bằng 180° | cung ở cả hai góc đối |
 | Công thức có chữ (a, h, R, l…) | mọi chữ trong công thức ghi trên hình |
 
-4. **Cỡ ký hiệu** (đo trên giấy, không co theo hình): dấu góc vuông 1,4 mm, hình lớn 2 mm; cung góc bán kính 2,4–4 mm và không quá 1/4 cạnh ngắn hơn của góc; vạch bằng nhau 2,6 mm; số đo góc trong hình ≥ `\scriptsize`, không đủ chỗ thì chỉ vẽ cung.
+4. **Cỡ ký hiệu** (đo trên giấy, không co theo hình): dấu góc vuông 1,4 mm, hình lớn 2 mm; cung góc bán kính 2,4–4 mm và không quá 1/4 cạnh ngắn hơn của góc; vạch bằng nhau dài 1,7 mm (hai vạch cách nhau 0,8 mm; dấu × 1,5 mm); số đo góc trong hình ≥ `\scriptsize`, không đủ chỗ thì chỉ vẽ cung.
 5. **Hình cùng hàng phải ngang nhau.** Căn theo MỐC toán học, không căn theo khung bao (khung bao tính cả nhãn nên hình có nhãn dưới bị đẩy lên).
   - Mốc: đa giác, tam giác, hình khối → đáy; đường tròn → tâm; tam giác trong đường tròn → cạnh đáy tam giác; hình khai triển, hàng lẫn nhiều loại → giữa chiều cao.
   - Chú thích của cả hàng nằm trên một dòng. Hình cùng loại trong hàng dùng cùng tỉ lệ. Lệnh: `\begin{hv}[tỉ lệ][mốc y]`, `\hanghinh{\hc{…}{…}…}`.
