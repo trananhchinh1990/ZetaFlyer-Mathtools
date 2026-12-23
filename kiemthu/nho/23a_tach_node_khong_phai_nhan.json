@@ -1,0 +1,8 @@
+{
+ "ham": "tach_node",
+ "vao": "\\tikzset{every node/.style={font=\\small},node distance=3mm}\n% \\node at (0,0) {cu};\n\\draw (0,0)--(1,1);",
+ "ra": [
+  [],
+  0
+ ]
+}

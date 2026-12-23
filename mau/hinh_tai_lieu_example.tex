@@ -1,0 +1,24 @@
+% [23a] Mẫu G22: hình phẳng cho sổ tay / tài liệu học. Biên dịch: chép mathdb.sty và hinh_tai_lieu.sty vào cùng thư mục, chạy xelatex.
+\documentclass[11pt]{article}
+\usepackage[a5paper,margin=15mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,mathdb,hinh_tai_lieu}
+\begin{document}
+% 1. Hai hình cùng hàng: mốc = cạnh đáy tam giác (tham số thứ hai của hv; bỏ trống = 0); vẽ ĐỦ ba đường đồng quy
+% SGK Toan 9 T2, muc Duong tron ngoai tiep, noi tiep tam giac (ky hieu bo sung theo G22.3)
+\hanghinh{%
+\hc{\begin{hv}[1][-0.7]\coordinate (O) at (0,0); \coordinate (A) at (100:1.4); \coordinate (B) at (210:1.4); \coordinate (C) at (330:1.4);
+\coordinate (M) at ($(B)!0.5!(C)$); \coordinate (N) at ($(C)!0.5!(A)$); \coordinate (P) at ($(A)!0.5!(B)$);
+\draw (O) circle[radius=1.4]; \draw (A)--(B)--(C)--cycle;
+\draw[dashed,line width=0.4pt] ($(O)!-0.6!(M)$)--($(O)!2.15!(M)$) ($(O)!-0.8!(N)$)--($(O)!2!(N)$) ($(O)!-0.8!(P)$)--($(O)!2!(P)$);
+\vuongn{C}{M}{O}\vuongn{A}{N}{O}\vuongn{B}{P}{O}
+\vach{B}{M}\vach{M}{C}\vachh{C}{N}\vachh{N}{A}\vachx{A}{P}\vachx{P}{B}
+\diem{O}\node[below right,inner sep=2pt,xshift=-0.4pt,yshift=-4.2pt] at (O){$O$}; \node[above,yshift=1pt] at (A){$A$}; \node[left,xshift=-1.3pt,yshift=-1pt] at (B){$B$}; \node[right,xshift=0.72pt] at (C){$C$};\end{hv}}{Ngoại tiếp tam giác}\hspace{14mm}%
+\hc{\begin{hv}[1]\coordinate (A) at (1.000,2.700); \coordinate (B) at (0.000,0.000); \coordinate (C) at (3.500,0.000); \coordinate (I) at (1.350,0.939); \coordinate (D) at (1.350,0.000); \coordinate (E) at (2.039,1.578); \coordinate (F) at (0.469,1.266); 
+\draw (A)--(B)--(C)--cycle; \draw (I) circle[radius=0.939]; \draw (A)--(I)--(B) (I)--(C) (I)--(D) (I)--(E) (I)--(F);
+\vuongn{C}{D}{I}\vuongn{A}{E}{I}\vuongn{B}{F}{I}
+\goc[4mm]{B}{A}{I} \goc[4.8mm]{I}{A}{C}
+\gocc[3.4mm]{C}{B}{I} \gocc[4.8mm]{I}{B}{A}
+\goc[5mm]{A}{C}{I} \goc[5.8mm]{I}{C}{B}
+\draw[line width=0.4pt] ($(C)+(144.6:4.2mm)$)--($(C)+(144.6:5.8mm)$);\draw[line width=0.4pt] ($(C)+(168.2:5.0mm)$)--($(C)+(168.2:6.6mm)$);
+\diem{I}\node[above right,inner sep=1.5pt,xshift=-0.7pt,yshift=3.9pt] at (I){$I$}; \node[above] at (A){$A$}; \node[left] at (B){$B$}; \node[right] at (C){$C$}; \node[below,xshift=0.72pt,yshift=-0.72pt] at (D){$D$}; \node[above right,inner sep=1pt] at (E){$E$}; \node[above left,inner sep=1pt] at (F){$F$};\end{hv}}{Nội tiếp tam giác}}
+\end{document}

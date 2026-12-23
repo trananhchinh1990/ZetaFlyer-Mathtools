@@ -1,0 +1,19 @@
+{
+ "ham": "tach_node",
+ "vao": "\\draw (A) -- (B) node[midway,above] {$a$} -- (C) node[pos=.3] {$b$};",
+ "ra": [
+  [
+   [
+    null,
+    null,
+    "$a$"
+   ],
+   [
+    null,
+    null,
+    "$b$"
+   ]
+  ],
+  0
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "ham": "tach_node",
+ "vao": "\\node at (A) $x$; \\node at (B) {$B$};",
+ "ra": [
+  [
+   [
+    null,
+    null,
+    "$B$"
+   ]
+  ],
+  1
+ ]
+}

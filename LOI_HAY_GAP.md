@@ -2,6 +2,8 @@
 
 | Thông báo | Làm |
 |---|---|
+| `nhancheck: … hình KHÔNG KIỂM ĐƯỢC` / `N node không đọc được cú pháp` | (23a) chưa phải đạt: xem lý do trong ngoặc — thiếu `.sty` của tài liệu thì chép cạnh `main.tex`; cú pháp node lạ thì viết lại dạng `\node[…] at (…) {…};` |
+| `LỖI NHÃN ĐÈ NÉT … gợi ý dời` ở nhãn đặt theo tên điểm | (23a) thêm `xshift`/`yshift` vào tùy chọn của node (gợi ý × 1,25 pt; y của gợi ý hướng xuống nên đổi dấu) |
 | `MODEL_CAN_LAM: …` / `LỆNH TIẾP: …` | (31h) làm đúng việc đó rồi chạy đúng lệnh in ra |
 | `NEN_TRANG_TO` / `THIEU_VACH` / `CO_CHU_TO` / `NHAN_DIEM_XA` (figflow `cat: tay`) | (14f) sửa `CFG/tay/F.tex` theo QUY_TAC G21 mục trình bày (đệm ô trắng ≤ 1,5pt; vạch chia tại mỗi số trục; `font=\footnotesize`; nhãn điểm `inner sep=1pt`, dời ≤ 2pt); `python3 tools/taylint.py CFG/tay/F.tex` kiểm nhanh; bắt buộc giữ → figplan `tay_cho_phep` |
 | `KHI NGƯỜI DÙNG CHỌN A (…): … --chon-a` | (06k) người dùng trả lời "chọn A" → chạy đúng lệnh đó (`--chon-a VD12,B07` = chọn một phần); chọn B → xóa mục `cho_duyet` + dòng SOURCE_ISSUES |
@@ -97,3 +99,13 @@
 | Máy chỉ so mô hình với số model tự khai → khai sai (chân H trên cạnh) vẫn ĐẠT; mắt model không phân biệt lệch 12 px | 2B FIG003 | G0.8 kính lúp `soi.py` (ca `2B_g0_FIG003_chan_tren_canh`) |
 | Chữ A dính nét trục z bị loại khỏi nhãn (thành phần 411×378 > 45 px); 3 mẩu nét đứt bị nhận nhầm là nhãn; elip/cung đứt không có bộ nhận; khối màu bị coi là nét (xương sinh nét giả) | 2B FIG006, FIG001 | G0.12 (`kiemke.py`), `lop.tach` tách miền tô dày khỏi nét |
 | Chân đường cao/dấu vuông vẽ theo giả định; nối nhầm đầu mút trong chùm nét (S–C thay A–C, cách 3 px); miền tô vẽ dưới nét đứt mà gốc che; đo lại từ đầu hình đã có script; chỉ số khớp nét cao nhưng hình xấu (bản nháp tự động) | 2B FIG003 (ảnh 938×774), FIG006 | G0.14–G0.17 (`soi_truoc.py`, cửa DẤU GÓC VUÔNG / CHÙM NÉT, `hinh_trung.py`; ca `2B_g0_FIG003anh2_*`, `2B_g0_FIG006_chum_net_SC`) |
+
+## Lỗi hình tài liệu học, sổ tay (G22)
+| Lỗi | Ví dụ (Sổ tay Hình học THCS, 2026-12) | Quy tắc |
+|---|---|---|
+| Hình không giống SGK: sai tỉ lệ, đoạn thẳng thay cho đường thẳng | hình bằng nhau, hình đồng dạng, định lí Thalès | G22.1, G22.2 |
+| Thiếu ký hiệu nên không nổi ý: góc nội tiếp không có cung góc, tam giác đều không có vạch, tâm ngoại tiếp chỉ vẽ một đường | góc nội tiếp, tam giác đều, đường tròn ngoại tiếp / nội tiếp, tứ giác nội tiếp | G22.3 |
+| Cung góc, dấu góc vuông quá to so với hình | tính chất tia phân giác, đường vuông góc | G22.4 |
+| Hình cùng hàng lệch cao thấp vì căn theo khung bao có nhãn | 49 hàng hình, bản v13 | G22.5 |
+| Ý phải hình dung mà chỉ có chữ; hình ví dụ bài tập lẫn vào phần tóm tắt | góc và các yếu tố, trục đối xứng, tiên đề Euclid | G22.6 |
+| `nhancheck` báo ĐẠT nhưng không đọc nhãn nào (nhãn đặt theo tên điểm) | 60 trong 129 hình có nhãn | G18.1, G22.7 |

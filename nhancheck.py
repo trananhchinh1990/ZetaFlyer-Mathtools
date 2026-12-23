@@ -9,7 +9,7 @@ mỗi mảnh chữ gán về node gần nhất (toạ độ `\node at (…)` / `
   - NHÃN ĐÈ NÉT: chữ của một node (nới 1 px) chạm nét > max(3 px, 2% số px của chữ);
   - NHÃN DÍNH NHAU: chữ của hai node khác nhau (nới 1 px) chạm nhau.
 Ảnh minh họa: THU_MUC/F_nhan.png (đỏ = chữ chạm nét, cam = hai nhãn dính, xanh = chữ, xám = nét).
-Mã thoát 0; in `LỖI` từng nhãn. figflow (loại 11) CHẶN khi còn lỗi, trừ khi figplan `nhan_cho_phep: {"chuỗi nhãn": "lý do"}`.
+Mã thoát 0 khi kiểm được mọi hình (còn `LỖI` hay không), 1 khi có hình KHÔNG KIỂM ĐƯỢC; in `LỖI` từng nhãn. figflow (loại 11) CHẶN khi còn lỗi, trừ khi figplan `nhan_cho_phep: {"chuỗi nhãn": "lý do"}`.
 """
 import re, sys, shutil, subprocess, pathlib, argparse
 
@@ -18,13 +18,64 @@ CACH_NET = 0.30   # chữ phải cách nét ≥ 30% chiều cao chữ (≈ 0,7 m
 LAP = 0.80        # [06k] lấp khe giữa các ký tự (≤ 0,45 chiều cao chữ): nét chui qua KHE giữa hai chữ của một nhãn ("y|= cos x") cũng là đè
 TRAN = 0.6       # [06k] tổng độ dời một nhãn ≤ TRAN × chiều cao chữ; xa hơn -> sửa vị trí/cỡ trong script (máy không tự đẩy nhãn đi xa)
 CACH_NHAN = 0.50  # hai nhãn khác nhau cách nhau ≥ nửa chiều cao chữ (khoảng cách giữa hai từ ≈ 0,3 — ít hơn trông như dính: "−1O")
-NODE = re.compile(r'\\node(?:\[[^\]]*\])?\s*(?:\([\w.-]*\)\s*)?at\s*\(\s*([^,(){}]+?)\s*,\s*([^(){}]+?)\s*\)\s*\{(.*?)\};|'   # [14c] cả node có tên `(r1p1) at`, tọa độ biến \\foreach (`(\\t,-0.07)`)
-                  r'\(\s*(-?[\d.]+)pt\s*,\s*(-?[\d.]+)pt\s*\)\s*node(?:\[[^\]]*\])?\s*\{(.*?)\}\s*(?:;|--|\()', re.S)   # [06l] cả tọa độ không đơn vị (sgk_tikz: x=…cm)
+# [23a] từ khóa node: `\node …` hoặc `… node …` trong đường vẽ; KHÔNG lấy khóa kiểu `every node/.style`, `node font=`, `node distance=`
+_TU = re.compile(r'(?:\\node|(?<![\\\w/])node)(?![\w/@*])(?=\s*[\[({]|\s+at\b|\s*$)', re.M)
+_SO = re.compile(r'\(\s*([^,(){}]+?)\s*,\s*([^(){}]+?)\s*\)$')
+_TRUOC = re.compile(r'\(\s*(-?[\d.]+)(?:pt)?\s*,\s*(-?[\d.]+)(?:pt)?\s*\)\s*$')
+
+
+def _ngoac(s, i):
+    """vị trí ngay sau ngoặc đóng ứng với ngoặc mở s[i] (đếm lồng nhau, bỏ \\{ \\}); None nếu không đóng"""
+    mo = s[i]; dong = {'[': ']', '(': ')', '{': '}'}[mo]; d = 0; k = i
+    while k < len(s):
+        c = s[k]
+        if c == '\\': k += 2; continue
+        if c == '{' and mo != '{':            # nhóm {…} trong tùy chọn/tọa độ: nhảy qua, ngoặc bên trong không tính
+            k = _ngoac(s, k)
+            if k is None: return None
+            continue
+        if c == mo: d += 1
+        elif c == dong:
+            d -= 1
+            if d == 0: return k + 1
+        k += 1
+    return None
+
+
+def tach_node(tex):
+    r"""[23a] mọi node có chữ của hình -> ([(x, y, chữ, vị trí chữ)], số node KHÔNG đọc được).
+    Đọc mọi cách đặt: `at (1,2)`, `at (A)`, `at ($(A)!.5!(B)$)`, `at (30:2)`, `(A) node[right] {…}`, tùy chọn lồng ngoặc.
+    x, y = chuỗi số như trong file; None khi vị trí là tên điểm / biểu thức (vẫn kiểm được, chỉ không ghi được nhan_doi.yaml).
+    Trước đây dùng một biểu thức chỉ khớp tọa độ số: hình đặt nhãn theo tên điểm bị bỏ qua mà vẫn báo ĐẠT."""
+    s = re.sub(r'(?<!\\)%[^\n]*', lambda m: ' ' * len(m.group(0)), tex)      # bỏ chú thích, giữ nguyên vị trí ký tự
+    ra, hong = [], 0
+    for m in _TU.finditer(s):
+        k = m.end(); xy = None; ok = True
+        while True:
+            while k < len(s) and s[k].isspace(): k += 1
+            if k >= len(s): ok = False; break
+            if s[k] in '[(':                                                  # tùy chọn hoặc (tên node)
+                k = _ngoac(s, k)
+                if k is None: ok = False; break
+            elif re.match(r'at\b', s[k:]):
+                k += 2
+                while k < len(s) and s[k].isspace(): k += 1
+                e = _ngoac(s, k) if k < len(s) and s[k] == '(' else None
+                if e is None: ok = False; break
+                xy = _SO.match(s[k:e]); k = e
+            else: break
+        e = _ngoac(s, k) if ok and s[k] == '{' else None
+        if e is None: hong += 1; continue
+        if xy is None: xy = _TRUOC.search(s, max(0, m.start() - 80), m.start())
+        ra.append((xy.group(1) if xy else None, xy.group(2) if xy else None, tex[k + 1:e - 1], k + 1))
+    return ra, hong
 
 
 def _U(pkg, f):
     from PIL import Image
-    W = Image.open(next((pkg / 'media' / 'fig').glob(f'{f}.*'))).size[0]
+    og = next((pkg / 'media' / 'fig').glob(f'{f}.*'), None)
+    if og is None: return 1.25
+    W = Image.open(og).size[0]
     m = re.search(r'rectangle \(([\d.]+)pt', (pkg / 'fig' / f'{f}.tex').read_text(encoding='utf-8'))
     return float(m.group(1)) / W if m else (1.25 if 'mdb' in (pkg / 'fig' / f'{f}.tex').read_text(encoding='utf-8')[:400] else 1.0)
 
@@ -66,22 +117,27 @@ def check(pkg, f, out=None, cho_phep=None):
     from PIL import Image
     pkg = pathlib.Path(pkg); cho_phep = cho_phep or {}
     tex = (pkg / 'fig' / f'{f}.tex').read_text(encoding='utf-8')
-    og = next((pkg / 'media' / 'fig').glob(f'{f}.*'))   # [11f] ảnh gốc có thể là .jpeg
-    W, H = Image.open(og).size
+    og = next((pkg / 'media' / 'fig').glob(f'{f}.*'), None)   # [11f] ảnh gốc có thể là .jpeg; [23a] hình tài liệu học không có ảnh gốc
+    if og is None and 'KHUNG = ảnh gốc' in tex: raise RuntimeError(f'thiếu ảnh gốc media/fig/{f}.*')
+    W, H = Image.open(og).size if og else (10, 10)
     out = pathlib.Path(out or pkg / 'QA' / 'figflow' / 'work' / f); out.mkdir(parents=True, exist_ok=True)
     td = out / 'nhan'; shutil.rmtree(td, ignore_errors=True); td.mkdir()
-    for d in ('fig', 'media'): shutil.copytree(pkg / d, td / d)
+    for d in ('fig', 'media'):
+        if (pkg / d).exists(): shutil.copytree(pkg / d, td / d)
+    for p in pkg.glob('*.sty'): shutil.copy(p, td)            # [23a] gói lệnh riêng của tài liệu (trước chỉ chép mathdb.sty -> hình không biên dịch được)
     shutil.copy(pkg / 'mathdb.sty' if (pkg / 'mathdb.sty').exists() else pathlib.Path(__file__).with_name('mathdb.sty'), td)
     nodes, spans = [], []
-    for m in NODE.finditer(tex):
-        g = (1, 2, 3) if m.group(1) else (4, 5, 6)
-        x, y, t = m.group(g[0]), m.group(g[1]), m.group(g[2])
+    ds, hong = tach_node(tex)
+    if hong: raise RuntimeError(f'{hong} node không đọc được cú pháp -> chưa kiểm hết nhãn')   # [23a] không đọc được thì không được báo ĐẠT
+    vt = []
+    for x, y, t, bd in ds:
         txt = re.sub(r'\\(?:small|footnotesize|scriptsize|normalsize|large|tiny|bfseries|itshape)\b|\\fontsize\{[^}]*\}\{[^}]*\}\\selectfont', '', t).strip()
         if not txt.strip('{} '): continue
         def _f(v):
+            if v is None: return 0.0
             try: return float(re.sub(r'pt$', '', v.strip()))
             except ValueError: return 0.0   # [14c] tọa độ biến (\\foreach): vẫn tô màu để thấy chữ; chỉ gợi ý dời là không chính xác
-        nodes.append((_f(x), _f(y), txt)); spans.append(m.start(g[2]))
+        nodes.append((_f(x), _f(y), txt)); spans.append(bd); vt.append(x is not None)
     if not nodes: return []
     # mỗi node một màu (sắc độ khác nhau, xen kẽ để hai node liền nhau khác xa màu) -> biết chắc mảnh chữ thuộc node nào
     import colorsys
@@ -164,7 +220,7 @@ def check(pkg, f, out=None, cho_phep=None):
             if sols: best = min(sols, key=lambda z: z[1][0] ** 2 + z[1][1] ** 2); break
         if best:
             i, d = best; e['tai'] = list(goc[i]); e['ten'] = nodes[i][2]; e['doi'] = [round(d[0] / K, 1), round(d[1] / K, 1)]
-            e['tran'] = round(TRAN * hmed / K, 1)
+            e['tran'] = round(TRAN * hmed / K, 1); e['co_vt'] = vt[i]     # False: nhãn đặt theo tên điểm -> dời tay (xshift/yshift), không ghi nhan_doi.yaml
         else:
             e['tai'] = list(goc[e['_i']]); e['ten'] = nodes[e['_i']][2]; e['doi'] = None
         if 'KHUNG = ảnh gốc' not in tex: e['sgk'] = True
@@ -218,7 +274,7 @@ def ghi_doi(cfg, f, errs, doi=None):
     tay_ = []; n = 0
     for x in errs:
         g = x.get('doi')
-        if not g: tay_.append(x); continue
+        if not g or x.get('co_vt') is False: tay_.append(x); continue
         lst = doi.setdefault(f, []); key = norm(x.get('ten') or x['nhan'])
         tl = 2e-3 if x.get('sgk') else 2                      # [06l] khóa sgk = tọa độ toán (chính xác)
         old_ = next((d for d in lst if d['nhan'] == key and abs(d['tai'][0] - x['tai'][0]) < tl and abs(d['tai'][1] - x['tai'][1]) < tl), None)
@@ -245,12 +301,12 @@ def main():
     doi = {}
     if a.ghi and (pathlib.Path(a.ghi) / 'nhan_doi.yaml').exists():
         doi = yaml.safe_load((pathlib.Path(a.ghi) / 'nhan_doi.yaml').read_text(encoding='utf-8')) or {}
-    tot = 0
+    tot = 0; chua = []
     for f in a.figs.split(','):
         try:
             e = check(a.pkg, f, a.out and pathlib.Path(a.out) / f, ((plan.get(f) or {}).get('nhan_cho_phep') or {}))
         except Exception as ex:
-            print(f'{f}: không kiểm được ({ex})'); continue
+            print(f'{f}: KHÔNG KIỂM ĐƯỢC ({ex})'); chua.append(f); continue
         tot += len(e)
         print(f'{f}: ' + ('ĐẠT' if not e else f'{len(e)} LỖI'))
         for x in e:
@@ -263,7 +319,8 @@ def main():
         tex = (pathlib.Path(a.pkg) / 'fig' / f'{f}.tex').read_text(encoding='utf-8')
         for k, n, g in muot(tex, _U(pathlib.Path(a.pkg), f)):
             tot += 1; print(f'   LỖI MẤP MÔ: nét \\draw thứ {k + 1} ' + (f'gãy {n} chỗ (tới {g}°)' if g != 'lượn' else f'lượn sóng ({n} cặp điểm uốn sát nhau)') + ' -> tay.tron(..., lech=2–3) cho điểm bám, hoặc vẽ từ hàm')
-    print(f'nhancheck: {tot} lỗi')
+    print(f'nhancheck: {tot} lỗi' + (f', {len(chua)} hình KHÔNG KIỂM ĐƯỢC ({", ".join(chua)}) — chưa được coi là đạt' if chua else ''))
+    if chua: sys.exit(1)
 
 
 if __name__ == '__main__':

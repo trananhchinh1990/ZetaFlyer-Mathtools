@@ -1,0 +1,24 @@
+{
+ "ham": "tach_node",
+ "vao": "\\node[left] at (A){$A$}; \\node[above] at ($(A)!0.5!(B)$) {$c$}; \\node at (30:2) {$60°$};",
+ "ra": [
+  [
+   [
+    null,
+    null,
+    "$A$"
+   ],
+   [
+    null,
+    null,
+    "$c$"
+   ],
+   [
+    null,
+    null,
+    "$60°$"
+   ]
+  ],
+  0
+ ]
+}

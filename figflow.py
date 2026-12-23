@@ -590,11 +590,12 @@ def nhan_buoc(pkg, cfg, f, v, st, wd, script):
             png = pkg / 'media' / 'fig' / f'{f}.png'; kk = khung.tach(png); tex = (pkg / 'fig' / f'{f}.tex').read_text(encoding='utf-8')
             mp = _j.loads((wd / f'{f}_cautruc.json').read_text(encoding='utf-8'))['map']
             sach, de = [], []
-            nd = [x for x in NC.NODE.finditer(tex) if x.group(1) and x.group(3).strip('{} ')]     # cùng thứ tự node như nhancheck (_i)
+            nd = [x for x in NC.tach_node(tex)[0] if x[2].strip('{} ')]     # cùng thứ tự node như nhancheck (_i)
             for e in errs:
                 if e.get('_i') is None or e['_i'] >= len(nd): sach.append(f"{e['loai']} {e['nhan']}"); continue
                 mm_ = nd[e['_i']]
-                xy = (mp[0] + float(mm_.group(1)) * mp[2], mp[1] - float(mm_.group(2)) * mp[3]); kq, ms = khung.goc_de(png, xy, kk)
+                if mm_[0] is None: sach.append(f"{e['loai']} {e['nhan']}"); continue      # [23a] nhãn đặt theo tên điểm: không so được cùng chỗ trên gốc
+                xy = (mp[0] + float(mm_[0]) * mp[2], mp[1] - float(mm_[1]) * mp[3]); kq, ms = khung.goc_de(png, xy, kk)
                 dx_ = e.get('doi')                       # [07b] đề xuất CHỈ trong lân cận chỗ gốc (≤ TRAN × chiều cao chữ, người dùng chốt); nhancheck tính theo pt
                 _w = v.get('wpt') or khung._wpt(pkg, f, mp); ppt = 1.25 * (kk['W'] / _w) if _w else 1.0   # đơn vị dời nhancheck (sgk) = 1,25 pt, trục y xuống (như sgk_tikz)
                 dxs = (f"; đề xuất dời ({dx_[0] * ppt:+.1f}; {dx_[1] * ppt:+.1f}) px gốc → ({xy[0] + dx_[0] * ppt:.0f}; {xy[1] + dx_[1] * ppt:.0f}), trần {e.get('tran', 0) * ppt:.0f} px"

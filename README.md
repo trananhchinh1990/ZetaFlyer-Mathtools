@@ -1,4 +1,4 @@
-# MathDB tools — 2026-12-22 (22a)
+# MathDB tools — 2026-12-23 (23a)
 
 **Model chạy công cụ (Sonnet, Haiku…): đọc `VIEC_MODEL.md` (2 trang) trước, chỉ mở SKILL/RUNBOOK/QUY_TAC khi thẻ trỏ tới.**
 
@@ -20,8 +20,10 @@ Cần (kiểm bằng `python3 tools/deps_check.py`): python3 (bắt buộc: pypd
 1. **BBT / bảng xét dấu / bảng số liệu / biểu đồ** → `bbt_tikz` · `tab_tex` · `hist_tikz` (loại 2–4, không qua `dung`).
 2. **Ảnh chụp thuần** (không yếu tố toán) → loại 10 (`imgprint`, chỉ làm sạch).
 3. **Có mẫu dựng theo đề** (đồ thị/miền tô, khối có thiết diện ⟂ Ox, vật tròn xoay, quay quanh Ox, lăng trụ/hộp/chóp/lều, nêm cắt trụ) → `cat: dung`: model khai số liệu của đề vào `CFG/dung.yaml`, máy dựng. Thứ bậc: **đúng đề > đọc được > bố cục theo gốc**.
-4. **Ngoài mẫu** → thứ bậc **khớp gốc > đọc được > đúng đề**: hình khối/vectơ → `g0_dan.py` (G0); hình học nét theo điểm → loại 6 (`geo_tikz`); đồ thị/hình phẳng có ảnh gốc mà không có mẫu → `sgk`; ảnh có vật trong bộ icon → 7 (`scene_icons`); ảnh có hệ trục/điểm, vật ngoài bộ icon → 8 (`scene_tikz`); ảnh ghép chụp | sơ đồ → 9; sơ đồ/clipart còn lại → 11 (`tay`, `vec_tikz`). Bảng đầy đủ: QUY_TAC_VE_HINH mục 3.
-Mọi hình đi qua `figflow.py` (cửa `gate` chặn khi còn bước thiếu, và chặn hình có mẫu ở bước 3 mà đi đường ngoài mẫu — `loai_hinh.py`, trừ `giu_loai_cu: "lý do"` hoặc hình đã duyệt ở gói giao). Trạng thái từng đường: `python3 tools/loai_hinh.py bang`. Chi tiết: QUY_TAC_VE_HINH mục 0a, 0, 3.
+4. **Ngoài mẫu** → cùng thứ bậc **đúng đề > đọc được > bố cục theo gốc** (G13): hình khối/vectơ → `g0_dan.py` (G0); hình học nét theo điểm → loại 6 (`geo_tikz`); đồ thị/hình phẳng có ảnh gốc mà không có mẫu → `sgk`; ảnh có vật trong bộ icon → 7 (`scene_icons`); ảnh có hệ trục/điểm, vật ngoài bộ icon → 8 (`scene_tikz`); ảnh ghép chụp | sơ đồ → 9; sơ đồ/clipart còn lại → 11 (`tay`, `vec_tikz`). Bảng đầy đủ: QUY_TAC_VE_HINH mục 3.
+5. **Hình minh họa kiến thức trong tài liệu học, sổ tay** (không phải hình của đề) → G22, lệnh vẽ `mau/hinh_tai_lieu.sty`; không qua figflow.
+
+Mọi hình của gói MathDB đi qua `figflow.py` (cửa `gate` chặn khi còn bước thiếu, và chặn hình có mẫu ở bước 3 mà đi đường ngoài mẫu — `loai_hinh.py`, trừ `giu_loai_cu: "lý do"` hoặc hình đã duyệt ở gói giao). Trạng thái từng đường: `python3 tools/loai_hinh.py bang`. Chi tiết: QUY_TAC_VE_HINH mục 0a, 0, 3.
 
 ## Công cụ
 | Việc | File |

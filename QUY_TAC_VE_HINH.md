@@ -1,6 +1,6 @@
-# QUY TẮC VẼ LẠI HÌNH — MathDB · V5.2 · 2026-12-03 (tools 03b; lịch sử thay đổi: `CHANGELOG.md`)
+# QUY TẮC VẼ LẠI HÌNH — MathDB · V5.3 · 2026-12-23 (tools 23a; lịch sử thay đổi: `CHANGELOG.md`)
 
-Bộ quy tắc DUY NHẤT cho mọi hình, bảng, ảnh trong gói MathDB. SKILL mục 4.2 trỏ về đây;
+Bộ quy tắc DUY NHẤT cho mọi hình, bảng, ảnh trong gói MathDB, và cho hình phẳng của tài liệu học / sổ tay (G22). SKILL mục 4.2 trỏ về đây;
 - `SCENE_ICON_RULES.md` cũ đã gộp vào mục 4.6. Loại 6–11 **bắt buộc chạy qua `figflow.py`** (mục 3.1): máy quy định thứ tự bước, đầu vào bắt buộc và cửa chặn — không làm tay theo trí nhớ. Công cụ con: RUNBOOK mục 2–2b. Đổi quy tắc → sửa thẳng file này, xóa dòng cũ.
 
 ## G0. Hình minh họa toán 2D/3D → **`QUY_TAC_G0.md`** (tách file; G0.1–G0.18: bố cục theo gốc (đúng đề trước), màu, mô hình 3D, nhãn, chạm/hở, kiểm kê mực, lưới, chân đường cao, chùm nét, soi trước/sau, kỷ luật quy trình)
@@ -58,6 +58,7 @@ Ngoại lệ: số/nhãn ghi trên hình sai so với đề → G4 (báo, ngư�
 - **G2 · Không thêm, không bớt nội dung toán.**
   - Không đưa điểm, số, ký hiệu từ lời giải vào hình. Không thêm nhãn mà hình gốc không có, kể cả tên trục, dấu góc vuông, vạch bằng nhau.
   - Không bỏ nét, mũi tên, nhãn mà gốc có.
+  - Chỉ áp cho hình CHÉP từ đề. Hình minh họa kiến thức (tài liệu học, sổ tay) theo G22: ký hiệu của khái niệm phải có.
   - Nền, vệt, đường trang trí, watermark, chú thích "Hình …" không phải nội dung → bỏ.
 - **G3 · Đúng toán: nắn hình theo quan hệ.**
   - Quan hệ lấy từ đề/lời giải và hình: điểm thuộc trục/cạnh, song song, bằng nhau, trung điểm, tỉ lệ (AB = 2BC), vuông góc, đối xứng.
@@ -112,6 +113,8 @@ Ngoại lệ: số/nhãn ghi trên hình sai so với đề → G4 (báo, ngư�
 - **G17 · Nét có trên ảnh gốc thì phải có trên hình vẽ lại**, kể cả khi gốc vẽ chồng/mờ. Không thêm nét chỉ có trong lời giải (G2).
 - **G18 · Nhãn không bị nét che, đường cong trơn — ưu tiên ĐỌC ĐƯỢC ở phần nhãn.**
   1. `nhancheck.py`: khối chữ đã lấp khe (0,8 chiều cao chữ); nét trong khối hoặc cách < 30% chiều cao chữ = **NHÃN ĐÈ NÉT**; hai nhãn cách < 0,5 chiều cao = **NHÃN DÍNH NHAU** (ngưỡng tuyệt đối).
+  - Máy đọc nhãn đặt theo mọi cách (tọa độ số, tên điểm `at (A)`, biểu thức, `node` trong đường vẽ).
+  - Hình không biên dịch được hoặc có node không đọc được = CHƯA KIỂM, không phải ĐẠT (`KHÔNG KIỂM ĐƯỢC`, mã thoát 1).
   2. Hình G0: KHÔNG tự dời (G0.6). Hình khác: máy tự dời gần (tổng ≤ 0,6 chiều cao chữ, `CFG/nhan_doi.yaml`, ≤ 3 vòng);
   - còn lỗi → CHẶN, sửa trong script (phía trống, giữa khe, cỡ ≥ 7 pt, nhiều dòng = một `\shortstack[l]{…}`); `nhan_cho_phep` chỉ khi hết chỗ, có lý do; hộp `bo_vung` của nhãn nới 1 chiều cao chữ.
   3. Nét trơn: nét bám ảnh qua `tay.tron(pts, lech=1.2–3)`; hàm đã biết → vẽ TỪ HÀM khớp O/đơn vị (kiểm tỉ lệ cực trị trước khi tin `Src.fit`, UD1B FIG005). `nhancheck.muot` CHẶN nét ≥ 12 đỉnh gãy > 18° giữa hai đoạn ngắn, hoặc LƯỢN SÓNG (hai điểm uốn cách < 45 px).
@@ -173,14 +176,14 @@ Ngoại lệ: số/nhãn ghi trên hình sai so với đề → G4 (báo, ngư�
   - hình `dung` qua nhancheck. Chưa có: hình vectơ không tọa độ, hình phẳng Oxy, mặt phẳng che cầu (mặt phẳng coi như trong suốt). figflow gate CHẶN `cat: tay` khi đề có Oxyz + ≥ 2 bộ tọa độ số (`loai_hinh.oxyz_de`) — dùng `cat: dung` + `oxyz`, hoặc `giu_loai_cu: "lý do"`.
   6. **Ngoài mẫu:** `mau_hinh: ngoai_mau` + `ly_do` — không ép vào mẫu; hình ở trạng thái **CHỜ VẼ** (figflow không cài, gate CHẶN; vẫn phải vẽ lại, G1), chuyển model mạnh/người dùng, theo mục 0 và G0. Kiểu hình lặp lại ≥ 2 gói → thêm mẫu vào `dung.py`.
 
-### Máy làm, model chỉ cần 
+### Phần máy làm, phần model làm
 Máy: `dukien.py` (dữ kiện hình → QA khi gốc khác đề), `coord_check` (a = 1), chồng hình loại 6 (`chong_hinh`, `net_goc`, `khong_che`, `geo_check`) và loại 11 (ảnh đỏ/xanh), `compare` chỉ dựng ảnh hình MỚI ĐỔI, onepass giữ checklist đã duyệt.
 - Model: sửa điểm đọc sai theo thông báo, xem ảnh, gửi PDF so sánh; `figflow.py duyet --nguoi-dung` là việc của NGƯỜI DÙNG.
 - `R.oblique` chỉ khi KHÔNG có ảnh gốc hoặc người dùng yêu cầu vẽ đúng đề.
 
 ## 3. Phân loại → công cụ
 
-### 3.0 Trạng thái đường vẽ — gỡ dần đường chồng lấn 
+### 3.0 Trạng thái đường vẽ — gỡ dần đường chồng lấn
 Mỗi hình đi MỘT đường; bảng trạng thái ở `loai_hinh.py` (`python3 tools/loai_hinh.py bang`).
 - **chính**: `dung`, loại 1–5, 7–10. **ngoài mẫu**: 6, `sgk`, `sgk` + `g0` (khoi/phang/luoi), 11 — chỉ khi `dung.py` không có mẫu cho hình đó.
 - **cũ**: loại 11 + `may:` (thiet_dien → `dung` khoi_td, thung → `dung` tron_xoay);
@@ -300,7 +303,7 @@ Script (loại 9, 11): `python3 script.py GOI FIG` chỉ ghi `fig/FIG.tex` (+ �
 
 ## 5. Trình bày chung
 - Bỏ chú thích "Hình …" của hình vẽ lại; chữ nhắc hình đổi thành "hình dưới đây" (hình sau câu), "hình trên" (hình trước câu), "hình đã cho" (lời giải nhắc hình của đề). Chú thích "Bảng" giữ.
-- Giữ vị trí và căn lề như Word; nhiều hình kèm a), b) → `minipage` hoặc một hình ghép.
+- Giữ vị trí và căn lề như Word; nhiều hình kèm a), b) → `minipage` hoặc một hình ghép; các hình cùng hàng căn theo mốc (G22.5).
 - Bề rộng in theo bề rộng ảnh gốc trong Word (`width_pt`); nhãn cỡ `\small`–`\footnotesize` khi hình in nhỏ.
 - Nhãn không đè nét, không chồng nhau, không chạm mép; ưu tiên chỗ của nhãn trên hình gốc.
 - `\vec{AB}` là mũi tên dài phủ cả tên (`mathdb.sty`).
@@ -331,3 +334,34 @@ Bảng lỗi hình đã gặp (2B FIG001–016…) nằm trong zip: `LOI_HAY_GAP
   - tên điểm (A, B, O, O′…) đặt sát giao điểm/điểm neo như gốc: `anchor=…, inner sep=1pt`, dời ≤ 2pt (`NHAN_DIEM_XA`, ngưỡng 4pt);
   - nhãn đường (`y=g(x)`) đặt sát chân nhánh đường cong như gốc. Bắt buộc giữ: figplan `tay_cho_phep: {MÃ: "lý do"}`. Mẫu: các file `.tex` trong `mau/hinh_tay_example/`.
 - Bẫy TikZ: `\foreach \p in {(x,y),…}` phải bọc từng điểm `{(x,y)}` (dấu phẩy trong tọa độ làm vỡ danh sách); `ellipse ({\a} and {\b})` khi dùng macro; nhãn kích thước (30 cm…) đặt `fill=white` sát mũi tên.
+
+## G22. Hình phẳng trong tài liệu học, sổ tay (minh họa kiến thức)
+Dùng cho hình đi kèm định nghĩa, tính chất, dấu hiệu, công thức; TikZ viết thẳng trong file nội dung, không qua figflow. Hình của đề bài vẫn theo G1–G21.
+Lệnh vẽ dùng chung: `mau/hinh_tai_lieu.sty`; mẫu chạy được: `mau/hinh_tai_lieu_example.tex`.
+1. **Nguồn.** Ý nào SGK có hình thì chép hình SGK; mỗi hình ghi dòng chú thích nguồn ngay trên mã: `% SGK Toan 9 T2, H.9.22, tr.76`.
+  - SGK không có hình → vẽ theo quy ước chung, ghi `% Hinh ve them (…)` và liệt kê trong báo cáo cho người dùng duyệt. Không ghi nguồn SGK cho hình tự vẽ.
+  - Mở đúng trang SGK rồi mới vẽ; không vẽ theo trí nhớ.
+2. **Giống SGK về hình dạng.** Giữ tỉ lệ các cạnh, hướng, thứ tự tên đỉnh, nét liền/đứt.
+  - Kiến thức cho hình bất kì → vẽ hình không đặc biệt (tam giác không cân, không vuông), trừ khi SGK vẽ khác.
+  - Đường thẳng phải kéo dài qua các giao điểm; chỉ đoạn thẳng mới dừng ở đầu mút.
+3. **Ký hiệu phải làm nổi đúng ý đang nói.** Đọc câu chữ cạnh hình: mỗi yếu tố được nhắc phải thấy được trên hình.
+
+| Kiến thức | Hình bắt buộc có |
+|---|---|
+| Góc (nội tiếp, ở tâm, so le trong, đồng vị, kề nhau) | cung góc ở đúng góc đó; cặp góc bằng nhau cùng kiểu cung, khác nhau thì cung đơn / cung kép |
+| Các cạnh, đoạn bằng nhau (tam giác đều, trung điểm, trung trực) | vạch bằng nhau trên MỌI cạnh bằng nhau |
+| Vuông góc (đường cao, tiếp tuyến, khoảng cách) | dấu góc vuông tại mọi chân |
+| Ba đường đồng quy, tâm ngoại tiếp, tâm nội tiếp | đủ cả ba đường; trung trực kèm dấu vuông + vạch; tâm nội tiếp kèm ba đoạn vuông góc tới cạnh |
+| Tổng hai góc đối bằng 180° | cung ở cả hai góc đối |
+| Công thức có chữ (a, h, R, l…) | mọi chữ trong công thức ghi trên hình |
+
+4. **Cỡ ký hiệu** (đo trên giấy, không co theo hình): dấu góc vuông 1,4 mm, hình lớn 2 mm; cung góc bán kính 2,4–4 mm và không quá 1/4 cạnh ngắn hơn của góc; vạch bằng nhau 2,6 mm; số đo góc trong hình ≥ `\scriptsize`, không đủ chỗ thì chỉ vẽ cung.
+5. **Hình cùng hàng phải ngang nhau.** Căn theo MỐC toán học, không căn theo khung bao (khung bao tính cả nhãn nên hình có nhãn dưới bị đẩy lên).
+  - Mốc: đa giác, tam giác, hình khối → đáy; đường tròn → tâm; tam giác trong đường tròn → cạnh đáy tam giác; hình khai triển, hàng lẫn nhiều loại → giữa chiều cao.
+  - Chú thích của cả hàng nằm trên một dòng. Hình cùng loại trong hàng dùng cùng tỉ lệ. Lệnh: `\begin{hv}[tỉ lệ][mốc y]`, `\hanghinh{\hc{…}{…}…}`.
+6. **Đủ hình, không thừa hình.** Rà từng ý: ý nào học sinh phải hình dung mới nhớ được mà chỉ có chữ → thêm hình.
+  - Không thêm hình của ví dụ, bài tập vào tài liệu tóm tắt lý thuyết; hai hình cùng một ý thì giữ một.
+  - Trang còn trống → tìm ý thiếu hình để bổ sung; không lấp bằng dòng ghi chú, không phóng to hình.
+7. **Kiểm trước khi giao.** (a) `nhancheck` cho MỌI hình: tách mỗi hình ra `fig/F.tex` trong gói tạm (kèm `main.tex` và các `.sty`; không cần ảnh gốc), 0 lỗi và 0 hình KHÔNG KIỂM ĐƯỢC.
+  - (b) PDF đối chiếu: hình vẽ bên trái, ảnh cắt từ SGK bên phải, xem từng cặp theo mục 2, 3; hình tự vẽ ghi rõ "không có trong SGK".
+  - (c) Xem từng trang in: hàng hình ngang nhau, tiêu đề không nằm trơ cuối trang.
