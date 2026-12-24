@@ -1,4 +1,4 @@
-# MathDB tools — 2026-12-24 (24d)
+# MathDB tools — 2026-12-24 (24e)
 
 **Model chạy công cụ (Sonnet, Haiku…): đọc `VIEC_MODEL.md` (2 trang) trước, chỉ mở SKILL/RUNBOOK/QUY_TAC khi thẻ trỏ tới.**
 

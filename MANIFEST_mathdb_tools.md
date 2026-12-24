@@ -1,4 +1,4 @@
-# mathdb_tools_2026-12-24d
+# mathdb_tools_2026-12-24e
 
 > **Bản chuẩn: repo GitHub `trananhchinh1990/ZetaFlyer-Mathtools`, nhánh `main`. Khi gửi zip: luôn CẢ BỘ, không bao giờ zip chỉ gồm file cập nhật** (SKILL mục 0).
 
@@ -16,6 +16,7 @@ Zip (chỉ khi người dùng yêu cầu hoặc không push được): `git arch
 
 ## Nhật ký (chi tiết: `CHANGELOG.md`)
 
+24e (2026-12-24): mẫu `phang`: thêm `parabol` + `tren_parabol`, elip `khuat` (nửa sau đứt), vật minh họa `vat` (cây, nhà máy, cảng, kho), điểm cố định `dat` cho khung/sơ đồ chữ, màu riêng từng mũi tên/elip; người dùng duyệt thêm hàm kiểm `phang` trong `kiemthu.py` (chỉ cộng thêm); ca `24e_*`, `24c_phang_lenh_dung`.
 24d (2026-12-24): `figflow.py sosanh`: gói V1 chưa nạp `mathdb` làm cột ẢNH MỚI in rỗng mà vẫn báo xong → tự nạp, có lỗi TeX hoặc thiếu trang thì CHẶN; tiêu đề ghi số câu/bài đọc từ đề; ca `24d_sosanh_mathdb`.
 24c (2026-12-24): rà 414 hình của 8 tài liệu (Toán 9 đường tròn ngoại/nội tiếp, tứ giác nội tiếp, đa giác đều, trụ–nón–cầu; ôn hình tổng hợp; tối ưu hình phẳng), Sonnet vẽ, model mạnh giám sát — (1) `phang.py` (mới), mẫu `phang` + `khoi_tron` của dung.py: khai bước dựng theo đề, máy giải, nắn theo nét gốc, khử ảnh kéo giãn, lấy màu, đặt nhãn, báo nét thiếu/thừa, thử tính chất của đề; lệnh `viec`, `xem`, `to` để giao việc theo lô; (2) `goi_y` nhận hình phẳng và khối tròn (trước: nhầm sang `do_thi` hoặc ngoài mẫu); (3) `dung.py ve`: hình phẳng lỗi không dừng cả lô; ảnh so sánh dựng 600 dpi rồi thu (nét đều nhau); (4) VIEC_MODEL 4b, QUY_TAC G20 5d; ca `24c_*`; (5) agent mới rà độc lập (~50 lỗi tiêm) → chặn thêm: nét khai mà gốc không có, điểm bị kéo xa, `kiem` luôn đúng (`AB = BA`), số đo thiếu đơn vị, `goc_sai` cụt; đọc được `⊥`, `góc`, `AB.AC`, `2AB`, `6,5`; `thuoc_doan`; (6) `elip`, `noi_tiep ABCD` + `tiep_elip` (nón/trụ trong hộp), nét rất nhạt và nét đứt nhòe nhận đúng, màu cung góc theo gốc; (7) `dung.py` biên dịch hình thử ở thư mục riêng (gói lớn làm máy TeX từ chối chạy); (8) `labelsize.py` đọc cỡ chữ qua `m.log`: TeX chạy cách ly không trả tệp phụ nên trước đây nhãn đồ thị âm thầm dùng cỡ ước lượng.
 24b (2026-12-24): rút từ Sổ tay công thức Toán 12 — (1) `kiem_menh_de.py`: thêm vectơ, điểm trong không gian (`vec3`, `diem3`) và tích có hướng `tch(u,v)`; lấy mẫu có cả cùng phương, đồng phẳng, vuông góc, trùng điểm, vectơ-không; khai trộn phẳng với không gian → `KHAI SAI`; loại `vec`, `diem` cũ giữ nguyên kết quả; (2) mẫu và LOI_HAY_GAP: 3 lỗi Toán 12 (dấu giá trị tuyệt đối thừa, đơn điệu trên D nhiều khoảng, tích có hướng bằng vectơ-không); +3 ca `24b_*`.

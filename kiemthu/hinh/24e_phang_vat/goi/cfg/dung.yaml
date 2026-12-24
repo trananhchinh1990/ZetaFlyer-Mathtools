@@ -1,0 +1,40 @@
+FIG016:
+  mau_hinh: phang
+  dung:
+  - _1 = tu_do 15 461
+  - _2 = tu_do 1090 461
+  - A = tu_do 137 253
+  - B = tu_do 959 146
+  - T = tren _1-_2 288 460
+  rang_buoc:
+  - _1-_2 ngang
+  net:
+  - _1-_2
+  - A-T-B
+  kiem:
+  - T thuoc_doan _1-_2
+  cham:
+  - A
+  - B
+  - T
+  vat:
+  - - cang
+    - 130
+    - 235
+    - 100
+  - - nha_may
+    - 966
+    - 133
+    - 115
+  - - kho
+    - 301
+    - 440
+    - 60
+  chu:
+  - - $d$
+    - 1062
+    - 415
+  huong_nhan:
+    T: duoi
+    A: trai
+    B: duoi_phai

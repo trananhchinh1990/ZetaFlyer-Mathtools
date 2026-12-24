@@ -1,0 +1,16 @@
+FIG035:
+  cao_pt: 141.2
+  meo: 1.0
+  nguon: fig_crops
+  px:
+  - 706
+  - 588
+  rong_pt: 169.6
+FIG036:
+  cao_pt: 160.1
+  meo: 1.001
+  nguon: fig_crops
+  px:
+  - 619
+  - 667
+  rong_pt: 148.7

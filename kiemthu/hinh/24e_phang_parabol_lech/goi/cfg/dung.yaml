@@ -1,0 +1,96 @@
+FIG036:
+  mau_hinh: phang
+  dung:
+  - O = tu_do 292 183
+  - _e = tu_do 385 183
+  - _y = quay _e O -90
+  - _f = chia O-_e 2
+  - _X = chia O-_y 4
+  - _L = chia O-_e 2.3
+  - _n = chia O-_e -1.5
+  - _N = chia O-_y 5.29
+  - _u = tinh_tien _N O-_L
+  - _v = tinh_tien _N O-_n
+  - C = tren_parabol O _v _u 0.50204
+  - B = doi_xung C O-_y
+  - _h = song_song _X O-_e
+  - A = hinh_chieu B _h
+  - D = hinh_chieu C _h
+  - _x0 = chia O-_e -2.85
+  - _x1 = chia O-_e 2.85
+  - _y0 = chia O-_y 4.9
+  - _y1 = chia O-_y -1.2
+  - _1 = chia O-_y 1
+  - _2 = chia O-_y 2
+  - _3 = chia O-_y 3
+  - _m1 = chia O-_e -1
+  - _m2 = chia O-_e -2
+  - _h1 = chia O-_e 0.5
+  - _h2 = chia O-_e 1.5
+  - _h3 = chia O-_e -0.5
+  - _h4 = chia O-_e -1.5
+  rang_buoc:
+  - O-_e = 1
+  - O-_e ngang
+  mui_ten:
+  - _x0->_x1
+  - _y0->_y1
+  parabol:
+  - O _v _u
+  net:
+  - A-B-C-D-A
+  kiem:
+  - BC = 2.3094
+  - CD = 2.66667
+  - O-_X = 4
+  cham:
+  - A
+  - B
+  - C
+  - D
+  - O
+  - _e
+  - _f
+  - _m1
+  - _m2
+  - _1
+  - _2
+  - _3
+  - _X
+  - _h1
+  - _h2
+  - _h3
+  - _h4
+  nhan:
+    O: ''
+  chu:
+  - - $-2$
+    - 103
+    - 215
+  - - $-1$
+    - 192
+    - 215
+  - - $1$
+    - 387
+    - 215
+  - - $2$
+    - 482
+    - 215
+  - - $-1$
+    - 252
+    - 276
+  - - $-2$
+    - 252
+    - 369
+  - - $-3$
+    - 252
+    - 462
+  - - $-4$
+    - 252
+    - 535
+  - - $x$
+    - 575
+    - 205
+  - - $y$
+    - 318
+    - 55

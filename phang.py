@@ -24,7 +24,7 @@ FIG001:
   kiem: ["AB vuong CH", "A B K C cung_tron"]   # tính chất đề cho / đề bắt chứng minh -> máy thử trên hình
 
 LỆNH DỰNG ĐIỂM (đường thẳng viết AB hoặc tên đường d; đường tròn viết (O)):
-  tu_do x y | tren AB x y | tren d x y | tren (O) x y (điểm chạy trên đường, x y = vị trí gần đúng trên ảnh)
+  tu_do x y | dat x y (điểm cố định, máy không nắn: khung, sơ đồ) | tren AB x y | tren d x y | tren (O) x y (điểm chạy trên đường, x y = vị trí gần đúng trên ảnh)
   giao AB CD | giao AB (O) khac C | giao (O) (I) khac A | giao AB (O) gan x y (hai nghiệm: ghi `khac <điểm đã có>` hoặc `gan x y`)
   hinh_chieu A BC | trung_diem AB | chia AB 2/3 (A + 2/3·AB) | doi_xung A O | doi_xung A BC | hbh ABC (D để ABCD là hình bình hành)
   truc_tam ABC | trong_tam ABC | tam_ngoai ABC | tam_noi ABC | tam_bang A BC | trung_cung (O) BC gan x y | tinh_tien C AB
@@ -49,6 +49,8 @@ KHÁC (đều tùy chọn): an_tron: ["(O)"] (không vẽ cả đường tròn; 
   huong_nhan: {A: tren, AB: duoi_phai} (chữ đặt sai phía: tren | duoi | trai | phai | tren_trai | tren_phai | duoi_trai | duoi_phai | số độ)
   cham: tat_ca | khong | [O, A] (mặc định máy nhìn gốc) · cham_them: [K] (cộng vào chấm máy nhận/hình cha) · cham_rong: true (chấm rỗng) · mui_ten: ["A->B", "A<->B"] · chu: [["a)", x, y]] (chữ rời, px ảnh gốc) · mau: goc | den · mau_net: {"A-E": "#D06030", dut: "#D06030"} (máy đo màu sai: khai màu từng đoạn / mọi nét đứt)
   ke_thua: FIG025 (lấy khai báo hình khác rồi CỘNG THÊM; dòng dung trùng tên thì thay; `chu`, `cham` khai lại thì THAY) + bo_net: [A-D], bo_diem: [K] · bo_qua: {"B-E": "lý do"} (nét máy báo thiếu nhưng không phải nét)
+  parabol: ["V A B", "V A B dut"] (cung parabol đỉnh V, hai mút A B đối xứng qua trục) + lệnh `C = tren_parabol V A B 0.5` (k = -1 tại A, 0 tại V, 1 tại B) · elip thêm chữ `khuat` = nửa sau nét đứt · to: ["parabol V A B", "elip O A 0.3"]
+  vat: [["cay", A, 190], ["nha_may", 966, 132, 110]] (biểu tượng phẳng: cay | nha_may | cang | kho; chân giữa đặt tại điểm hoặc x y, chiều cao px ảnh gốc) · mau_net nhận cả tên mũi tên "A->B", "elip …", "parabol …"
   goc_sai: "gốc vẽ AI = 0,6·AO, đề cho AI = 2/3·AO" (gốc trái đề: vẫn vẽ ĐÚNG ĐỀ, chỗ lệch gốc không chặn nữa)
 """
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
@@ -58,6 +60,17 @@ import numpy as np
 TEN = r"(?:_\w+|[A-Za-z](?:_?\d+)?'*)"
 HOA = r"[A-Z](?:_?\d+)?'*"
 PT = 28.3465
+# [24e] vật minh họa: tên -> (rộng/cao, TikZ trong khung cao 1, chân giữa ở (0,0))
+VAT = {
+    'cay': (0.86, r'\fill[brown!70!black] (-.09,0)--(-.045,.12)--(-.05,.45)--(.05,.45)--(.045,.12)--(.09,0)--cycle;'
+                  r'\fill[green!45!black] (-.2,.56) circle[radius=.2] (.2,.56) circle[radius=.2] (0,.78) circle[radius=.22] (-.17,.7) circle[radius=.18] (.18,.7) circle[radius=.18];'
+                  r'\fill[green!60!black] (-.22,.62) circle[radius=.11] (.1,.6) circle[radius=.12] (.02,.84) circle[radius=.12];'),
+    'nha_may': (1.15, r'\draw[fill=white] (-.5,0)--(-.5,.45)--(-.42,.45)--(-.4,1)--(-.28,1)--(-.26,.45)--(-.14,.45)--(-.12,1)--(0,1)--(.02,.45)--(.12,.45)--(.12,.6)--(.34,.45)--(.34,.6)--(.56,.45)--(.56,0)--cycle;'
+                      r'\draw (-.5,.45)--(.12,.45);\foreach \x in {-.4,-.16,.08,.32} \draw (\x,.13) rectangle +(.14,.16);\draw (.14,.95) circle[radius=.055] (.27,.99) circle[radius=.07];'),
+    'cang': (1.1, r'\draw[fill=white] (-.5,0) rectangle (-.32,1);\draw (-.5,0)--(-.32,.2)--(-.5,.4)--(-.32,.6)--(-.5,.8)--(-.32,1) (-.32,1)--(.3,.78)--(.3,.7)--(-.32,.82) (.24,.7)--(.24,.58);'
+                  r'\draw[fill=white] (-.2,0) rectangle (.14,.42) (.14,0) rectangle (.52,.5);\foreach \x in {-.13,.01} \foreach \y in {.08,.24} \draw (\x,\y) rectangle +(.07,.09);\foreach \x in {.22,.37} \foreach \y in {.08,.29} \draw (\x,\y) rectangle +(.08,.11);'),
+    'kho': (1.05, r'\draw[fill=white] (-.5,0)--(-.5,.8)--(0,1)--(.5,.8)--(.5,0)--cycle;\draw (-.5,.72)--(.5,.72) (-.34,0)--(-.34,.6)--(.34,.6)--(.34,0) (-.34,.5)--(.34,.5);\draw (-.24,0) rectangle +(.22,.18) (.02,0) rectangle +(.22,.18) (-.11,.18) rectangle +(.22,.18);'),
+}
 KHUNG = """mau_hinh: phang          # hình học phẳng: viết lại ĐỀ thành các bước dựng (cú pháp đủ: đầu tools/phang.py). Đọc x y trên ảnh: python3 tools/phang.py xem GOI FIG
   dung:
     - A = tu_do …            # điểm tự do: x y (px ảnh gốc, gần đúng); điểm khác dựng theo đề: giao, hinh_chieu, trung_diem, truc_tam, tiep_diem…
@@ -267,6 +280,8 @@ class Dung:
             return o + a * math.cos(g) + b * math.sin(g)
         if l == 'hinh_chieu': return s._chieu(s.p(ar[0]), s.dt(ar[1]))
         if l == 'trung_diem': a, b = s.ps(ar[0] if len(ar) == 1 else '-'.join(ar), 2); return (a + b) / 2
+        if l == 'dat': return complex(so(ar[0]), -so(ar[1]))                 # [24e] điểm CỐ ĐỊNH (khung, sơ đồ chữ): máy không nắn
+        if l == 'tren_parabol': return para(s.p(ar[0]), s.p(ar[1]), s.p(ar[2]), so(ar[3]))      # đỉnh V qua A, B; k = -1 tại A, 1 tại B
         if l == 'chia': a, b = s.ps(ar[0], 2); return a + (b - a) * so(ar[1])
         if l == 'doi_xung':
             a = s.p(ar[0])
@@ -505,6 +520,11 @@ def cung_cua(t, D):
     return o, r, g0, g0 + (g1 - g0) % (2 * math.pi), 'dut' in ar
 
 
+def para(V, A, B, t):
+    """điểm tham số t của parabol đỉnh V qua A (t=-1), B (t=1); trục = đường nối V với trung điểm AB"""
+    return V + t * (B - A) / 2 + t * t * ((A + B) / 2 - V)
+
+
 def khoi_net(v, D):
     """khối tròn -> nét: ('k', tên, (z1, z2), đứt) | ('e', tên, (o, a, b, t0, t1), đứt) | ('c', …). Nhìn từ trên xuống; trục nằm ngang: thấy mặt phải"""
     N, V = [], {}; PI = math.pi
@@ -561,8 +581,16 @@ def cac_net(v, D):
             o, u, w = D.elip_nt(ar[1]); g = math.atan2(2 * dot(u, w), abs(u) ** 2 - abs(w) ** 2) / 2; a, b = u * math.cos(g) + w * math.sin(g), w * math.cos(g) - u * math.sin(g)
             if cr(a, b) < 0: b = -b
             N.append(('e', f'elip {t}', (o, a, b, 0, 2 * math.pi), 'dut' in ar)); continue
+        if 'khuat' in ar:                                                # [24e] nửa phía sau (phía trên) nét đứt
+            o, a = D.p(ar[0]), D.p(ar[1]) - D.p(ar[0]); b = a * 1j * so(ar[2]); N += [('e', f'elip {t} (trước)', (o, a, b, math.pi, 2 * math.pi), False), ('e', f'elip {t} (sau)', (o, a, b, 0, math.pi), True)]; continue
         if len(ar) < 3: raise Loi(f'elip "{t}": dạng đúng "O A 0.3" (tâm O, mút trục A, trục kia = 0.3·OA), thêm `dut` nếu nét đứt')
         o, a = D.p(ar[0]), D.p(ar[1]) - D.p(ar[0]); N.append(('e', f'elip {t}', (o, a, a * 1j * so(ar[2]), 0, 2 * math.pi), 'dut' in ar))
+    for t in v.get('parabol') or []:                                    # "V A B [dut]"
+        ar = str(t).split()
+        if len(ar) < 3: raise Loi(f'parabol "{t}": dạng đúng "V A B" (đỉnh V, hai mút A B đối xứng qua trục)')
+        z = [D.p(x) for x in ar[:3]]
+        if abs(dot((z[1] + z[2]) / 2 - z[0], z[2] - z[1])) > 2e-3 * abs(z[2] - z[1]) * abs((z[1] + z[2]) / 2 - z[0]): raise Loi(f'parabol "{t}": A, B phải đối xứng nhau qua trục đi qua đỉnh V (dựng B = doi_xung A <trục>)')
+        N.append(('b', f'parabol {t}', tuple(z), 'dut' in ar))
     for t in v.get('mui_ten') or []:
         m = re.fullmatch(r'\s*(\S+?)\s*(<?->)\s*(\S+)\s*', str(t))
         if not m: raise Loi(f'mui_ten "{t}": dạng đúng "A->B" hoặc "A<->B"')
@@ -571,6 +599,7 @@ def cac_net(v, D):
 
 
 def mau_net(n, buoc=2.0, dau=0.0):
+    if n[0] == 'b': V, A, B = n[2]; return para(V, A, B, np.linspace(-1, 1, max(24, int((abs(V - A) + abs(V - B)) / buoc))))
     if n[0] == 'e': o, a, b, g0, g1 = n[2]; t = np.linspace(g0, g1, max(24, int(abs(a) * abs(g1 - g0) / buoc))); return o + a * np.cos(t) + b * np.sin(t)
     if n[0] in 'dkm': a, b = n[2]; L = abs(b - a); t = np.linspace(dau, 1 - dau, max(8, int(L * (1 - 2 * dau) / buoc))); return a + (b - a) * t
     o, r, g0, g1 = n[2]; t = np.linspace(g0, g1, max(24, int(r * (g1 - g0) / buoc))); return o + r * np.exp(1j * t)
@@ -591,7 +620,7 @@ def do_meo(v, M):
         M.sy = min(max(t[n], 0.7), 1.4)
         try: D.chay(t[:n]); N = cac_net(v, D)
         except Loi: return np.full(m_ + 2 * len(moc) + 1, 1e3)
-        r_ = [np.minimum(M.do(k[2][0] + (k[2][1] - k[2][0]) * np.linspace(0, 1, 40) if k[0] in 'dkm' else k[2][0] + k[2][1] * np.exp(1j * np.linspace(k[2][2], k[2][3], 40))), tran) for k in N]
+        r_ = [np.minimum(M.do((lambda z_: z_[np.linspace(0, len(z_) - 1, 40).astype(int)])(mau_net(k)) if k[0] in 'be' else k[2][0] + (k[2][1] - k[2][0]) * np.linspace(0, 1, 40) if k[0] in 'dkm' else k[2][0] + k[2][1] * np.exp(1j * np.linspace(k[2][2], k[2][3], 40))), tran) for k in N]
         e = np.array([D.P[t_] for t_, _ in moc]) - np.array([z_ for _, z_ in moc]) if moc else np.zeros(0); e = e.real, np.array([D.P[t_].imag * M.sy - z_.imag for t_, z_ in moc])
         return np.concatenate(r_ + [wm * e[0], wm * e[1], [3 * (t[n] - 1)]])
     moc = list(D.moc); m_ = 40 * len(cac_net(v, D))
@@ -610,7 +639,7 @@ def do_meo(v, M):
 def gian_khai(v, sy):
     """đổi mọi y khai (px ảnh gốc) sang ảnh đã khử giãn"""
     g = lambda m: f'{m.group(1)} {m.group(2)} {float(m.group(3)) / sy:.2f}'
-    v['dung'] = [re.sub(r'((?:tu_do|gan|tren\s+(?:\([^)]*\)|\S+)|vanh\s+\S+\s+\S+))\s+(-?[\d.]+)\s+(-?[\d.]+)', g, str(d)) for d in v['dung']]
+    v['dung'] = [re.sub(r'((?:tu_do|dat|gan|tren\s+(?:\([^)]*\)|\S+)|vanh\s+\S+\s+\S+))\s+(-?[\d.]+)\s+(-?[\d.]+)', g, str(d)) for d in v['dung']]
     v['cung'] = [re.sub(r'(qua)\s+(-?[\d.]+)\s+(-?[\d.]+)', g, str(c)) for c in v.get('cung') or []]
     if v.get('chu'): v['chu'] = [[t, x, float(y) / sy] for t, x, y in v['chu']]
     if v.get('kich_thuoc'): v['kich_thuoc'] = [[a, b, x, float(y) / sy] for a, b, x, y in v['kich_thuoc']]
@@ -646,6 +675,7 @@ def nan(D, v, M):
             if k[0] == 'm': continue                                    # mũi tên chú thích: giữ chỗ khai, không để nét gần đó hút
             m = 40 if k[0] in 'dkm' else 90
             if k[0] == 'e': o, a_, b_, g0, g1 = k[2]; tt = np.linspace(g0, g1, m); z = o + a_ * np.cos(tt) + b_ * np.sin(tt); L = abs(a_) * abs(g1 - g0) * 0.7
+            elif k[0] == 'b': z = para(*k[2], np.linspace(-1, 1, m)); L = abs(k[2][0] - k[2][1]) + abs(k[2][0] - k[2][2])
             elif k[0] in 'dkm': z = k[2][0] + (k[2][1] - k[2][0]) * np.linspace(0, 1, m); L = abs(k[2][1] - k[2][0])
             else: o, R, g0, g1 = k[2]; z = o + R * np.exp(1j * np.linspace(g0, g1, m)); L = R * (g1 - g0)
             L = L0.setdefault(k[1], L)                                 # trọng số theo độ dài LÚC ĐẦU: hình không "co sụp" để giảm sai số
@@ -825,7 +855,7 @@ def khop_ke_thua(g, im_moi, im_cu):
     else: s_ = min((u1 - u0) / max(x1 - x0, 1), (w1 - w0) / max(y1 - y0, 1)); tot = (s_, u0 - x0 * s_, w0 - y0 * s_)
     s_, a, b = tot
     def f(m): return f'{m.group(1)} {float(m.group(2)) * s_ + a:.1f} {float(m.group(3)) * s_ + b:.1f}' + (f' {float(m.group(4)) * s_:.1f}' if m.group(4) else '')
-    mau = r"((?:tu_do|gan|qua|tren\s+(?:\([^)]*\)|\S+)|vanh\s+\S+\s+\S+))\s+(-?[\d.]+)\s+(-?[\d.]+)(?:\s+([\d.]+))?"
+    mau = r"((?:tu_do|dat|gan|qua|tren\s+(?:\([^)]*\)|\S+)|vanh\s+\S+\s+\S+))\s+(-?[\d.]+)\s+(-?[\d.]+)(?:\s+([\d.]+))?"
     g['dung'] = [re.sub(mau, f, str(d)) for d in g['dung']]; g['cung'] = [re.sub(mau, f, str(d)) for d in g.get('cung') or []]
     if g.get('chu'): g['chu'] = [[t, float(x) * s_ + a, float(y) * s_ + b] for t, x, y in g['chu']]
 
@@ -839,7 +869,7 @@ def ve(DG, pkg, f, v, kt, de):
 def _ve(DG, pkg, f, v, kt, de, plan):
     import cv2
     im = DG.anh(DG.goc_png(pkg, f)); M = Muc(im); v = ke_thua(v, plan, f, lambda k_: DG.anh(DG.goc_png(pkg, k_)))
-    la = set(v) - {'mau_hinh', 'dung', 'net', 'dut', 'goc_vuong', 'kiem', 'rang_buoc', 'an_tron', 'dut_tron', 'cung', 'goc', 'bang', 'to', 'nhan', 'nhan_canh', 'cham', 'mui_ten', 'chu', 'mau', 'bo_qua', 'qa_da_bao', 'goc_sai', 'phong', 'huong_nhan', 'co_chu', 'khoi', 'kich_thuoc', 'to_goc_vuong', 'cham_rong', 'cham_them', 'mau_net', 'elip', 'det', '_sy', '_meo'}
+    la = set(v) - {'mau_hinh', 'dung', 'net', 'dut', 'goc_vuong', 'kiem', 'rang_buoc', 'an_tron', 'dut_tron', 'cung', 'goc', 'bang', 'to', 'nhan', 'nhan_canh', 'cham', 'mui_ten', 'parabol', 'vat', 'chu', 'mau', 'bo_qua', 'qa_da_bao', 'goc_sai', 'phong', 'huong_nhan', 'co_chu', 'khoi', 'kich_thuoc', 'to_goc_vuong', 'cham_rong', 'cham_them', 'mau_net', 'elip', 'det', '_sy', '_meo'}
     if la: raise Loi(f'khóa lạ: {", ".join(sorted(la))} (cú pháp: đầu tools/phang.py)')
     for t in v.get('huong_nhan') or {}:
         h_ = v['huong_nhan'][t]
@@ -893,6 +923,13 @@ def _ve(DG, pkg, f, v, kt, de, plan):
         a, o, b = D.ps(g, 3); r = min(0.09 * M.cheo, 0.6 * min(abs(a - o), abs(b - o)))
         cv2.fillPoly(mk, [np.array([pt(o), pt(o + r * (a - o) / abs(a - o)), pt(o + r * ((a - o) / abs(a - o) + (b - o) / abs(b - o))), pt(o + r * (b - o) / abs(b - o))], np.int32)], 1)
     for z in P.values(): cv2.circle(mk, pt(z), int(2 * M.w + 3), 1, -1)
+    vat = []
+    for e in v.get('vat') or []:                                        # [24e] vật minh họa (biểu tượng phẳng): [tên, chân giữa (điểm hoặc x, y), chiều cao px]
+        if len(e) not in (3, 4) or e[0] not in VAT: raise Loi(f'vat {e}: dạng đúng [{" | ".join(VAT)}, A, cao] hoặc [tên, x, y, cao] (x y = giữa chân vật, cao theo px ảnh gốc)')
+        z = P[e[1]] if len(e) == 3 and e[1] in P else complex(so(str(e[1])), -so(str(e[2]))) if len(e) == 4 else D.p(str(e[1])); h = so(str(e[-1]))
+        if not 0 < h <= 0.4 * M.cheo: raise Loi(f'vat {e}: chiều cao phải > 0 và ≤ 40% đường chéo ảnh (vật chỉ là minh họa, không che nét của hình)')
+        w = h * VAT[e[0]][0] / 2; vat.append((e[0], z, h))
+        cv2.rectangle(mk, (int(z.real - 1.25 * w - 4), int(-z.imag - 1.06 * h - 4)), (int(z.real + 1.25 * w + 4), int(-z.imag + 2)), 1, -1)
     chu_goc = cum(ta & (mk == 0), M.w, M.H, M.W)
     Nn, Pn = N, dict(P)
     if xo:
@@ -935,7 +972,8 @@ def _ve(DG, pkg, f, v, kt, de, plan):
         co_ = [c for n, c in zip(N, mau_n) if c != '?' and (n[0] in 'ce') == (lo_ == 'c')] or [c for c in mau_n if c != '?'] or [None]; ch__ = max(set(co_), key=co_.count)
         mau_n = [ch__ if c == '?' and (n[0] in 'ce') == (lo_ == 'c') else c for n, c in zip(N, mau_n)]
     kh_ = {frozenset(tach(str(t))): str(c).lstrip('#').upper() for t, c in (v.get('mau_net') or {}).items() if t != 'dut'}; md_ = str((v.get('mau_net') or {}).get('dut', '')).lstrip('#').upper()
-    mau_n = [kh_.get(frozenset(n[1].split('-')) if n[0] == 'd' else None) or (md_ if md_ and n[3] else c) for n, c in zip(N, mau_n)]
+    kx_ = {str(t).replace(' ', ''): str(c).lstrip('#').upper() for t, c in (v.get('mau_net') or {}).items()}   # [24e] mũi tên "A->B", "elip O A 0.3", "parabol V A B"
+    mau_n = [kx_.get(re.sub(r'\((?:trước|sau)\)$', '', n[1]).replace(' ', '')) or kh_.get(frozenset(n[1].split('-')) if n[0] == 'd' else None) or (md_ if md_ and n[3] else c) for n, c in zip(N, mau_n)]
     for n, c in zip(N, mau_n):
         if c: dem_[c] = dem_.get(c, 0) + 1
     cum_mau = sorted(dem_, key=lambda c: -sum(m for e, m in dem_.items() if _sac(c, e) < 15) - 0.1 * dem_[c])
@@ -989,6 +1027,8 @@ def _ve(DG, pkg, f, v, kt, de, plan):
             if k4[0] == 'non': t0 = math.asin(min(.98, abs(b) / abs(w))); vg_ = [o + a * math.cos(x) + sg * b * math.sin(x) for x in np.linspace(PI - t0, 2 * PI + t0, 30)]; return '--'.join(q(x) for x in [z[1], *vg_]) + '--cycle', o + 0.3 * w + 0.25 * a
             r2 = r if k4[0] == 'tru' else abs(z[3] - z[1]); c1 = [o + a * math.cos(x) - sg * b * math.sin(x) for x in np.linspace(0, PI, 24)]; c2 = [z[1] + r2 / r * (a * math.cos(x) + sg * b * math.sin(x)) for x in np.linspace(PI, 0, 24)]
             return '--'.join(q(x) for x in c1 + c2) + '--cycle', o + 0.4 * w + 0.6 * a
+        if k4[0] == 'parabol': z = [D.p(x) for x in k4[1:4]]; return '--'.join(q(para(*z, x)) for x in np.linspace(-1, 1, 40)) + '--cycle', para(*z, 0) * 0.5 + (z[1] + z[2]) * 0.25
+        if k4[0] == 'elip': n_ = cac_net({'elip': [' '.join(x for x in k4[1:] if x not in ('khuat', 'dut'))]}, D)[-1][2]; return elip(*n_), n_[0] + 0.45 * n_[1]
         ar = re.findall(r'\([^)]*\)|\S+', t); w = lambda z, r: f'{q(z)} circle[radius={r * k / PT:.3f}]'
         if ar[0] in ('quat', 'vien'):
             o, r = D.tr(ar[1]); a, b = [D.p(x) for x in (ar[2:4] if len(ar) > 3 else tach(ar[2]))]; g0 = math.atan2((a - o).imag, (a - o).real); g1 = g0 + (math.atan2((b - o).imag, (b - o).real) - g0 + math.pi) % (2 * math.pi) - math.pi
@@ -1051,6 +1091,8 @@ def _ve(DG, pkg, f, v, kt, de, plan):
             w = np.exp(1j * (g0 + dg / 2 + (i - (int(e['vach']) - 1) / 2) * 0.16)); r = r0 + (n - 1) * 0.85 / k; cg.append(f'\\draw[mdb vach{"," + m_ if m_ else ""}] {q(o + (r - 1.7 / k) * w)}--{q(o + (r + 1.7 / k) * w)};')
         if e.get('nhan'): ng.append((str(e['nhan']), o, g0 + dg / 2, r0 + (n - 1) * 1.7 / k, abs(dg)))
     B += vs + cg
+    for te, z, h in vat:                                                 # vật vẽ dưới nét; nhãn tránh khung vật
+        z = (z - c0) * np.exp(-1j * xo) + c0; w = h * VAT[te][0] / 2; L.append([z + complex(a_ * w, b_ * h) for a_ in np.linspace(-1, 1, 9) for b_ in np.linspace(0.04, 1, 9)]); B.append(f'\\begin{{scope}}[shift={{{q(z)}}},scale={h * k / PT:.3f},line width=0.45pt]{VAT[te][1]}\\end{{scope}}')
     # nét
     for (loai, ten, dl, dt), c_ in zip(N, mau_n):
         m_ = gop(c_); st = ('mdb phu' if dt else 'mdb canh') + (',' + m_ if m_ else '')
@@ -1058,6 +1100,7 @@ def _ve(DG, pkg, f, v, kt, de, plan):
         if loai == 'd': a, b = ten.split('-'); B.append(f'\\draw[{st}] ({tk[a]})--({tk[b]});')
         elif loai == 'm': B.append(f'\\draw[line width=0.5pt{"," + m_ if m_ else ""},{"{Stealth[length=1.8mm]}" if "<" in ten else ""}-{{Stealth[length=1.8mm]}}] {q(dl[0])}--{q(dl[1])};')
         elif loai == 'k': B.append(f'\\draw[{st}] {q(dl[0])}--{q(dl[1])};')
+        elif loai == 'b': V_, A_, B_ = dl; q_ = 2 * V_ - (A_ + B_) / 2; B.append(f'\\draw[{st}] {q(A_)}..controls {q(A_ + 2 / 3 * (q_ - A_))} and {q(B_ + 2 / 3 * (q_ - B_))}..{q(B_)};')
         elif loai == 'e': B.append(f'\\draw[{st}] {elip(*dl)};')
         elif loai == 'c' and re.search(r'#[0-9A-Fa-f]{6}\b', ten):            # cung tự khai màu
             c_ = re.search(r'#([0-9A-Fa-f]{6})', ten).group(1).upper(); m_ = MAU.setdefault(c_, f'phm{chr(97 + len(MAU))}')

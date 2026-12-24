@@ -101,3 +101,15 @@ FIG082:
   elip: ["noi_tiep A'B'C'D' dut"]
   kiem: ["OA = OC", "O-_M // AA'"]
   cham: khong
+# cửa hầm parabol cao 4 m, chân rộng 4 m: hai chân đối xứng qua trục, khung chữ nhật có hai đỉnh trên parabol
+FIG035:
+  mau_hinh: phang
+  dung: [_A = tu_do 128 402, _B = tu_do 505 402, _t = trung_truc _A-_B, _M = trung_diem _A-_B, _V = tren _t 315 22, _P = tren_parabol _V _A _B -0.5, _Q = tren_parabol _V _A _B 0.5,
+    _R = hinh_chieu _P _A-_B, _S = hinh_chieu _Q _A-_B, _1 = chia _A-_B -0.25, _2 = chia _A-_B 1.25]
+  rang_buoc: [_A-_B ngang, _V-_M = _A-_B]
+  parabol: [_V _A _B]
+  net: [_P-_Q, _P-_R, _Q-_S, _1-_2]
+  kiem: [_V-_M = _A-_B, _P-_Q // _A-_B]
+  kich_thuoc: [[_A-_B, $4$ m, 315, 520], [_M-_V, $4$ m, 607, 200]]
+  cham: khong
+  nhan: khong

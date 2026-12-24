@@ -1,0 +1,98 @@
+FIG023:
+  mau_hinh: khoi_tron
+  dung:
+  - _a = tu_do 52 97
+  - _b = tu_do 86.5 97
+  - _ta = vuong_goc _a _a-_b
+  - _c = tren _ta 52 31
+  - _e = tu_do 191.5 97
+  - _f = tu_do 226 97
+  - _te = vuong_goc _e _e-_f
+  - _g = tren _te 191.5 38
+  - _u = tinh_tien _g _e-_f
+  - _q1 = tu_do 157 57
+  - _q2 = tu_do 226 45
+  - _q3 = tu_do 226 19
+  - _q4 = tinh_tien _q1 _q2-_q3
+  - _h1 = tinh_tien _e _f-_e
+  - _h2 = trung_diem _q1-_q4
+  - _h3 = trung_diem _q2-_q3
+  - _i = tu_do 329 98
+  - _j = tu_do 360.5 98
+  - _ti = vuong_goc _i _i-_j
+  - _k = tren _ti 329 34
+  - _l = tinh_tien _k _i-_j
+  - _j2 = doi_xung _j _i
+  - _l2 = doi_xung _l _k
+  - _tk = trung_truc _j-_l
+  - _v = tren _tk 366 66
+  - _mm = trung_diem _i-_k
+  - _v2 = doi_xung _v _mm
+  - _m = tu_do 471 98
+  - _n = tu_do 493 98
+  - _tm = vuong_goc _m _m-_n
+  - _p = tren _tm 471 31
+  - _r = tu_do 505 31
+  - _cb = tinh_tien _c _a-_b
+  rang_buoc:
+  - _a-_b ngang
+  - _e-_f ngang
+  - _i-_j ngang
+  - _m-_n ngang
+  - _p-_r ngang
+  - _q2-_q3 doc
+  khoi:
+  - tru _a _c _b
+  - non_cut _m _p _n _r
+  elip:
+  - _e _f 0.36 khuat
+  - noi_tiep _q1-_q2-_q3-_q4
+  - _i _j 0.36 khuat
+  - _k _l 0.36
+  net:
+  - _h1-_h2
+  - _f-_h3
+  parabol:
+  - _v _j _l
+  - _v2 _j2 _l2
+  to:
+  - vung: tru _a _c _b
+    mau: '#CFF0FB'
+  - vung: mat _c _cb
+    mau: '#EAF8FE'
+  - vung: _h1-_f-_h3-_h2
+    mau: '#BFE6C0'
+  - vung: elip _e _f 0.36
+    mau: '#A5DAA8'
+  - vung: elip noi_tiep _q1-_q2-_q3-_q4
+    mau: '#DFF2DF'
+  - vung: _j2-_j-_l-_l2
+    mau: '#FFFBBE'
+  - vung: parabol _v _j _l
+    mau: '#FFFBBE'
+  - vung: parabol _v2 _j2 _l2
+    mau: '#FFFBBE'
+  - vung: elip _i _j 0.36
+    mau: '#FBF58F'
+  - vung: elip _k _l 0.36
+    mau: '#FFFEE8'
+  - vung: non_cut _m _p _n _r
+    mau: '#D9BFE3'
+  kiem:
+  - _a-_c vuong _a-_b
+  - _j-_l = _j2-_l2
+  cham: khong
+  nhan: khong
+  chu:
+  - - $a)$
+    - 52
+    - 123
+  - - $b)$
+    - 192
+    - 123
+  - - $c)$
+    - 329
+    - 123
+  - - $d)$
+    - 471
+    - 123

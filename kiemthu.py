@@ -141,6 +141,18 @@ def _de_hs_lo(v):   # [23b] mỗi dòng một kiểu lộ đáp án (dòng cuố
     return [de_hoc_sinh.tao('\\begin{document}\n\\textbf{Câu 1.} Hỏi?\n\n' + x + '\n\\end{document}')[1] for x in v.split('\n')]
 
 
+def _phang(v):   # [24c] mẫu phang/khoi_tron: các bước dựng -> từng tính chất ĐÚNG/SAI; dòng sai cú pháp -> lời báo; khối tròn -> nét liền/đứt
+    import phang; ra = {}
+    for ten, m in v.items():
+        try:
+            D = phang.Dung(m.get('dung') or [], m.get('khoi')).chay(); r = {}
+            for q in m.get('kiem') or []:
+                try: r[q] = ('RỖNG' if phang.rong_nghia(q, D) else 'ĐÚNG' if max(map(abs, phang.lech(q, D, 1.0))) < 1e-7 else 'SAI') + (' (cần đơn vị)' if phang.co_don_vi(q, D) else '')
+                except phang.Loi as e: r[q] = f'LỖI: {e}'
+            if m.get('khoi'): r['net'] = [f'{n[0]} {n[1]} {"đứt" if n[3] else "liền"}' for n in phang.khoi_net(m, D)]
+            ra[ten] = r
+        except phang.Loi as e: ra[ten] = f'LỖI: {e}'
+    return ra
 def _kiem_menh_de(v):   # [24a] mệnh đề lý thuyết: so kết luận từng mục (không so bộ số ngẫu nhiên)
     import kiem_menh_de as K
     try: ra, ma = K.chay(K.doc_yaml(v['yaml']), v.get('mau', 4000))
@@ -253,7 +265,7 @@ def _review_chan(v):   # [22a-12] review_draft: máy kiểm thiếu kết quả 
     return [l for l in r.stdout.split('\n') if l.startswith('CON_VIEC')] + [l for l in t.split('\n') if 'kiem_hong' in l or 'oxyz_KHAC' in l]
 
 
-HAM = {'tach_node': _tach_node, 'eqbien': _eqbien, 'dau_phay': _dau_phay, 'logcheck': _logcheck, 'review_chan': _review_chan, 've_so_lieu': _ve_so_lieu, 'hienthi': _hienthi, 'walk_giua': _walk_giua, 'quan_he': _quan_he, 'bao_loi': _bao_loi, 'gon_tailieu': _gon_tl, 'khoi_de': _khoi_de, 'ma_thoat': _ma_thoat, 'dung_lai': _dung_lai, 'da_thu': _da_thu, 'cfg_yaml': _cfg_yaml, 'duyet_khoa': _duyet_khoa, 'mau_vat': _mau_vat, 'gocsai': _gocsai, 'goc_sai': _goc_sai, 'hinhdang': _hinhdang, 'tabnorm': _tabnorm, 'taylint': _taylint, 'oxyz': _oxyz, 'loai_cu': _loai_cu, 'sgk': _sgk, 'tln_answer': _tln, 'sol_line': _sol, 'dot_mul': _dot, 'compact': _compact, 'lint_math': _lint, 'muot': _muot, 'eqcheck': _eq, 'pacheck': _pacheck, 'mkfix_gon': _mkfix_gon, 'lint_ngat': _lint_ngat, 'pdf_nguon': _pdf_nguon, 'unicode_math': _uni, 'pdf_anh': _pdf_anh, 'sosanh': _sosanh, 'de_hs': _de_hs, 'kiem_de': _kiem_de, 'kiem_menh_de': _kiem_menh_de, 'de_hs_lo': _de_hs_lo}   # [23c] mkfix_gon, lint_ngat   # [22d] pacheck   # [06k] muot, eqcheck   # [06j] dot_mul, compact, lint_math
+HAM = {'phang': _phang, 'tach_node': _tach_node, 'eqbien': _eqbien, 'dau_phay': _dau_phay, 'logcheck': _logcheck, 'review_chan': _review_chan, 've_so_lieu': _ve_so_lieu, 'hienthi': _hienthi, 'walk_giua': _walk_giua, 'quan_he': _quan_he, 'bao_loi': _bao_loi, 'gon_tailieu': _gon_tl, 'khoi_de': _khoi_de, 'ma_thoat': _ma_thoat, 'dung_lai': _dung_lai, 'da_thu': _da_thu, 'cfg_yaml': _cfg_yaml, 'duyet_khoa': _duyet_khoa, 'mau_vat': _mau_vat, 'gocsai': _gocsai, 'goc_sai': _goc_sai, 'hinhdang': _hinhdang, 'tabnorm': _tabnorm, 'taylint': _taylint, 'oxyz': _oxyz, 'loai_cu': _loai_cu, 'sgk': _sgk, 'tln_answer': _tln, 'sol_line': _sol, 'dot_mul': _dot, 'compact': _compact, 'lint_math': _lint, 'muot': _muot, 'eqcheck': _eq, 'pacheck': _pacheck, 'mkfix_gon': _mkfix_gon, 'lint_ngat': _lint_ngat, 'pdf_nguon': _pdf_nguon, 'unicode_math': _uni, 'pdf_anh': _pdf_anh, 'sosanh': _sosanh, 'de_hs': _de_hs, 'kiem_de': _kiem_de, 'kiem_menh_de': _kiem_menh_de, 'de_hs_lo': _de_hs_lo}   # [23c] mkfix_gon, lint_ngat   # [22d] pacheck   # [06k] muot, eqcheck   # [06j] dot_mul, compact, lint_math
 
 
 def build_fig(d, f):

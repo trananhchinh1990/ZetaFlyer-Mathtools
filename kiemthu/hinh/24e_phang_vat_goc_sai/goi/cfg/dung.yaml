@@ -1,0 +1,43 @@
+FIG031:
+  mau_hinh: phang
+  dung:
+  - A = tu_do 235 218
+  - B = tu_do 63 632
+  - C = tu_do 708 638
+  - (O) = ngoai_tiep ABC
+  - D = doi_xung A O
+  - H = hinh_chieu A BC
+  - I = trung_diem BC
+  rang_buoc:
+  - BC ngang
+  - AB*AC = 3*R(O)^2
+  net:
+  - A-B-C-A
+  - A-H
+  - A-I
+  - A-D
+  - B-O
+  - O-I
+  - C-D
+  dut_tron:
+  - (O)
+  goc_vuong:
+  - AHC
+  kiem:
+  - AB*AC = 3*R(O)^2
+  - AH = AB*AC/AD
+  - OI vuong BC
+  - AC vuong CD
+  cham:
+  - A
+  - B
+  - C
+  - D
+  - O
+  - H
+  - I
+  vat:
+  - - cay
+    - A
+    - 190
+  goc_sai: gốc vẽ AB·AC ≈ 2,5R², đề cho AB·AC = 3R²

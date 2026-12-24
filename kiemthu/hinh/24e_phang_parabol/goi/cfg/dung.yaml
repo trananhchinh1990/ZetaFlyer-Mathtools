@@ -1,0 +1,144 @@
+FIG035:
+  mau_hinh: phang
+  dung:
+  - _A = tu_do 128 402
+  - _B = tu_do 505 402
+  - _t = trung_truc _A-_B
+  - _M = trung_diem _A-_B
+  - _V = tren _t 315 22
+  - _P = tren_parabol _V _A _B -0.5
+  - _Q = tren_parabol _V _A _B 0.5
+  - _R = hinh_chieu _P _A-_B
+  - _S = hinh_chieu _Q _A-_B
+  - _1 = chia _A-_B -0.25
+  - _2 = chia _A-_B 1.25
+  - _7 = chia _A-_B 0.18
+  - _8 = quay _7 _A -90
+  - _3 = tinh_tien _2 _A-_8
+  - _4 = tinh_tien _1 _A-_8
+  rang_buoc:
+  - _A-_B ngang
+  - _V-_M = _A-_B
+  parabol:
+  - _V _A _B
+  net:
+  - _P-_Q
+  - _P-_R
+  - _Q-_S
+  - _1-_2
+  kiem:
+  - _V-_M = _A-_B
+  - _P-_Q // _A-_B
+  - _P-_R = _Q-_S
+  cham: khong
+  nhan: khong
+  kich_thuoc:
+  - - _A-_B
+    - $4$ m
+    - 315
+    - 520
+  - - _M-_V
+    - $4$ m
+    - 607
+    - 200
+  bo_qua:
+    mực: phần gạch chéo mặt đất và đầu mũi tên kích thước
+  to:
+  - vung: _1-_2-_3-_4
+    kieu: gach
+FIG036:
+  mau_hinh: phang
+  dung:
+  - O = tu_do 292 183
+  - _e = tu_do 385 183
+  - _y = quay _e O -90
+  - _f = chia O-_e 2
+  - _X = chia O-_y 4
+  - _L = chia O-_e 2.3
+  - _n = doi_xung _L O
+  - _N = chia O-_y 5.29
+  - _u = tinh_tien _N O-_L
+  - _v = tinh_tien _N O-_n
+  - C = tren_parabol O _v _u 0.50204
+  - B = doi_xung C O-_y
+  - _h = song_song _X O-_e
+  - A = hinh_chieu B _h
+  - D = hinh_chieu C _h
+  - _x0 = chia O-_e -2.85
+  - _x1 = chia O-_e 2.85
+  - _y0 = chia O-_y 4.9
+  - _y1 = chia O-_y -1.2
+  - _1 = chia O-_y 1
+  - _2 = chia O-_y 2
+  - _3 = chia O-_y 3
+  - _m1 = chia O-_e -1
+  - _m2 = chia O-_e -2
+  - _h1 = chia O-_e 0.5
+  - _h2 = chia O-_e 1.5
+  - _h3 = chia O-_e -0.5
+  - _h4 = chia O-_e -1.5
+  rang_buoc:
+  - O-_e = 1
+  - O-_e ngang
+  mui_ten:
+  - _x0->_x1
+  - _y0->_y1
+  parabol:
+  - O _v _u
+  net:
+  - A-B-C-D-A
+  kiem:
+  - BC = 2.3094
+  - CD = 2.66667
+  - O-_X = 4
+  cham:
+  - A
+  - B
+  - C
+  - D
+  - O
+  - _e
+  - _f
+  - _m1
+  - _m2
+  - _1
+  - _2
+  - _3
+  - _X
+  - _h1
+  - _h2
+  - _h3
+  - _h4
+  nhan:
+    O: ''
+  chu:
+  - - $-2$
+    - 103
+    - 215
+  - - $-1$
+    - 192
+    - 215
+  - - $1$
+    - 387
+    - 215
+  - - $2$
+    - 482
+    - 215
+  - - $-1$
+    - 252
+    - 276
+  - - $-2$
+    - 252
+    - 369
+  - - $-3$
+    - 252
+    - 462
+  - - $-4$
+    - 252
+    - 535
+  - - $x$
+    - 575
+    - 205
+  - - $y$
+    - 318
+    - 55

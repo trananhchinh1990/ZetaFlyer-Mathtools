@@ -1,4 +1,4 @@
-# QUY TẮC VẼ LẠI HÌNH — MathDB · V5.5 · 2026-12-24 (tools 24c; lịch sử thay đổi: `CHANGELOG.md`)
+# QUY TẮC VẼ LẠI HÌNH — MathDB · V5.5 · 2026-12-24 (tools 24e; lịch sử thay đổi: `CHANGELOG.md`)
 
 Bộ quy tắc DUY NHẤT cho mọi hình, bảng, ảnh trong gói MathDB, và cho hình phẳng của tài liệu học / sổ tay (G22). SKILL mục 4.2 trỏ về đây;
 - `SCENE_ICON_RULES.md` cũ đã gộp vào mục 4.6. Loại 6–11 **bắt buộc chạy qua `figflow.py`** (mục 3.1): máy quy định thứ tự bước, đầu vào bắt buộc và cửa chặn — không làm tay theo trí nhớ. Công cụ con: RUNBOOK mục 2–2b. Đổi quy tắc → sửa thẳng file này, xóa dòng cũ.
@@ -181,7 +181,7 @@ Ngoại lệ: số/nhãn ghi trên hình sai so với đề → G4 (báo, ngư�
     Bước dựng đúng đề mà `kiem` vẫn sai → NGHI ĐỀ SAI: không xóa `kiem`, báo người dùng (nhóm 2). Đã bắt được: 1.2B1 Câu 14c.
   - `rang_buoc`: số đo của đề (`"AB = 6"`, `"goc BAC = 90"`, `"AB ngang"`), máy giải đúng tuyệt đối.
   - Máy: nắn điểm tự do theo nét gốc; tự khử ảnh gốc bị kéo giãn (đường tròn thành elip, QA ghi %); màu, chấm, ô vuông xám theo gốc; nhãn cùng phía với chữ gốc, không đè nét (chật → phóng ≤ 1,3 lần);
-    chữ của góc luôn nằm trong góc; khối tròn: elip, nửa khuất đứt, đường sinh tiếp xúc. Khối tròn nội tiếp hộp: `elip: ["noi_tiep A'B'C'D' dut"]` + `P Q = tiep_elip O A'B'C'D'` (KHÔNG tự tính điểm của elip).
+    chữ của góc luôn nằm trong góc; khối tròn: elip, nửa khuất đứt, đường sinh tiếp xúc. Khối tròn nội tiếp hộp: `elip: ["noi_tiep A'B'C'D' dut"]` + `P Q = tiep_elip O A'B'C'D'` (KHÔNG tự tính điểm của elip). Cung parabol: `parabol: ["V A B"]` + `C = tren_parabol V A B 0.5`; cây, nhà máy, cảng, kho cạnh hình: `vat`; sơ đồ chữ và khung: điểm `dat`, chữ bằng `chu`.
   - Máy so gốc (CHẶN): gốc có nét giữa hai điểm có tên mà chưa khai (`gốc CÓ nét C-F chưa khai`), liền/đứt ngược, còn nét lạ, nét khai mà gốc không có, điểm bị kéo xa chỗ khai, `kiem` luôn đúng, số đo thiếu đơn vị.
     Gốc trái đề → vẽ theo đề + `goc_sai: "gốc vẽ …, đề cho …"` (bắt buộc nêu chỗ sai; các chỗ lệch gộp thành một QA). Báo nhầm → `bo_qua: {"B-E": "lý do"}`.
   - Nhiều hình cùng cấu hình: khai một hình đầy đủ, hình sau `ke_thua: FIGnnn` + phần thêm (`bo_net`, `bo_diem` để bớt); máy tự đổi tọa độ sang ảnh mới.

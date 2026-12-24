@@ -1,5 +1,8 @@
 # CHANGELOG — mathdb_tools
 
+## 24e (2026-12-24)
+- mẫu `phang`: thêm `parabol` + `tren_parabol`, elip `khuat` (nửa sau đứt), vật minh họa `vat` (cây, nhà máy, cảng, kho), điểm cố định `dat` cho khung/sơ đồ chữ, màu riêng từng mũi tên/elip; người dùng duyệt thêm hàm kiểm `phang` trong `kiemthu.py` (chỉ cộng thêm); ca `24e_*`, `24c_phang_lenh_dung`.
+
 ## 24d (2026-12-24)
 - `figflow.py sosanh`: gói V1 chưa nạp `mathdb` làm cột ẢNH MỚI in rỗng mà vẫn báo xong → tự nạp, có lỗi TeX hoặc thiếu trang thì CHẶN; tiêu đề ghi số câu/bài đọc từ đề; ca `24d_sosanh_mathdb`.
 
