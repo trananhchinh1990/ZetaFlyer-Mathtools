@@ -117,9 +117,12 @@
 ## Lỗi mệnh đề lý thuyết (`kiem_menh_de.py`)
 Máy chỉ tìm phản ví dụ; ĐẠT không phải chứng minh. `CHƯA ĐỦ` → tham số hóa bằng `cho` hoặc tính tay, không coi là đúng.
 
-| Lỗi | Ví dụ (Sổ tay Toán 10, 2026-12) | Cách bắt |
+| Lỗi | Ví dụ (Sổ tay Toán 10, Toán 12, 2026-12) | Cách bắt |
 |---|---|---|
 | "Khi và chỉ khi" chỉ đúng một chiều | Menelaus với tỉ số không dấu: ba trung điểm có tích 1 mà không thẳng hàng | thử số cả hai chiều |
 | Bỏ sót trường hợp biên | a·b > 0 ⇔ "góc nhọn": sai khi góc 0°; a·b < 0 ⇔ "góc tù": sai khi góc 180° | máy có thử 0, bằng nhau, cùng phương, góc bội 15° và mốc suy từ hằng số trong mệnh đề |
 | Thiếu điều kiện để biểu thức có nghĩa | tỉ số a₁/a₂, b₁/b₂, c₁/c₂ khi mẫu bằng 0; góc với vectơ-không | `THIẾU ĐIỀU KIỆN` |
 | Bảng ngầm dùng thứ tự mà câu dẫn không nói | so sánh nghiệm với α, β: phải ghi x₁ < x₂, α < β | khai đúng câu trong tài liệu, không tự thêm giả thiết |
+| Thêm dấu giá trị tuyệt đối làm nới điều kiện | b² = 4√2·\|ac\| (trục hoành chia đôi tam giác cực trị): khi ac < 0 trục hoành không cắt tam giác; đúng là b² = 4√2·ac | thử số cả hai chiều, khai cả trường hợp trái dấu |
+| Kết luận đơn điệu trên D khi D gồm nhiều khoảng | y′ > 0 trên D ⇒ "đồng biến trên D": sai với y = −1/x; phải ghi "trên từng khoảng của D" | khai hàm cụ thể, hai biến x1, x2 thuộc D |
+| Tích có hướng bằng vectơ-không | (α) qua A, B và vuông góc (β): [n, AB] = 0 khi AB ⊥ (β); đường vuông góc với d₁, d₂ khi d₁ ∥ d₂ | (24b) `vec3`, `diem3`, `phai: "dai(tch(u,v)) > 0"` |

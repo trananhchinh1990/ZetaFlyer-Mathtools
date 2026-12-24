@@ -1,5 +1,8 @@
 # CHANGELOG — mathdb_tools
 
+## 24b (2026-12-24)
+- rút từ Sổ tay công thức Toán 12 — (1) `kiem_menh_de.py`: thêm vectơ, điểm trong không gian (`vec3`, `diem3`) và tích có hướng `tch(u,v)`; lấy mẫu có cả cùng phương, đồng phẳng, vuông góc, trùng điểm, vectơ-không; khai trộn phẳng với không gian → `KHAI SAI`; loại `vec`, `diem` cũ giữ nguyên kết quả; (2) mẫu và LOI_HAY_GAP: 3 lỗi Toán 12 (dấu giá trị tuyệt đối thừa, đơn điệu trên D nhiều khoảng, tích có hướng bằng vectơ-không); +3 ca `24b_*`.
+
 ## 24a (2026-12-24)
 - rút từ Sổ tay công thức Toán 10 — (1) `kiem_menh_de.py` (mới): mệnh đề ⇔, ⇒, công thức trong tài liệu lý thuyết; model chép câu trong tài liệu, máy thử số cả giá trị đặc biệt (0, bằng nhau, cùng phương, mốc suy từ hằng số), in phản ví dụ đã tính lại ở 400 chữ số hoặc chỗ thiếu điều kiện; rà độc lập tìm 18 lỗ ở bản đầu, đã viết lại lõi và đưa vào ca kiểm; mẫu `mau/menh_de_example.yaml` (bắt lại được 3 lỗi thật: Menelaus, dấu tích vô hướng, tỉ số hai đường thẳng); (2) QUY_TAC_VE_HINH 4.3: không kẻ bảng xét dấu bằng `tabular`; G22.3, G22.7: chiều vectơ theo tọa độ, phần gạch của miền nghiệm, mặt phẳng cắt mặt cầu, tính thử công thức trên hình; (3) LOI_HAY_GAP: 3 lỗi hình, mục "Lỗi mệnh đề lý thuyết"; ca `24a_menh_de_*`.
 

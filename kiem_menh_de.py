@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-r"""kiem_menh_de.py [24a] -- mệnh đề lý thuyết (⇔, ⇒, công thức) có đúng không: thử số, tìm PHẢN VÍ DỤ.
+r"""kiem_menh_de.py [24a, 24b: vectơ trong không gian] -- mệnh đề lý thuyết (⇔, ⇒, công thức) có đúng không: thử số, tìm PHẢN VÍ DỤ.
 
   python3 kiem_menh_de.py CFG/menh_de.yaml [--mau N]
 
@@ -7,13 +7,14 @@ Dùng cho tài liệu lý thuyết, sổ tay (đề bài có đáp số -> kiem_
 thêm điều kiện tài liệu không ghi. Mỗi mệnh đề:
   noi:   "tr.42, 8.4.1"                     # vị trí (in kèm kết quả)
   bien:  {a: vec, b: vec, k: so}            # so | duong | nguyen | tu_nhien | goc (độ, 0..180) | goc_lg (góc lượng giác, độ)
-                                            # | vec | diem | [danh sách giá trị]
+                                            # | vec | diem (mặt phẳng) | vec3 | diem3 (không gian) | [danh sách giá trị]
   cho:   ["D = diem_chia(B, C, t)"]         # định nghĩa lần lượt (tùy chọn)
   neu:   ["dai(a) > 0"]                     # CHỈ giả thiết tài liệu có ghi (tùy chọn)
   trai:  "vh(a,b) > 0"   phai: "goc(a,b) < 90"   chieu: "<=>" (mặc định) hoặc "=>"
   hoặc   bang: ["sin(x+y)", "sin(x)*cos(y)+cos(x)*sin(y)"]     # công thức: hai vế bằng nhau
-Vectơ, điểm trong mặt phẳng: a+b, a-b, k*a, a[0], a[1]; vec(A,B) vh(u,v) dai(u) kc(A,B) goc(u,v) thang_hang(A,B,C)
-  diem_chia(A,B,t) = A + t(B-A). Hàm số: sqrt abs min max sin cos tan (độ) ln log10 exp pi. So sánh: < <= > >= == !=, and or not.
+Vectơ, điểm: a+b, a-b, k*a, a[0], a[1] (không gian có a[2]); vec(A,B) vh(u,v) dai(u) kc(A,B) goc(u,v) thang_hang(A,B,C)
+  diem_chia(A,B,t) = A + t(B-A). Riêng không gian: tch(u,v) = tích có hướng [u,v]; đồng phẳng: vh(tch(a,b),c) == 0;
+  "[u,v] là vectơ pháp tuyến / chỉ phương": phai: "dai(tch(u,v)) > 0". Không trộn vec với vec3. Hàm số: sqrt abs min max sin cos tan (độ) ln log10 exp pi. So sánh: < <= > >= == !=, and or not.
 Căn, log chỉ có nghĩa trên miền xác định: viết "A >= 0 and sqrt(A) > B".
 Giả thiết là đẳng thức (a*a + b*b == 1): tham số hóa bằng `cho` (a = cos(t), b = sin(t)), nếu không sẽ ra CHƯA ĐỦ.
 Kết quả: ĐẠT = không gặp phản ví dụ (KHÔNG phải chứng minh) · SAI = kèm phản ví dụ · THIẾU ĐIỀU KIỆN = có bộ số thỏa giả thiết
@@ -42,34 +43,39 @@ def _so(x):
     return mp.mpf(x)
 
 
-class Vec:
-    __slots__ = 'x', 'y'
-    def __init__(s, x, y): s.x, s.y = _so(x), _so(y)
-    def _v(o):
+class Vec:                                            # [24b] 2 hoặc 3 tọa độ
+    __slots__ = ('c',)
+    def __init__(s, *c): s.c = tuple(_so(x) for x in c)
+    x = property(lambda s: s.c[0])
+    y = property(lambda s: s.c[1])
+    def _v(s, o):
         if not isinstance(o, Vec): raise KhaiSai('cộng, trừ, so sánh vectơ/điểm với số')
-        return o
-    def __add__(s, o): Vec._v(o); return Vec(s.x + o.x, s.y + o.y)
-    def __sub__(s, o): Vec._v(o); return Vec(s.x - o.x, s.y - o.y)
-    def __radd__(s, o): Vec._v(o)
+        return _cung(s, o)
+    def __add__(s, o): s._v(o); return Vec(*(a + b for a, b in zip(s.c, o.c)))
+    def __sub__(s, o): s._v(o); return Vec(*(a - b for a, b in zip(s.c, o.c)))
+    def __radd__(s, o): s._v(o)
     __rsub__ = __radd__
-    def __neg__(s): return Vec(-s.x, -s.y)
+    def __neg__(s): return Vec(*(-a for a in s.c))
     def __pos__(s): return s
     def __mul__(s, k):
-        if isinstance(k, Vec): raise KhaiSai('tích hai vectơ: dùng vh(u,v)')
-        return Vec(s.x * _so(k), s.y * _so(k))
+        if isinstance(k, Vec): raise KhaiSai('tích hai vectơ: dùng vh(u,v), tích có hướng: tch(u,v)')
+        return Vec(*(a * _so(k) for a in s.c))
     __rmul__ = __mul__
     def __getitem__(s, i):
-        if i not in (0, 1): raise KhaiSai('tọa độ chỉ có [0], [1]')
-        return s.y if i == 1 else s.x
+        if i not in range(len(s.c)): raise KhaiSai('tọa độ chỉ có [0], [1]' + (', [2]' if len(s.c) == 3 else ''))
+        return s.c[int(i)]
 
 
+def _cung(u, v):
+    if len(u.c) != len(v.c): raise KhaiSai('trộn vectơ/điểm phẳng (vec, diem) với không gian (vec3, diem3)')
+    return v
 def _v(u):
     if not isinstance(u, Vec): raise KhaiSai('cần vectơ/điểm, nhận được số')
     return u
 def _bang(a, b):
     if isinstance(a, Vec) or isinstance(b, Vec):
         if not (isinstance(a, Vec) and isinstance(b, Vec)): raise KhaiSai('so sánh vectơ/điểm với số')
-        return _bang(a.x, b.x) and _bang(a.y, b.y)
+        _cung(a, b); return all(_bang(p, q) for p, q in zip(a.c, b.c))
     a, b = _so(a), _so(b); return abs(a - b) <= _nguong() * max(1, abs(a), abs(b))
 def _nho(a, b): a, b = _so(a), _so(b); return a < b and not _bang(a, b)
 def _chia(a, b):
@@ -111,16 +117,24 @@ def _tan(x):
     c = _cos(x)
     if abs(c) <= _nguong(): raise ChuaXacDinh('tan không xác định')
     return _sin(x) / c
-def vh(u, v): _v(u), _v(v); return u.x * v.x + u.y * v.y
-def dai(u): _v(u); return mp.sqrt(u.x ** 2 + u.y ** 2)
+def vh(u, v): _cung(_v(u), _v(v)); return sum(a * b for a, b in zip(u.c, v.c))
+def dai(u): _v(u); return mp.sqrt(sum(a ** 2 for a in u.c))
+def _th(u, v): (a, b, c), (d, e, f) = u.c, v.c; return Vec(b * f - c * e, c * d - a * f, a * e - b * d)
+def tch(u, v):
+    _cung(_v(u), _v(v))
+    if len(u.c) != 3: raise KhaiSai('tch (tích có hướng) chỉ dùng cho vec3, diem3')
+    return _th(u, v)
 def goc(u, v):
+    _cung(_v(u), _v(v))
     if dai(u) <= _nguong() or dai(v) <= _nguong(): raise ChuaXacDinh('góc với vectơ-không')
-    return mp.atan2(abs(u.x * v.y - u.y * v.x), vh(u, v)) * 180 / mp.pi
-def thang_hang(A, B, C): u, v = _v(B) - _v(A), _v(C) - _v(A); return _bang(u.x * v.y, u.y * v.x)
+    return mp.atan2(dai(_th(u, v)) if len(u.c) == 3 else abs(u.x * v.y - u.y * v.x), vh(u, v)) * 180 / mp.pi
+def thang_hang(A, B, C):
+    u, v = _v(B) - _v(A), _v(C) - _v(A); n = len(u.c)
+    return all(_bang(u.c[i] * v.c[j], u.c[j] * v.c[i]) for i in range(n) for j in range(i + 1, n))
 def _nhieu(f): return lambda *a: f(_so(x) for x in a)
 
 
-HAM = {'vec': lambda A, B: _v(B) - _v(A), 'vh': vh, 'dai': dai, 'goc': goc, 'kc': lambda A, B: dai(_v(B) - _v(A)), 'thang_hang': thang_hang,
+HAM = {'vec': lambda A, B: _v(B) - _v(A), 'vh': vh, 'dai': dai, 'goc': goc, 'kc': lambda A, B: dai(_v(B) - _v(A)), 'thang_hang': thang_hang, 'tch': tch,
        'diem_chia': lambda A, B, t: _v(A) + (_v(B) - _v(A)) * t, 'cong': lambda u, v: _v(u) + _v(v), 'nhan': lambda k, u: _v(u) * k,
        'sqrt': _can, 'abs': lambda x: abs(_so(x)), 'min': _nhieu(min), 'max': _nhieu(max), 'ln': _log(mp.log), 'log10': _log(mp.log10),
        'exp': _exp, 'sin': _sin, 'cos': _cos, 'tan': _tan}
@@ -173,7 +187,7 @@ class BT_:   # một biểu thức đã dịch: .ten (tên dùng), .hang (hằng
 def thuc(g):
     if isinstance(g, F): return mp.mpf(g.numerator) / g.denominator
     if g[0] == 'can': return g[1] * mp.sqrt(thuc(g[2]))
-    if g[0] == 'v': return Vec(thuc(g[1]), thuc(g[2]))
+    if g[0] == 'v': return Vec(*(thuc(x) for x in g[1:]))
     u, c, s = thuc(g[1]), _cos(thuc(g[3])), _sin(thuc(g[3])); return Vec(u.x * c - u.y * s, u.x * s + u.y * c) * thuc(g[2])   # quay, co giãn
 
 
@@ -187,8 +201,29 @@ def _dac_biet(hang):   # giá trị suy từ hằng số trong mệnh đề: m�
     return sorted(ra, key=str)
 
 
+def _lay3(loai, R, truoc, luoi):                      # [24b] vec3, diem3: tọa độ phân số chính xác, hay rơi vào vị trí đặc biệt
+    D = [v[1:] for t, v in truoc.values() if t == 'diem3']; V = [v[1:] for t, v in truoc.values() if t == 'vec3']
+    so = lambda: R.choice(LUOI) if luoi else F(R.uniform(-5, 5))
+    he = lambda: R.choice((F(1), F(-1), F(2), F(-1, 2), F(R.uniform(-3, 3))))
+    tru = lambda a, b: tuple(x - y for x, y in zip(a, b)); cong = lambda a, b, k: tuple(x + k * y for x, y in zip(a, b))
+    phuong = V + [tru(b, a) for i, a in enumerate(D) for b in D[i + 1:]]            # phương đã có: vectơ và hiệu hai điểm
+    p = R.random()
+    if loai == 'diem3' and D and p < 0.55:
+        A = R.choice(D)
+        if p < 0.08 or not phuong: return ('v', *A)                                  # trùng điểm cũ
+        A = cong(A, R.choice(phuong), he())                                          # thẳng hàng / theo phương đã có
+        return ('v', *(A if p < 0.35 else cong(A, R.choice(phuong), he())))          # đồng phẳng
+    if loai == 'vec3' and phuong and p < 0.6:
+        u = R.choice(phuong)
+        if p < 0.3: k = he(); return ('v', *(k * x for x in u))                      # cùng phương
+        if p < 0.45: return ('v', *cong(u, R.choice(phuong), he()))   # đồng phẳng
+        w = (so(), so(), so()); return ('v', u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0])   # vuông góc
+    return ('v', F(0), F(0), F(0)) if 0.97 < p else ('v', so(), so(), so())
+
+
 def _lay(loai, R, truoc, db, luoi):
     if isinstance(loai, list): return R.choice(loai)
+    if loai in ('vec3', 'diem3'): return _lay3(loai, R, truoc, luoi)
     cu = [v for t, v in truoc.values() if t == loai]
     ngau = lambda a, b: F(R.uniform(a, b))
     if loai in ('vec', 'diem'):
@@ -221,9 +256,10 @@ def _lay(loai, R, truoc, db, luoi):
     raise KhaiSai(f'loại biến `{loai}` không có')
 
 
+def _in(x): return '(%s)' % '; '.join(mp.nstr(a, 12) for a in x.c) if isinstance(x, Vec) else mp.nstr(x, 12)
 def _chu(g):
     if isinstance(g, F): return str(g) if g.denominator <= 1000 else mp.nstr(thuc(g), 12)
-    x = thuc(g); return '(%s; %s)' % (mp.nstr(x.x, 12), mp.nstr(x.y, 12)) if isinstance(x, Vec) else mp.nstr(x, 12)
+    return _in(thuc(g))
 
 
 def _doc(m):
@@ -244,7 +280,7 @@ def _doc(m):
         if isinstance(l, list):
             if not l or not all(type(x) in (int, float) for x in l): raise KhaiSai(f'`{t}`: danh sách giá trị phải là số')
             l = sorted({F(repr(x)) for x in l})
-        elif l not in ('so', 'duong', 'nguyen', 'tu_nhien', 'goc', 'goc_lg', 'vec', 'diem'): raise KhaiSai(f'loại biến `{l}` không có')
+        elif l not in ('so', 'duong', 'nguyen', 'tu_nhien', 'goc', 'goc_lg', 'vec', 'diem', 'vec3', 'diem3'): raise KhaiSai(f'loại biến `{l}` không có')
         b2[t] = l; da.add(t)
     T, P = [BT_(x, not la_bang) for x in (m['bang'] if la_bang else (m['trai'], m['phai']))]
     if ast.dump(ast.parse(T.chu, mode='eval')) == ast.dump(ast.parse(P.chu, mode='eval')): raise KhaiSai('hai vế viết giống hệt nhau')
@@ -308,7 +344,7 @@ def mot(m, mau=12000, hat=20261224):
         if r[0] == 'thieu': thieu = thieu or f'{bo}: {r[1]}'; continue
         _, a, b, khop = r
         if la_bang:
-            if not khop: v = lambda x: '(%s; %s)' % (mp.nstr(x.x, 12), mp.nstr(x.y, 12)) if isinstance(x, Vec) else mp.nstr(x, 12); return 'SAI', f'{bo}: vế trái {v(a)}, vế phải {v(b)}'
+            if not khop: return 'SAI', f'{bo}: vế trái {_in(a)}, vế phải {_in(b)}'
             continue
         (dung if a else sai).add(khoa)
         if a and not b: return 'SAI', f'chiều ⇒: {bo} thỏa `{T.chu}` nhưng không thỏa `{P.chu}`'

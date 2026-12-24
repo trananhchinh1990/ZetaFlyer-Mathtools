@@ -1,4 +1,4 @@
-# [24a] Mẫu cho kiem_menh_de.py: mệnh đề trong Sổ tay công thức Toán 10 (12/2026). Chạy: python3 tools/kiem_menh_de.py tools/mau/menh_de_example.yaml
+# [24a, 24b] Mẫu cho kiem_menh_de.py: mệnh đề trong Sổ tay công thức Toán 10, Toán 12 (12/2026). Chạy: python3 tools/kiem_menh_de.py tools/mau/menh_de_example.yaml
 # Hậu tố _cu = câu trong bản cũ, máy phải bắt được; các mục khác phải ĐẠT. Vì có mục _cu nên lệnh thoát mã 1.
 tich_vo_huong_cu:
   noi: "a.b > 0 khi và chỉ khi góc nhọn"
@@ -46,3 +46,36 @@ cong_thuc_cong:
   noi: "sin(x + y)"
   bien: {x: goc, y: goc}
   bang: ["sin(x+y)", "sin(x)*cos(y) + cos(x)*sin(y)"]
+# --- Toán 12
+truc_hoanh_chia_doi_tam_giac_cu:
+  noi: "y = ax^4 + bx^2 + c: trục hoành chia tam giác cực trị thành hai phần bằng nhau khi b^2 = 4 căn 2 |ac|"
+  bien: {a: so, b: so, t: [1, -1, 2, -2, 3]}
+  cho: ["c = t*b*b/(4*sqrt(2)*a)", "h = b*b/(4*a)"]
+  neu: ["a*b < 0"]
+  trai: "c*(c-h) < 0 and 2*c*c == h*h"
+  phai: "b*b == 4*sqrt(2)*abs(a*c)"
+truc_hoanh_chia_doi_tam_giac:
+  noi: "bản sửa: b^2 = 4 căn 2 ac"
+  bien: {a: so, b: so, t: [1, -1, 2, -2, 3]}
+  cho: ["c = t*b*b/(4*sqrt(2)*a)", "h = b*b/(4*a)"]
+  neu: ["a*b < 0"]
+  trai: "c*(c-h) < 0 and 2*c*c == h*h"
+  phai: "b*b == 4*sqrt(2)*a*c"
+dong_bien_tren_D_cu:
+  noi: "y = (ax+b)/(cx+d) có y' > 0 với mọi x thuộc D thì đồng biến trên D"
+  bien: {a: so, b: so, c: so, d: so, x1: so, x2: so}
+  neu: ["c != 0", "a*d - b*c > 0", "c*x1 + d != 0", "c*x2 + d != 0"]
+  trai: "x1 < x2"
+  phai: "(a*x1+b)/(c*x1+d) < (a*x2+b)/(c*x2+d)"
+  chieu: "=>"
+mat_phang_qua_AB_vuong_goc_beta_cu:
+  noi: "(alpha) qua A, B và vuông góc (beta): VTPT là [n, AB]"
+  bien: {A: diem3, B: diem3, n: vec3}
+  neu: ["dai(n) > 0"]
+  trai: "kc(A,B) > 0"
+  phai: "dai(tch(n, vec(A,B))) > 0"
+  chieu: "=>"
+tich_co_huong_kep:
+  noi: "[a,[b,c]] = (a.c)b - (a.b)c"
+  bien: {a: vec3, b: vec3, c: vec3}
+  bang: ["tch(a, tch(b,c))", "vh(a,c)*b - vh(a,b)*c"]
