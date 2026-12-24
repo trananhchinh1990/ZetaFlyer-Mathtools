@@ -1,0 +1,16 @@
+FIG010:
+  cao_pt: 65.8
+  meo: 0.998
+  nguon: fig_crops
+  px:
+  - 322
+  - 274
+  rong_pt: 77.2
+FIG011:
+  cao_pt: 66.5
+  meo: 0.999
+  nguon: fig_crops
+  px:
+  - 278
+  - 277
+  rong_pt: 66.7

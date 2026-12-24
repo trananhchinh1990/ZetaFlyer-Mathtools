@@ -3,7 +3,7 @@
     python3 tools/dung.py goi_y GOI --cfg CFG [--docx SRC.docx]   # máy đọc main.tex: in đề của từng hình + khung khai báo; đo cỡ in từ docx
     python3 tools/dung.py ve    GOI --cfg CFG [FIG001,FIG003]     # dựng fig/F.tex + tự kiểm + QA/dung/SO_SANH_F.png (cỡ in thật)
 
-Mẫu (`mau_hinh`):  do_thi (đồ thị, miền tô/gạch)  ·  khoi_td (đáy elip + thiết diện vuông góc Ox)  ·  tron_xoay (bình, thùng: R(x))
+Mẫu (`mau_hinh`):  phang (hình học phẳng: tam giác, đường tròn, tứ giác — khai bước dựng, đầu phang.py)  ·  do_thi (đồ thị, miền tô/gạch)  ·  khoi_td (đáy elip + thiết diện vuông góc Ox)  ·  tron_xoay (bình, thùng: R(x))
 Máy tự làm: cỡ in (docx), gốc tọa độ + đơn vị (khớp đường của ĐỀ vào ảnh gốc), khung nhìn, kiểu + góc + bước gạch, đặt nhãn không đè nét,
 phép chiếu khối, màu, kiểm quan hệ, diện tích/thể tích so đáp án, so ĐỀ với GỐC (lệch -> QA "gốc khác đề", vẫn vẽ theo đề).
 Model chỉ khai: hàm/số đo của đề, điểm chấm, số ghi trên trục, tên điểm. Không đo pixel, không viết Python.
@@ -547,7 +547,11 @@ def mau_oxyz(pkg, f, v, kt, de):
     import oxyz; return oxyz.ve(sys.modules[__name__], pkg, f, v, kt, de)
 
 
-MAU = {'oxyz': mau_oxyz, 'khoi_dd': mau_khoi_dd, 'do_thi': mau_do_thi, 'khoi_td': mau_khoi_td, 'tron_xoay': mau_tron_xoay, 'quay_ox': mau_quay_ox}
+def mau_phang(pkg, f, v, kt, de):   # [24c] hình học phẳng theo các bước dựng của đề
+    import phang; return phang.ve(sys.modules[__name__], pkg, f, v, kt, de)
+
+
+MAU = {'phang': mau_phang, 'khoi_tron': mau_phang, 'oxyz': mau_oxyz, 'khoi_dd': mau_khoi_dd, 'do_thi': mau_do_thi, 'khoi_td': mau_khoi_td, 'tron_xoay': mau_tron_xoay, 'quay_ox': mau_quay_ox}
 TU_KHOA = [('oxyz', r'(?s)(?=.*Oxyz)(?=(?:.*?[A-Z]\'?\s*\\?(?:left)?\(\s*-?[^;()]+;[^;()]+;[^;()]+\)){2})'), ('quay_ox', r'(?s)quay.{0,220}?(quanh|quang)\W+(trục\W*)?(\\\(\s*)?(Ox|hoành)'), ('khoi_dd', r'(?s)^(?!.*(trung\s+điểm|hình\s+chiếu|khoảng\s+cách|góc\s+giữa))(?=.*thể\s*tích).*(lăng\s*trụ|khối\s+hộp|chóp\s+cụt|khối\s+chóp|\blều\b)'), ('khoi_dd', r'(?s)(?=.*thể\s*tích)(?=.*(hình\s+trụ|khối\s+trụ|cốc|khối\s+gỗ)).*(đường\s+kính\s+(của\s+)?(một\s+)?đáy|\bnêm\b)'), ('tron_xoay', r'(?s)(?=.*(thể\s*tích|dung\s*tích|tròn\s*xoay|chứa\s+được)).*(tròn xoay|bình hoa|thùng|chum|lọ)'), ('khoi_td', r'thiết diện'), ('do_thi', r'diện tích|hình phẳng|đồ thị|parabol|tiếp tuyến')]
 KHOI = r'tứ\s*diện|hình\s+hộp|hình\s+chóp|khối\s+chóp|lăng\s+trụ|lập\s+phương|hình\s+nón|hình\s+trụ|mặt\s+cầu|khối\s+cầu|Oxyz|\\vec|\\overrightarrow|vect(ơ|or)|\blực\b|t[oọ][aạ]\s*độ|hệ\s+trục|điện\s+trường'   # [12i] + \overrightarrow, vector, lực, tọa/toạ độ (bài vectơ/Oxyz/vật lý)   # [12c] hình khối/vectơ: chưa có mẫu
 KHUNG_KHOI_DD = """mau_hinh: khoi_dd        # khối của bài THỂ TÍCH bằng tích phân. CHÉP CHỮ/SỐ CỦA ĐỀ (a, h, 2*a, a*sqrt(2)…): chữ đề không cho số -> cứ để chữ, máy tự lấy để vẽ
@@ -570,7 +574,7 @@ KHUNG_KHOI_DD = """mau_hinh: khoi_dd        # khối của bài THỂ TÍCH bằ
   # dung: true             # đề nói lăng trụ ĐỨNG mà gốc vẽ xiên -> vẽ đứng (bỏ -> giữ dáng gốc + QA)
   # chu: {$S$: [u, v, z]}  # chữ khác trên gốc, tọa độ mô hình
   # Máy tự lo: phép chiếu + hướng theo gốc, nét khuất, tô mặt/thiết diện (xám|gạch), chỗ đặt thiết diện, nhãn không đè/không nhầm điểm, đối chiếu thể tích"""
-KHUNG = {'oxyz': """mau_hinh: oxyz          # hình trong hệ Oxyz, dựng từ TỌA ĐỘ của đề (oxyz.py đầu file: cú pháp đủ)
+KHUNG = {'phang': None, 'oxyz': """mau_hinh: oxyz          # hình trong hệ Oxyz, dựng từ TỌA ĐỘ của đề (oxyz.py đầu file: cú pháp đủ)
   diem: {O: [0, 0, 0], A: [… , …, …]}   # chép tọa độ như đề; điểm dựng: {trung_diem: [A, B]} | {chan_mp: [S, A, B, C]} …
   canh: [A-B]               # đoạn thẳng
   vecto: []                 # mũi tên gốc-ngọn
@@ -664,6 +668,25 @@ def phan_loai(f, im, ctx, cat):
     return None, None
 
 
+import phang as _PH; KHUNG['phang'] = _PH.KHUNG; KHUNG['khoi_tron'] = _PH.KHUNG_KT   # noqa: E402
+PHANG_CO = r'tam\s*giác|\\Delta|\\triangle|tứ\s*giác|đường\s+tròn|đường\s+kính|hình\s+(vuông|chữ\s+nhật|thoi|thang|bình\s+hành)|(ngũ|lục|bát|đa)\s*giác'
+PHANG_KHONG = KHOI + r'|đồ\s+thị|hàm\s+số|parabol|\belip|\\int|quay\s+quanh|quay\s+.{0,40}trục|thể\s*tích|khối|thiết\s+diện|hình\s+phẳng|hoành|tung\s+độ|không\s+gian|(?<!nửa )mặt\s+phẳng'
+
+
+TRON_CO = r'(hình|khối|chiếc)\s+(trụ|nón|cầu)|mặt\s+cầu|nửa\s+(hình|khối|mặt)\s+cầu|dạng\s+hình\s+(trụ|nón|cầu)'
+TRON_KHONG = r'Oxyz|đồ\s+thị|hàm\s+số|parabol|\belip|\\int|tích\s+phân|thiết\s+diện|trục\s+(\\\()?\s*O[xyz]|tọa\s*độ|\\vec|\\overrightarrow|vect(ơ|or)|phương\s+trình\s+(mặt|đường)|nêm\b'
+
+
+def la_khoi_tron(d):
+    """[24c] đề THCS về hình trụ / nón / cầu (không tích phân, không tọa độ)"""
+    return bool(re.search(TRON_CO, d, re.I)) and not re.search(TRON_KHONG, d, re.I)
+
+
+def la_phang(d):
+    """[24c] đề HÌNH HỌC PHẲNG thuần (điều kiện chặt: có vật thể phẳng, không chữ nào của đồ thị / khối / tọa độ)"""
+    return bool(re.search(PHANG_CO, d, re.I)) and not re.search(PHANG_KHONG, d, re.I)
+
+
 def de_xuat(f, im, ctx, d, cat=None, da_khai=False):
     """[12h] MỘT chỗ quyết định đường vẽ của một hình (goi_y và loai_hinh.py dùng chung).
     -> {'kieu': 'loai'|'co'|'ngoai'|'anh'|'dung', 'k', 'ly', 'mau', 'note', 'them', 'tu_khoa'}
@@ -683,6 +706,8 @@ def de_xuat(f, im, ctx, d, cat=None, da_khai=False):
         mau = next((k_ for k_, r in TU_KHOA if re.search(r, d, re.I)), None); tu_khoa = mau is not None; mau = mau or 'ngoai_mau'   # [12i] không từ khóa, không trục -> NGOÀI MẪU (trước: do_thi đoán mò)
     if mau == 'do_thi' and re.search(r'Oxyz|mặt\s+phẳng\s*(\\\(|\(|\\left)|\(\s*-?[^;()]{1,12};[^;()]{1,12};[^;()]{1,12}\)', d):                    # [22b] đề KHÔNG GIAN (Oxyz / "mặt phẳng (P)" / điểm 3 tọa độ): mẫu do_thi (đồ thị phẳng Oxy) không hợp -> ngoài mẫu
         mau = 'ngoai_mau'                                            #       (C5 Bài 01: sân trường, quỹ đạo bóng trong mp có trục Oxyz bị gợi ý do_thi)
+    if mau == 'ngoai_mau' and la_khoi_tron(d) and not la_anh_chup(im): return {'kieu': 'dung', 'mau': 'khoi_tron', 'tu_khoa': False}   # [24c] False: hình g0 đã giao không bị chặn
+    if mau in ('do_thi', 'ngoai_mau') and la_phang(d) and not la_anh_chup(im): return {'kieu': 'dung', 'mau': 'phang', 'tu_khoa': True}   # [24c]
     if mau == 'quay_ox':                                             # [12d] quay quanh Ox: gốc phải là KHỐI (có trục + mực đối xứng dưới Ox); hình phẳng chưa quay -> ngoài mẫu
         toi_ = (((mn_ < 165) & (mx_ - mn_ < 60)) | (mx_ < 110)).astype(np.uint8)   # nét tối (bỏ miền tô màu)
         oy_ = int(np.argmax(np.convolve(toi_.sum(axis=1), [1, 1, 1], 'same'))); tren_, duoi_ = int(toi_[:max(oy_ - 4, 0)].sum()), int(toi_[oy_ + 5:].sum())
@@ -706,7 +731,10 @@ def cmd_goi_y(pkg, cfg, docx):
         if (plan.get(f) or {}).get('cat') is None: plan[f] = {k: x for k, x in dict(plan.get(f) or {}, cat=cat, goi_y=note, lenh=lenh).items() if x is not None or k == 'cat'}; doi += 1
     for p in sorted((pkg / 'media' / 'fig').glob('FIG*.*')):
         f = p.stem
-        if f not in de: continue
+        if f not in de:                                                  # [24c] hình lý thuyết (ngoài câu): chữ ngay trước hình nói về hình phẳng / khối tròn -> gợi ý mẫu, model tự ghi khối khai
+            c_ = nc.get(f, ''); g_ = 'phang' if la_phang(c_) else 'khoi_tron' if la_khoi_tron(c_) else None
+            if g_ and not la_anh_chup(anh(p)): ghi(f, None, f'[dung.py] việc 1 — hình lý thuyết: `cat: dung` + khối `mau_hinh: {g_}` trong dung.yaml (đề: python3 tools/phang.py viec GOI {f})')
+            continue
         cat = (plan.get(f) or {}).get('cat'); im = anh(p)
         r = de_xuat(f, im, nc.get(f, ''), de[f][2], cat, f in co)
         if r['kieu'] == 'loai': bo.append(f"{f}: loại {r['k']} — {r['ly']}"); ghi(f, None, f"[dung.py] việc 2 — loại {r['k']}: {r['ly']}"); continue
@@ -746,17 +774,20 @@ def cmd_goi_y(pkg, cfg, docx):
 def so_sanh(pkg, f, kt):
     """trang gốc | bản dựng ở CỠ IN THẬT (200 dpi) -> QA/dung/SO_SANH_F.png"""
     from PIL import Image
-    wd = pkg / 'QA' / 'dung'; wd.mkdir(parents=True, exist_ok=True); t = wd / f'{f}_thu.tex'
-    t.write_text('\\documentclass[border=2pt]{standalone}\n\\usepackage{amsmath,amssymb,tikz}\\usepackage{mathdb}\n\\begin{document}\n\\input{fig/%s}\n\\end{document}\n' % f, encoding='utf-8')
-    env = dict(os.environ, TEXINPUTS=f'{pkg.resolve()}:{pathlib.Path(__file__).resolve().parent}:' + os.environ.get('TEXINPUTS', ''))   # [10a] gói V1 chưa có mathdb.sty: `dung.py ve V1` (lệnh VIEC_MODEL) chết vì thiếu sty
-    r = subprocess.run(['xelatex', '-interaction=nonstopmode', '-halt-on-error', f'-output-directory={wd.resolve()}', str(t.resolve())], cwd=pkg, capture_output=True, text=True, env=env)
-    if r.returncode: die(f'{f}: biên dịch lỗi:\n' + r.stdout[-600:])
-    subprocess.run(['pdftoppm', '-r', '200', '-png', '-singlefile', str(wd / f'{f}_thu.pdf'), str(wd / f'{f}_moi')], check=True)
-    b = Image.open(wd / f'{f}_moi.png').convert('RGB'); g = Image.open(goc_png(pkg, f)).convert('RGB'); k = kt.get(f)
+    import tempfile, shutil
+    wd = pkg / 'QA' / 'dung'; wd.mkdir(parents=True, exist_ok=True); bd = pathlib.Path(tempfile.mkdtemp(prefix='dung_'))   # [24c] biên dịch ở thư mục RIÊNG: gói lớn (QA/figflow hàng nghìn tệp) làm máy TeX từ chối chạy
+    (bd / 'fig').mkdir(); shutil.copy(pkg / 'fig' / f'{f}.tex', bd / 'fig'); shutil.copy(next(x for x in (pkg / 'mathdb.sty', pathlib.Path(__file__).resolve().parent / 'mathdb.sty') if x.exists()), bd / 'mathdb.sty')   # [10a] gói V1 chưa có mathdb.sty
+    (bd / f'{f}_thu.tex').write_text('\\documentclass[border=2pt]{standalone}\n\\usepackage{amsmath,amssymb,tikz}\\usepackage{mathdb}\n\\begin{document}\n\\input{fig/%s}\n\\end{document}\n' % f, encoding='utf-8')
+    r = subprocess.run(['xelatex', '-interaction=nonstopmode', '-halt-on-error', f'{f}_thu.tex'], cwd=bd, capture_output=True, text=True)
+    if r.returncode: die(f'{f}: biên dịch lỗi (tệp thử: {bd}):\n' + (r.stdout[-600:] or r.stderr[-600:]))
+    shutil.copy(bd / f'{f}_thu.pdf', wd); shutil.rmtree(bd, ignore_errors=True)
+    subprocess.run(['pdftoppm', '-r', '600', '-png', '-singlefile', str(wd / f'{f}_thu.pdf'), str(wd / f'{f}_moi')], check=True)
+    b = Image.open(wd / f'{f}_moi.png').convert('RGB'); b = b.resize((max(1, b.width // 3), max(1, b.height // 3)), Image.LANCZOS);   # [24c] vẽ 600 dpi rồi thu: nét đều nhau (200 dpi làm nét ngang/đứng mảnh hẳn)
+    g = Image.open(goc_png(pkg, f)).convert('RGB'); k = kt.get(f)
     if k: g = g.resize((max(1, round(k['rong_pt'] / 72 * 200)), max(1, round(k['cao_pt'] / 72 * 200))), Image.LANCZOS)
     else: g = g.resize((max(1, round(g.width * 0.75 / 72 * 200)), max(1, round(g.height * 0.75 / 72 * 200))), Image.LANCZOS)   # [12c] không có cỡ in: gốc cũng ở 0,75 pt/px như bản dựng
     c = Image.new('RGB', (g.width + b.width + 40, max(g.height, b.height) + 10), 'white'); c.paste(g, (5, 5)); c.paste(b, (g.width + 35, 5)); c.save(wd / f'SO_SANH_{f}.png')
-    for e in ('_thu.tex', '_thu.aux', '_thu.log', '_thu.pdf', '_moi.png'): (wd / (f + e)).unlink(missing_ok=True)
+    for e in ('_thu.pdf', '_moi.png'): (wd / (f + e)).unlink(missing_ok=True)
     if k and (b.width - 22 > 1.1 * g.width or b.height - 22 > 1.1 * g.height): qa(f, f'bản dựng lớn hơn khung in Word quá 10% ({b.width}×{b.height} so với {g.width}×{g.height} px ở 200 dpi)')
 
 
@@ -768,18 +799,26 @@ def goc_sai(v, qa):
 
 def cmd_ve(pkg, cfg, figs):
     import cfg_yaml; os.environ['MATHDB_CFG'] = str(cfg.resolve()); plan = cfg_yaml.doc(cfg / 'dung.yaml')
-    kt = kich_thuoc(pkg, cfg); de = de_bai(pkg); kqs = {}
+    kt = kich_thuoc(pkg, cfg); de = de_bai(pkg); kqs = {}; hong = []
     for f in figs or sorted(plan):
-        v = plan.get(f) or die(f'{f}: chưa khai trong dung.yaml'); QA.clear(); print(f'{f} [{v.get("mau_hinh")}]')
+        v = plan.get(f) or die(f'{f}: chưa khai trong dung.yaml'); QA.clear()
+        if v.get('ke_thua') and not v.get('mau_hinh'): v['mau_hinh'] = 'phang'
+        print(f'{f} [{v.get("mau_hinh")}]')
         if v.get('mau_hinh') == 'ngoai_mau': print(f'  NGOÀI MẪU ({v.get("ly_do", "thiếu ly_do")}) -> chờ model mạnh/người dùng vẽ'); kqs[f] = dict(trang_thai='cho_ve', ly_do=v.get('ly_do')); continue
         if re.search(r'…|\["a", "b"\]|\["x", "y"\]', json.dumps(v, ensure_ascii=False)): die(f'{f}: dung.yaml còn chỗ chưa điền (dấu …, [a, b], [x, y]) — điền số liệu của ĐỀ')
         if v.get('mau_hinh') not in MAU: die(f'{f}: mau_hinh phải là {" | ".join(MAU)} | ngoai_mau')
-        tex = MAU[v['mau_hinh']](pkg, f, v, kt, de); (pkg / 'fig').mkdir(exist_ok=True); (pkg / 'fig' / f'{f}.tex').write_text(tex, encoding='utf-8')
+        if v['mau_hinh'] in ('phang', 'khoi_tron'):                                    # [24c] chạy lô: hình phang lỗi không dừng cả lô
+            try: tex = mau_phang(pkg, f, v, kt, de)
+            except SystemExit as e: print(f'  CHƯA ĐẠT — {str(e).removeprefix("dung: ")}'); hong.append(f); kqs[f] = dict(trang_thai='loi', mau=v['mau_hinh'], qa=list(QA)); continue
+        else: tex = MAU[v['mau_hinh']](pkg, f, v, kt, de)
+        (pkg / 'fig').mkdir(exist_ok=True); (pkg / 'fig' / f'{f}.tex').write_text(tex, encoding='utf-8')
         so_sanh(pkg, f, kt); kqs[f] = dict(trang_thai='dat', mau=v['mau_hinh'], qa=list(QA), **goc_sai(v, QA)); print(f'  ĐẠT -> fig/{f}.tex · xem QA/dung/SO_SANH_{f}.png')
     (pkg / 'QA' / 'dung').mkdir(parents=True, exist_ok=True); kp = pkg / 'QA' / 'dung' / 'ket_qua.yaml'
     cu = (yaml.safe_load(kp.read_text(encoding='utf-8')) or {}) if kp.exists() else {}; cu.update(kqs)
     kp.write_text(yaml.safe_dump(cu, allow_unicode=True, sort_keys=True), encoding='utf-8')
-    n = sum(len(k.get('qa', [])) for k in kqs.values()); print(f'\ndung: {sum(k["trang_thai"] == "dat" for k in kqs.values())}/{len(kqs)} hình dựng xong, {n} dòng QA -> QA/dung/ket_qua.yaml')
+    n = sum(len(k.get('qa', [])) for k in kqs.values())
+    if hong: die(f'{len(hong)}/{len(kqs)} hình CHƯA ĐẠT: {",".join(hong)} — sửa dung.yaml theo dòng CHƯA ĐẠT của từng hình rồi chạy lại đúng các hình đó')
+    print(f'\ndung: {sum(k["trang_thai"] == "dat" for k in kqs.values())}/{len(kqs)} hình dựng xong, {n} dòng QA -> QA/dung/ket_qua.yaml')
 
 
 if __name__ == '__main__':

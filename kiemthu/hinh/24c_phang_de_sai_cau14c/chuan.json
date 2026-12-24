@@ -1,0 +1,8 @@
+{
+ "ma_thoat": 1,
+ "in": [
+  "FIG014 [phang]",
+  "  CHƯA ĐẠT — FIG014: phang — HÌNH CHƯA ĐÚNG TOÁN: \"AF = FC\" lệch 14.57%. Sửa bước dựng / thêm rang_buoc theo ĐỀ; tính chất chép nhầm -> sửa `kiem`",
+  "dung: 1/1 hình CHƯA ĐẠT: FIG014 — sửa dung.yaml theo dòng CHƯA ĐẠT của từng hình rồi chạy lại đúng các hình đó"
+ ]
+}

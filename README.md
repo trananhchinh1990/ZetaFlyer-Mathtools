@@ -1,4 +1,4 @@
-# MathDB tools — 2026-12-24 (24b)
+# MathDB tools — 2026-12-24 (24c)
 
 **Model chạy công cụ (Sonnet, Haiku…): đọc `VIEC_MODEL.md` (2 trang) trước, chỉ mở SKILL/RUNBOOK/QUY_TAC khi thẻ trỏ tới.**
 
@@ -19,7 +19,7 @@ Cần (kiểm bằng `python3 tools/deps_check.py`): python3 (bắt buộc: pypd
 ## Chọn đường vẽ hình (máy chọn trước: `dung.py goi_y`, onepass `--scan` tự chạy)
 1. **BBT / bảng xét dấu / bảng số liệu / biểu đồ** → `bbt_tikz` · `tab_tex` · `hist_tikz` (loại 2–4, không qua `dung`).
 2. **Ảnh chụp thuần** (không yếu tố toán) → loại 10 (`imgprint`, chỉ làm sạch).
-3. **Có mẫu dựng theo đề** (đồ thị/miền tô, khối có thiết diện ⟂ Ox, vật tròn xoay, quay quanh Ox, lăng trụ/hộp/chóp/lều, nêm cắt trụ) → `cat: dung`: model khai số liệu của đề vào `CFG/dung.yaml`, máy dựng. Thứ bậc: **đúng đề > đọc được > bố cục theo gốc**.
+3. **Có mẫu dựng theo đề** (hình học phẳng, trụ/nón/cầu, đồ thị/miền tô, khối có thiết diện ⟂ Ox, vật tròn xoay, quay quanh Ox, lăng trụ/hộp/chóp/lều, nêm cắt trụ) → `cat: dung`: model khai số liệu của đề vào `CFG/dung.yaml`, máy dựng. Thứ bậc: **đúng đề > đọc được > bố cục theo gốc**.
 4. **Ngoài mẫu** → cùng thứ bậc **đúng đề > đọc được > bố cục theo gốc** (G13): hình khối/vectơ → `g0_dan.py` (G0); hình học nét theo điểm → loại 6 (`geo_tikz`); đồ thị/hình phẳng có ảnh gốc mà không có mẫu → `sgk`; ảnh có vật trong bộ icon → 7 (`scene_icons`); ảnh có hệ trục/điểm, vật ngoài bộ icon → 8 (`scene_tikz`); ảnh ghép chụp | sơ đồ → 9; sơ đồ/clipart còn lại → 11 (`tay`, `vec_tikz`). Bảng đầy đủ: QUY_TAC_VE_HINH mục 3.
 5. **Hình minh họa kiến thức trong tài liệu học, sổ tay** (không phải hình của đề) → G22, lệnh vẽ `mau/hinh_tai_lieu.sty`; không qua figflow.
 
@@ -35,7 +35,7 @@ Mọi hình của gói MathDB đi qua `figflow.py` (cửa `gate` chặn khi còn
 | Bảng | `tab_tex.py` · `tabnorm.py` |
 | Đồ thị, BBT, biểu đồ | `graph_tikz.py` · `bbt_tikz.py` · `hist_tikz.py` · `labelsize.py` · `verify_fig.py` |
 | **Quy trình hình (bắt buộc mọi hình)** | `figflow.py` (plan → grid → run → compare → duyet → gate → report; mẫu `mau/figplan_3_1_1_example.yaml`) |
-| **Dựng theo đề (mặc định)** | `khoi_de.py` (đề → khung oxyz điền sẵn, đỉnh/cạnh bắt buộc) · `dung.py` (`goi_y`, `ve`) với mẫu `do_thi` · `khoi_td` · `tron_xoay` · `quay_ox.py` · `khoi_dd.py` (+ `nem.py`) · `huong.py` (hướng theo gốc); mẫu khai `mau/dung_LT02_example.yaml` |
+| **Dựng theo đề (mặc định)** | `khoi_de.py` (đề → khung oxyz điền sẵn, đỉnh/cạnh bắt buộc) · `dung.py` (`goi_y`, `ve`) với mẫu `phang.py` (hình học phẳng, khối tròn: khai bước dựng) · `do_thi` · `khoi_td` · `tron_xoay` · `quay_ox.py` · `khoi_dd.py` (+ `nem.py`) · `huong.py` (hướng theo gốc); mẫu khai `mau/dung_LT02_example.yaml` |
 | Hình khối ngoài mẫu (G0) | `g0_dan.py` (dẫn đường) · `g0_spec.py` (khai YAML) · `mohinh3d.py` · `sgk_tikz.py` · `khung.py` · `g0check.py` · `soi_truoc.py` · `soi.py` · `kiemke.py` · `cautruc.py` · `cham.py` · `lop.py` · `hinh_trung.py` · `luoi_tamgiac.py` |
 | Trạng thái đường vẽ (gỡ dần) | `loai_hinh.py` (`bang` · `kiem` · `thong_ke`) |
 | Máy đo dùng chung | `khoi_td.py` · `tron_xoay.py` · `so_mau.py` · `ve_may.py` (đường CŨ loại 11 + `may:`, chỉ chạy lại gói đã giao) |

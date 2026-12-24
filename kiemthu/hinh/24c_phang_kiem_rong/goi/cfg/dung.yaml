@@ -1,0 +1,19 @@
+FIG025:
+  mau_hinh: phang
+  cham: tat_ca
+  dung:
+  - A = tu_do 206 56
+  - B = tu_do 68 554
+  - C = tu_do 667 548
+  - (O) = ngoai_tiep ABC
+  - D = hinh_chieu A BC
+  - E = hinh_chieu B AC
+  - F = hinh_chieu C AB
+  - H = truc_tam ABC
+  net:
+  - A-B-C-A
+  - A-D
+  - B-E
+  - C-F
+  kiem:
+  - AB = BA

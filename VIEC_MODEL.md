@@ -61,6 +61,7 @@ Mỗi hình chỉ có MỘT trong 5 việc. Xét từ trên xuống, dòng đầ
 | # | Máy đã ghi trong `CFG/figplan.yaml` | Model làm | Kết quả |
 |---|---|---|---|
 | 1 | `cat: dung` | điền chỗ còn `…`/`TÍNH TỪ LỜI GIẢI` trong `CFG/dung.yaml` bằng số liệu ĐỀ (oxyz: máy đã điền tọa độ + đỉnh + cạnh, chỉ xem lại) | máy dựng theo đề |
+| 1b | `cat: dung`, khung `mau_hinh: phang` / `khoi_tron` | chép ĐỀ thành các bước dựng (mục 4b) | máy dựng + kiểm tính chất của đề |
 | 2 | `cat: null`, goi_y "loại 2/4" (bảng, biểu đồ, BBT) | bảng: `CFG/tables.py` (`tab_tex`); BBT/biểu đồ: `redraw.py` + `spec.yaml` (RUNBOOK mục 2) | công cụ riêng, máy kiểm tổng/dấu |
 | 3 | `cat: null` + dòng `lenh:` | chạy đúng lệnh đó (`g0_dan.py`: máy tự ghi figplan, điền khung + điểm + nhãn từ đề; model đặt tên điểm đo, kiểm phần máy điền) | hình khối/vectơ ngoài mẫu |
 | 4 | `cat: null`, goi_y "ảnh chụp/tranh màu" | ảnh chụp: `{cat: 10, khong_yeu_to_toan: true}`; tranh màu phức tạp, lớp toán đọc rõ: `{cat: 10, giu_goc: "lý do"}` (loại 7/8/9 chỉ khi người dùng yêu cầu) | ảnh giữ màu + bản in xám |
@@ -78,6 +79,15 @@ Lối thoát cuối — đã làm việc 3 hoặc 5 mà vẫn CHẶN: `{cat: 11,
   (`OUT/<tên>_so_sanh_hinh.pdf`, hoặc `python3 tools/figflow.py sosanh OUT/<tên>_V2`) rồi dừng, báo lại.
 - Công cụ in `LỖI <tên>: …` + `MODEL_CAN_LAM:` (đường dẫn sai, ảnh không đọc được, thiếu khóa…) → làm đúng dòng đó; dòng ghi "lỗi của công cụ" → DỪNG, báo người dùng kèm dòng LỖI (không sửa tools/).
 - YAML của CFG sai cú pháp → máy in `LỖI CÚ PHÁP YAML: file dòng N cột M` + mấy dòng quanh đó: sửa đúng chỗ, đừng tìm-thay cả file.
+
+## 4b. Hình học phẳng, khối tròn (`phang`, `khoi_tron`) — làm theo lô 4–6 hình
+1. Đọc MỘT lần phần đầu `tools/phang.py` (cú pháp) + `tools/mau/dung_phang_example.yaml`.
+2. `python3 tools/phang.py viec GOI FIG001,FIG002,…` → in đề + ảnh lưới `XEM_*.png` (đọc SỐ GHI TRÊN LƯỚI, không đếm pixel của tờ ảnh).
+3. Viết khối khai vào `CFG/dung.yaml`: điểm nào đề định nghĩa được thì dùng lệnh dựng, `tu_do` chỉ cho điểm tự do; `kiem` ghi 1–4 tính chất đề cho/bắt chứng minh.
+4. `python3 tools/dung.py ve GOI --cfg CFG FIG001,…` (lô ≤ 10 hình/lần, ~3–5 s/hình) → sửa đúng dòng CHƯA ĐẠT, chạy lại hình đó.
+5. `python3 tools/phang.py to GOI FIG001,…` → xem tờ `TO_*.png` MỘT lần: đủ nét, nhãn, ký hiệu, liền/đứt.
+- `HÌNH CHƯA ĐÚNG TOÁN`: xem lại bước dựng; bước dựng đúng đề mà vẫn sai → để nguyên, báo "nghi đề sai" (không xóa `kiem`).
+- `KHÁC GỐC`: thiếu nét thì thêm; gốc vẽ trái đề → `goc_sai: "gốc vẽ …, đề cho …"`; quá 4 lần sửa → bỏ qua, ghi báo cáo.
 
 ## 5. Không làm
 Không sửa `tools/`; không duyệt hình thay người dùng; không chạy kiemthu/taomau/hoiquy (việc của phiên bảo trì công cụ);

@@ -1,0 +1,8 @@
+{
+ "ma_thoat": 1,
+ "in": [
+  "FIG025 [phang]",
+  "  CHƯA ĐẠT — FIG025: phang — KHÁC GỐC, phải xử lý: gốc CÓ nét C-F chưa khai (phủ 100%). Xem QA/dung/FIG025_net.png (đỏ = nét đang khai, xám = gốc). Thật sự không phải nét của hình -> bo_qua: {\"B-E\": \"lý do\"} (khung mực: \"mực\": \"lý do\")",
+  "dung: 1/1 hình CHƯA ĐẠT: FIG025 — sửa dung.yaml theo dòng CHƯA ĐẠT của từng hình rồi chạy lại đúng các hình đó"
+ ]
+}

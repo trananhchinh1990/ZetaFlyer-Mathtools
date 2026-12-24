@@ -1,0 +1,78 @@
+FIG017:
+  mau_hinh: khoi_tron
+  dung:
+  - D = tu_do 180 42
+  - C = tu_do 180 127.5
+  - _RD = quay C D 90 0.5579
+  - A = vanh D _RD 314
+  - B = tinh_tien A D-C
+  - _D = tu_do 27.5 43
+  - _C = tu_do 27 127
+  - _A = tu_do 71 43
+  - _B = tinh_tien _A _D-_C
+  - _ua = chia CD 1.42
+  - _va = chia DC 1.14
+  - _vb = chia DC 1.32
+  - _wa = chia _C-_D 1.16
+  - _wb = chia _D-_C 1.18
+  - _ms0 = tu_do 90 86
+  - _me0 = tu_do 122 86
+  khoi:
+  - tru D C _RD
+  net:
+  - _wa-_wb
+  - _D-_A-_B-_C
+  - _ua-D
+  - D-A
+  - A-B
+  - _va-_vb
+  dut:
+  - D-_va
+  - C-B
+  chu:
+  - - $\color{red}\circlearrowleft$
+    - 27
+    - 86
+  - - $D$
+    - 19
+    - 35
+  - - $C$
+    - 17
+    - 135
+  - - $A$
+    - 77
+    - 35
+  - - $B$
+    - 77
+    - 135
+  to:
+  - vung: tru D C _RD
+    mau: '#FCFA8C'
+  - vung: mat D _RD
+    mau: '#FCFA8C'
+  - vung: D-A-B-C
+    mau: '#B4DC19'
+  - vung: _D-_A-_B-_C
+    mau: '#B4DC19'
+  mui_ten:
+  - _ms0->_me0
+  nhan:
+    _D: ''
+    _A: ''
+  bo_qua:
+    _ms0-_me0: mũi tên, đã vẽ bằng mui_ten
+  rang_buoc:
+  - _D-_A ngang
+  - _D-_C doc
+  - DC doc
+  mau_net:
+    _wa-_wb: '#1F5FA8'
+    _D-_A: '#1F5FA8'
+    _A-_B: '#1F5FA8'
+    _B-_C: '#1F5FA8'
+    _ua-D: '#1F5FA8'
+    D-A: '#1F5FA8'
+    A-B: '#1F5FA8'
+    _va-_vb: '#1F5FA8'
+    D-_va: '#1F5FA8'
+    C-B: '#1F5FA8'

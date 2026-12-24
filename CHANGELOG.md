@@ -1,5 +1,8 @@
 # CHANGELOG — mathdb_tools
 
+## 24c (2026-12-24)
+- rà 414 hình của 8 tài liệu (Toán 9 đường tròn ngoại/nội tiếp, tứ giác nội tiếp, đa giác đều, trụ–nón–cầu; ôn hình tổng hợp; tối ưu hình phẳng), Sonnet vẽ, model mạnh giám sát — (1) `phang.py` (mới), mẫu `phang` + `khoi_tron` của dung.py: khai bước dựng theo đề, máy giải, nắn theo nét gốc, khử ảnh kéo giãn, lấy màu, đặt nhãn, báo nét thiếu/thừa, thử tính chất của đề; lệnh `viec`, `xem`, `to` để giao việc theo lô; (2) `goi_y` nhận hình phẳng và khối tròn (trước: nhầm sang `do_thi` hoặc ngoài mẫu); (3) `dung.py ve`: hình phẳng lỗi không dừng cả lô; ảnh so sánh dựng 600 dpi rồi thu (nét đều nhau); (4) VIEC_MODEL 4b, QUY_TAC G20 5d; ca `24c_*`; (5) agent mới rà độc lập (~50 lỗi tiêm) → chặn thêm: nét khai mà gốc không có, điểm bị kéo xa, `kiem` luôn đúng (`AB = BA`), số đo thiếu đơn vị, `goc_sai` cụt; đọc được `⊥`, `góc`, `AB.AC`, `2AB`, `6,5`; `thuoc_doan`; (6) `elip`, `noi_tiep ABCD` + `tiep_elip` (nón/trụ trong hộp), nét rất nhạt và nét đứt nhòe nhận đúng, màu cung góc theo gốc; (7) `dung.py` biên dịch hình thử ở thư mục riêng (gói lớn làm máy TeX từ chối chạy); (8) `labelsize.py` đọc cỡ chữ qua `m.log`: TeX chạy cách ly không trả tệp phụ nên trước đây nhãn đồ thị âm thầm dùng cỡ ước lượng.
+
 ## 24b (2026-12-24)
 - rút từ Sổ tay công thức Toán 12 — (1) `kiem_menh_de.py`: thêm vectơ, điểm trong không gian (`vec3`, `diem3`) và tích có hướng `tch(u,v)`; lấy mẫu có cả cùng phương, đồng phẳng, vuông góc, trùng điểm, vectơ-không; khai trộn phẳng với không gian → `KHAI SAI`; loại `vec`, `diem` cũ giữ nguyên kết quả; (2) mẫu và LOI_HAY_GAP: 3 lỗi Toán 12 (dấu giá trị tuyệt đối thừa, đơn điệu trên D nhiều khoảng, tích có hướng bằng vectơ-không); +3 ca `24b_*`.
 

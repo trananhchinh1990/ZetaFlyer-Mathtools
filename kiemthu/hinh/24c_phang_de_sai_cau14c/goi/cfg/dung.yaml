@@ -1,0 +1,30 @@
+FIG014:
+  mau_hinh: phang
+  dung:
+  - (O) = tu_do 761 421 225
+  - A = tu_do 90 429
+  - B C = tiep_diem A (O)
+  - E = giao OA BC
+  - I = tren BC 682 306
+  - d = vuong_goc I OI
+  - D = giao d AB
+  - F = giao d AC
+  net:
+  - A-D
+  - A-C
+  - B-C
+  - A-O
+  - O-B
+  - O-C
+  - O-I
+  - O-D
+  - O-F
+  - F-D
+  goc_vuong:
+  - OIF
+  - BEO
+  cham: tat_ca
+  kiem:
+  - BC vuong OA
+  - BA*BE = AE*BO
+  - AF = FC

@@ -1,0 +1,39 @@
+{
+ "ma_thoat": 0,
+ "in": [
+  "FIG025 [phang]",
+  "  toán: 3 tính chất + 0 góc vuông ĐÚNG · nét trên mực gốc 100%",
+  "  ĐẠT -> fig/FIG025.tex · xem QA/dung/SO_SANH_FIG025.png",
+  "dung: 1/1 hình dựng xong, 0 dòng QA -> QA/dung/ket_qua.yaml"
+ ],
+ "FIG025": [
+  "% FIG025 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:",
+  "% D = hbh ABC",
+  "% đã kiểm: AB vuong BC; AB = CD; AD // BC",
+  "\\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\\fontsize{9.5}{11.4}\\selectfont}]",
+  "\\coordinate (pA) at (1.043,-0.678);",
+  "\\coordinate (pB) at (1.043,-2.549);",
+  "\\coordinate (pC) at (4.149,-2.549);",
+  "\\coordinate (pD) at (4.149,-0.678);",
+  "\\coordinate (p_1) at (0.170,-0.678);",
+  "\\coordinate (p_2) at (5.039,-0.678);",
+  "\\coordinate (p_3) at (5.038,-3.294);",
+  "\\coordinate (p_4) at (0.170,-3.294);",
+  "\\fill[fill={rgb,255:red,224;green,224;blue,224}] (0.170,-0.678)--(1.043,-0.678)--(1.043,-2.549)--(4.149,-2.549)--(4.149,-0.678)--(5.039,-0.678)--(5.038,-3.294)--(0.170,-3.294)--cycle;",
+  "\\draw[mdb canh] (p_1)--(pA);",
+  "\\draw[mdb canh] (pA)--(pB);",
+  "\\draw[mdb canh] (pB)--(pC);",
+  "\\draw[mdb canh] (pC)--(pD);",
+  "\\draw[mdb canh] (pD)--(p_2);",
+  "\\draw[mdb canh] (p_2)--(p_3);",
+  "\\draw[mdb canh] (p_3)--(p_4);",
+  "\\draw[mdb canh] (p_4)--(p_1);",
+  "\\foreach \\p in {pA,pB,pC,pD} \\fill[black] (\\p) circle[radius=1.15pt];",
+  "\\node at (1.232,-2.323) {$B$};",
+  "\\node at (3.960,-2.323) {$C$};",
+  "\\node at (1.225,-0.525) {$A$};",
+  "\\node at (3.982,-0.479) {$D$};",
+  "\\end{tikzpicture}%",
+  ""
+ ]
+}

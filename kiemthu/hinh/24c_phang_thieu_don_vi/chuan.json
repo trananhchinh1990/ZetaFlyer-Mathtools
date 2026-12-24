@@ -1,0 +1,8 @@
+{
+ "ma_thoat": 1,
+ "in": [
+  "FIG025 [phang]",
+  "  CHƯA ĐẠT — FIG025: phang — \"AB = 6\" có số đo độ dài mà hình chưa có đơn vị: thêm số đo của đề vào rang_buoc (vd \"AB = 6\")",
+  "dung: 1/1 hình CHƯA ĐẠT: FIG025 — sửa dung.yaml theo dòng CHƯA ĐẠT của từng hình rồi chạy lại đúng các hình đó"
+ ]
+}

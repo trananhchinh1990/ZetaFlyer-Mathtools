@@ -1,0 +1,29 @@
+FIG012:
+  mau_hinh: phang
+  dung:
+  - A = tu_do 95 460
+  - B = tu_do 95 135
+  - C = tu_do 670 460
+  - (I) = noi_tiep ABC
+  - M = hinh_chieu I AB
+  - N = hinh_chieu I AC
+  - P = hinh_chieu I BC
+  rang_buoc:
+  - AB = 6
+  - AC = 8
+  - goc BAC = 90
+  net:
+  - A-B-C-A
+  - A-I
+  - B-I
+  - C-I
+  dut:
+  - I-M
+  - I-N
+  - I-P
+  goc_vuong:
+  - BAC
+  kiem:
+  - BC = 10
+  - R(I) = 2
+  goc_sai: 'gốc vẽ AB : AC ≈ 0,57, đề cho 6 : 8 = 0,75'

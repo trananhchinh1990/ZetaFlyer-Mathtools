@@ -114,6 +114,22 @@
 | Vectơ vẽ ngược chiều so với tọa độ ghi trên hình: u = (−b; a) vẽ thành (b; −a) | Sổ tay Toán 10, vectơ chỉ phương và pháp tuyến | G22.3, G22.7 |
 | Hình gốc sai: mặt phẳng cắt mặt cầu mà H nằm trên mặt cầu (IH = R) | Sổ tay Toán 10, vị trí tương đối mặt cầu và mặt phẳng | G22.3, G13 |
 
+## Lỗi hình học phẳng (`phang`, `khoi_tron`)
+
+| Dòng máy in / hiện tượng | Nguyên nhân | Cách làm |
+|---|---|---|
+| `HÌNH CHƯA ĐÚNG TOÁN: "AF = FC" lệch …` | bước dựng sai đề, hoặc ĐỀ SAI (1.2B1 Câu 14c: I bất kỳ trên BE) | đọc lại đề từng chữ; đúng đề mà vẫn sai → giữ `kiem`, báo nhóm 2 |
+| `gốc CÓ nét C-F chưa khai` | thiếu đoạn trong `net`/`dut` | thêm đoạn; không phải nét của hình → `bo_qua: {"C-F": "lý do"}` |
+| `điểm tự do bị kéo xa chỗ khai` | đọc pixel của tờ ảnh thay vì số trên lưới; khai nhầm điểm | đọc lại số trên lưới `XEM_*.png` |
+| `có hai giao điểm: thêm khac/gan` | đường cắt đường tròn tại hai điểm | `giao AO (O) khac A` hoặc `gan x y` |
+| gốc vẽ vuông góc/tiếp tuyến lệch vài độ, sai tỉ lệ số đo | hình gốc trái đề | giữ bước dựng + `goc_sai` nêu số đo |
+| đường tròn gốc là elip | ảnh Word bị kéo một chiều | không làm gì: máy tự khử giãn; KHÔNG khai `goc_sai` |
+| `nét B-O khai nhưng gốc không có` | khai thừa nét; hoặc nét nối sai điểm (đường sinh nón nối vào đỉnh hộp thay vì tiếp điểm) | mở `FIGnnn_net.png`; bỏ nét, hoặc sửa bước dựng (`tiep_elip`) |
+| `quan hệ "…" luôn đúng với mọi hình` | `kiem` viết điều hiển nhiên | thay bằng tính chất của ĐỀ |
+| `có số đo độ dài mà hình chưa có đơn vị` | `kiem: AB = 6` nhưng `rang_buoc` không có số đo nào | đưa một số đo của đề vào `rang_buoc` |
+| `biên dịch lỗi` kèm "pass the limit of … files" | gói có thư mục `QA/figflow/work` quá lớn | bản 24c trở đi đã biên dịch ở thư mục riêng |
+| hình nghiêng khi gốc trái đề | máy không biết cạnh nào nằm ngang | `rang_buoc: ["BC ngang"]` |
+
 ## Lỗi mệnh đề lý thuyết (`kiem_menh_de.py`)
 Máy chỉ tìm phản ví dụ; ĐẠT không phải chứng minh. `CHƯA ĐỦ` → tham số hóa bằng `cho` hoặc tính tay, không coi là đúng.
 

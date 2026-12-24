@@ -1,4 +1,4 @@
-# RUNBOOK — 2026-12-24 (24b)
+# RUNBOOK — 2026-12-24 (24c)
 
 Quy tắc: SKILL. File này chỉ nói lệnh nào, theo thứ tự nào. Model chạy công cụ: thẻ `VIEC_MODEL.md` (2 trang) trước.
 
@@ -69,6 +69,7 @@ python3 tools/dung.py goi_y GOI --cfg CFG --docx SRC.docx   # (onepass --scan t�
 python3 tools/figflow.py run GOI --cfg CFG                  # hoặc: dung.py ve GOI --cfg CFG FIG003  (sửa một hình)
 #   xem QA/dung/SO_SANH_F.png (cỡ in thật) -> figflow.py compare -> (người dùng) duyet --nguoi-dung -> gate
 ```
+Hình học phẳng / trụ, nón, cầu THCS → mẫu `phang` / `khoi_tron`: `phang.py viec GOI FIG…` (đề + ảnh lưới) → khai bước dựng → `dung.py ve` → `phang.py to GOI FIG…` (tờ so sánh) — VIEC_MODEL mục 4b, QUY_TAC G20 5d.
 Đề Oxyz có tọa độ điểm → mẫu `oxyz` (goi_y tự chọn khi đề có "Oxyz" + ≥ 2 điểm có tọa độ): `khoi_de.py` ĐIỀN SẴN tọa độ của đề, đỉnh suy được (hình hộp, lăng trụ), cạnh + `khoi` theo tên khối của đề (hộp, lập phương, lăng trụ, chóp, tứ diện);
 - model xem lại, điền dòng `TÍNH TỪ LỜI GIẢI`, khai `huong_truc` (nhìn gốc) — không đo pixel;
 - thiếu đỉnh/cạnh của khối đề nêu → CHẶN `THIẾU ĐỈNH/CẠNH` (gốc chỉ vẽ một phần: `bo_khoi: "lý do"`);

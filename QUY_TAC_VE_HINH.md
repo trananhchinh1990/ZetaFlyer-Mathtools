@@ -1,4 +1,4 @@
-# QUY TẮC VẼ LẠI HÌNH — MathDB · V5.4 · 2026-12-24 (tools 24a; lịch sử thay đổi: `CHANGELOG.md`)
+# QUY TẮC VẼ LẠI HÌNH — MathDB · V5.5 · 2026-12-24 (tools 24c; lịch sử thay đổi: `CHANGELOG.md`)
 
 Bộ quy tắc DUY NHẤT cho mọi hình, bảng, ảnh trong gói MathDB, và cho hình phẳng của tài liệu học / sổ tay (G22). SKILL mục 4.2 trỏ về đây;
 - `SCENE_ICON_RULES.md` cũ đã gộp vào mục 4.6. Loại 6–11 **bắt buộc chạy qua `figflow.py`** (mục 3.1): máy quy định thứ tự bước, đầu vào bắt buộc và cửa chặn — không làm tay theo trí nhớ. Công cụ con: RUNBOOK mục 2–2b. Đổi quy tắc → sửa thẳng file này, xóa dòng cũ.
@@ -174,6 +174,18 @@ Ngoại lệ: số/nhãn ghi trên hình sai so với đề → G4 (báo, ngư�
   - CHẶN: tọa độ khai khác tọa độ ghi trong đề (máy đọc `A(1;2;3)`, `A\left(…\right)`), điểm/phép dựng sai.
   - Máy còn tự SO VỚI GỐC theo thứ bậc G13: khớp phép chiếu lên ảnh gốc, đo từng đoạn liền/đứt, so với nét khuất tính THEO ĐỀ ở hướng nhìn của gốc (`so_net`: gốc sai đề → QA GỐC KHÁC ĐỀ, giữ bản đúng đề; hướng nhìn khác → QA; chỉ CHẶN khi gốc đúng đề mà bản dựng cùng hướng nhìn khác), tìm ký hiệu gốc chưa vẽ — ô góc vuông, nhãn độ dài giữa đoạn (`ky_hieu_de`, thiếu → CHẶN, miễn `bo_ky_hieu`);
   - hình `dung` qua nhancheck. Chưa có: hình vectơ không tọa độ, hình phẳng Oxy, mặt phẳng che cầu (mặt phẳng coi như trong suốt). figflow gate CHẶN `cat: tay` khi đề có Oxyz + ≥ 2 bộ tọa độ số (`loai_hinh.oxyz_de`) — dùng `cat: dung` + `oxyz`, hoặc `giu_loai_cu: "lý do"`.
+  5d. **`phang` · `khoi_tron` — hình học PHẲNG (tam giác, tứ giác, đường tròn, tiếp tuyến, đa giác đều) và khối trụ/nón/cầu THCS** (`phang.py`, cú pháp đủ ở đầu file).
+  - Model CHÉP ĐỀ THÀNH CÁC BƯỚC DỰNG, mỗi dòng `tên = lệnh …`: `(O) = ngoai_tiep ABC`, `H = truc_tam ABC`, `K = giao AO (O) khac A`, `B C = tiep_diem A (O)`.
+    Chỉ điểm đề để TỰ DO mới đọc x y trên ảnh lưới (`phang.py xem`/`viec`), lệch ~15 px không sao; điểm đề định nghĩa được thì PHẢI dùng lệnh dựng.
+  - `kiem`: tính chất đề cho / đề bắt chứng minh (`"A B C D cung_tron"`, `"AK vuong EF"`, `"AF = FC"`). Máy thử trên hình; sai → `HÌNH CHƯA ĐÚNG TOÁN` (CHẶN).
+    Bước dựng đúng đề mà `kiem` vẫn sai → NGHI ĐỀ SAI: không xóa `kiem`, báo người dùng (nhóm 2). Đã bắt được: 1.2B1 Câu 14c.
+  - `rang_buoc`: số đo của đề (`"AB = 6"`, `"goc BAC = 90"`, `"AB ngang"`), máy giải đúng tuyệt đối.
+  - Máy: nắn điểm tự do theo nét gốc; tự khử ảnh gốc bị kéo giãn (đường tròn thành elip, QA ghi %); màu, chấm, ô vuông xám theo gốc; nhãn cùng phía với chữ gốc, không đè nét (chật → phóng ≤ 1,3 lần);
+    chữ của góc luôn nằm trong góc; khối tròn: elip, nửa khuất đứt, đường sinh tiếp xúc. Khối tròn nội tiếp hộp: `elip: ["noi_tiep A'B'C'D' dut"]` + `P Q = tiep_elip O A'B'C'D'` (KHÔNG tự tính điểm của elip).
+  - Máy so gốc (CHẶN): gốc có nét giữa hai điểm có tên mà chưa khai (`gốc CÓ nét C-F chưa khai`), liền/đứt ngược, còn nét lạ, nét khai mà gốc không có, điểm bị kéo xa chỗ khai, `kiem` luôn đúng, số đo thiếu đơn vị.
+    Gốc trái đề → vẽ theo đề + `goc_sai: "gốc vẽ …, đề cho …"` (bắt buộc nêu chỗ sai; các chỗ lệch gộp thành một QA). Báo nhầm → `bo_qua: {"B-E": "lý do"}`.
+  - Nhiều hình cùng cấu hình: khai một hình đầy đủ, hình sau `ke_thua: FIGnnn` + phần thêm (`bo_net`, `bo_diem` để bớt); máy tự đổi tọa độ sang ảnh mới.
+  - Hình lý thuyết ngoài câu: `goi_y` chỉ ghi gợi ý vào figplan, model tự thêm khối khai. Mẫu: `mau/dung_phang_example.yaml`.
   6. **Ngoài mẫu:** `mau_hinh: ngoai_mau` + `ly_do` — không ép vào mẫu; hình ở trạng thái **CHỜ VẼ** (figflow không cài, gate CHẶN; vẫn phải vẽ lại, G1), chuyển model mạnh/người dùng, theo mục 0 và G0. Kiểu hình lặp lại ≥ 2 gói → thêm mẫu vào `dung.py`.
 
 ### Phần máy làm, phần model làm
@@ -201,13 +213,13 @@ Mỗi loại là một trường hợp riêng, có công cụ, skill hướng d�
 | 3 | Biểu đồ cột / theo hạng mục | `hist_tikz` | `mathdb-ve-bang-bieu-do-cot` | tổng = n |
 | 4 | Bảng biến thiên, bảng xét dấu | `bbt_tikz` (luôn khai `fn=`) | `mathdb-bang-bien-thien` | dấu, giá trị, mũi tên |
 | 5 | Đồ thị hàm số chỉ có công thức (không ảnh gốc, vd. dựng từ đề) | `graph_tikz` | `mathdb-ve-do-thi-tikz` | tick, điểm thuộc đồ thị, tiệm cận |
-| 6 | Hình học nét (không gian/phẳng, hệ trục, khối; cả đĩa/đáy tròn: `ellipses`) | `geo_tikz` → **bắt buộc** `geo_regularize` | `GEO_TIKZ_AI_PLAYBOOK.md` | CHECK ĐẠT, FIG_CHECK 0 LỖI |
+| 6 | Hình học nét không gian (hệ trục, khối; cả đĩa/đáy tròn: `ellipses`); hình phẳng → `dung` mẫu `phang` | `geo_tikz` → **bắt buộc** `geo_regularize` | `GEO_TIKZ_AI_PLAYBOOK.md` | CHECK ĐẠT, FIG_CHECK 0 LỖI |
 | 7 | Ảnh chụp/clipart ĐƠN GIẢN có **vật trong bộ icon** + yếu tố toán (tranh phức tạp, lớp toán rõ → loại 10 `giu_goc`, G1b) | `scene_icons` (mục 4.6) | mục 4.6 file này | 0 QA hoặc QA đã báo |
 | 8 | Ảnh chụp/clipart có hệ trục, điểm, kích thước; vật ngoài bộ icon | `scene_tikz` (bố cục theo ảnh, số liệu theo đề) | mục 4.7, RUNBOOK 2b | điểm khớp lời giải |
 | 9 | Ảnh ghép "ảnh chụp \| sơ đồ toán" | ảnh chụp: `imgprint`; sơ đồ: theo loại của nó (6/7/8) hoặc TikZ theo mẫu `redraw_3_1_1_*` | mục 4.8 | như loại của sơ đồ |
 | 10 | Ảnh chụp thuần (không yếu tố toán, `khong_yeu_to_toan: true`); tranh minh họa phức tạp có lớp toán đọc rõ (`giu_goc: "lý do"`, G1b) | `imgprint` (mặc định `mau`: giữ màu + bản in xám; `gray`/`fade` khi người dùng muốn bỏ màu) — chỉ làm sạch (ngoại lệ G1) | mục 4.9 | FLAG = giữ gốc, báo |
 | sgk | Đồ thị hàm số, hình phẳng có hệ trục / miền tô / đường cong phác, cung–cầu, đường tròn (có ảnh gốc) | `sgk_tikz` (tọa độ toán, kiểu `mdb`) → `cautruc` → `nhancheck` | G19, mẫu `mau/sgk_UD1B_example.py` | cautruc 0 LỖI, nhancheck ĐẠT |
-| dung | **MẶC ĐỊNH: hình có mẫu dựng theo đề** — đồ thị + miền tô/gạch, khối đáy elip có thiết diện, vật tròn xoay R(x) trục đứng, khối quay quanh Ox, khối đa diện/lều có thiết diện S(x), hình Oxyz có tọa độ số | `dung.py` (khai `CFG/dung.yaml`) | G20, mẫu `mau/dung_LT02_example.yaml` | điểm không thuộc đường của đề; QA gốc khác đề phải báo |
+| dung | **MẶC ĐỊNH: hình có mẫu dựng theo đề** — đồ thị + miền tô/gạch, khối đáy elip có thiết diện, vật tròn xoay R(x) trục đứng, khối quay quanh Ox, khối đa diện/lều có thiết diện S(x), hình Oxyz có tọa độ số, **hình học phẳng (`phang`), khối trụ/nón/cầu THCS (`khoi_tron`)** | `dung.py` (khai `CFG/dung.yaml`) | G20, mẫu `mau/dung_LT02_example.yaml` | điểm không thuộc đường của đề; QA gốc khác đề phải báo |
 | 11 | Sơ đồ/clipart không thuộc các loại trên | vẽ lại TikZ theo pixel gốc (G8: tự kiểm, ghi "vẽ tay"); `imgprint` (`vector`/`ink`/`flat`) chỉ khi không vẽ được, ghi lý do | mục 6 | như hình vẽ tay |
 
 ### 3.1 Thực thi: `figflow.py` (bắt buộc cho loại 6–11, ghi nhận cả 1–5)

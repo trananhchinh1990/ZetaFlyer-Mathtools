@@ -1,0 +1,32 @@
+FIG025:
+  mau_hinh: phang
+  dung:
+  - A = tu_do 123 80
+  - B = tu_do 123 301
+  - C = tu_do 489 301
+  - D = hbh ABC
+  - _1 = tu_do 20 80
+  - _2 = tu_do 594 80
+  - _3 = tu_do 594 389
+  - _4 = tu_do 20 389
+  rang_buoc:
+  - AB vuong BC
+  - _1-A // BC
+  - D-_2 // BC
+  - _2-_3 // AB
+  - _3-_4 // BC
+  - _4-_1 // AB
+  net:
+  - _1-A-B-C-D-_2-_3-_4-_1
+  to:
+  - vung: _1-A-B-C-D-_2-_3-_4
+    mau: '#E0E0E0'
+  cham:
+  - A
+  - B
+  - C
+  - D
+  kiem:
+  - AB vuong BC
+  - AB = CD
+  - AD // BC

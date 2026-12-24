@@ -35,17 +35,16 @@ def sizes(texts, font=r'\footnotesize'):
     c = _load(); texts = [t for t in dict.fromkeys(texts) if t]
     need = [t for t in texts if _key(t, font) not in c]
     if need:
-        body = [r'\newwrite\mdbout\immediate\openout\mdbout=sz.txt']
+        body = []                                                      # [24c] ghi số đo vào m.log: TeX chạy cách ly không trả lại tệp phụ (sz.txt) -> trước đây âm thầm dùng cỡ ước lượng
         for i, t in enumerate(need):
-            body.append(r'\setbox0\hbox{%s %s}\immediate\write\mdbout{%d;\the\wd0;\the\ht0;\the\dp0}' % (font, t, i))
-        body.append(r'\immediate\closeout\mdbout')
+            body.append(r'\setbox0\hbox{%s %s}\immediate\write-1{MDBSZ;%d;\the\wd0;\the\ht0;\the\dp0}' % (font, t, i))
         doc = PREAMBLE + '\n\\begin{document}\n' + '\n'.join(body) + '\n\\end{document}\n'
         try:
             with tempfile.TemporaryDirectory() as td:
                 (pathlib.Path(td) / 'm.tex').write_text(doc, encoding='utf-8')
                 subprocess.run(['xelatex', '-interaction=nonstopmode', 'm.tex'], cwd=td, stdout=subprocess.DEVNULL,
                                stderr=subprocess.DEVNULL, timeout=120)
-                rows = (pathlib.Path(td) / 'sz.txt').read_text(encoding='utf-8').split('\n')
+                rows = [x[6:] for x in (pathlib.Path(td) / 'm.log').read_text(encoding='utf-8', errors='replace').split('\n') if x.startswith('MDBSZ;')]
             for r in rows:
                 p = r.split(';')
                 if len(p) != 4: continue

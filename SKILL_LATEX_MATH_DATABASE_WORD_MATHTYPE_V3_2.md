@@ -1,4 +1,4 @@
-# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-24 (24b)
+# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-24 (24c)
 
 File quy tắc DUY NHẤT (riêng quy tắc vẽ lại hình: `QUY_TAC_VE_HINH.md`; hình minh họa toán 2D/3D: `QUY_TAC_G0.md`). Đổi quy tắc → sửa thẳng file đó, xóa dòng cũ; không thêm lớp "ưu tiên hơn". Lệnh: `RUNBOOK.md`;
 - gặp lỗi: `python3 tra_loi.py "<dòng lỗi>"` (bảng `LOI_HAY_GAP.md` trong zip). Bẫy kỹ thuật: `CACHE_CONVERTER_MTEF.md`.
@@ -100,7 +100,7 @@ File quy tắc DUY NHẤT (riêng quy tắc vẽ lại hình: `QUY_TAC_VE_HINH.m
 - Nguồn chỉ có PDF: hình cắt từ PDF nguồn theo `hinh.yaml` (máy tự khoanh cụm nét/ảnh + nhãn sát hình; khung chưa đúng → sửa `box`/`pad`); mục `bang: true` là BẢNG → dựng `@T` (tabular), không cắt ảnh. Ảnh cắt chỉ là ẢNH GỐC cho bước vẽ lại (figplan), không phải hình giao.
 - Hình vẽ Word/vector, BBT, hình có nhãn MathType → cắt từ **bản in PDF của Word** (đúng phiên bản, kiểm bằng text-diff), PNG 300 dpi, sát khối hình. Khung tay `manual_boxes` phải đúng trang (`crop_order_anomaly`). Nền màu → bỏ.
 ### 4.2 Vẽ lại hình, ảnh minh họa
-**Mặc định DỰNG THEO ĐỀ:** đọc đề, khai số liệu của đề vào `CFG/dung.yaml`, máy dựng hình (`dung.py`, QUY_TAC G20); ưu tiên đúng đề > đọc được > bố cục theo gốc; gốc khác đề → vẽ theo đề + QA.
+**Mặc định DỰNG THEO ĐỀ:** đọc đề, khai số liệu của đề vào `CFG/dung.yaml`, máy dựng hình (`dung.py`, QUY_TAC G20; hình học phẳng và trụ/nón/cầu: model chép đề thành các bước dựng, máy kiểm tính chất của đề — `phang.py`, G20 5d); ưu tiên đúng đề > đọc được > bố cục theo gốc; gốc khác đề → vẽ theo đề + QA.
 - Hình chưa có mẫu → `ngoai_mau`, theo G0. Đường vẽ chồng lấn được gỡ dần: hình có mẫu mà đi `sgk`/`g0`/11, hoặc đi đường cũ (11 + `may:`), bị `figflow gate` chặn (trừ hình đã duyệt ở gói giao, hoặc `giu_loai_cu: "lý do"`) — QUY_TAC mục 3.0.
 **(chỉ cho hình NGOÀI MẪU của `dung.py`) Hình minh họa toán 2D/3D (hình phẳng/không gian, khối, hệ trục + miền tô, tích phân): theo `QUY_TAC_G0.md` (soi trước/soi sau bắt buộc, mục 16) — bố cục theo gốc, chỉ sửa khiếm khuyết, chỗ gốc trái đề thì theo đề + QA "GỐC KHÁC ĐỀ"; màu như gốc (hình minh họa: màu phẳng đơn giản hóa), nét chạm/hở như mắt người (`cham.py`), quan hệ 3D dựng trên mô hình 3D (`mohinh3d`), máy dựng khung trước (`khung.py`) và chặn (`g0check`, figplan `g0:`), model không miễn kiểm.** **Luôn vẽ lại mọi hình** (G1) — trừ ảnh chụp thuần và **tranh minh họa phức tạp có màu mà lớp toán đọc rõ trên gốc: giữ ảnh gốc** (`{cat: 10, giu_goc: "lý do"}`, độ phân giải gốc).
 - Thứ tự ưu tiên: **đúng đề > đọc được > bố cục theo gốc** — gốc khác đề thì vẽ theo đề + QA "GỐC KHÁC ĐỀ" (G13, G20);

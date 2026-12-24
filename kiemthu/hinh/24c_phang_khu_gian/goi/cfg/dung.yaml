@@ -1,0 +1,29 @@
+FIG012:
+  mau_hinh: phang
+  cham: tat_ca
+  to_goc_vuong: true
+  dung:
+  - (O) = tu_do 905 374 318
+  - A = tren (O) 883 79
+  - B = doi_xung A O
+  - M = tren (O) 650 542
+  - N = doi_xung M AB
+  - E = giao MN AB
+  - C = tren MN 835 531
+  - K = giao BC (O) khac B
+  - I = giao AK MN
+  - D = giao AC BI
+  net:
+  - A-B
+  - I-N
+  - A-I-B
+  - A-D
+  - K-B-M-K
+  - K-E-D-K
+  goc_vuong:
+  - AEN
+  kiem:
+  - A K C E cung_tron
+  - BM*BM = BK*BC
+  - goc KDC = goc CDE
+  - goc DEC = goc CEK

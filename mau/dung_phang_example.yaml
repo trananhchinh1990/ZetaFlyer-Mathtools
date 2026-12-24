@@ -1,0 +1,103 @@
+# Mẫu khai hình học phẳng (phang) và khối tròn (khoi_tron) — cú pháp đủ: đầu tools/phang.py. Lấy từ C8 Bài 1, C9–C10 (Toán 9), Lý thuyết ôn hình tổng hợp
+# gốc vẽ sai tỉ lệ số đo của đề: rang_buoc + goc_sai
+FIG012:
+  mau_hinh: phang
+  dung: [A = tu_do 95 460, B = tu_do 95 135, C = tu_do 670 460, (I) = noi_tiep ABC, M = hinh_chieu I AB, N = hinh_chieu I AC, P = hinh_chieu I BC]
+  rang_buoc: [AB = 6, AC = 8, goc BAC = 90]
+  net: [A-B-C-A, A-I, B-I, C-I]
+  dut: [I-M, I-N, I-P]
+  goc_vuong: [BAC]
+  kiem: [BC = 10, R(I) = 2]
+  goc_sai: 'gốc vẽ AB : AC ≈ 0,57, đề cho 6 : 8 = 0,75'
+# điểm phụ _…, đường trung trực có tên, vạch bằng nhau
+FIG002:
+  mau_hinh: phang
+  dung: [A = tu_do 80 16, B = tu_do 42 89, C = tu_do 146 89, (O) = ngoai_tiep ABC, _M = trung_diem BC, _N = trung_diem AC, _P = trung_diem AB, a = trung_truc BC, b = trung_truc CA, c = trung_truc AB, _a = tren a 95 43, _A
+      = tren a 95 102, _b = tren b 122 43, _B = tren b 82 82, _c = tren c 50 46, _C = tren c 110 78]
+  net: [A-B-C-A, _a-_A, _b-_B, _c-_C]
+  dut: [O-A, O-B, O-C]
+  goc_vuong: [C-_M-O, O-_N-A, O-_P-B]
+  bang:
+  - [B-_M, _M-C]
+  - [A-_N, _N-C]
+  - [A-_P, _P-B]
+  kiem: [OA = OB = OC]
+# giao điểm đường tròn, chia đoạn
+FIG019:
+  mau_hinh: phang
+  dung: [(O) = tu_do 400 400 310, A = tren (O) 80 410, B = doi_xung A O, d = vuong_goc O AB, C = giao d (O) gan 390 90, D = doi_xung C O, I = chia AO 2/3, E = giao CI (O) khac C]
+  net: [A-B, C-D, C-E, E-D]
+  goc_vuong: [COB, CED]
+  kiem: [AI = 2*IO]
+  nhan_canh: {CO: $R$}
+  goc_sai: gốc vẽ AI ≈ 0,6·AO, đề cho AI = 2/3·AO
+# tam giác nội tiếp, trực tâm
+FIG025:
+  mau_hinh: phang
+  cham: tat_ca
+  dung: [A = tu_do 206 56, B = tu_do 68 554, C = tu_do 667 548, (O) = ngoai_tiep ABC, D = hinh_chieu A BC, E = hinh_chieu B AC, F = hinh_chieu C AB, H = truc_tam ABC]
+  net: [A-B-C-A, A-D, B-E, C-F]
+  kiem: [A F H E cung_tron, B F E C cung_tron]
+# kế thừa FIG025 + phần thêm
+FIG043:
+  ke_thua: FIG025
+  bo_net: [B-E]
+  dung: [K = doi_xung A O, I = trung_diem BC, G = trong_tam ABC]
+  net: [B-H, E-F, A-K, A-I, H-K]
+  dut: [H-O]
+  kiem: [H I K thang_hang, H G O thang_hang]
+# khối tròn: trụ + nón, đường kích thước
+FIG069:
+  mau_hinh: khoi_tron
+  dung: [O = tu_do 137 168, A = tu_do 188 168, d = vuong_goc O OA, I = tren d 137 63, S = tren d 137 6, _B = doi_xung A O, _C = tinh_tien A OI, _D = doi_xung _C I]
+  rang_buoc: [OA = 6, OI = 10, IS = 6]
+  khoi: [tru O I A, non I S _C]
+  dut: [O-S, _B-A, _D-_C]
+  cham: [O, A, I]
+  nhan: {O: '', A: '', I: '', S: ''}
+  nhan_canh: {OA: $6$ m}
+  kich_thuoc:
+  - [O-I, $10$ m, 25, 100]
+  - [I-S, $6$ m, 25, 40]
+  goc_sai: gốc vẽ bán kính 52px, cao 105 và 57px; đề cho r = 6, h = 10 và 6
+# nón + nửa cầu
+FIG097:
+  mau_hinh: khoi_tron
+  dung: [O = tu_do 105 216, A = tu_do 7 216, d = vuong_goc O OA, S = tren d 105 35]
+  khoi: [non O S A, nua_cau O A duoi]
+  dut: [O-A, O-S]
+  nhan: {A: ''}
+  nhan_canh: {OA: $R$, OS: $h=2R$}
+  kiem: [OS = 2*OA]
+  rang_buoc: [OS = 2*OA]
+# khối tròn có tô màu, vành phụ
+FIG105:
+  mau_hinh: khoi_tron
+  dung: [O = tu_do 202 508, A = tu_do 372 508, d = vuong_goc O OA, K = tren d 202 295, S = doi_xung O K, M = chia OK 0.32, _Am = tinh_tien A OM, _B = tinh_tien A OK, _a = doi_xung A O, _b = doi_xung _B K, V = tu_do 579 507,
+    _E = tu_do 752 507, e = vuong_goc V V-_E, U = tren e 579 295, T = doi_xung U V, N = trung_diem VT, _C = tinh_tien _E VU, _l = trung_diem _E-T, _q = doi_xung _l N, _e = doi_xung _E V, _c = doi_xung _C U]
+  rang_buoc: [OA ngang, V-_E ngang, OK = VU, OA = V-_E]
+  khoi: [tru O K A, non K S _B, tru V U _E, non V T _E, vanh M _Am, vanh N _l]
+  net: [_c-_C]
+  dut: [_a-A, _b-_B, S-O, _e-_E, U-T, _q-N]
+  to:
+  - {vung: tru O M A, mau: '#C0844C'}
+  - {vung: mat M _Am, mau: '#90F090'}
+  - {vung: non N T _l, mau: '#C0844C'}
+  - {vung: mat N _l, mau: '#90F090'}
+  cham: [S, K, M, O, U, V, N, T]
+  nhan: {K: $O'$, U: $O$, V: $O'$, T: $S$, A: ''}
+  chu:
+  - [$r'$, 540, 614]
+  - [$h'$, 603, 690]
+  bo_qua: {M-_Am: vạch gạch mặt nước, N-_l: vạch gạch mặt nước, _q-N: bán kính r' vẽ đứt, mực: 'vạch gạch xanh của mặt nước, thay bằng tô phẳng'}
+# nón đỉnh O nội tiếp hình lập phương: máy tính elip đáy và hai tiếp điểm của đường sinh
+FIG082:
+  mau_hinh: phang
+  dung: ["A' = tu_do 31 171", "B' = tu_do 136 171", "D' = tu_do 67 126", "C' = tinh_tien B' A'-D'", "A = tu_do 31 66", "B = tinh_tien B' A'-A", "C = tinh_tien C' A'-A", "D = tinh_tien D' A'-A",
+    "O = giao AC BD", "_M = giao A'C' B'D'", "_P _Q = tiep_elip O A'B'C'D'"]
+  rang_buoc: ["AA' doc", "A'B' ngang"]
+  net: [A-B-C-D-A, "A-A'-B'-B", "B'-C'-C", A-C, B-D]
+  dut: ["D-D'-C'", "A'-D'", O-_M, O-_P, O-_Q]
+  elip: ["noi_tiep A'B'C'D' dut"]
+  kiem: ["OA = OC", "O-_M // AA'"]
+  cham: khong

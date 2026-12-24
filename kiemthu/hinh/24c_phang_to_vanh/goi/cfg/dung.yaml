@@ -1,0 +1,60 @@
+FIG010:
+  mau_hinh: phang
+  dung:
+  - (O) = tu_do 136 136 121
+  - M = tu_do 198 71
+  - (I) = tam O M
+  - N = tren (O) 257 133
+  net:
+  - O-M
+  - O-N
+  to:
+  - vanh (O) (I)
+  cham:
+  - O
+  - M
+  - N
+  nhan:
+    I: ''
+  chu:
+  - - $r$
+    - 156
+    - 87
+  - - $n^\circ$
+    - 184
+    - 115
+  - - $R$
+    - 194
+    - 167
+FIG011:
+  mau_hinh: phang
+  dung:
+  - (O) = tu_do 118 157 106
+  - A = tren (O) 157 61
+  - B = tren (O) 222 166
+  net:
+  - O-A
+  - O-B
+  - A-B
+  to:
+  - vien (O) A B
+  goc:
+  - goc: AOB
+    so: 1
+    to: true
+  cham:
+  - O
+  - A
+  - B
+  chu:
+  - - $n^\circ$
+    - 176
+    - 137
+  - - $R$
+    - 170
+    - 184
+  - - $m$
+    - 238
+    - 93
+  kiem:
+  - OA = OB

@@ -1,0 +1,45 @@
+FIG082:
+  mau_hinh: phang
+  dung:
+  - A' = tu_do 31 171
+  - B' = tu_do 136 171
+  - D' = tu_do 67 126
+  - C' = tinh_tien B' A'-D'
+  - A = tu_do 31 66
+  - B = tinh_tien B' A'-A
+  - C = tinh_tien C' A'-A
+  - D = tinh_tien D' A'-A
+  - O = giao AC BD
+  - _M = giao A'C' B'D'
+  - _P _Q = tiep_elip O A'B'C'D'
+  net:
+  - A-B-C-D-A
+  - A-A'-B'-B
+  - B'-C'-C
+  - A-C
+  - B-D
+  dut:
+  - D-D'-C'
+  - A'-D'
+  - O-_M
+  - O-_P
+  - O-_Q
+  elip:
+  - noi_tiep A'B'C'D' dut
+  kiem:
+  - OA = OC
+  - O-_M // AA'
+  rang_buoc:
+  - AA' doc
+  - A'B' ngang
+  cham: khong
+  chu:
+  - - $a$
+    - 44
+    - 36
+  - - $a$
+    - 115
+    - 13
+  - - $a$
+    - 24
+    - 118

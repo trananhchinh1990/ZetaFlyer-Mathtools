@@ -1,0 +1,22 @@
+FIG011:
+  mau_net:
+    dut: '#E08050'
+  mau_hinh: phang
+  dung:
+  - A = tu_do 29 79
+  - O = tu_do 86 79
+  - B C D E G H K = deu A O
+  net:
+  - A-B-C-D-E-G-H-K-A
+  dut:
+  - A-O
+  - O-E
+  - B-O
+  - O-G
+  - C-O
+  - O-H
+  - D-O
+  - O-K
+  kiem:
+  - AB = BC
+  - goc AOB = 45
