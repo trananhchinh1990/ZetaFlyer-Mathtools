@@ -1,4 +1,4 @@
-# QUY TẮC VẼ LẠI HÌNH — MathDB · V5.5 · 2026-12-24 (tools 24e; lịch sử thay đổi: `CHANGELOG.md`)
+# QUY TẮC VẼ LẠI HÌNH — MathDB · V5.5 · 2026-12-25 (tools 25a; lịch sử thay đổi: `CHANGELOG.md`)
 
 Bộ quy tắc DUY NHẤT cho mọi hình, bảng, ảnh trong gói MathDB, và cho hình phẳng của tài liệu học / sổ tay (G22). SKILL mục 4.2 trỏ về đây;
 - `SCENE_ICON_RULES.md` cũ đã gộp vào mục 4.6. Loại 6–11 **bắt buộc chạy qua `figflow.py`** (mục 3.1): máy quy định thứ tự bước, đầu vào bắt buộc và cửa chặn — không làm tay theo trí nhớ. Công cụ con: RUNBOOK mục 2–2b. Đổi quy tắc → sửa thẳng file này, xóa dòng cũ.
@@ -175,6 +175,8 @@ Ngoại lệ: số/nhãn ghi trên hình sai so với đề → G4 (báo, ngư�
   - Máy còn tự SO VỚI GỐC theo thứ bậc G13: khớp phép chiếu lên ảnh gốc, đo từng đoạn liền/đứt, so với nét khuất tính THEO ĐỀ ở hướng nhìn của gốc (`so_net`: gốc sai đề → QA GỐC KHÁC ĐỀ, giữ bản đúng đề; hướng nhìn khác → QA; chỉ CHẶN khi gốc đúng đề mà bản dựng cùng hướng nhìn khác), tìm ký hiệu gốc chưa vẽ — ô góc vuông, nhãn độ dài giữa đoạn (`ky_hieu_de`, thiếu → CHẶN, miễn `bo_ky_hieu`);
   - hình `dung` qua nhancheck. Chưa có: hình vectơ không tọa độ, hình phẳng Oxy, mặt phẳng che cầu (mặt phẳng coi như trong suốt). figflow gate CHẶN `cat: tay` khi đề có Oxyz + ≥ 2 bộ tọa độ số (`loai_hinh.oxyz_de`) — dùng `cat: dung` + `oxyz`, hoặc `giu_loai_cu: "lý do"`.
   5d. **`phang` · `khoi_tron` — hình học PHẲNG (tam giác, tứ giác, đường tròn, tiếp tuyến, đa giác đều) và khối trụ/nón/cầu THCS** (`phang.py`, cú pháp đủ ở đầu file).
+  - **Hình phẳng: chạy `dung.py lam GOI --cfg CFG` trước** (`viec_hinh.py` + `nhap.py` + `doc_hinh.py`): máy đọc nét, đường tròn, chữ trên ảnh và quan hệ trong đề → tự viết khối khai, tự sửa lỗi chỉ có một cách sửa, so hai chiều với mực gốc.
+    Hình không còn dòng nghi → vào `dung.yaml` luôn; còn nghi (tên mờ, chữ đề không nhắc, câu đề không đúng trên hình, mực chưa giải thích, nét gốc không có) → hỏi model qua `QA/nhap/VIEC_nn`. Các gạch dưới đây chỉ cần khi khai tay.
   - Model CHÉP ĐỀ THÀNH CÁC BƯỚC DỰNG, mỗi dòng `tên = lệnh …`: `(O) = ngoai_tiep ABC`, `H = truc_tam ABC`, `K = giao AO (O) khac A`, `B C = tiep_diem A (O)`.
     Chỉ điểm đề để TỰ DO mới đọc x y trên ảnh lưới (`phang.py xem`/`viec`), lệch ~15 px không sao; điểm đề định nghĩa được thì PHẢI dùng lệnh dựng.
   - `kiem`: tính chất đề cho / đề bắt chứng minh (`"A B C D cung_tron"`, `"AK vuong EF"`, `"AF = FC"`). Máy thử trên hình; sai → `HÌNH CHƯA ĐÚNG TOÁN` (CHẶN).

@@ -357,7 +357,9 @@ def init_cfg(a, cd, v1):
         if _g0: todo.append('hình %s: chạy dòng `lenh` của hình trong figplan.yaml (g0_dan dẫn từng bước), lần lượt từng hình' % ','.join(_g0))
         if _kh: todo.append('hình %s: điền `cat` theo dòng goi_y của hình (ảnh lưới: V1/QA/figflow/grid/)' % ','.join(_kh))
     if (cd / 'dung.yaml').exists() and '…' in (cd / 'dung.yaml').read_text(encoding='utf-8'):
-        todo.append('điền dấu … trong CFG/dung.yaml (máy đã điền sẵn phần đọc được từ đề; dòng `TÍNH TỪ LỜI GIẢI` thì tính), rồi `python3 tools/dung.py ve V1 --cfg CFG` và xem V1/QA/dung/SO_SANH_*.png')
+        import cfg_yaml; _ph = [f_ for f_, y_ in (cfg_yaml.doc(cd / 'dung.yaml') or {}).items() if isinstance(y_, dict) and y_.get('mau_hinh') == 'phang' and '…' in str(y_)]
+        if _ph: todo.append(f'{len(_ph)} hình phẳng: KHÔNG điền tay — chạy `python3 tools/dung.py lam V1 --cfg CFG`, làm theo dòng nó in, chạy lại tới khi in XONG (VIEC_MODEL 4b)')
+        if not _ph or len(_ph) < len([1 for y_ in (cfg_yaml.doc(cd / 'dung.yaml') or {}).values() if '…' in str(y_)]): todo.append('điền dấu … trong CFG/dung.yaml (máy đã điền sẵn phần đọc được từ đề; dòng `TÍNH TỪ LỜI GIẢI` thì tính), rồi `python3 tools/dung.py ve V1 --cfg CFG` và xem V1/QA/dung/SO_SANH_*.png')
     if re.search(r'[1-9]\d* KHÁC', o): todo.append('đối chiếu dòng KHÁC trong V1/QA/OXYZ_CHECK.md')   # [10a] trước: "0 KHÁC" cũng bị giao việc
     if neq: todo.append('đối chiếu %d dòng KHÁC trong V1/QA/EQ_CHECK.md (chuỗi bằng nhau tính lại bằng sympy)' % neq)
     todo.append('rà toán bằng review_view.py, tạo fixes.yaml bằng mkfix.py')

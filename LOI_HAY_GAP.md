@@ -118,6 +118,10 @@
 
 | Dòng máy in / hiện tượng | Nguyên nhân | Cách làm |
 |---|---|---|
+| `dung.py lam` in `CÒN VIỆC` | còn hình máy chưa chắc | đọc `QA/nhap/VIEC_nn.txt` + `.png`, viết `CFG/TRA_LOI.txt`, chạy lại đúng lệnh |
+| `ep …: … (lệnh ep đã bỏ)` | ép nhầm điểm, hoặc câu đề của ý khác | hình khác vẫn chạy; kiểm lại tên điểm rồi ghi `ep` mới, hoặc `OK` nếu câu đó không thuộc hình này |
+| `không hiểu "…"` khi nạp TRA_LOI | sai cú pháp một mẩu; phần còn lại vẫn được nạp | viết lại đúng mẩu đó theo thẻ đầu VIEC_01.txt |
+| `hai điểm cùng tên K` | đổi tên thành tên đang dùng | ghi cả hai: `_1>K, K>H`, hoặc `K>` để xóa tên cũ |
 | `HÌNH CHƯA ĐÚNG TOÁN: "AF = FC" lệch …` | bước dựng sai đề, hoặc ĐỀ SAI (1.2B1 Câu 14c: I bất kỳ trên BE) | đọc lại đề từng chữ; đúng đề mà vẫn sai → giữ `kiem`, báo nhóm 2 |
 | `gốc CÓ nét C-F chưa khai` | thiếu đoạn trong `net`/`dut` | thêm đoạn; không phải nét của hình → `bo_qua: {"C-F": "lý do"}` |
 | `điểm tự do bị kéo xa chỗ khai` | đọc pixel của tờ ảnh thay vì số trên lưới; khai nhầm điểm | đọc lại số trên lưới `XEM_*.png` |

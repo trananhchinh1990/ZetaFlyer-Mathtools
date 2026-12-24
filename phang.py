@@ -2,6 +2,7 @@ r"""phang.py — [24c] mẫu `phang` của dung.py: HÌNH HỌC PHẲNG (tam gi�
 
     python3 tools/phang.py xem GOI FIG001,FIG002,… [-o OUT.png]   # ảnh gốc có lưới tọa độ (px ảnh gốc), 4 hình một tờ -> đọc tọa độ điểm TỰ DO
     python3 tools/phang.py viec GOI FIG001,…                      # như `xem`, in thêm ĐỀ + chữ quanh từng hình
+    python3 tools/phang.py tra giao cung to                       # tra cú pháp theo từ khóa (khỏi đọc cả đầu file này)
     python3 tools/phang.py to  GOI FIG001,…                       # tờ gốc | bản dựng của 6 hình (xem lại sau khi dựng)
     python3 tools/dung.py  ve  GOI --cfg CFG FIG001,…             # dựng + kiểm + QA/dung/SO_SANH_F.png
 
@@ -887,7 +888,9 @@ def _ve(DG, pkg, f, v, kt, de, plan):
     for q in v.get('rang_buoc') or []:
         D.chay()
         if not any(co_do(str(e)) for e in v['rang_buoc']) and co_don_vi(str(q), D): raise Loi(f'rang_buoc "{q}" có số đo độ dài nhưng chưa có đơn vị: cần ít nhất một dòng dạng "AB = 6"')
-    u = nan(D, v, M); P = D.P; bq = {str(k) for k in v.get('bo_qua') or {}}
+    u = nan(D, v, M); P = D.P; xa_ = [t for t, z in P.items() if not abs(z) < 40 * M.cheo]
+    if xa_: raise Loi(f'KHÁC GỐC: điểm {", ".join(xa_[:4])} chạy ra xa vô hạn (hai đường gần song song / quan hệ mâu thuẫn) -> xem lại bước dựng, `rang_buoc`')
+    bq = {str(k) for k in v.get('bo_qua') or {}}
     # 1. toán: ký hiệu + tính chất phải đúng
     sai = []; ds_q = [str(q) for q in (v.get('kiem') or []) + (v.get('rang_buoc') or [])]; do_ = any(co_do(str(q)) for q in v.get('rang_buoc') or [])
     for q in ds_q:
@@ -931,7 +934,7 @@ def _ve(DG, pkg, f, v, kt, de, plan):
         w = h * VAT[e[0]][0] / 2; vat.append((e[0], z, h))
         cv2.rectangle(mk, (int(z.real - 1.25 * w - 4), int(-z.imag - 1.06 * h - 4)), (int(z.real + 1.25 * w + 4), int(-z.imag + 2)), 1, -1)
     chu_goc = cum(ta & (mk == 0), M.w, M.H, M.W)
-    Nn, Pn = N, dict(P)
+    Nn, Pn = N, dict(P); DG.CUOI = (Nn, Pn, M)                            # [25a] cho nhap.doi_chieu
     if xo:
         e = np.exp(-1j * xo); xx = lambda z: (z - c0) * e + c0
         for t in P: P[t] = xx(P[t])
@@ -1288,6 +1291,12 @@ def to(pkg, figs, out):
 
 if __name__ == '__main__':
     import bao_loi  # noqa: F401
+    if len(sys.argv) >= 3 and sys.argv[1] == 'tra':                      # [25a] tra cú pháp theo từ khóa, khỏi đọc cả đầu file
+        tk = [x.lower() for x in sys.argv[2:]]; ra = []
+        for l in __doc__.split('\n')[13:]:
+            for q in re.split(r'  ·  | · |  \| | \| ', l.strip()):
+                if any(re.search(rf'(?<!\w){re.escape(x)}', q.lower()) for x in tk) and q.strip() not in ra: ra.append(q.strip())
+        print('\n'.join('  ' + x for x in ra) or 'không có từ đó; các mục: ' + ' '.join(re.findall(r'^\s*([A-ZÀ-Ỹ ]{5,}):', __doc__, re.M))); raise SystemExit(0)
     if len(sys.argv) < 4 or sys.argv[1] not in ('xem', 'viec', 'to'): raise SystemExit(__doc__)
     pk = pathlib.Path(sys.argv[2]); fs = sys.argv[3].split(','); o = pathlib.Path(sys.argv[sys.argv.index('-o') + 1]) if '-o' in sys.argv else None
     if sys.argv[1] == 'to':

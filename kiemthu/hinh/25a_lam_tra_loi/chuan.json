@@ -1,0 +1,15 @@
+{
+ "ma_thoat": 1,
+ "in": [
+  "máy xong 0/2 hình -> dung.yaml",
+  "cần model xem 2 hình: GOI/QA/nhap/VIEC_01.txt + .png",
+  "MODEL_CAN_LAM: đọc từng cặp tệp, viết mỗi hình một dòng vào GOI/cfg/TRA_LOI.txt",
+  "LỆNH TIẾP: python3 tools/dung.py lam GOI --cfg GOI/cfg",
+  "máy xong 0/2 hình -> dung.yaml",
+  "cần model xem 2 hình: GOI/QA/nhap/VIEC_01.txt + .png",
+  "MODEL_CAN_LAM: đọc từng cặp tệp, viết mỗi hình một dòng vào GOI/cfg/TRA_LOI.txt",
+  "LỆNH TIẾP: python3 tools/dung.py lam GOI --cfg GOI/cfg",
+  "LƯU Ý: FIG012: H>H: không có điểm H",
+  "CÒN VIỆC: 1 tờ trong GOI/QA/nhap"
+ ]
+}

@@ -1,4 +1,4 @@
-# RUNBOOK — 2026-12-24 (24e)
+# RUNBOOK — 2026-12-25 (25a)
 
 Quy tắc: SKILL. File này chỉ nói lệnh nào, theo thứ tự nào. Model chạy công cụ: thẻ `VIEC_MODEL.md` (2 trang) trước.
 
@@ -69,7 +69,8 @@ python3 tools/dung.py goi_y GOI --cfg CFG --docx SRC.docx   # (onepass --scan t�
 python3 tools/figflow.py run GOI --cfg CFG                  # hoặc: dung.py ve GOI --cfg CFG FIG003  (sửa một hình)
 #   xem QA/dung/SO_SANH_F.png (cỡ in thật) -> figflow.py compare -> (người dùng) duyet --nguoi-dung -> gate
 ```
-Hình học phẳng / trụ, nón, cầu THCS → mẫu `phang` / `khoi_tron`: `phang.py viec GOI FIG…` (đề + ảnh lưới) → khai bước dựng → `dung.py ve` → `phang.py to GOI FIG…` (tờ so sánh) — VIEC_MODEL mục 4b, QUY_TAC G20 5d.
+Hình học phẳng → `dung.py lam GOI --cfg CFG`, chạy lại tới khi in `XONG`: máy đọc ảnh + đề, tự khai, tự sửa; model chỉ trả lời `QA/nhap/VIEC_nn` vào `CFG/TRA_LOI.txt` (dùng được cả ChatGPT/DeepSeek trên web: gửi cặp tệp VIEC, chép lại câu trả lời) — VIEC_MODEL mục 4b.
+Hình máy không đọc nổi, trụ/nón/cầu THCS (`khoi_tron`): khai tay — `phang.py viec` (đề + ảnh lưới) → bước dựng (`phang.py tra <từ khóa>`) → `dung.py ve` → `phang.py to` — QUY_TAC G20 5d.
 Đề Oxyz có tọa độ điểm → mẫu `oxyz` (goi_y tự chọn khi đề có "Oxyz" + ≥ 2 điểm có tọa độ): `khoi_de.py` ĐIỀN SẴN tọa độ của đề, đỉnh suy được (hình hộp, lăng trụ), cạnh + `khoi` theo tên khối của đề (hộp, lập phương, lăng trụ, chóp, tứ diện);
 - model xem lại, điền dòng `TÍNH TỪ LỜI GIẢI`, khai `huong_truc` (nhìn gốc) — không đo pixel;
 - thiếu đỉnh/cạnh của khối đề nêu → CHẶN `THIẾU ĐỈNH/CẠNH` (gốc chỉ vẽ một phần: `bo_khoi: "lý do"`);

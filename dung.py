@@ -823,6 +823,8 @@ def cmd_ve(pkg, cfg, figs):
 
 if __name__ == '__main__':
     import bao_loi  # noqa: F401  [10c] lỗi chưa bắt -> LỖI + MODEL_CAN_LAM (không traceback)
+    if len(sys.argv) >= 3 and sys.argv[1] in ('lam', 'nhap', 'nap'):         # [25a] hình phẳng: máy đọc ảnh, model chỉ trả lời câu ngắn
+        import viec_hinh; sys.modules['dung'] = sys.modules['__main__']; viec_hinh.main(); sys.exit(0)
     if len(sys.argv) < 3 or sys.argv[1] not in ('goi_y', 've'): die(__doc__)
     ar = sys.argv[2:]; g = lambda k: pathlib.Path(ar[ar.index(k) + 1]) if k in ar else None
     pkg = pathlib.Path(ar[0]); cfg = g('--cfg') or pkg / 'cfg'; rest = [x for i, x in enumerate(ar[1:], 1) if not x.startswith('--') and not ar[i - 1].startswith('--')]
