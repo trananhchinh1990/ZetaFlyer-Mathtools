@@ -1,4 +1,4 @@
-# QUY TẮC VẼ LẠI HÌNH — MathDB · V5.3 · 2026-12-23 (tools 23a; lịch sử thay đổi: `CHANGELOG.md`)
+# QUY TẮC VẼ LẠI HÌNH — MathDB · V5.4 · 2026-12-24 (tools 24a; lịch sử thay đổi: `CHANGELOG.md`)
 
 Bộ quy tắc DUY NHẤT cho mọi hình, bảng, ảnh trong gói MathDB, và cho hình phẳng của tài liệu học / sổ tay (G22). SKILL mục 4.2 trỏ về đây;
 - `SCENE_ICON_RULES.md` cũ đã gộp vào mục 4.6. Loại 6–11 **bắt buộc chạy qua `figflow.py`** (mục 3.1): máy quy định thứ tự bước, đầu vào bắt buộc và cửa chặn — không làm tay theo trí nhớ. Công cụ con: RUNBOOK mục 2–2b. Đổi quy tắc → sửa thẳng file này, xóa dòng cũ.
@@ -254,6 +254,9 @@ Script (loại 9, 11): `python3 script.py GOI FIG` chỉ ghi `fig/FIG.tex` (+ �
 - Đọc từng ô: mốc x, dấu y′ (`0`, `||`, trống), giá trị/giới hạn, chiều mũi tên.
 - Khai `fn=` để máy tính lại. Máy báo khác → đối chiếu gốc, báo người dùng, không sửa theo máy.
 - Mốc làm tròn trong nguồn (t ≈ 18) là `approx_root`, không phải lỗi.
+- **Không kẻ bảng xét dấu bằng `tabular`/`longtable`** (kể cả trong tài liệu học, sổ tay): kẻ dọc chia cột biến −∞, nghiệm, +∞ và các khoảng thành những "ô" rời, sai logic toán.
+  - Chỉ một đường dọc sau cột nhãn; không kẻ giữa −∞, +∞ và khoảng cạnh nó. Ngoại lệ: `||` tại điểm hàm số không xác định (`bars=`).
+  - Gói MathDB: `bbt_tikz` (tại nghiệm ghi số 0, không kẻ vạch). Sổ tay công thức: `\stxetdau` (repo ZetaFly-Soan-thao-tai-lieu), tại nghiệm có vạch mảnh đi qua số 0 ở hàng f(x).
 
 ### 4.4 Đồ thị hàm số
 - Giữ đúng khung, vạch có số/không số, điểm chấm, đường gióng, tiệm cận và nhãn như gốc. Không thêm lưới, không thêm tên trục.
@@ -355,6 +358,9 @@ Lệnh vẽ dùng chung: `mau/hinh_tai_lieu.sty`; mẫu chạy được: `mau/hi
 | Vuông góc (đường cao, tiếp tuyến, khoảng cách) | dấu góc vuông tại mọi chân |
 | Ba đường đồng quy, tâm ngoại tiếp, tâm nội tiếp | đủ cả ba đường; trung trực kèm dấu vuông + vạch; tâm nội tiếp kèm ba đoạn vuông góc tới cạnh |
 | Tổng hai góc đối bằng 180° | cung ở cả hai góc đối |
+| Vectơ ghi tọa độ bằng chữ | chiều đúng với tọa độ: n = (a; b) vẽ hướng nào thì u = (−b; a) là n quay 90° ngược chiều kim đồng hồ, u = (b; −a) là n quay 90° cùng chiều kim đồng hồ (Ox sang phải, Oy lên trên) |
+| Miền nghiệm | câu chữ hoặc chú thích nói rõ phần gạch là phần BỎ hay phần lấy; cả tài liệu một quy ước |
+| Mặt phẳng và mặt cầu tâm I (H là hình chiếu của I lên mặt phẳng) | không cắt: IH > R; tiếp xúc: IH = R, H trên mặt cầu; cắt: IH < R, H là tâm đường tròn giao tuyến (IH = 0 thì H trùng I) |
 | Công thức có chữ (a, h, R, l…) | mọi chữ trong công thức ghi trên hình |
 
 4. **Cỡ ký hiệu** (đo trên giấy, không co theo hình): dấu góc vuông 1,4 mm, hình lớn 2 mm; cung góc bán kính 2,4–4 mm và không quá 1/4 cạnh ngắn hơn của góc; vạch bằng nhau dài 1,7 mm (hai vạch cách nhau 0,8 mm; dấu × 1,5 mm); số đo góc trong hình ≥ `\scriptsize`, không đủ chỗ thì chỉ vẽ cung.
@@ -365,5 +371,6 @@ Lệnh vẽ dùng chung: `mau/hinh_tai_lieu.sty`; mẫu chạy được: `mau/hi
   - Không thêm hình của ví dụ, bài tập vào tài liệu tóm tắt lý thuyết; hai hình cùng một ý thì giữ một.
   - Trang còn trống → tìm ý thiếu hình để bổ sung; không lấp bằng dòng ghi chú, không phóng to hình.
 7. **Kiểm trước khi giao.** (a) `nhancheck` cho MỌI hình: tách mỗi hình ra `fig/F.tex` trong gói tạm (kèm `main.tex` và các `.sty`; không cần ảnh gốc), 0 lỗi và 0 hình KHÔNG KIỂM ĐƯỢC.
-  - (b) PDF đối chiếu: hình vẽ bên trái, ảnh cắt từ SGK bên phải, xem từng cặp theo mục 2, 3; hình tự vẽ ghi rõ "không có trong SGK".
-  - (c) Xem từng trang in: hàng hình ngang nhau, tiêu đề không nằm trơ cuối trang.
+  - (b) Đọc lại công thức cạnh hình rồi tính thử trên hình: chiều vectơ, dấu, thứ tự điểm, bên nào của đường thẳng.
+  - (c) PDF đối chiếu: hình vẽ bên trái, ảnh cắt từ SGK bên phải, xem từng cặp theo mục 2, 3; hình tự vẽ ghi rõ "không có trong SGK".
+  - (d) Xem từng trang in: hàng hình ngang nhau, tiêu đề không nằm trơ cuối trang.

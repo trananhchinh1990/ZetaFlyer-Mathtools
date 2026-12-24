@@ -1,4 +1,4 @@
-# RUNBOOK — 2026-12-23 (23b)
+# RUNBOOK — 2026-12-24 (24a)
 
 Quy tắc: SKILL. File này chỉ nói lệnh nào, theo thứ tự nào. Model chạy công cụ: thẻ `VIEC_MODEL.md` (2 trang) trước.
 
@@ -43,6 +43,7 @@ Sau khi chạy: xem PDF (bảng không tràn lề) và `QA/figflow/SO_SANH_*.png
   - Lệch do sửa nguồn (A#/B#) hoặc máy đọc lệch → `CFG/bo_qua.yaml` `"KIEM TN03": "lý do"`.
 - **Đề ảnh quét** (không tách được câu nào): bước 1 xuất `OUT/_pdf_<tên>/anh/Pnn.png` + `khai_anh.mau.yaml` rồi dừng. Model viết `khai_anh.yaml` (vị trí câu, khung hình), chạy `python3 tools/pdf_nguon.py khai SRC.pdf OUT/_pdf_<tên>`, chạy lại onepass. Chữ đề chỉ kiểm bằng mắt: khai từng câu `"KIEM <loại><nn>"` trong `bo_qua.yaml` và báo người dùng.
 - **Đề đúng toán** (đề mới/đề đã sửa, tiết kiệm token): viết `CFG/kiem_de.yaml` (cú pháp: đầu `kiem_de.py`), chạy `python3 tools/kiem_de.py CFG/kiem_de.yaml --goi OUT/<gói>`; chỉ đọc lại câu báo LỖI. Máy không so với bản gốc.
+- **Mệnh đề lý thuyết** (tài liệu lý thuyết, sổ tay): chép đúng câu "khi và chỉ khi", điều kiện, công thức vào `CFG/menh_de.yaml` (cú pháp: đầu `kiem_menh_de.py`, mẫu `mau/menh_de_example.yaml`), chạy `python3 tools/kiem_menh_de.py CFG/menh_de.yaml`. SAI, THIẾU ĐIỀU KIỆN → tính tay lại phản ví dụ rồi mới báo; ĐẠT chỉ là không gặp phản ví dụ; CHƯA ĐỦ → tham số hóa hoặc tính tay.
 - **Bản đề cho học sinh** (khi người dùng yêu cầu): `python3 tools/de_hoc_sinh.py OUT/<gói> [--ma-de 3112] [-o DE.pdf]`.
 
 4. Từ đây như mục 0 bước 2–9 (db.py, rà toán, figplan vẽ lại hình, duyệt, pack). `kiem` gọi riêng: `python3 tools/pdf_nguon.py kiem SRC.pdf OUT/<tên>_V1 --khoi 01 --work OUT/_pdf_<tên> [--bo-qua CFG/bo_qua.yaml]`.

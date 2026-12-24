@@ -1,5 +1,8 @@
 # CHANGELOG — mathdb_tools
 
+## 24a (2026-12-24)
+- rút từ Sổ tay công thức Toán 10 — (1) `kiem_menh_de.py` (mới): mệnh đề ⇔, ⇒, công thức trong tài liệu lý thuyết; model chép câu trong tài liệu, máy thử số cả giá trị đặc biệt (0, bằng nhau, cùng phương, mốc suy từ hằng số), in phản ví dụ đã tính lại ở 400 chữ số hoặc chỗ thiếu điều kiện; rà độc lập tìm 18 lỗ ở bản đầu, đã viết lại lõi và đưa vào ca kiểm; mẫu `mau/menh_de_example.yaml` (bắt lại được 3 lỗi thật: Menelaus, dấu tích vô hướng, tỉ số hai đường thẳng); (2) QUY_TAC_VE_HINH 4.3: không kẻ bảng xét dấu bằng `tabular`; G22.3, G22.7: chiều vectơ theo tọa độ, phần gạch của miền nghiệm, mặt phẳng cắt mặt cầu, tính thử công thức trên hình; (3) LOI_HAY_GAP: 3 lỗi hình, mục "Lỗi mệnh đề lý thuyết"; ca `24a_menh_de_*`.
+
 ## 23b (2026-12-23)
 - vướng ở đề THPT Việt Đức (PDF đề là ảnh quét) — (1) PDF so sánh hình không ra khi xelatex chạy cách ly (liên kết tắt) → chép thư mục thật; (2) `pdf_nguon.py`: đề ảnh quét (không tách được câu nào) → xuất ảnh trang + mẫu `khai_anh.yaml`, lệnh mới `khai`; chữ đề vẫn do model chép theo ảnh, máy không đối chiếu được, mỗi câu khai `bo_qua` KIEM; (3) `de_hoc_sinh.py` (mới): gói → PDF đề không lời giải, không đánh dấu đáp án, còn lộ thì chặn; (4) `kiem_de.py` (mới): đề đúng toán — model khai dữ kiện từng câu trong YAML, máy giải, kiểm dữ kiện khớp nhau, đúng một phương án, so đáp án in trong đề; ca `23b_*`.
 

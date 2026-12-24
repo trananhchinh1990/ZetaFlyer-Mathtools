@@ -1,0 +1,48 @@
+# [24a] Mẫu cho kiem_menh_de.py: mệnh đề trong Sổ tay công thức Toán 10 (12/2026). Chạy: python3 tools/kiem_menh_de.py tools/mau/menh_de_example.yaml
+# Hậu tố _cu = câu trong bản cũ, máy phải bắt được; các mục khác phải ĐẠT. Vì có mục _cu nên lệnh thoát mã 1.
+tich_vo_huong_cu:
+  noi: "a.b > 0 khi và chỉ khi góc nhọn"
+  bien: {a: vec, b: vec}
+  trai: "vh(a,b) > 0"
+  phai: "0 < goc(a,b) < 90"
+tich_vo_huong:
+  noi: "a, b khác vectơ-không: a.b > 0 khi và chỉ khi 0° ≤ (a,b) < 90°"
+  bien: {a: vec, b: vec}
+  neu: ["dai(a) > 0", "dai(b) > 0"]
+  trai: "vh(a,b) > 0"
+  phai: "0 <= goc(a,b) < 90"
+menelaus_cu:
+  noi: "D, E, F thẳng hàng khi và chỉ khi tích ba tỉ số bằng 1"
+  bien: {A: diem, B: diem, C: diem, d: so, e: so, f: so}
+  cho: ["D = diem_chia(B,C,d)", "E = diem_chia(C,A,e)", "F = diem_chia(A,B,f)"]
+  neu: ["not thang_hang(A,B,C)", "d != 0 and d != 1 and e != 0 and e != 1 and f != 0 and f != 1"]
+  trai: "thang_hang(D,E,F)"
+  phai: "kc(F,A)/kc(F,B) * kc(D,B)/kc(D,C) * kc(E,C)/kc(E,A) == 1"
+menelaus:
+  noi: "thêm: có một hoặc ba điểm nằm trên phần kéo dài của các cạnh"
+  bien: {A: diem, B: diem, C: diem, d: so, e: so, f: so}
+  cho: ["D = diem_chia(B,C,d)", "E = diem_chia(C,A,e)", "F = diem_chia(A,B,f)", "trong = (1 if 0 < d < 1 else 0) + (1 if 0 < e < 1 else 0) + (1 if 0 < f < 1 else 0)"]
+  neu: ["not thang_hang(A,B,C)", "d != 0 and d != 1 and e != 0 and e != 1 and f != 0 and f != 1"]
+  trai: "thang_hang(D,E,F)"
+  phai: "kc(F,A)/kc(F,B) * kc(D,B)/kc(D,C) * kc(E,C)/kc(E,A) == 1 and (trong == 0 or trong == 2)"
+hai_duong_cat_nhau_cu:
+  noi: "a1/a2 khác b1/b2 khi và chỉ khi hai đường thẳng cắt nhau"
+  bien: {a1: so, b1: so, a2: so, b2: so}
+  neu: ["a1*a1 + b1*b1 > 0", "a2*a2 + b2*b2 > 0"]
+  trai: "a1*b2 - a2*b1 != 0"
+  phai: "a1/a2 != b1/b2"
+hai_nghiem_lon_hon_alpha:
+  noi: "alpha < x1 < x2"
+  bien: {a: so, x1: so, x2: so, al: so}
+  neu: ["a != 0", "x1 < x2"]
+  trai: "al < x1"
+  phai: "a*a*(al-x1)*(al-x2) > 0 and (x1+x2)/2 - al > 0"
+can_lon_hon:
+  noi: "căn A > B"
+  bien: {A: so, B: so}
+  trai: "A >= 0 and sqrt(A) > B"
+  phai: "(B < 0 and A >= 0) or (B >= 0 and A > B*B)"
+cong_thuc_cong:
+  noi: "sin(x + y)"
+  bien: {x: goc, y: goc}
+  bang: ["sin(x+y)", "sin(x)*cos(y) + cos(x)*sin(y)"]

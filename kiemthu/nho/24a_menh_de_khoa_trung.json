@@ -1,0 +1,1 @@
+{"ham": "kiem_menh_de", "vao": {"yaml": "a: {bien: {x: so}, trai: \"x > 0\", phai: \"x > 1\"}\na: {bien: {x: so}, trai: \"x > 0\", phai: \"2*x > 0\"}\n"}, "ra": ["KHAI SAI", "dòng 2: khóa `a` viết hai lần"]}

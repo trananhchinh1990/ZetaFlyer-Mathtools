@@ -110,3 +110,16 @@
 | Hình cùng hàng lệch cao thấp vì căn theo khung bao có nhãn | 49 hàng hình, bản v13 | G22.5 |
 | Ý phải hình dung mà chỉ có chữ; hình ví dụ bài tập lẫn vào phần tóm tắt | góc và các yếu tố, trục đối xứng, tiên đề Euclid | G22.6 |
 | `nhancheck` báo ĐẠT nhưng không đọc nhãn nào (nhãn đặt theo tên điểm) | 60 trong 129 hình có nhãn | G18.1, G22.7 |
+| Bảng xét dấu kẻ bằng `tabular`: vạch dọc cắt −∞ và các nghiệm thành ô riêng | Sổ tay Toán 10, 4 bảng xét dấu (bản v11 trở về trước) | QUY_TAC 4.3 |
+| Vectơ vẽ ngược chiều so với tọa độ ghi trên hình: u = (−b; a) vẽ thành (b; −a) | Sổ tay Toán 10, vectơ chỉ phương và pháp tuyến | G22.3, G22.7 |
+| Hình gốc sai: mặt phẳng cắt mặt cầu mà H nằm trên mặt cầu (IH = R) | Sổ tay Toán 10, vị trí tương đối mặt cầu và mặt phẳng | G22.3, G13 |
+
+## Lỗi mệnh đề lý thuyết (`kiem_menh_de.py`)
+Máy chỉ tìm phản ví dụ; ĐẠT không phải chứng minh. `CHƯA ĐỦ` → tham số hóa bằng `cho` hoặc tính tay, không coi là đúng.
+
+| Lỗi | Ví dụ (Sổ tay Toán 10, 2026-12) | Cách bắt |
+|---|---|---|
+| "Khi và chỉ khi" chỉ đúng một chiều | Menelaus với tỉ số không dấu: ba trung điểm có tích 1 mà không thẳng hàng | thử số cả hai chiều |
+| Bỏ sót trường hợp biên | a·b > 0 ⇔ "góc nhọn": sai khi góc 0°; a·b < 0 ⇔ "góc tù": sai khi góc 180° | máy có thử 0, bằng nhau, cùng phương, góc bội 15° và mốc suy từ hằng số trong mệnh đề |
+| Thiếu điều kiện để biểu thức có nghĩa | tỉ số a₁/a₂, b₁/b₂, c₁/c₂ khi mẫu bằng 0; góc với vectơ-không | `THIẾU ĐIỀU KIỆN` |
+| Bảng ngầm dùng thứ tự mà câu dẫn không nói | so sánh nghiệm với α, β: phải ghi x₁ < x₂, α < β | khai đúng câu trong tài liệu, không tự thêm giả thiết |
