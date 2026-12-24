@@ -1,8 +1,8 @@
-% hinh_tai_lieu.sty -- [23a] lenh ve hinh phang cho tai lieu hoc / so tay (QUY_TAC_VE_HINH G22). Chep canh main.tex roi \usepackage{mathdb,hinh_tai_lieu}
-\ProvidesPackage{hinh_tai_lieu}[2026/12/23 G22]
+% hinh_tai_lieu.sty -- [23a] lenh ve hinh phang cho tai lieu hoc / so tay (QUY_TAC_VE_HINH G22). Chep canh main.tex roi \usepackage{hinh_tai_lieu} (can kieu `mdb` cua mathdb.sty hoac zf_giaitich.sty)
+\ProvidesPackage{hinh_tai_lieu}[2026/12/25 G22]
 \RequirePackage{tikz}
 \usetikzlibrary{arrows.meta,calc,angles}
-% \begin{hv}[ti le][moc y]: moc y (mac dinh 0) = duong ngang dung de can cac hinh trong mot hang (G22.5)
+% \begin{hv}[ti le][moc y]: moc y (mac dinh 0) = duong ngang dung de can cac hinh trong mot hang (G22.5); moc = baseline cua hinh
 \NewDocumentEnvironment{hv}{O{1}O{0}}{\begin{tikzpicture}[mdb,scale=#1,line width=0.6pt,baseline=(hvmoc)]\path[overlay] (0,#2) coordinate (hvmoc);}{\end{tikzpicture}}
 \newcommand{\diem}[1]{\fill (#1) circle[radius=1.3pt];}
 % dau goc vuong tai #3, canh 1,4 mm (hinh lon: [2mm])
@@ -20,15 +20,5 @@
 % dau x tren canh (loai bang nhau thu ba)
 \newcommand{\vachx}[2]{\coordinate (tmM) at ($(#1)!0.5!(#2)$);
   \draw[line width=0.4pt] ($(tmM)!0.75mm!45:(#2)$) -- ($(tmM)!0.75mm!225:(#2)$) ($(tmM)!0.75mm!-45:(#2)$) -- ($(tmM)!0.75mm!135:(#2)$);}
-% \hanghinh{\hc{hinh}{chu thich}\hspace{8mm}\hc{hinh}{chu thich}}: hinh cung moc, chu thich cung mot dong
-\newdimen\hcsau \newif\ifhchang \newif\ifhcdo \newsavebox{\hchinh}\newsavebox{\hcdong}
-\newcommand{\hc}[2]{\ifhchang
-  \sbox{\hchinh}{#1}%
-  \ifhcdo \ifdim\dp\hchinh>\hcsau \global\hcsau=\dp\hchinh\fi \usebox{\hchinh}%
-  \else \dp\hchinh=\hcsau \begin{tabular}[t]{@{}c@{}}\usebox{\hchinh}\\[1pt]{\footnotesize #2}\end{tabular}\fi
-  \else\begin{tabular}[b]{@{}c@{}}#1\\[1pt]{\footnotesize #2}\end{tabular}\fi}
-\newcommand{\hangcan}[1]{\begingroup\hchangtrue
-  \global\hcsau=0pt \hcdotrue\sbox{\hcdong}{#1}\hcdofalse\sbox{\hcdong}{#1}%
-  \raisebox{\dimexpr\dp\hcdong-3pt\relax}{\usebox{\hcdong}}\endgroup}
-\newcommand{\hanghinh}[1]{\par\vspace{3pt}{\centering\hangcan{#1}\par}\vspace{3pt}}
+% Dat nhieu hinh tren mot hang (\hanghinh, \hc): hang_hinh.sty o repo ZetaFly-Soan-thao-tai-lieu; o day chi co lenh VE.
 \endinput

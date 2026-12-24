@@ -1,4 +1,4 @@
-# QUY TẮC VẼ LẠI HÌNH — MathDB · V5.5 · 2026-12-25 (tools 25a; lịch sử thay đổi: `CHANGELOG.md`)
+# QUY TẮC VẼ LẠI HÌNH — MathDB · V5.5 · 2026-12-25 (tools 25b; lịch sử thay đổi: `CHANGELOG.md`)
 
 Bộ quy tắc DUY NHẤT cho mọi hình, bảng, ảnh trong gói MathDB, và cho hình phẳng của tài liệu học / sổ tay (G22). SKILL mục 4.2 trỏ về đây;
 - `SCENE_ICON_RULES.md` cũ đã gộp vào mục 4.6. Loại 6–11 **bắt buộc chạy qua `figflow.py`** (mục 3.1): máy quy định thứ tự bước, đầu vào bắt buộc và cửa chặn — không làm tay theo trí nhớ. Công cụ con: RUNBOOK mục 2–2b. Đổi quy tắc → sửa thẳng file này, xóa dòng cũ.
@@ -380,7 +380,7 @@ Lệnh vẽ dùng chung: `mau/hinh_tai_lieu.sty`; mẫu chạy được: `mau/hi
 4. **Cỡ ký hiệu** (đo trên giấy, không co theo hình): dấu góc vuông 1,4 mm, hình lớn 2 mm; cung góc bán kính 2,4–4 mm và không quá 1/4 cạnh ngắn hơn của góc; vạch bằng nhau dài 1,7 mm (hai vạch cách nhau 0,8 mm; dấu × 1,5 mm); số đo góc trong hình ≥ `\scriptsize`, không đủ chỗ thì chỉ vẽ cung.
 5. **Hình cùng hàng phải ngang nhau.** Căn theo MỐC toán học, không căn theo khung bao (khung bao tính cả nhãn nên hình có nhãn dưới bị đẩy lên).
   - Mốc: đa giác, tam giác, hình khối → đáy; đường tròn → tâm; tam giác trong đường tròn → cạnh đáy tam giác; hình khai triển, hàng lẫn nhiều loại → giữa chiều cao.
-  - Chú thích của cả hàng nằm trên một dòng. Hình cùng loại trong hàng dùng cùng tỉ lệ. Lệnh: `\begin{hv}[tỉ lệ][mốc y]`, `\hanghinh{\hc{…}{…}…}`.
+  - Chú thích của cả hàng nằm trên một dòng. Hình cùng loại trong hàng dùng cùng tỉ lệ. Lệnh: `\begin{hv}[tỉ lệ][mốc y]` đặt mốc; xếp hàng bằng `\hanghinh{\hc{…}{…}…}` của `hang_hinh.sty` (repo ZetaFly-Soan-thao-tai-lieu).
 6. **Đủ hình, không thừa hình.** Rà từng ý: ý nào học sinh phải hình dung mới nhớ được mà chỉ có chữ → thêm hình.
   - Không thêm hình của ví dụ, bài tập vào tài liệu tóm tắt lý thuyết; hai hình cùng một ý thì giữ một.
   - Trang còn trống → tìm ý thiếu hình để bổ sung; không lấp bằng dòng ghi chú, không phóng to hình.

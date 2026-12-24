@@ -1,8 +1,12 @@
-# MathDB tools — 2026-12-25 (25a)
+# MathDB tools — 2026-12-25 (25b)
 
 **Model chạy công cụ (Sonnet, Haiku…): đọc `VIEC_MODEL.md` (2 trang) trước, chỉ mở SKILL/RUNBOOK/QUY_TAC khi thẻ trỏ tới.**
 
 Chuyển Word (MathType) → LaTeX cho MathDB; nguồn chỉ có PDF (không có .docx) → cùng `onepass`, tham số nguồn là PDF (`pdf_nguon.py`, RUNBOOK mục 0b). Quy tắc: `SKILL_LATEX_MATH_DATABASE_WORD_MATHTYPE_V3_2.md`; vẽ lại hình: `QUY_TAC_VE_HINH.md` (+ `QUY_TAC_G0.md`). Lệnh: `RUNBOOK.md`. Bẫy kỹ thuật: `CACHE_CONVERTER_MTEF.md`. Danh sách file: `MANIFEST_mathdb_tools.md`. Lịch sử thay đổi: `CHANGELOG.md` (không cần đọc để làm việc).
+
+**Ranh giới.** Repo này lo nội dung toán: chuyển đổi từ nguồn (Word, PDF, ảnh), vẽ lại hình, tính và thử toán; sản phẩm là gói MathDB, chưa trang trí. Sắp dạng, giao diện, bìa, bản học sinh, dàn trang thuộc repo [ZetaFly-Soan-thao-tai-lieu](https://github.com/trananhchinh1990/ZetaFly-Soan-thao-tai-lieu); repo đó tự đọc gói MathDB (`nhap_mathdb.py`). Repo này không phụ thuộc repo đó.
+- Thêm tính năng thì hỏi: bỏ tài liệu nguồn đi, tính năng còn ý nghĩa không? Không → repo này; còn → repo Soạn thảo. Công cụ tính và thử toán luôn ở repo này.
+- `de_hoc_sinh.py` giữ để in nhanh một đề, không phát triển thêm.
 
 Thư mục: `*.py` ở gốc = công cụ · `mau/` = file mẫu CFG (chép sang `CFG/` rồi sửa; `mau/hinh_tay_example/` = TikZ vẽ tay mẫu) · `kiemthu/` (`nho/` tầng 1, `hinh/` tầng 2, `khung/` phần docx dùng chung, `chung/` file trùng của tầng 2) · `hoiquy/` tầng 3 · `models/`, `geo_tikz_toolkit/`.
 

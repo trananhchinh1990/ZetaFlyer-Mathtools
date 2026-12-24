@@ -1,5 +1,8 @@
 # CHANGELOG — mathdb_tools
 
+## 25b (2026-12-25)
+- chia ranh giới với repo ZetaFly-Soan-thao-tai-lieu (README): bỏ `\hc`, `\hangcan`, `\hanghinh` khỏi `mau/hinh_tai_lieu.sty` (trùng tên với `sotay.sty`, nạp cùng thì lỗi "already defined"), chuyển sang `hang_hinh.sty` của repo đó; mẫu `hinh_tai_lieu_example.tex` xếp hàng bằng mốc của `hv`. Công cụ không đổi.
+
 ## 25a (2026-12-25)
 - máy tự viết khai báo hình phẳng, model chỉ trả lời câu ngắn — (1) `dung.py lam GOI --cfg CFG`: một lệnh chạy lại tới khi `XONG`; máy đọc nét, đường tròn, chữ của ảnh (`doc_hinh.py` + bộ chữ `doc_hinh_chu.npz`) và quan hệ trong đề (`nhap.py`) → bước dựng, tự sửa lỗi chỉ có một cách sửa, so hai chiều với mực gốc; hình còn nghi → `QA/nhap/VIEC_nn.txt/.png` (`viec_hinh.py`), model viết mỗi hình một dòng vào `CFG/TRA_LOI.txt`; dùng được cho ChatGPT/DeepSeek trên web, có chế độ `--khong_anh`; đo trên 8 tài liệu (297 hình): 80 hình máy tự xong, đúng tên hết; Sonnet ~1,2–2,3 nghìn token/hình thay cho ~7,6 nghìn (lô 6 hình) ở cách cũ; rà độc lập 12 lỗi đã sửa (câu trả lời không hiểu thì hỏi lại, không ghi đè khai tay, giữ chú thích YAML, `ep` không tắt so gốc); chưa bắt được: cung góc nhỏ sát đỉnh, dây cung rất ngắn sát đường tròn; (2) `phang.py tra <từ khóa>`: tra cú pháp khỏi đọc cả đầu file; onepass chỉ thẳng tới `dung.py lam` khi có hình phẳng chưa khai; chặn điểm chạy ra xa vô hạn; (3) VIEC_MODEL 4b viết lại theo lệnh mới; ca `25a_lam_*`.
 
