@@ -1171,6 +1171,10 @@ def sosanh_pdf(pkg, out_pdf, figs=None):
         for f in re.findall(r'fig/(FIG\d+)', m.group(3)): cau.setdefault(f, f'{lab.group(1).strip() if lab else ("lý thuyết" if m.group(1) == "lythuyet" else "")} · {m.group(2)}')
     goc = {p.stem: p for p in sorted((pkg / 'media' / 'fig').glob('FIG*.*'))}
     figs = figs or sorted(f for f in goc if f in cau or anh_moi(pkg, f) or (pkg / 'fig' / f'{f}.tex').exists())   # [22c] MỌI hình (cả imgprint, loại 10)
+    try:                                                                 # [24d] gói V1 chưa bọc record: lấy số câu/bài đọc từ đề
+        import dung
+        for f, m_ in dung.de_bai(pkg).items(): cau.setdefault(f, re.sub(r'^P\d+\.', '', str(m_[0])))
+    except Exception as e: print(f'sosanh: không đọc được số câu ({e})')
     td = pathlib.Path(tempfile.mkdtemp(prefix='sosanh_'))
     for d in ('fig', 'media'):                                            # [23b] chép thật: xelatex chạy cách ly không đọc qua liên kết tắt
         if (pkg / d).is_dir(): shutil.copytree(pkg / d, td / d)
@@ -1198,9 +1202,12 @@ def sosanh_pdf(pkg, out_pdf, figs=None):
         tt += [r'\noindent\textbf{%s} — %s\par\smallskip{\small %s}\par\medskip' % (f, cau.get(f, '').replace('_', r'\_'), ''.join(r'\textbullet~%s\par ' % tex_an(x) for x in ld)) for f, ld in sai]
         b = tt + b
         print(f'sosanh: {len(sai)} hình GỐC VẼ KHÔNG ĐÚNG (khung đỏ + trang đầu): ' + ', '.join(f for f, _ in sai))
+    if 'mathdb' not in pre: pre += '\n\\usepackage{mathdb}\n'            # [24d] gói V1 chưa nạp mathdb (TikZ, màu) -> trước đây cột ẢNH MỚI in rỗng
     (td / 'ss.tex').write_text(pre + '\n\\begin{document}\n' + '\n'.join(b) + '\n\\end{document}\n', encoding='utf-8')
     subprocess.run(['xelatex', '-interaction=nonstopmode', 'ss.tex'], cwd=td, capture_output=True, timeout=600)
     if not (td / 'ss.pdf').exists(): die('sosanh: biên dịch lỗi, xem ' + str(td / 'ss.log'))
+    log_ = (td / 'ss.log').read_text(encoding='utf-8', errors='replace'); loi_ = [x for x in log_.split('\n') if x.startswith('! ')]; tr_ = re.search(r'Output written on .*?\((\d+) pages?', log_.replace('\n', ''))
+    if loi_ or not tr_ or int(tr_.group(1)) < len(figs): die(f'sosanh: PDF KHÔNG dùng được — {len(loi_)} lỗi TeX, {tr_.group(1) if tr_ else 0} trang cho {len(figs)} hình' + (f'; lỗi đầu: {loi_[0][:200]}' if loi_ else '') + f'. Xem {td / "ss.log"}')   # [24d] trước đây lỗi vẫn báo xong
     shutil.copy(td / 'ss.pdf', out_pdf); shutil.rmtree(td, ignore_errors=True)
     print(f'sosanh: {len(figs)} hình -> {out_pdf}')
 

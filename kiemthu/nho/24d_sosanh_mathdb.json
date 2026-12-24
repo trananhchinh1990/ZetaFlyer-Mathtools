@@ -1,0 +1,1 @@
+{"ham": "sosanh", "vao": "\\begin{tikzpicture}\\definecolor{phma}{HTML}{1F5FA8}\\draw[mdb canh,phma] (0,0)--(2,0);\\draw[mdb phu] (0,0)--(1,1);\\node at (1,1) {$A$};\\end{tikzpicture}%", "ra": true}
