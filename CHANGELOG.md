@@ -1,6 +1,7 @@
 # CHANGELOG — mathdb_tools
 
 ## 25d (2026-12-25)
+- sửa theo agent rà độc lập (người dùng yêu cầu): `them` lấy bản vẽ ở `_V2`, khóa ảnh + đề ở `_V1`; không lưu bản `dung.py` cũ khi hình đã đổi đường vẽ; ảnh giữ gốc chỉ áp dụng khi đúng đề; `--bo` chịu dấu cách, tên lạ thì dừng; nhận bảng từ `tables.py`; mục rỗng không làm lỗi; bỏ chú thích cuối dòng; tra được mục nạp sau khi onepass đã nén ảnh gốc (mã bản nén khác mã lúc quét).
 - gọn việc treo (người dùng 2026-12-25): SKILL mục 0 bỏ mục "việc chờ tài liệu mới" và yêu cầu tự thêm ca đầy đủ; GEO_TIKZ_AI_PLAYBOOK ghi rõ đường chính là `dung.py`.
 - kho hình nhận MỌI đường vẽ khi người dùng đã duyệt rõ: hình ngoài `dung.py` (g0, sgk, tay, bảng/BBT thay trong main.tex) và TikZ sửa sau khi dựng lưu nguyên bản, gặp lại đúng ảnh + đề thì lắp bằng figplan `cat: kho` (mới); ảnh làm sạch chỉ lưu quyết định; `kho_hinh.py them --bo` loại hình chưa duyệt. TikZ kèm tệp ảnh chưa lưu được (repo công khai). Chưa rà bằng agent mới.
 - VIEC_MODEL mục 4c: model làm việc tự nạp kho hình và push sau khi người dùng duyệt (người dùng đồng ý 2026-12-25).

@@ -29,6 +29,18 @@ def van_tay(png):
     return ma, f'{int(d, 2):064x}', round(im.width / im.height, 3)
 
 
+def ma_anh(png):
+    """(mã, dhash, tỉ lệ) để TRA: mã ảnh lúc quét; kho không có thì mã của bản nén như pack.nen_anh
+    (bước đóng gói nén ảnh gốc ngay trong thư mục làm việc, nên mục nạp sau onepass mang mã của bản nén)"""
+    ma, dh, tl = van_tay(png)
+    if (KHO / f'{ma}.yaml').exists(): return ma, dh, tl
+    import pack, shutil
+    with tempfile.TemporaryDirectory() as td:
+        d = pathlib.Path(td) / 'media' / 'fig'; d.mkdir(parents=True); shutil.copy(png, d / 'a.png'); pack.nen_anh(pathlib.Path(td))
+        nen = van_tay(d / 'a.png')[0]
+    return (nen if (KHO / f'{nen}.yaml').exists() else ma), dh, tl
+
+
 def ma_de(s):
     """mã đề: chỉ bỏ nhãn câu đầu dòng, mức độ, lệnh trình bày, khoảng trắng; GIỮ chữ hoa/thường, ngoặc, mọi lệnh toán. Đề rỗng -> ''"""
     s = re.sub(r'^\s*(\\textbf\{)?\s*(Câu|Bài|Ví dụ|VD)[~ ]*[\d.]+\s*[.:]?\s*\}?', '', str(s or ''))
@@ -59,7 +71,8 @@ def ma_chu(t): return hashlib.sha256(t.encode()).hexdigest()[:12]
 
 def doc(ma):
     p = KHO / f'{ma}.yaml'
-    return yaml.safe_load(p.read_text(encoding='utf-8')) if p.exists() else None
+    e = yaml.safe_load(p.read_text(encoding='utf-8')) if p.exists() else None
+    return e if e and e.get('muc') else None          # mục đã bị xóa hết (hình bị bác) -> coi như không có
 
 
 PHU = ('tu_kho', 'gan_trung')
@@ -68,9 +81,18 @@ def _sach(v): return json.loads(json.dumps({k: x for k, x in v.items() if k not 
 
 def lay(pkg, f, v, de):
     """mục kho đúng cho hình `tu_kho` (ảnh + đề + khai báo chưa bị sửa) -> tex; khác -> None (dựng như thường)"""
-    DG = _dung(); ma = van_tay(DG.goc_png(pkg, f))[0]; e = doc(ma); d = khoa(f, de, chu_quanh(pkg))
+    DG = _dung(); ma = ma_anh(DG.goc_png(pkg, f))[0]; e = doc(ma); d = khoa(f, de, chu_quanh(pkg))
     if not e or v.get('tu_kho') != ma or not d: return None
     return next((m['tex'] for m in e['muc'] if m['loai'] == 've' and m['de'] == d and m['khai'] == _sach(v)), None)
+
+
+def cap_goi(pkg):
+    """-> (gói lấy KHÓA ảnh + đề: _V1 như lúc quét, gói lấy BẢN VẼ đã duyệt: _V2); không đủ cặp thì cùng là pkg"""
+    pkg = pathlib.Path(pkg).resolve(); m = re.fullmatch(r'(.*)_V[12]', pkg.name)
+    if m:
+        v1, v2 = (pkg.parent / f'{m.group(1)}_V{i}' for i in (1, 2))
+        if (v1 / 'main.tex').exists() and (v2 / 'main.tex').exists(): return v1, v2
+    return pkg, pkg
 
 
 def khoi_thay(pkg, cfg, f):
@@ -78,7 +100,7 @@ def khoi_thay(pkg, cfg, f):
     -> (khối, dòng cũ) | (None, None)"""
     import cfg_yaml
     anh = r'\\includegraphics(?:\[[^\]]*\])?\{media/fig/%s\.\w+\}' % f
-    for p in [cfg / 'fixes.yaml', cfg / 'spec.yaml'] + sorted((pkg / 'QA').glob('spec_tables_*.yaml')):
+    for p in [cfg / 'fixes.yaml', cfg / 'spec.yaml'] + sorted((pkg / 'QA').glob('spec_*.yaml')):
         if not p.exists(): continue
         for x in (cfg_yaml.doc(p) or {}).get('fixes') or []:
             cu, moi = str(x.get('old') or ''), str(x.get('new') or '')
@@ -88,15 +110,17 @@ def khoi_thay(pkg, cfg, f):
     return None, None
 
 
-def ban_chu(t): return re.sub(r'(?m)^[ \t]*%.*\n?', '', t)   # bỏ dòng chú thích (hay chép lại đề)
+def ban_chu(t):   # bỏ chú thích (hay chép lại đề); cuối dòng giữ lại dấu % để khoảng cách TikZ không đổi
+    return re.sub(r'(?<!\\)%[^\n]*', '%', re.sub(r'(?m)^[ \t]*%.*\n?', '', t))
 
 
-def muc_khac(pkg, cfg, f, v):
+def muc_khac(pkg, cfg, f, v, goc):
     """hình KHÔNG dựng bằng dung.py (hoặc TikZ đã sửa sau khi dựng) -> (mục kho, None) | (None, lý do không lưu được)"""
     cat = str(v.get('cat')); tex = pkg / 'fig' / f'{f}.tex'
     if cat == '10' or (cat == '11' and v.get('fallback') == 'imgprint'):   # ảnh làm sạch: chỉ lưu QUYẾT ĐỊNH, không lưu ảnh
         return dict(loai='anh_in', figplan={k: v[k] for k in ('cat', 'khong_yeu_to_toan', 'giu_goc', 'fallback', 'ly_do', 'mode') if k in v}), None
-    t = tex.read_text(encoding='utf-8') if tex.exists() else khoi_thay(pkg, cfg, f)[0]
+    if cat == 'tay' and v.get('file'): tex = cfg / v['file']              # nguồn của hình vẽ tay, không lấy bản cũ còn trong fig/
+    t = tex.read_text(encoding='utf-8') if tex.exists() else khoi_thay(goc, cfg, f)[0]
     if not t: return None, 'chưa có bản vẽ'
     if '\\includegraphics' in t: return None, 'TikZ kèm tệp ảnh (kho công khai không chứa ảnh)'
     return dict(loai='tex', duong=cat if cat != 'None' else 'dung', tex=ban_chu(t)), None
@@ -108,37 +132,41 @@ def them(pkg, cfg, nguon, duyet, loai_ra=()):
     plan = cfg_yaml.doc(cfg / 'dung.yaml') or {}; fp = dict(cfg_yaml.doc(cfg / 'figplan.yaml') or {}); fp.update(cfg_yaml.doc(cfg / 'giu_goc.yaml') or {})
     try: kq = yaml.safe_load((pkg / 'QA' / 'dung' / 'ket_qua.yaml').read_text(encoding='utf-8')) or {}
     except OSError: kq = {}
-    goc = (pkg / 'main.tex').read_text(encoding='utf-8'); day = goc   # bảng/BBT đã thay ngay trong main.tex: trả dòng ảnh về để lấy đúng đề
-    for p in sorted((pkg / 'media' / 'fig').glob('FIG*.*')):
+    khoa_pkg, pkg = cap_goi(pkg)
+    co = {p.stem for p in (khoa_pkg / 'media' / 'fig').glob('FIG*.*')}
+    loai_ra = {x.strip().upper() for x in loai_ra if x.strip()}
+    if loai_ra - co: sys.exit(f'them: --bo có tên không khớp hình nào: {", ".join(sorted(loai_ra - co))} — chưa lưu gì')
+    goc = (khoa_pkg / 'main.tex').read_text(encoding='utf-8'); day = goc   # bảng/BBT đã thay ngay trong main.tex: trả dòng ảnh về để lấy đúng đề
+    for p in sorted((khoa_pkg / 'media' / 'fig').glob('FIG*.*')):
         if not re.search(r'fig/%s\b' % p.stem, day):
-            k, cu = khoi_thay(pkg, cfg, p.stem)
+            k, cu = khoi_thay(khoa_pkg, cfg, p.stem)
             if k and k in day: day = day.replace(k, cu.strip('\n'), 1)
     if day != goc:
         with tempfile.TemporaryDirectory() as td:
             (pathlib.Path(td) / 'main.tex').write_text(day, encoding='utf-8'); de = DG.de_bai(pathlib.Path(td)); nc = chu_quanh(pathlib.Path(td))
-    else: de = DG.de_bai(pkg); nc = chu_quanh(pkg)
+    else: de = DG.de_bai(khoa_pkg); nc = chu_quanh(khoa_pkg)
     KHO.mkdir(exist_ok=True); n = {'ve': 0, 'giu_goc': 0, 'tex': 0, 'anh_in': 0}; bo, gop, khong_khoa = [], [], []
-    for p in sorted((pkg / 'media' / 'fig').glob('FIG*.*')):
+    for p in sorted((khoa_pkg / 'media' / 'fig').glob('FIG*.*')):
         f = p.stem; v_fp = fp.get(f) or {}; giu = v_fp.get('giu_goc'); tex = pkg / 'fig' / f'{f}.tex'
         if f in loai_ra or v_fp.get('cat') == 'bo': continue
         muc = dict(de=khoa(f, de, nc), nguon=f'{nguon} {f}', duyet=duyet.strip()[:120])
         ve = None
         if giu: muc.update(loai='giu_goc', giu_goc=str(giu))
         else:
-            if f in plan and tex.exists():
+            if f in plan and tex.exists() and v_fp.get('cat') in (None, 'dung'):   # đã đổi đường vẽ -> bỏ qua khai báo cũ
                 if plan[f].get('ke_thua'): plan[f].setdefault('mau_hinh', 'phang')   # cmd_ve cũng ghi vậy trước khi lấy mã
                 k_ = kq.get(f) or {}
                 if k_.get('trang_thai') != 'dat': bo.append(f'{f} (dựng chưa ĐẠT)'); continue
                 # khai báo chỉ dùng lại được khi đúng là của lần dựng này; đã sửa TikZ/khai báo sau khi dựng -> lưu chính bản TikZ đã duyệt
                 if k_.get('ma_khai') == ma_chu(json.dumps(_sach(plan[f]), sort_keys=True)) and k_.get('ma_tex') == ma_chu(tex.read_text(encoding='utf-8')):
-                    v = phang.ke_thua(plan[f], plan, f, lambda k: DG.anh(DG.goc_png(pkg, k))) if plan[f].get('ke_thua') else dict(plan[f])
+                    v = phang.ke_thua(plan[f], plan, f, lambda k: DG.anh(DG.goc_png(khoa_pkg, k))) if plan[f].get('ke_thua') else dict(plan[f])
                     if plan[f].get('ke_thua'):                           # khai báo trong kho phải đứng một mình
                         for k in ('goc_sai', 'bo_qua'):
                             if plan[f].get(k): v[k] = plan[f][k]
                         v.setdefault('mau_hinh', 'phang')
                     ve = dict(loai='ve', khai=_sach(v), tex=tex.read_text(encoding='utf-8'))
             if not ve:
-                ve, ly = muc_khac(pkg, cfg, f, v_fp)
+                ve, ly = muc_khac(pkg, cfg, f, v_fp, khoa_pkg)
                 if not ve: bo.append(f'{f} ({ly})'); continue
             muc.update(ve)
         if not muc['de']: khong_khoa.append(f)
@@ -160,15 +188,17 @@ def tra(pkg, cfg):
     for p in sorted((pkg / 'media' / 'fig').glob('FIG*.*')):
         f = p.stem
         if f in plan or (pkg / 'fig' / f'{f}.tex').exists() or (fp.get(f) or {}).get('cat') not in (None, 'dung') or (fp.get(f) or {}).get('giu_goc'): continue
-        ma, dh, tl = van_tay(p); e = doc(ma); d = khoa(f, de, nc)
+        ma, dh, tl = ma_anh(p); e = doc(ma); d = khoa(f, de, nc)
         if not e:
             if khac is None: khac = [(q.stem, yaml.safe_load(q.read_text(encoding='utf-8'))) for q in sorted(KHO.glob('*.yaml'))]
-            g = min(((bin(int(dh, 16) ^ int(x['dhash'], 16)).count('1'), k, x) for k, x in khac if abs(x['ti_le'] / tl - 1) <= 0.03), default=None, key=lambda z: z[:2])
+            g = min(((bin(int(dh, 16) ^ int(x['dhash'], 16)).count('1'), k, x) for k, x in khac if x.get('muc') and abs(x['ti_le'] / tl - 1) <= 0.03), default=None, key=lambda z: z[:2])
             if g and g[0] <= 12: na.append(f'{f}~kho_hinh/{g[1]}.yaml ({g[2]["muc"][0]["nguon"]})')
             continue
         dung_de = [m for m in e['muc'] if d and m['de'] == d]; m = (dung_de or e['muc'])[-1]
-        if m['loai'] == 'giu_goc':
-            them_p[f] = dict(cat=10, giu_goc=m['giu_goc']); giu.append(f); continue
+        if m['loai'] == 'giu_goc':                                   # cũng chỉ áp dụng khi ĐÚNG đề
+            if dung_de: them_p[f] = dict(cat=10, giu_goc=m['giu_goc']); giu.append(f)
+            else: na.append(f'{f}~kho_hinh/{ma}.yaml ({m["nguon"]}, giữ ảnh gốc ở đề khác)')
+            continue
         if m['loai'] == 'anh_in':
             if dung_de: them_p[f] = dict(m['figplan']); giu.append(f)
             continue
