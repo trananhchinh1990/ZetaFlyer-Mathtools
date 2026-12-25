@@ -1,5 +1,7 @@
 # AI_PLAYBOOK — quy trình vẽ lại hình bằng geo_tikz (dành cho AI: Claude Sonnet/Opus, ChatGPT)
 
+**Đường vẽ chính của kho là `dung.py` (dựng theo đề, VIEC_MODEL); geo_tikz trong file này chỉ dùng cho hình `dung.py` không có mẫu.**
+
 Đọc hết file này trước khi làm. Làm ĐÚNG THỨ TỰ. Không bỏ bước. Không tự sáng tác tọa độ.
 
 ## Nguyên tắc bắt buộc
