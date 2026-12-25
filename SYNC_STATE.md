@@ -6,4 +6,4 @@ Mã băm 1 tài liệu quy tắc trong bộ công cụ. Project phải trùng b�
 |---|---|---|
 | `claude/SKILL_LATEX_MATH_DATABASE_WORD_MATHTYPE_V3_2.md` | `442007285907` | 214 |
 
-Khớp commit: `c7b9978` (repo `trananhchinh1990/ZetaFlyer-Mathtools`, nhánh `main`).
+Khớp commit: `6f67aa1` (repo `trananhchinh1990/ZetaFlyer-Mathtools`, nhánh `main`).
