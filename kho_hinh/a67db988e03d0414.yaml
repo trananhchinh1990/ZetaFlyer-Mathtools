@@ -1,0 +1,39 @@
+dhash: 5043d18743841c6184110071419143814a6114b58c114819500d540440034001
+ti_le: 2.244
+muc:
+- de: n35a458f31bd5
+  nguon: LTCN FIG001
+  duyet: chon A het, chap nhan hinh
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[>=Stealth,line width=0.5pt]
+
+    \draw (0,0) rectangle (10.2,-3.35);
+
+    \draw (0,-0.6)--(10.2,-0.6) (0,-1.35)--(10.2,-1.35) (1.3,0)--(1.3,-3.35);
+
+    \node at (0.65,-0.3) {$x$};
+
+    \node at (0.65,-0.97) {$f''(x)$};
+
+    \node at (0.65,-2.35) {$f(x)$};
+
+    \node at (2.05,-0.3) {$x_0-h$};
+
+    \node at (5.6,-0.3) {$x_0$};
+
+    \node at (9.3,-0.3) {$x_0+h$};
+
+    \node at (3.6,-0.97) {$+$};
+
+    \node at (7.6,-0.97) {$-$};
+
+    \draw[->] (2.1,-2.9)--(5.1,-1.85);
+
+    \node (m) at (5.6,-1.75) {$f_{\text{CĐ}}$};
+
+    \draw[->] (6.1,-1.85)--(9.1,-2.9);
+
+    \end{tikzpicture}%
+
+    '

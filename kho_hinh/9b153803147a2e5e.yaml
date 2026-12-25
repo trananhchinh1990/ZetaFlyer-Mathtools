@@ -1,0 +1,12 @@
+dhash: 03400a0202027306a806640646065214d254d344d30c96a792aa92d886529624
+ti_le: 1.128
+muc:
+- de: n617d40e5ca15
+  nguon: LTCN FIG003
+  duyet: chon A het, chap nhan hinh
+  loai: tex
+  duong: tay
+  tex: "\\begin{tikzpicture}[>=Stealth,x=1cm,y=1cm,line width=0.7pt,scale=1]\n\\draw[->] (-2.3,0)--(2.85,0) node[above left=0pt]{$x$};\n\\draw[->] (0,-1.1)--(0,3.55) node[right=1pt]{$y$};\n\\draw[line width=1pt,domain=-2.11:2.56,samples=160,smooth,variable=\\\
+    x]\n  plot (\\x,{0.9+0.905*(((\\x-0.19)/1.15)^3-3*((\\x-0.19)/1.15))});\n\\draw[dashed] (-0.96,0)--(-0.96,2.71)--(0,2.71);\n\\draw[dashed] (1.34,0)--(1.34,-0.91)--(0,-0.91);\n\\foreach \\p in {(-0.96,0),(-0.96,2.71),(0,2.71),(1.34,0),(1.34,-0.91),(0,-0.91),(0,0)}\
+    \ \\fill \\p circle (1.4pt);\n\\node[above left=0pt] at (0,0) {$O$};\n\\node[below=2pt] at (-0.96,0) {$x_1$};\n\\node[above=2pt] at (1.34,0) {$x_2$};\n\\node[right=2pt] at (0,2.71) {$y_1$};\n\\node[left=2pt]\
+    \ at (0,-0.91) {$y_2$};\n\\end{tikzpicture}%\n"
