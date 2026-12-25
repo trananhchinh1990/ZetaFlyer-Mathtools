@@ -1,5 +1,8 @@
 # CHANGELOG — mathdb_tools
 
+## 25e (2026-12-25)
+- bỏ quy định nhờ agent mới rà trước khi push: không tự mở agent thứ hai, chỉ khi người dùng yêu cầu; chuyển đề thì mọi model đọc `VIEC_MODEL.md` trước; gỡ mâu thuẫn "đồng bộ ngay trong lượt" ↔ "một lần cuối phiên" và "mỗi đề chạy taomau" ↔ VIEC_MODEL mục 5; chỉ sửa tài liệu thì không chạy kiemthu. Công cụ không đổi.
+
 ## 25d (2026-12-25)
 - sửa theo agent rà độc lập (người dùng yêu cầu): `them` lấy bản vẽ ở `_V2`, khóa ảnh + đề ở `_V1`; không lưu bản `dung.py` cũ khi hình đã đổi đường vẽ; ảnh giữ gốc chỉ áp dụng khi đúng đề; `--bo` chịu dấu cách, tên lạ thì dừng; nhận bảng từ `tables.py`; mục rỗng không làm lỗi; bỏ chú thích cuối dòng; tra được mục nạp sau khi onepass đã nén ảnh gốc (mã bản nén khác mã lúc quét).
 - gọn việc treo (người dùng 2026-12-25): SKILL mục 0 bỏ mục "việc chờ tài liệu mới" và yêu cầu tự thêm ca đầy đủ; GEO_TIKZ_AI_PLAYBOOK ghi rõ đường chính là `dung.py`.

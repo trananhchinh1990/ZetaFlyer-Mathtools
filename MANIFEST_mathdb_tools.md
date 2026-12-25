@@ -1,4 +1,4 @@
-# mathdb_tools_2026-12-25d
+# mathdb_tools_2026-12-25e
 
 > **Bản chuẩn: repo GitHub `trananhchinh1990/ZetaFlyer-Mathtools`, nhánh `main`. Khi gửi zip: luôn CẢ BỘ, không bao giờ zip chỉ gồm file cập nhật** (SKILL mục 0).
 
@@ -16,6 +16,7 @@ Zip (chỉ khi người dùng yêu cầu hoặc không push được): `git arch
 
 ## Nhật ký (chi tiết: `CHANGELOG.md`)
 
+25e (2026-12-25): bỏ quy định nhờ agent mới rà trước khi push: không tự mở agent thứ hai, chỉ khi người dùng yêu cầu; chuyển đề thì mọi model đọc `VIEC_MODEL.md` trước; gỡ mâu thuẫn "đồng bộ ngay trong lượt" ↔ "một lần cuối phiên" và "mỗi đề chạy taomau" ↔ VIEC_MODEL mục 5; chỉ sửa tài liệu thì không chạy kiemthu. Công cụ không đổi.
 25d (2026-12-25): kho hình: thêm ca kiểm thử lưu / gặp lại / đổi đề (`25d_kho_hinh`); `kho_hinh.py them` báo số hình gộp; sửa câu mô tả nội dung kho (không lưu nguyên văn đề, nhưng khai báo và ghi chú có nhắc giả thiết) và số mục đã nạp.
 25c (2026-12-25): kho hình đã duyệt `kho_hinh/` + `kho_hinh.py`: gặp lại ảnh cũ với đề giống thì lắp đúng hình đã duyệt (`dung.py goi_y`/`lam` tự tra), ảnh giống mà đề khác thì dựng lại và báo GẦN TRÙNG, ảnh na ná chỉ chỉ chỗ tham khảo; nạp sau khi người dùng duyệt (`kho_hinh.py them`). Nạp 414 hình (358 vẽ lại, 56 giữ gốc) của 8 tài liệu, thành 412 mục trong 403 tệp (356 vẽ, 56 giữ gốc; hình trùng ảnh + đề gộp một mục); chuyển lại từ Word nhận đủ 414/414.
 25b (2026-12-25): chia ranh giới với repo ZetaFly-Soan-thao-tai-lieu; lệnh đặt hình (`\hanghinh`, `\hc`) chuyển sang repo đó; công cụ không đổi.

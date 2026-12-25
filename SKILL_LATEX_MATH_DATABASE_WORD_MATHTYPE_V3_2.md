@@ -1,6 +1,7 @@
-# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-25 (25d)
+# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-25 (25e)
 
 File quy tắc DUY NHẤT (riêng quy tắc vẽ lại hình: `QUY_TAC_VE_HINH.md`; hình minh họa toán 2D/3D: `QUY_TAC_G0.md`). Đổi quy tắc → sửa thẳng file đó, xóa dòng cũ; không thêm lớp "ưu tiên hơn". Lệnh: `RUNBOOK.md`;
+- **Đọc ít nhất có thể:** chuyển đề → mọi model đọc `VIEC_MODEL.md` trước (~1/3 độ dài file này), chỉ mở mục được trỏ tới; sửa công cụ, đổi quy tắc → mục 0 và 11.
 - gặp lỗi: `python3 tra_loi.py "<dòng lỗi>"` (bảng `LOI_HAY_GAP.md` trong zip). Bẫy kỹ thuật: `CACHE_CONVERTER_MTEF.md`.
 
 ## 0. Ưu tiên cao nhất
@@ -21,13 +22,14 @@ File quy tắc DUY NHẤT (riêng quy tắc vẽ lại hình: `QUY_TAC_VE_HINH.m
   - thêm ngay ca tầng 1 cho mẫu mới (`taomau.save_doan`, tên `<phiên bản>_<mẫu>_…`) để lần nâng cấp sau không làm hỏng nhóm B.
 - **Kiểm thử 5 tầng**, nằm sẵn trong zip: tầng 1 `kiemthu/nho/` (một câu docx cắt nhỏ → walk + format_fix; ca hàm), tầng 2 `kiemthu/hinh/` (spec + ảnh → TikZ), tầng 3 `hoiquy/` (mỗi LOẠI tài liệu — `de_thi`, `ly_thuyet`, `bai_tap` — đúng 1 đề đầy đủ; ca mới cùng loại thay ca cũ), tầng 4 biên dịch thử `mathdb.sty`, tầng 5 kịch bản model cấp thấp trên ca 4_4 (`kichban.py`: mã thoát từng bước, không traceback, `LỆNH TIẾP` không chứa `duyet`, khuôn mẫu không ghi sẵn `qa_da_bao`).
   - Tầng 1, 2 không giới hạn số ca (~20–40 KB/ca, máy bỏ ca trùng).
-  - **Vá công cụ → `python3 kiemthu.py`** phải ĐẠT (thay đổi cố ý + người dùng duyệt → `--cap-nhat TÊN`, ghi lý do vào MANIFEST); cuối câu trả lời ghi `Kiểm thử: tầng 1 a/a, tầng 2 b/b, tầng 3 c/c, tầng 4 d/d, tầng 5 e/e` và loại tài liệu chưa có ca đầy đủ.
+  - **Vá công cụ → `python3 kiemthu.py`** phải ĐẠT (thay đổi cố ý + người dùng duyệt → `--cap-nhat TÊN`, ghi lý do vào MANIFEST); chỉ sửa tài liệu `.md` → không chạy, ghi `Kiểm thử: không chạy (chỉ sửa tài liệu)`; cuối câu trả lời ghi `Kiểm thử: tầng 1 a/a, tầng 2 b/b, tầng 3 c/c, tầng 4 d/d, tầng 5 e/e` và loại tài liệu chưa có ca đầy đủ.
   - `kiemthu` in thêm dòng `KHÓA CHUẨN` (`khoa_chuan.py`, so với commit lúc clone): ca bị xóa/sửa, chuẩn ghi lại, khóa miễn mới, hằng số đổi
     → kiemthu thoát mã 2; hỏi người dùng (lý do một dòng mỗi mục) TRƯỚC khi push; thân commit ghi `Người dùng duyệt: <lời>` (thiếu → sync_check báo chưa đồng bộ);
     không duyệt → hoàn lại. Cuối trả lời chép dòng `KHÓA CHUẨN`. Làm bằng zip (không có git) → báo cáo ghi rõ `KHÓA CHUẨN: không chạy (không có git)`.
-  - Thêm luật, mẫu, cửa chặn hoặc khóa miễn mới → trước khi push nhờ một agent MỚI (không thấy quá trình làm) rà thiết kế trên diff (A3-gọn); sửa lỗi thường không cần.
+  - **Không tự mở agent thứ hai** (rà, vẽ hay việc khác — tốn token); chỉ mở khi người dùng yêu cầu cho đúng việc đó.
+    Thêm luật, mẫu, cửa chặn hoặc khóa miễn mới → model đang làm tự đọc lại diff MỘT lần trước khi push: báo nhầm, bỏ lọt, mẫu cũ bị hỏng.
   - Khóa miễn mới phải khai vào `so_mien.MIEN`; báo cáo giao gói chép dòng `SỔ MIỄN: …` của onepass.
-  - **Mỗi đề chuyển xong → `python3 taomau.py tudong --docx SRC --goi OUT/<tên>_V2 --ma <mã>`** (máy chọn câu có sửa nguồn/cờ lạ/nhãn nổi, câu đầu mỗi loại, mọi hình loại 6).
+  - **Mỗi đề chuyển xong → `python3 taomau.py tudong --docx SRC --goi OUT/<tên>_V2 --ma <mã>`** (model cấp thấp bỏ qua — VIEC_MODEL mục 5; máy chọn câu có sửa nguồn/cờ lạ/nhãn nổi, câu đầu mỗi loại, mọi hình loại 6).
   - Có ca mới → tăng chữ phiên bản công cụ (chỉ thêm `kiemthu/` + dòng MANIFEST), commit + push.
 
 ## 1. Quy trình một lượt
@@ -192,11 +194,11 @@ Không đổi nội dung ô.
   - Không lưu tài liệu bàn giao/kế hoạch lên project quá thời gian thực hiện.
   - **Câu chốt của người dùng: "công việc phiên này đã xong"** = mọi mục chờ quyết của các tài liệu làm TRONG PHIÊN ĐÓ đã được người dùng xử lý: không hỏi lại từng mục, `project_delete` các file REVIEW của chúng, chạy `sync_check` (1/1), cuối trả lời một dòng liệt kê file đã xóa. File REVIEW của phiên khác không xóa theo câu này — hỏi riêng.
 - Đầu chat: `git clone --depth 1 https://github.com/trananhchinh1990/ZetaFlyer-Mathtools tools` (lệnh trong RUNBOOK gọi `tools/…`), ghi lại `git -C tools rev-parse --short HEAD` (commit lúc clone). Không truy cập được repo → xin người dùng tải zip (không dựng lại công cụ từ project).
-- Vá công cụ: tăng chữ cuối phiên bản (`mathdb_tools_2026-10-31l` → `…31m`; ngày mới → `<ngày>a`) ở dòng đầu MANIFEST + tiêu đề SKILL/RUNBOOK, commit + push, đồng bộ project theo mục 0 (`sync_check.py`).
+- Vá công cụ: tăng chữ cuối phiên bản, một lần mỗi phiên (`mathdb_tools_2026-10-31l` → `…31m`; ngày mới → `<ngày>a`) ở dòng đầu MANIFEST + tiêu đề SKILL/RUNBOOK, commit + push, đồng bộ project theo mục 0 (`sync_check.py`).
 - **Công cụ làm, model chỉ khai:** việc lặp lại (đo ảnh, khớp mô hình, so sánh, dựng hình) phải nằm trong công cụ để model cấp thấp chạy được;
   - model chỉ suy luận ở chỗ công cụ không quyết được (đọc đề lấy a, b; chọn kiểu; vị trí nhãn) và khai bằng YAML.
   - Gặp hình/việc mới phải viết script tay → bổ sung thành mẫu `dung.py` (không thêm kiểu `may:` mới — đường cũ) hoặc công cụ, không lặp lại script tay ở đề sau. Hình có màu: so bằng máy (`so_mau`), không duyệt miễn.
-- **Một phiên bản mỗi phiên làm việc:** gom mọi thay đổi công cụ trong phiên, chạy `kiemthu.py`, commit + push + đồng bộ project MỘT lần ở cuối phiên.
+- **Một phiên bản mỗi phiên làm việc:** gom mọi thay đổi của một lượt, chạy `kiemthu.py`, commit + push + đồng bộ project MỘT lần ngay trước khi trả lời; lượt sau cùng phiên giữ nguyên chữ phiên bản.
   - Commit: tiêu đề `<ngày><chữ>: <tóm tắt một dòng>` (vd. `2026-12-14a: dot_mul nhận x.0; +6 ca 19_4`), tác giả `ZetaFlyer`.
   - Mỗi lần push dưới ~4 MB (5,9 MB bị chặn) → nhiều ca kiểm thử mới thì chia nhiều commit theo thư mục.
   - Không `push --force`, không viết lại lịch sử đã push. Push lỗi sau 2 lần → gửi zip cả bộ, báo người dùng.

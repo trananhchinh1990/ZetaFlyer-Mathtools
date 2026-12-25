@@ -1,6 +1,6 @@
-# MathDB tools — 2026-12-25 (25d)
+# MathDB tools — 2026-12-25 (25e)
 
-**Model chạy công cụ (Sonnet, Haiku…): đọc `VIEC_MODEL.md` (2 trang) trước, chỉ mở SKILL/RUNBOOK/QUY_TAC khi thẻ trỏ tới.**
+**Chuyển đề, mọi model: đọc `VIEC_MODEL.md` (2 trang) trước, chỉ mở SKILL/RUNBOOK/QUY_TAC khi thẻ trỏ tới.**
 
 Chuyển Word (MathType) → LaTeX cho MathDB; nguồn chỉ có PDF (không có .docx) → cùng `onepass`, tham số nguồn là PDF (`pdf_nguon.py`, RUNBOOK mục 0b). Quy tắc: `SKILL_LATEX_MATH_DATABASE_WORD_MATHTYPE_V3_2.md`; vẽ lại hình: `QUY_TAC_VE_HINH.md` (+ `QUY_TAC_G0.md`). Lệnh: `RUNBOOK.md`. Bẫy kỹ thuật: `CACHE_CONVERTER_MTEF.md`. Danh sách file: `MANIFEST_mathdb_tools.md`. Lịch sử thay đổi: `CHANGELOG.md` (không cần đọc để làm việc).
 
