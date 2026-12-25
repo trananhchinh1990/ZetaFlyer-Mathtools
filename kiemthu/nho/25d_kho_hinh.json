@@ -1,0 +1,47 @@
+{
+ "kieu": "ham",
+ "ham": "kho_hinh",
+ "mo_ta": "[25d] kho hình đã duyệt: lưu, gặp lại, đổi đề, hai hình giống nhau",
+ "vao": {
+  "de": "Cho tam giác ABC vuông tại A, AB = 6 cm, AC = 8 cm.",
+  "de_doi": "Cho tam giác ABC vuông tại A, AB = 9 cm, AC = 12 cm.",
+  "khai": {
+   "mau_hinh": "phang",
+   "dung": [
+    "A = tu_do 60 250",
+    "B = tu_do 60 50",
+    "C = tu_do 340 250"
+   ],
+   "net": [
+    "A-B-C-A"
+   ],
+   "goc_vuong": [
+    "BAC"
+   ]
+  }
+ },
+ "ra": {
+  "khong_loi_duyet_thi_khong_luu": true,
+  "tikz_bi_sua_thi_khong_luu": true,
+  "luu": {
+   "so_muc": 1,
+   "co_nguyen_van_de": false
+  },
+  "gap_lai": {
+   "bao_trung": true,
+   "tu_kho": true,
+   "dung_hinh_da_duyet": true
+  },
+  "doi_de": {
+   "bao_gan_trung": true,
+   "bao_trung": false,
+   "tu_kho": false,
+   "gan_trung": "thu FIG001",
+   "nhac_duyet_lai": true
+  },
+  "hai_hinh_giong_nhau": {
+   "so_muc": 1,
+   "bao_gop": true
+  }
+ }
+}

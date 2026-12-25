@@ -1,7 +1,10 @@
 # CHANGELOG — mathdb_tools
 
+## 25d (2026-12-25)
+- kho hình: thêm ca kiểm thử lưu / gặp lại / đổi đề (`25d_kho_hinh`); `kho_hinh.py them` báo số hình gộp; sửa câu mô tả nội dung kho (không lưu nguyên văn đề, nhưng khai báo và ghi chú có nhắc giả thiết) và số mục đã nạp.
+
 ## 25c (2026-12-25)
-- kho hình đã duyệt `kho_hinh/` + `kho_hinh.py`: gặp lại ảnh cũ với đề giống thì lắp đúng hình đã duyệt (`dung.py goi_y`/`lam` tự tra), ảnh giống mà đề khác thì dựng lại và báo GẦN TRÙNG, ảnh na ná chỉ chỉ chỗ tham khảo; nạp sau khi người dùng duyệt (`kho_hinh.py them`). Nạp 414 hình (358 vẽ lại, 56 giữ gốc) của 8 tài liệu; chuyển lại từ Word nhận đủ 414/414.
+- kho hình đã duyệt `kho_hinh/` + `kho_hinh.py`: gặp lại ảnh cũ với đề giống thì lắp đúng hình đã duyệt (`dung.py goi_y`/`lam` tự tra), ảnh giống mà đề khác thì dựng lại và báo GẦN TRÙNG, ảnh na ná chỉ chỉ chỗ tham khảo; nạp sau khi người dùng duyệt (`kho_hinh.py them`). Nạp 414 hình (358 vẽ lại, 56 giữ gốc) của 8 tài liệu, thành 412 mục trong 403 tệp (356 vẽ, 56 giữ gốc; hình trùng ảnh + đề gộp một mục); chuyển lại từ Word nhận đủ 414/414.
 - kiemthu.py: tắt kho hình khi kiểm thử (thư mục kho rỗng) để ca kiểm thử không phụ thuộc hình đã lưu — người dùng duyệt 2026-12-25.
 
 ## 25b (2026-12-25)

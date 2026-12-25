@@ -265,7 +265,57 @@ def _review_chan(v):   # [22a-12] review_draft: máy kiểm thiếu kết quả 
     return [l for l in r.stdout.split('\n') if l.startswith('CON_VIEC')] + [l for l in t.split('\n') if 'kiem_hong' in l or 'oxyz_KHAC' in l]
 
 
-HAM = {'phang': _phang, 'tach_node': _tach_node, 'eqbien': _eqbien, 'dau_phay': _dau_phay, 'logcheck': _logcheck, 'review_chan': _review_chan, 've_so_lieu': _ve_so_lieu, 'hienthi': _hienthi, 'walk_giua': _walk_giua, 'quan_he': _quan_he, 'bao_loi': _bao_loi, 'gon_tailieu': _gon_tl, 'khoi_de': _khoi_de, 'ma_thoat': _ma_thoat, 'dung_lai': _dung_lai, 'da_thu': _da_thu, 'cfg_yaml': _cfg_yaml, 'duyet_khoa': _duyet_khoa, 'mau_vat': _mau_vat, 'gocsai': _gocsai, 'goc_sai': _goc_sai, 'hinhdang': _hinhdang, 'tabnorm': _tabnorm, 'taylint': _taylint, 'oxyz': _oxyz, 'loai_cu': _loai_cu, 'sgk': _sgk, 'tln_answer': _tln, 'sol_line': _sol, 'dot_mul': _dot, 'compact': _compact, 'lint_math': _lint, 'muot': _muot, 'eqcheck': _eq, 'pacheck': _pacheck, 'mkfix_gon': _mkfix_gon, 'lint_ngat': _lint_ngat, 'pdf_nguon': _pdf_nguon, 'unicode_math': _uni, 'pdf_anh': _pdf_anh, 'sosanh': _sosanh, 'de_hs': _de_hs, 'kiem_de': _kiem_de, 'kiem_menh_de': _kiem_menh_de, 'de_hs_lo': _de_hs_lo}   # [23c] mkfix_gon, lint_ngat   # [22d] pacheck   # [06k] muot, eqcheck   # [06j] dot_mul, compact, lint_math
+def _kho_hinh(v):   # [25d] kho hình đã duyệt trên gói giả: lưu -> gặp lại -> đổi đề (kho tạm riêng, không đụng kho_hinh/)
+    import io, contextlib, yaml, dung, kho_hinh as KH
+    from PIL import Image, ImageDraw
+    td = pathlib.Path(tempfile.mkdtemp(prefix='kt_khoh_')); cu, env = KH.KHO, os.environ.get('MATHDB_CFG'); KH.KHO = td / 'kho'
+
+    def goi(ten, de, figs=('FIG001',)):
+        g = td / ten; (g / 'media' / 'fig').mkdir(parents=True); tex = ''
+        for i, f in enumerate(figs):
+            im = Image.new('RGB', (400, 300), 'white'); ImageDraw.Draw(im).line([(60, 250), (60, 50), (340, 250), (60, 250)], fill='black', width=3); im.save(g / 'media' / 'fig' / f'{f}.png')
+            tex += '\\begin{ex}{L9.T.B%d}\n\\textbf{Câu %d.}~%s\n\\includegraphics{media/fig/%s.png}\n\\end{ex}\n' % (i + 1, i + 1, de, f)
+        (g / 'main.tex').write_text(tex, encoding='utf-8'); return g, td / (ten + '_cfg')
+
+    def chay(fn, *a):
+        o = io.StringIO()
+        with contextlib.redirect_stdout(o):
+            try: fn(*a)
+            except SystemExit as e: print(e)
+        return o.getvalue()
+
+    def muc(): return [m for p in sorted(KH.KHO.glob('*.yaml')) for m in yaml.safe_load(p.read_text(encoding='utf-8'))['muc']]
+
+    def doc(p): return (yaml.safe_load(p.read_text(encoding='utf-8')) or {}) if p.exists() else {}
+    try:
+        ra = {}; g, c = goi('g1', v['de']); c.mkdir()
+        (c / 'dung.yaml').write_text(yaml.safe_dump({'FIG001': v['khai']}, allow_unicode=True), encoding='utf-8'); chay(dung.cmd_ve, g, c, ['FIG001'])
+        tex = (g / 'fig' / 'FIG001.tex').read_text(encoding='utf-8')
+        chay(KH.them, g, c, 'thu', ''); ra['khong_loi_duyet_thi_khong_luu'] = not muc()
+        (g / 'fig' / 'FIG001.tex').write_text(tex + '% sửa sau khi dựng\n', encoding='utf-8'); chay(KH.them, g, c, 'thu', 'duyệt'); ra['tikz_bi_sua_thi_khong_luu'] = not muc()
+        (g / 'fig' / 'FIG001.tex').write_text(tex, encoding='utf-8'); chay(KH.them, g, c, 'thu', 'duyệt')
+        t = ''.join(p.read_text(encoding='utf-8') for p in KH.KHO.glob('*.yaml'))
+        ra['luu'] = dict(so_muc=len(muc()), co_nguyen_van_de=v['de'] in t)
+
+        g, c = goi('g2', v['de']); o = chay(KH.tra, g, c); k = doc(c / 'dung.yaml').get('FIG001') or {}; f = g / 'fig' / 'FIG001.tex'
+        ra['gap_lai'] = dict(bao_trung='hình TRÙNG' in o, tu_kho='tu_kho' in k, dung_hinh_da_duyet=f.exists() and f.read_text(encoding='utf-8') == tex)
+
+        g, c = goi('g3', v['de_doi']); o = chay(KH.tra, g, c); k = doc(c / 'dung.yaml').get('FIG001') or {}
+        q = (doc(g / 'QA' / 'dung' / 'ket_qua.yaml').get('FIG001') or {}).get('qa', [])
+        ra['doi_de'] = dict(bao_gan_trung='KHO GẦN TRÙNG' in o, bao_trung='hình TRÙNG' in o, tu_kho='tu_kho' in k, gan_trung=k.get('gan_trung'), nhac_duyet_lai=any('GẦN TRÙNG' in x for x in q))
+
+        g, c = goi('g4', v['de'], ('FIG001', 'FIG002')); c.mkdir()
+        (c / 'dung.yaml').write_text(yaml.safe_dump({x: v['khai'] for x in ('FIG001', 'FIG002')}, allow_unicode=True), encoding='utf-8'); chay(dung.cmd_ve, g, c, ['FIG001', 'FIG002'])
+        KH.KHO = td / 'kho2'; o = chay(KH.them, g, c, 'thu', 'duyệt'); ra['hai_hinh_giong_nhau'] = dict(so_muc=len(muc()), bao_gop='gộp vào mục đã có' in o)
+        return ra
+    finally:
+        KH.KHO = cu
+        if env is None: os.environ.pop('MATHDB_CFG', None)
+        else: os.environ['MATHDB_CFG'] = env
+        shutil.rmtree(td, ignore_errors=True)
+
+
+HAM = {'kho_hinh': _kho_hinh, 'phang': _phang, 'tach_node': _tach_node, 'eqbien': _eqbien, 'dau_phay': _dau_phay, 'logcheck': _logcheck, 'review_chan': _review_chan, 've_so_lieu': _ve_so_lieu, 'hienthi': _hienthi, 'walk_giua': _walk_giua, 'quan_he': _quan_he, 'bao_loi': _bao_loi, 'gon_tailieu': _gon_tl, 'khoi_de': _khoi_de, 'ma_thoat': _ma_thoat, 'dung_lai': _dung_lai, 'da_thu': _da_thu, 'cfg_yaml': _cfg_yaml, 'duyet_khoa': _duyet_khoa, 'mau_vat': _mau_vat, 'gocsai': _gocsai, 'goc_sai': _goc_sai, 'hinhdang': _hinhdang, 'tabnorm': _tabnorm, 'taylint': _taylint, 'oxyz': _oxyz, 'loai_cu': _loai_cu, 'sgk': _sgk, 'tln_answer': _tln, 'sol_line': _sol, 'dot_mul': _dot, 'compact': _compact, 'lint_math': _lint, 'muot': _muot, 'eqcheck': _eq, 'pacheck': _pacheck, 'mkfix_gon': _mkfix_gon, 'lint_ngat': _lint_ngat, 'pdf_nguon': _pdf_nguon, 'unicode_math': _uni, 'pdf_anh': _pdf_anh, 'sosanh': _sosanh, 'de_hs': _de_hs, 'kiem_de': _kiem_de, 'kiem_menh_de': _kiem_menh_de, 'de_hs_lo': _de_hs_lo}   # [23c] mkfix_gon, lint_ngat   # [22d] pacheck   # [06k] muot, eqcheck   # [06j] dot_mul, compact, lint_math
 
 
 def build_fig(d, f):

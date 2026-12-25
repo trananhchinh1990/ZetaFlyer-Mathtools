@@ -3,7 +3,8 @@
   python3 tools/kho_hinh.py tra  GOI --cfg CFG        (dung.py goi_y / lam tự gọi)
   python3 tools/kho_hinh.py them GOI --cfg CFG --nguon MÃ --duyet "<lời duyệt của người dùng>"   (chỉ sau khi NGƯỜI DÙNG duyệt)
 TRÙNG (ảnh gốc giống từng điểm ảnh VÀ đề giống) -> lắp đúng hình đã duyệt. GẦN TRÙNG (ảnh giống, đề khác) -> dựng lại từ khai báo cũ,
-phải đọc lại đề và duyệt. Ảnh chỉ NA NÁ -> chỉ chỉ chỗ tham khảo, không lắp. Kho không chứa ảnh gốc, không chứa chữ của đề (chỉ mã băm)."""
+phải đọc lại đề và duyệt. Ảnh chỉ NA NÁ -> chỉ chỉ chỗ tham khảo, không lắp. Kho không chứa ảnh gốc, không chứa nguyên văn đề (đề chỉ lưu mã băm);
+khai báo dựng hình và ghi chú goc_sai / bo_qua CÓ nhắc lại giả thiết."""
 import sys, os, re, json, hashlib, pathlib, yaml
 from PIL import Image
 
@@ -77,7 +78,7 @@ def them(pkg, cfg, nguon, duyet):
     de = DG.de_bai(pkg); nc = chu_quanh(pkg); plan = cfg_yaml.doc(cfg / 'dung.yaml') or {}; fp = dict(cfg_yaml.doc(cfg / 'figplan.yaml') or {}); fp.update(cfg_yaml.doc(cfg / 'giu_goc.yaml') or {})
     try: kq = yaml.safe_load((pkg / 'QA' / 'dung' / 'ket_qua.yaml').read_text(encoding='utf-8')) or {}
     except OSError: kq = {}
-    KHO.mkdir(exist_ok=True); n = {'ve': 0, 'giu_goc': 0}; bo = []
+    KHO.mkdir(exist_ok=True); n = {'ve': 0, 'giu_goc': 0}; bo, gop = [], []
     for p in sorted((pkg / 'media' / 'fig').glob('FIG*.*')):
         f = p.stem; giu = (fp.get(f) or {}).get('giu_goc'); tex = pkg / 'fig' / f'{f}.tex'
         muc = dict(de=khoa(f, de, nc), nguon=f'{nguon} {f}', duyet=duyet.strip()[:120])
@@ -94,9 +95,11 @@ def them(pkg, cfg, nguon, duyet):
             muc.update(loai='ve', khai=_sach(v), tex=tex.read_text(encoding='utf-8'))
         else: bo.append(f); continue
         ma, dh, tl = van_tay(p); e = doc(ma) or dict(dhash=dh, ti_le=tl, muc=[])
+        if any(m['de'] == muc['de'] and m['loai'] == muc['loai'] and m['nguon'] != muc['nguon'] for m in e['muc']): gop.append(f)
         e['muc'] = [m for m in e['muc'] if not (m['de'] == muc['de'] and m['loai'] == muc['loai'])] + [muc]
         (KHO / f'{ma}.yaml').write_text(yaml.safe_dump(e, allow_unicode=True, sort_keys=False, width=200), encoding='utf-8'); n[muc['loai']] += 1
-    print(f'kho: thêm {n["ve"]} hình vẽ, {n["giu_goc"]} ảnh giữ gốc' + (f'; bỏ qua {len(bo)} (không có khai báo, hoặc khai báo/TikZ không khớp lần dựng ĐẠT -> chạy dung.py ve rồi duyệt): {",".join(bo)}' if bo else ''))
+    print(f'kho: thêm {n["ve"]} hình vẽ, {n["giu_goc"]} ảnh giữ gốc' + (f'; bỏ qua {len(bo)} (không có khai báo, hoặc khai báo/TikZ không khớp lần dựng ĐẠT -> chạy dung.py ve rồi duyệt): {",".join(bo)}' if bo else '')
+          + (f'; {len(gop)} hình trùng ảnh + đề gộp vào mục đã có (số mục trong kho ít hơn số hình): {",".join(gop)}' if gop else ''))
 
 
 def tra(pkg, cfg):
