@@ -1,0 +1,58 @@
+dhash: 0e0030e02512603860fa321019600f001490094850242510c8ec8006c01c7060
+ti_le: 0.908
+muc:
+- de: 8bc5db768f32
+  nguon: C910 FIG102
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - O = tu_do 238 128
+    - B = tu_do 355 128
+    - S = quay B O -90
+    - I = quay B O -90 2.2990381
+    - _P = chia OB 3/4
+    - A = tinh_tien _P OI
+    rang_buoc:
+    - OB ngang
+    khoi:
+    - cau O B
+    - non I S A
+    cham: khong
+    nhan: khong
+    kiem:
+    - I-A = 0.75*O-B
+    - S-A = 1.5*O-B
+    goc_sai: gốc vẽ bán kính đáy nón lớn hơn bán kính cầu (≈1,35R), đề cho r = 3R/4, l = 3R/2
+  tex: '% FIG102 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % S = quay B O -90
+
+    % I = quay B O -90 2.2990381
+
+    % _P = chia OB 3/4
+
+    % A = tinh_tien _P OI
+
+    % đã kiểm: I-A = 0.75*O-B; S-A = 1.5*O-B
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \draw[mdb canh] (2.976,-1.490) circle[radius=1.436];
+
+    \draw[mdb canh] (4.028,-4.707)--(2.976,-2.926);
+
+    \draw[mdb canh] (1.923,-4.707)--(2.976,-2.926);
+
+    \draw[mdb canh] (1.540,-1.490) arc[start angle=180.00,end angle=360.00,x radius=1.436,y radius=0.529];
+
+    \draw[mdb phu] (4.412,-1.490) arc[start angle=0.00,end angle=180.00,x radius=1.436,y radius=0.529];
+
+    \draw[mdb canh] (1.923,-4.707) arc[start angle=167.71,end angle=372.29,x radius=1.077,y radius=0.397];
+
+    \draw[mdb phu] (4.028,-4.707) arc[start angle=12.29,end angle=167.71,x radius=1.077,y radius=0.397];
+
+    \end{tikzpicture}%
+
+    '

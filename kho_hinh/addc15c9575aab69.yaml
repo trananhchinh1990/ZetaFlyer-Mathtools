@@ -1,0 +1,54 @@
+dhash: 0000e000c024801090309034903d903590309030903090308010d034e0000000
+ti_le: 1.191
+muc:
+- de: n95213114d1ff
+  nguon: TU FIG002
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - A = tu_do 38 38
+    - B = tu_do 240 38
+    - C = quay A B 90
+    - D = hbh ABC
+    net:
+    - A-B-C-D-A
+    nhan: khong
+    cham: khong
+    nhan_canh:
+      BC: $a$
+    kiem:
+    - AB = BC
+    - AB vuong BC
+  tex: '% FIG002 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % C = quay A B 90
+
+    % D = hbh ABC
+
+    % đã kiểm: AB = BC; AB vuong BC
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (0.321,-0.321);
+
+    \coordinate (pB) at (2.029,-0.321);
+
+    \coordinate (pC) at (2.029,-2.029);
+
+    \coordinate (pD) at (0.321,-2.029);
+
+    \draw[mdb canh] (pA)--(pB);
+
+    \draw[mdb canh] (pB)--(pC);
+
+    \draw[mdb canh] (pC)--(pD);
+
+    \draw[mdb canh] (pD)--(pA);
+
+    \node at (2.225,-1.175) {$a$};
+
+    \end{tikzpicture}%
+
+    '

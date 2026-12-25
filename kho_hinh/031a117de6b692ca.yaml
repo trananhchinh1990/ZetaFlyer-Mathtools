@@ -1,0 +1,66 @@
+dhash: 04005a005800290009001a801a40192019a21ad11b4e08a6acb499325932062c
+ti_le: 0.956
+muc:
+- de: n2a2a3cb55841
+  nguon: TU FIG012
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - _P = tu_do 9 277
+    - _Q = tu_do 320 277
+    - A = tu_do 108 75
+    - H = hinh_chieu A _P-_Q
+    - M = tren _P-_Q 248 277
+    net:
+    - _P-_Q
+    - A-H
+    - A-M
+    goc_vuong:
+    - AHM
+    to_goc_vuong: true
+    cham: khong
+    chu:
+    - - $d$
+      - 303
+      - 243
+    kiem:
+    - AH vuong HM
+  tex: '% FIG012 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % H = hinh_chieu A _P-_Q
+
+    % đã kiểm: AH vuong HM
+
+    \definecolor{phma}{HTML}{000088}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (p_P) at (0.075,-2.387);
+
+    \coordinate (p_Q) at (2.695,-2.387);
+
+    \coordinate (pA) at (0.923,-0.643);
+
+    \coordinate (pH) at (0.923,-2.387);
+
+    \coordinate (pM) at (2.127,-2.387);
+
+    \draw[mdb vach,fill=black!22] (0.923,-2.197)--(1.113,-2.197)--(1.113,-2.387)--(0.923,-2.387)--cycle;
+
+    \draw[mdb canh,phma] (p_P)--(p_Q);
+
+    \draw[mdb canh,phma] (pA)--(pH);
+
+    \draw[mdb canh,phma] (pA)--(pM);
+
+    \node at (0.962,-2.608) {$H$};
+
+    \node at (2.166,-2.608) {$M$};
+
+    \node at (0.923,-0.420) {$A$};
+
+    \node at (2.565,-2.057) {$d$};
+
+    \end{tikzpicture}%
+
+    '

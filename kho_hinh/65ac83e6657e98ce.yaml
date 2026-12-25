@@ -1,0 +1,92 @@
+dhash: 0200064015000da02c8018d052483260b8d46c90671a5b49db4c831aa4b298c6
+ti_le: 1.135
+muc:
+- de: 5ae2329f5a79
+  nguon: C8B1 FIG015
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - B = tu_do 30 569
+    - C = tu_do 653 569
+    - A = quay C B 60
+    - _G = trong_tam ABC
+    - P = chia A_G 0.6339746
+    - Q = chia B_G 0.6339746
+    - R = chia C_G 0.6339746
+    - (P) = tam P tiep AB
+    - (Q) = tam Q tiep BC
+    - (R) = tam R tiep BC
+    net:
+    - A-B-C-A
+    cham:
+    - P
+    - Q
+    - R
+    nhan:
+      P: ''
+      Q: ''
+      R: ''
+      A: ''
+      B: ''
+      C: ''
+    rang_buoc:
+    - AB = BC
+    kiem:
+    - AB = BC = CA
+    - R(Q) = QR/2
+    - R(P) = PQ/2
+    - AB tiep_xuc (Q)
+    goc_sai: gốc vẽ tam giác lệch (hai cạnh bên khác nhau, đỉnh lệch trái), đề cho ba đường tròn bằng nhau đôi một tiếp xúc nên tam giác đều
+  tex: '% FIG015 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % A = quay C B 60
+
+    % _G = trong_tam ABC
+
+    % P = chia A_G 0.6339746
+
+    % Q = chia B_G 0.6339746
+
+    % R = chia C_G 0.6339746
+
+    % (P) = tam P tiep AB
+
+    % (Q) = tam Q tiep BC
+
+    % (R) = tam R tiep BC
+
+    % đã kiểm: AB = BC = CA; R(Q) = QR/2; R(P) = PQ/2; AB tiep_xuc (Q)
+
+    \definecolor{phma}{HTML}{000088}\definecolor{phmb}{HTML}{008800}\definecolor{phmc}{HTML}{FF0000}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pB) at (0.131,-4.779);
+
+    \coordinate (pC) at (5.328,-4.779);
+
+    \coordinate (pA) at (2.729,-0.278);
+
+    \coordinate (pP) at (2.729,-2.180);
+
+    \coordinate (pQ) at (1.778,-3.828);
+
+    \coordinate (pR) at (3.680,-3.828);
+
+    \draw[mdb canh,phma] (pA)--(pB);
+
+    \draw[mdb canh,phma] (pB)--(pC);
+
+    \draw[mdb canh,phma] (pC)--(pA);
+
+    \draw[mdb canh,phmb] (2.729,-2.180) circle[radius=0.951];
+
+    \draw[mdb canh,phmb] (1.778,-3.828) circle[radius=0.951];
+
+    \draw[mdb canh,phmb] (3.680,-3.828) circle[radius=0.951];
+
+    \foreach \p in {pP,pQ,pR} \fill[phmc] (\p) circle[radius=1.15pt];
+
+    \end{tikzpicture}%
+
+    '

@@ -1,0 +1,119 @@
+dhash: 00009000d400c000e400ec00e640d32094009464dab2d218cd44d5aad5822250
+ti_le: 1.427
+muc:
+- de: 8e8f965ad09b
+  nguon: C8B1 FIG016
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - A = tu_do 95 460
+    - B = tu_do 100 120
+    - C = tu_do 750 460
+    - (I) = noi_tiep ABC
+    - D = hinh_chieu I AB
+    - F = hinh_chieu I AC
+    - E = hinh_chieu I BC
+    - M = trung_diem AC
+    - G = trong_tam ABC
+    - _K = trung_diem BC
+    - N = giao BI AC
+    rang_buoc:
+    - AB vuong AC
+    net:
+    - A-B-C-A
+    - I-D
+    - I-F
+    - B-N
+    - B-M
+    - A-_K
+    goc_vuong:
+    - BAC
+  tex: '% FIG016 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % (I) = noi_tiep ABC
+
+    % D = hinh_chieu I AB
+
+    % F = hinh_chieu I AC
+
+    % E = hinh_chieu I BC
+
+    % M = trung_diem AC
+
+    % G = trong_tam ABC
+
+    % _K = trung_diem BC
+
+    % N = giao BI AC
+
+    \definecolor{phma}{HTML}{000088}\definecolor{phmb}{HTML}{008800}\definecolor{phmc}{HTML}{FF0000}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (0.791,-3.908);
+
+    \coordinate (pB) at (0.791,-0.770);
+
+    \coordinate (pC) at (6.353,-3.908);
+
+    \coordinate (pI) at (1.948,-2.751);
+
+    \coordinate (pD) at (0.791,-2.751);
+
+    \coordinate (pF) at (1.948,-3.908);
+
+    \coordinate (pE) at (2.516,-1.743);
+
+    \coordinate (pM) at (3.572,-3.908);
+
+    \coordinate (pG) at (2.645,-2.862);
+
+    \coordinate (p_K) at (3.572,-2.339);
+
+    \coordinate (pN) at (2.623,-3.908);
+
+    \draw[mdb vach,fill=black!22] (0.791,-3.717)--(0.982,-3.717)--(0.982,-3.908)--(0.791,-3.908)--cycle;
+
+    \draw[mdb canh,phma] (pA)--(pB);
+
+    \draw[mdb canh,phma] (pB)--(pC);
+
+    \draw[mdb canh,phma] (pC)--(pA);
+
+    \draw[mdb canh,phma] (pI)--(pD);
+
+    \draw[mdb canh,phma] (pI)--(pF);
+
+    \draw[mdb canh,phma] (pB)--(pN);
+
+    \draw[mdb canh,phma] (pB)--(pM);
+
+    \draw[mdb canh,phma] (pA)--(p_K);
+
+    \draw[mdb canh,phmb] (1.948,-2.751) circle[radius=1.157];
+
+    \foreach \p in {pI,pG} \fill[phmc] (\p) circle[radius=1.15pt];
+
+    \node at (1.909,-4.129) {$F$};
+
+    \node at (0.586,-2.715) {$D$};
+
+    \node at (2.623,-4.130) {$N$};
+
+    \node at (0.791,-0.547) {$B$};
+
+    \node at (2.225,-2.751) {$I$};
+
+    \node at (2.637,-1.534) {$E$};
+
+    \node at (2.703,-2.536) {$G$};
+
+    \node at (0.830,-4.129) {$A$};
+
+    \node at (3.611,-4.129) {$M$};
+
+    \node at (6.392,-4.129) {$C$};
+
+    \end{tikzpicture}%
+
+    '

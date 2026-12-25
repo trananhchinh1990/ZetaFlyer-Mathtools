@@ -1,0 +1,144 @@
+dhash: 6000d240924096489c00dc70546c5c645c65dc479c70dc79d479d4b0ac00a930
+ti_le: 2.196
+muc:
+- de: f495e6419121
+  nguon: C910 FIG088
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - A = tu_do 9 137
+    - B = tu_do 117 137
+    - E = tu_do 10 41
+    - D = tu_do 37 104
+    - C = tinh_tien D AB
+    - F = tinh_tien B AE
+    - G = tinh_tien C AE
+    - H = tinh_tien D AE
+    - O = tu_do 235 106
+    - M = tu_do 268 106
+    - d = vuong_goc O OM
+    - I = tren d 235 63
+    - _N = tinh_tien M OI
+    - _a = tu_do 268 74
+    - _b = tu_do 313 74
+    - _c = tu_do 313 85
+    - _e = tu_do 268 85
+    - _P = doi_xung M O
+    - _Q = doi_xung _N I
+    khoi:
+    - vanh O M
+    - vanh I _N
+    net:
+    - A-B-F-E-A
+    - B-C-G-F
+    - G-H-E
+    - A-D-C
+    - D-H
+    - _P-_Q
+    - M-_N
+    - _a-_b-_c-_e
+    to:
+    - vung: ABCD
+      mau: '#A6A6A6'
+    - mat O M
+    cham: khong
+    nhan: khong
+  tex: '% FIG088 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % C = tinh_tien D AB
+
+    % F = tinh_tien B AE
+
+    % G = tinh_tien C AE
+
+    % H = tinh_tien D AE
+
+    % d = vuong_goc O OM
+
+    % _N = tinh_tien M OI
+
+    % _P = doi_xung M O
+
+    % _Q = doi_xung _N I
+
+    \definecolor{phma}{HTML}{883300}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (0.218,-3.206);
+
+    \coordinate (pB) at (2.753,-3.206);
+
+    \coordinate (pE) at (0.255,-0.960);
+
+    \coordinate (pD) at (0.902,-2.457);
+
+    \coordinate (pC) at (3.437,-2.457);
+
+    \coordinate (pF) at (2.790,-0.960);
+
+    \coordinate (pG) at (3.474,-0.210);
+
+    \coordinate (pH) at (0.938,-0.210);
+
+    \coordinate (pM) at (6.294,-2.491);
+
+    \coordinate (p_N) at (6.294,-1.475);
+
+    \coordinate (p_a) at (6.272,-1.732);
+
+    \coordinate (p_b) at (7.280,-1.732);
+
+    \coordinate (p_c) at (7.280,-1.967);
+
+    \coordinate (p_e) at (6.272,-1.966);
+
+    \coordinate (p_P) at (4.721,-2.491);
+
+    \coordinate (p_Q) at (4.721,-1.475);
+
+    \fill[fill={rgb,255:red,166;green,166;blue,166}] (0.218,-3.206)--(2.753,-3.206)--(3.437,-2.457)--(0.902,-2.457)--cycle;
+
+    \fill[fill={rgb,255:red,159;green,153;blue,150}] (5.507,-2.491) ellipse[x radius=0.787,y radius=0.328];
+
+    \draw[mdb canh] (pA)--(pB);
+
+    \draw[mdb canh] (pB)--(pF);
+
+    \draw[mdb canh] (pF)--(pE);
+
+    \draw[mdb canh] (pE)--(pA);
+
+    \draw[mdb canh] (pB)--(pC);
+
+    \draw[mdb canh] (pC)--(pG);
+
+    \draw[mdb canh] (pG)--(pF);
+
+    \draw[mdb canh] (pG)--(pH);
+
+    \draw[mdb canh] (pH)--(pE);
+
+    \draw[mdb canh,phma] (pA)--(pD);
+
+    \draw[mdb canh,phma] (pD)--(pC);
+
+    \draw[mdb canh,phma] (pD)--(pH);
+
+    \draw[mdb canh] (p_P)--(p_Q);
+
+    \draw[mdb canh] (pM)--(p_N);
+
+    \draw[mdb canh] (p_a)--(p_b);
+
+    \draw[mdb canh] (p_b)--(p_c);
+
+    \draw[mdb canh] (p_c)--(p_e);
+
+    \draw[mdb canh,phma] (5.507,-2.491) ellipse[x radius=0.787,y radius=0.328];
+
+    \draw[mdb canh] (5.507,-1.475) ellipse[x radius=0.787,y radius=0.328];
+
+    \end{tikzpicture}%
+
+    '

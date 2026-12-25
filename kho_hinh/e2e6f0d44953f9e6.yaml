@@ -1,0 +1,159 @@
+dhash: c008c800c400f200d900cc80c640ce20c590c8c8c964c830c918c80cc6044000
+ti_le: 1.359
+muc:
+- de: 83a0501f5499
+  nguon: C8B1 FIG014
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - A = tu_do 55 203
+    - B = tu_do 55 40
+    - C = tu_do 272 203
+    - H = tam_noi ABC
+    - D = hinh_chieu H AB
+    - E = hinh_chieu H AC
+    - F = hinh_chieu H BC
+    - _p = tu_do 43 11
+    - l = song_song _p AB
+    - _q = tren l 43 230
+    - _r = tren AB 55 10
+    - _s = tren AB 55 23
+    - _t = tren AB 55 219
+    - _u = tren AB 55 231
+    - m = song_song _t AC
+    - _v = tren m 316 219
+    - n = song_song _s BC
+    - _w = giao n AC
+    - _z = tren AC 316 203
+    rang_buoc:
+    - AB = 30
+    - AC = 40
+    - goc BAC = 90
+    net:
+    - A-B-C-A
+    - _p-_q
+    - _r-_s
+    - _t-_u
+    - _t-_v
+    - _s-_w-_z
+    dut:
+    - H-D
+    - H-E
+    - H-F
+    goc_vuong:
+    - H-D-A
+    - H-E-C
+    - H-F-B
+    cham:
+    - H
+    nhan:
+      D: ''
+      E: ''
+      F: ''
+    mau: den
+    kiem:
+    - BC = 50
+    - HD = HE = HF
+    bo_qua:
+      H-D: gốc vẽ đứt (nét đứt ngắn, máy đọc nhầm liền)
+      H-E: gốc vẽ đứt
+      H-F: gốc vẽ đứt
+  tex: '% FIG014 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % H = tam_noi ABC
+
+    % D = hinh_chieu H AB
+
+    % E = hinh_chieu H AC
+
+    % F = hinh_chieu H BC
+
+    % l = song_song _p AB
+
+    % m = song_song _t AC
+
+    % n = song_song _s BC
+
+    % _w = giao n AC
+
+    % đã kiểm: BC = 50; HD = HE = HF
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (1.459,-5.433);
+
+    \coordinate (pB) at (1.459,-1.071);
+
+    \coordinate (pC) at (7.276,-5.433);
+
+    \coordinate (pH) at (2.913,-3.979);
+
+    \coordinate (pD) at (1.459,-3.979);
+
+    \coordinate (pE) at (2.913,-5.433);
+
+    \coordinate (pF) at (3.786,-2.816);
+
+    \coordinate (p_p) at (1.113,-0.294);
+
+    \coordinate (p_q) at (1.113,-6.104);
+
+    \coordinate (p_r) at (1.459,-0.269);
+
+    \coordinate (p_s) at (1.459,-0.653);
+
+    \coordinate (p_t) at (1.459,-5.811);
+
+    \coordinate (p_u) at (1.459,-6.108);
+
+    \coordinate (p_v) at (8.382,-5.811);
+
+    \coordinate (p_w) at (7.833,-5.433);
+
+    \coordinate (p_z) at (8.372,-5.433);
+
+    \draw[mdb vach] (1.650,-3.979)--(1.650,-4.169)--(1.459,-4.169);
+
+    \draw[mdb vach] (2.913,-5.242)--(3.104,-5.242)--(3.104,-5.433);
+
+    \draw[mdb vach] (3.672,-2.968)--(3.519,-2.854)--(3.634,-2.701);
+
+    \draw[mdb canh] (pA)--(pB);
+
+    \draw[mdb canh] (pB)--(pC);
+
+    \draw[mdb canh] (pC)--(pA);
+
+    \draw[mdb canh] (p_p)--(p_q);
+
+    \draw[mdb canh] (p_r)--(p_s);
+
+    \draw[mdb canh] (p_t)--(p_u);
+
+    \draw[mdb canh] (p_t)--(p_v);
+
+    \draw[mdb canh] (p_s)--(p_w);
+
+    \draw[mdb canh] (p_w)--(p_z);
+
+    \draw[mdb phu] (pH)--(pD);
+
+    \draw[mdb phu] (pH)--(pE);
+
+    \draw[mdb phu] (pH)--(pF);
+
+    \foreach \p in {pH} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (1.339,-0.861) {$B$};
+
+    \node at (1.649,-5.207) {$A$};
+
+    \node at (7.476,-5.506) {$C$};
+
+    \node at (3.106,-4.090) {$H$};
+
+    \end{tikzpicture}%
+
+    '

@@ -1,0 +1,125 @@
+dhash: 0000010001000100030006000f000900090019801e800a80390039000d000600
+ti_le: 2.506
+muc:
+- de: 191d84dfce98
+  nguon: C8B2a FIG016
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    phong: 1.5
+    mau_hinh: phang
+    dung:
+    - (O) = tu_do 346 210 95
+    - H = tu_do 40 267
+    - K = tu_do 700 267
+    - C = tren (O) 270 267
+    - v = vuong_goc O HK
+    - B = doi_xung C v
+    - _P = quay B C 45
+    - D = giao C_P (O) khac C
+    - _Q = quay C B -105
+    - A = giao B_Q (O) khac B
+    - E = giao AB CD
+    - X = chia BC 1.43
+    net:
+    - E-B
+    - B-X
+    - C-E
+    - D-A
+    cham:
+    - O
+    - A
+    - B
+    - C
+    - D
+    - E
+    nhan:
+      X: $x$
+      H: ''
+      K: ''
+    goc:
+    - goc: DCX
+      so: 2
+      to: true
+    - goc: DEA
+      so: 0
+      nhan: $30^\circ$
+    rang_buoc:
+    - HK ngang
+    goc_sai: gốc vẽ góc DCx khoảng 125 độ, đề cho 135 độ
+    kiem:
+    - A B C D cung_tron
+    - goc DCX = 135
+    - goc ADC = 75
+    - goc BEC = 30
+  tex: '% FIG016 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % v = vuong_goc O HK
+
+    % B = doi_xung C v
+
+    % _P = quay B C 45
+
+    % D = giao C_P (O) khac C
+
+    % _Q = quay C B -105
+
+    % A = giao B_Q (O) khac B
+
+    % E = giao AB CD
+
+    % X = chia BC 1.43
+
+    % đã kiểm: A B C D cung_tron; goc DCX = 135; goc ADC = 75; goc BEC = 30
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (10.368,-6.394);
+
+    \coordinate (pC) at (8.114,-8.083);
+
+    \coordinate (pB) at (12.622,-8.083);
+
+    \coordinate (pD) at (12.057,-4.140);
+
+    \coordinate (pA) at (13.165,-6.059);
+
+    \coordinate (pE) at (14.273,-1.924);
+
+    \coordinate (pX) at (6.175,-8.083);
+
+    \fill[black!22] (8.114,-8.083)--(8.338,-7.859) arc[start angle=45.00,end angle=180.00,radius=0.317]--cycle;\draw[mdb vach] (8.338,-7.859) arc[start angle=45.00,end angle=180.00,radius=0.317];
+
+    \draw[mdb vach] (8.380,-7.816) arc[start angle=45.00,end angle=180.00,radius=0.377];
+
+    \draw[mdb canh] (pE)--(pB);
+
+    \draw[mdb canh] (pB)--(pX);
+
+    \draw[mdb canh] (pC)--(pE);
+
+    \draw[mdb canh] (pD)--(pA);
+
+    \draw[mdb canh] (10.368,-6.394) circle[radius=2.817];
+
+    \foreach \p in {pO,pA,pB,pC,pD,pE} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (8.023,-8.333) {$C$};
+
+    \node at (13.369,-6.095) {$A$};
+
+    \node at (11.999,-3.814) {$D$};
+
+    \node at (12.805,-8.236) {$B$};
+
+    \node at (14.090,-1.771) {$E$};
+
+    \node at (6.096,-7.867) {$x$};
+
+    \node at (10.512,-6.566) {$O$};
+
+    \node at (13.496,-3.269) {$30^\circ$};
+
+    \end{tikzpicture}%
+
+    '

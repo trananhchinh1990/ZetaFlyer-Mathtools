@@ -1,0 +1,117 @@
+dhash: 02f10190030c2ed45b8d360960b186b58eb546a132cb58cb264a0306059d02f0
+ti_le: 1.637
+muc:
+- de: 700cd67e4ea7
+  nguon: LT11 FIG093
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - (O) = tu_do 729.3 314.7 292.7
+    - M = tu_do 56.0 316.8
+    - A B = tiep_diem M (O)
+    - C = tren (O) 453 217
+    - D = giao MC (O) khac C
+    - I = trung_diem CD
+    - d = vuong_goc C OA
+    - N = giao d AB
+    - K = giao d AD
+    net:
+    - M-A
+    - M-B
+    - O-A
+    - O-B
+    - A-B
+    - M-D
+    - O-D
+    - A-D
+    - C-K
+    kiem:
+    - MA*MA = MC*MD
+    - MO vuong AB
+    - MA = MB
+    - CN = NK
+    - B C N I cung_tron
+    cung: []
+    dut: []
+    goc_vuong: []
+  tex: '% FIG093 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % A B = tiep_diem M (O)
+
+    % D = giao MC (O) khac C
+
+    % I = trung_diem CD
+
+    % d = vuong_goc C OA
+
+    % N = giao d AB
+
+    % K = giao d AD
+
+    % đã kiểm: MA*MA = MC*MD; MO vuong AB; MA = MB; CN = NK; B C N I cung_tron
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (6.165,-2.660);
+
+    \coordinate (pM) at (0.468,-2.660);
+
+    \coordinate (pA) at (5.094,-0.434);
+
+    \coordinate (pB) at (5.094,-4.886);
+
+    \coordinate (pC) at (3.835,-1.840);
+
+    \coordinate (pD) at (7.857,-0.860);
+
+    \coordinate (pI) at (5.846,-1.350);
+
+    \coordinate (pN) at (5.094,-1.234);
+
+    \coordinate (pK) at (6.354,-0.629);
+
+    \draw[mdb canh] (pM)--(pA);
+
+    \draw[mdb canh] (pM)--(pB);
+
+    \draw[mdb canh] (pO)--(pA);
+
+    \draw[mdb canh] (pO)--(pB);
+
+    \draw[mdb canh] (pA)--(pB);
+
+    \draw[mdb canh] (pM)--(pD);
+
+    \draw[mdb canh] (pO)--(pD);
+
+    \draw[mdb canh] (pA)--(pD);
+
+    \draw[mdb canh] (pC)--(pK);
+
+    \draw[mdb canh] (6.165,-2.660) circle[radius=2.470];
+
+    \foreach \p in {pO,pM,pA,pB,pC,pD,pI,pN,pK} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (4.885,-1.059) {$N$};
+
+    \node at (4.927,-0.235) {$A$};
+
+    \node at (4.974,-5.095) {$B$};
+
+    \node at (8.024,-0.661) {$D$};
+
+    \node at (3.668,-1.641) {$C$};
+
+    \node at (5.967,-1.560) {$I$};
+
+    \node at (6.332,-2.859) {$O$};
+
+    \node at (0.262,-2.660) {$M$};
+
+    \node at (6.315,-0.407) {$K$};
+
+    \end{tikzpicture}%
+
+    '

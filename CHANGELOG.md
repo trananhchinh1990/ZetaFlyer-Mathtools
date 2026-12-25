@@ -1,5 +1,9 @@
 # CHANGELOG — mathdb_tools
 
+## 25c (2026-12-25)
+- kho hình đã duyệt `kho_hinh/` + `kho_hinh.py`: gặp lại ảnh cũ với đề giống thì lắp đúng hình đã duyệt (`dung.py goi_y`/`lam` tự tra), ảnh giống mà đề khác thì dựng lại và báo GẦN TRÙNG, ảnh na ná chỉ chỉ chỗ tham khảo; nạp sau khi người dùng duyệt (`kho_hinh.py them`). Nạp 414 hình (358 vẽ lại, 56 giữ gốc) của 8 tài liệu; chuyển lại từ Word nhận đủ 414/414.
+- kiemthu.py: tắt kho hình khi kiểm thử (thư mục kho rỗng) để ca kiểm thử không phụ thuộc hình đã lưu — người dùng duyệt 2026-12-25.
+
 ## 25b (2026-12-25)
 - chia ranh giới với repo ZetaFly-Soan-thao-tai-lieu (README): bỏ `\hc`, `\hangcan`, `\hanghinh` khỏi `mau/hinh_tai_lieu.sty` (trùng tên với `sotay.sty`, nạp cùng thì lỗi "already defined"), chuyển sang `hang_hinh.sty` của repo đó; mẫu `hinh_tai_lieu_example.tex` xếp hàng bằng mốc của `hv`. Công cụ không đổi.
 

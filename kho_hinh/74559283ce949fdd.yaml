@@ -1,0 +1,217 @@
+dhash: 060406040e049d0c9a9c374cd494d0b45b8c991e9c0c2e04068c200c24040000
+ti_le: 2.682
+muc:
+- de: 82563868745e
+  nguon: C910 FIG054
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - _O1 = tu_do 64 96
+    - (C1) = tu_do 64 96 43
+    - _r10 = tu_do 64 95.3
+    - _r11 = tu_do 107 95.3
+    - _r12 = tu_do 107 96.7
+    - _r13 = tu_do 64 96.7
+    - A = tu_do 244 26
+    - C = tu_do 133.5 72
+    - _ax = tu_do 244 146
+    - D = doi_xung C A-_ax
+    - (S) = tam A C
+    - _top = doi_xung _ax A
+    - _E = tu_do 128 83
+    - (W) = tam A _E
+    - _F = doi_xung _E A-_ax
+    - _G = giao A-_ax (W) gan 244 156
+    - _E1 = quay _E A -4
+    - _F1 = quay _F A 4
+    - _p = tu_do 252 20
+    - _q = tu_do 357 63
+    - O = tu_do 501 127.5
+    - A2 = tu_do 501 17
+    - _RO = quay A2 O -90 0.4163
+    - C2 = vanh O _RO 0
+    - _h1 = tu_do 419 95
+    - _h2 = tu_do 463 95
+    khoi:
+    - non O A2 _RO
+    net:
+    - A-C
+    - A-D
+    dut:
+    - A2-O
+    - O-C2
+    chu:
+    - - $r$
+      - 80
+      - 88
+    - - $l$
+      - 304
+      - 24
+    - - $2.\pi.r$
+      - 247
+      - 165
+    - - $r$
+      - 522
+      - 120
+    to:
+    - vung: tron (C1)
+      mau: '#FEFCCB'
+    - vung: _r10-_r11-_r12-_r13
+      mau: '#4A6E90'
+    - vung: quat (S) C D
+      mau: '#CDEEFB'
+    - vung: non O A2 _RO
+      mau: '#CDEEFB'
+    - vung: mat O _RO
+      mau: '#FEFCCB'
+    mui_ten:
+    - _p<->_q
+    - _E->_E1
+    - _F->_F1
+    - _h1->_h2
+    cham:
+    - _O1
+    - O
+    nhan:
+      C1: ''
+      S: ''
+      W: ''
+      A2: $A$
+      C2: $C$
+      O: $O$
+    an_tron:
+    - (S)
+    - (W)
+    cung:
+    - (S) C-D qua _ax
+    - (W) _E-_F qua _G
+    bo_qua:
+      A2-O: gốc vẽ đứt
+      _ms0-_me0: mũi tên, đã vẽ bằng mui_ten
+      _ms1-_me1: mũi tên, đã vẽ bằng mui_ten
+      _ms2-_me2: mũi tên, đã vẽ bằng mui_ten
+      _ms3-_me3: mũi tên, đã vẽ bằng mui_ten
+      _O1-C1: bán kính đã vẽ bằng dải tô
+      _O1-_r10: bán kính đã vẽ bằng dải tô
+      _O1-_r11: bán kính đã vẽ bằng dải tô
+      _O1-_r12: bán kính đã vẽ bằng dải tô
+      _O1-_r13: bán kính đã vẽ bằng dải tô
+      C1-_r10: bán kính đã vẽ bằng dải tô
+      C1-_r11: bán kính đã vẽ bằng dải tô
+      C1-_r12: bán kính đã vẽ bằng dải tô
+      C1-_r13: bán kính đã vẽ bằng dải tô
+      _r10-_r11: bán kính đã vẽ bằng dải tô
+      _r10-_r12: bán kính đã vẽ bằng dải tô
+      _r10-_r13: bán kính đã vẽ bằng dải tô
+      _r11-_r12: bán kính đã vẽ bằng dải tô
+      _r11-_r13: bán kính đã vẽ bằng dải tô
+      _r12-_r13: bán kính đã vẽ bằng dải tô
+      _p-_q: mũi tên kích thước
+      _h1-_h2: mũi tên
+      mực: chú thích Hình 3, Hình 4 (bỏ theo yêu cầu)
+  tex: '% FIG054 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % D = doi_xung C A-_ax
+
+    % (S) = tam A C
+
+    % _top = doi_xung _ax A
+
+    % (W) = tam A _E
+
+    % _F = doi_xung _E A-_ax
+
+    % _G = giao A-_ax (W) gan 244 156
+
+    % _E1 = quay _E A -4
+
+    % _F1 = quay _F A 4
+
+    % _RO = quay A2 O -90 0.4163
+
+    % C2 = vanh O _RO 0
+
+    \definecolor{phma}{HTML}{446699}\definecolor{phmb}{HTML}{BBAA33}\definecolor{phmc}{HTML}{339966}\definecolor{phmd}{HTML}{EE2244}\definecolor{phme}{HTML}{DD1133}\begin{tikzpicture}[line cap=round,line
+    join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (p_O1) at (1.696,-2.544);
+
+    \coordinate (pA) at (6.451,-0.645);
+
+    \coordinate (pC) at (3.511,-1.905);
+
+    \coordinate (pD) at (9.392,-1.900);
+
+    \coordinate (pO) at (13.240,-3.386);
+
+    \coordinate (pA2) at (13.240,-0.470);
+
+    \coordinate (pC2) at (14.454,-3.386);
+
+    \fill[fill={rgb,255:red,254;green,252;blue,203}] (1.677,-2.539) circle[radius=1.131];
+
+    \fill[fill={rgb,255:red,74;green,110;blue,144}] (1.696,-2.525)--(2.835,-2.525)--(2.835,-2.562)--(1.696,-2.562)--cycle;
+
+    \fill[fill={rgb,255:red,205;green,238;blue,251}] (6.451,-0.645)--(3.511,-1.905) arc[start angle=-156.79,end angle=-23.11,radius=3.198]--cycle;
+
+    \fill[fill={rgb,255:red,205;green,238;blue,251}] (13.240,-0.470)--(12.043,-3.309)--(12.028,-3.365)--(12.030,-3.422)--(12.049,-3.478)--(12.086,-3.533)--(12.139,-3.586)--(12.208,-3.636)--(12.291,-3.683)--(12.389,-3.725)--(12.498,-3.763)--(12.618,-3.795)--(12.747,-3.821)--(12.883,-3.841)--(13.024,-3.854)--(13.168,-3.861)--(13.313,-3.861)--(13.457,-3.854)--(13.598,-3.841)--(13.734,-3.821)--(13.863,-3.795)--(13.983,-3.762)--(14.092,-3.725)--(14.189,-3.683)--(14.273,-3.636)--(14.341,-3.586)--(14.395,-3.533)--(14.431,-3.478)--(14.451,-3.422)--(14.453,-3.365)--(14.438,-3.308)--cycle;
+
+    \fill[fill={rgb,255:red,254;green,252;blue,203}] (13.240,-3.386) ellipse[x radius=1.214,y radius=0.476];
+
+    \draw[mdb canh,phma] (pA)--(pC);
+
+    \draw[mdb canh,phma] (pA)--(pD);
+
+    \draw[mdb phu,phma] (pA2)--(pO);
+
+    \draw[mdb phu,phmb] (pO)--(pC2);
+
+    \draw[mdb canh,phmc] (1.677,-2.539) circle[radius=1.131];
+
+    \draw[mdb canh,phma] (3.511,-1.905) arc[start angle=-156.79,end angle=-23.11,radius=3.198];
+
+    \draw[mdb canh,phmd] (3.349,-2.231) arc[start angle=-152.91,end angle=-26.99,radius=3.484];
+
+    \draw[line width=0.5pt,phmd,{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}] (6.676,-0.530)--(9.458,-1.669);
+
+    \draw[line width=0.5pt,phmd,-{Stealth[length=1.8mm]}] (3.349,-2.231)--(3.246,-2.011);
+
+    \draw[line width=0.5pt,phmd,-{Stealth[length=1.8mm]}] (9.555,-2.226)--(9.658,-2.005);
+
+    \draw[line width=0.5pt,phmd,-{Stealth[length=1.8mm]}] (11.101,-2.517)--(12.266,-2.516);
+
+    \draw[mdb canh,phma] (14.438,-3.308)--(13.240,-0.470);
+
+    \draw[mdb canh,phma] (12.043,-3.309)--(13.240,-0.470);
+
+    \draw[mdb canh,phmc] (12.043,-3.309) arc[start angle=170.61,end angle=369.39,x radius=1.214,y radius=0.476];
+
+    \draw[mdb phu,phmc] (14.438,-3.308) arc[start angle=9.39,end angle=170.61,x radius=1.214,y radius=0.476];
+
+    \foreach \p in {p_O1,pO} \fill[phme] (\p) circle[radius=1.15pt];
+
+    \node at (14.654,-3.459) {$C$};
+
+    \node at (9.659,-1.803) {$D$};
+
+    \node at (3.319,-1.794) {$C$};
+
+    \node at (13.240,-0.247) {$A$};
+
+    \node at (6.490,-0.423) {$A$};
+
+    \node at (13.048,-3.275) {$O$};
+
+    \node at (2.120,-2.332) {$r$};
+
+    \node at (8.054,-0.636) {$l$};
+
+    \node at (6.544,-4.372) {$2.\pi.r$};
+
+    \node at (13.830,-3.179) {$r$};
+
+    \end{tikzpicture}%
+
+    '

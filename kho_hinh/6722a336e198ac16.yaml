@@ -1,0 +1,237 @@
+dhash: 5000b2006800cd0196e8321a17177133b3139633f09a70d6036840b100b20018
+ti_le: 0.965
+muc:
+- de: ace31b247f35
+  nguon: C910 FIG105
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - O = tu_do 202 508
+    - A = tu_do 372 508
+    - d = vuong_goc O OA
+    - K = tren d 202 295
+    - S = doi_xung O K
+    - M = chia OK 0.32
+    - _Am = tinh_tien A OM
+    - _B = tinh_tien A OK
+    - _a = doi_xung A O
+    - _b = doi_xung _B K
+    - V = tu_do 579 507
+    - _E = tu_do 752 507
+    - e = vuong_goc V V-_E
+    - U = tren e 579 295
+    - T = doi_xung U V
+    - N = trung_diem VT
+    - _C = tinh_tien _E VU
+    - _l = trung_diem _E-T
+    - _q = doi_xung _l N
+    - _e = doi_xung _E V
+    - _c = doi_xung _C U
+    rang_buoc:
+    - OA ngang
+    - V-_E ngang
+    - OK = VU
+    - OA = V-_E
+    khoi:
+    - tru O K A
+    - non K S _B
+    - tru V U _E
+    - non V T _E
+    - vanh M _Am
+    - vanh N _l
+    net:
+    - _c-_C
+    dut:
+    - _a-A
+    - _b-_B
+    - S-O
+    - _e-_E
+    - U-T
+    - _q-N
+    to:
+    - vung: tru O M A
+      mau: '#C0844C'
+    - vung: mat M _Am
+      mau: '#90F090'
+    - vung: non N T _l
+      mau: '#C0844C'
+    - vung: mat N _l
+      mau: '#90F090'
+    cham:
+    - S
+    - K
+    - M
+    - O
+    - U
+    - V
+    - N
+    - T
+    nhan:
+      K: $O'$
+      U: $O$
+      V: $O'$
+      T: $S$
+      A: ''
+    chu:
+    - - $r'$
+      - 540
+      - 614
+    - - $h'$
+      - 603
+      - 690
+    bo_qua:
+      M-_Am: vạch gạch mặt nước
+      N-_l: vạch gạch mặt nước
+      _q-N: bán kính r' vẽ đứt
+      mực: vạch gạch xanh của mặt nước, thay bằng tô phẳng
+  tex: '% FIG105 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % d = vuong_goc O OA
+
+    % S = doi_xung O K
+
+    % M = chia OK 0.32
+
+    % _Am = tinh_tien A OM
+
+    % _B = tinh_tien A OK
+
+    % _a = doi_xung A O
+
+    % _b = doi_xung _B K
+
+    % e = vuong_goc V V-_E
+
+    % T = doi_xung U V
+
+    % N = trung_diem VT
+
+    % _C = tinh_tien _E VU
+
+    % _l = trung_diem _E-T
+
+    % _q = doi_xung _l N
+
+    % _e = doi_xung _E V
+
+    % _c = doi_xung _C U
+
+    \definecolor{phma}{HTML}{000088}\definecolor{phmb}{HTML}{00FF00}\definecolor{phmc}{HTML}{770000}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (1.696,-4.278);
+
+    \coordinate (pA) at (3.186,-4.278);
+
+    \coordinate (pK) at (1.696,-2.504);
+
+    \coordinate (pS) at (1.696,-0.730);
+
+    \coordinate (pM) at (1.696,-3.710);
+
+    \coordinate (p_B) at (3.186,-2.504);
+
+    \coordinate (p_a) at (0.205,-4.278);
+
+    \coordinate (p_b) at (0.205,-2.504);
+
+    \coordinate (pV) at (4.913,-4.285);
+
+    \coordinate (p_E) at (6.403,-4.285);
+
+    \coordinate (pU) at (4.913,-2.511);
+
+    \coordinate (pT) at (4.913,-6.059);
+
+    \coordinate (pN) at (4.913,-5.172);
+
+    \coordinate (p_C) at (6.403,-2.511);
+
+    \coordinate (p_q) at (4.167,-5.172);
+
+    \coordinate (p_e) at (3.422,-4.285);
+
+    \coordinate (p_c) at (3.422,-2.511);
+
+    \fill[fill={rgb,255:red,192;green,132;blue,76}] (3.186,-4.278)--(3.172,-4.334)--(3.131,-4.389)--(3.063,-4.442)--(2.969,-4.491)--(2.852,-4.537)--(2.713,-4.578)--(2.555,-4.613)--(2.381,-4.642)--(2.195,-4.665)--(1.999,-4.680)--(1.797,-4.687)--(1.594,-4.687)--(1.392,-4.680)--(1.196,-4.665)--(1.010,-4.642)--(0.836,-4.613)--(0.678,-4.578)--(0.539,-4.537)--(0.422,-4.491)--(0.328,-4.442)--(0.260,-4.389)--(0.219,-4.334)--(0.205,-4.278)--(0.205,-3.710)--(0.219,-3.655)--(0.260,-3.600)--(0.328,-3.547)--(0.422,-3.497)--(0.539,-3.452)--(0.678,-3.411)--(0.836,-3.375)--(1.010,-3.346)--(1.196,-3.324)--(1.392,-3.309)--(1.594,-3.301)--(1.797,-3.301)--(1.999,-3.309)--(2.195,-3.324)--(2.381,-3.346)--(2.555,-3.375)--(2.713,-3.411)--(2.852,-3.452)--(2.969,-3.497)--(3.063,-3.547)--(3.131,-3.600)--(3.172,-3.655)--(3.186,-3.710)--cycle;
+
+    \fill[fill={rgb,255:red,144;green,240;blue,144}] (1.696,-3.710) ellipse[x radius=1.491,y radius=0.410];
+
+    \fill[fill={rgb,255:red,192;green,132;blue,76}] (4.913,-6.059)--(4.188,-5.219)--(4.172,-5.194)--(4.167,-5.169)--(4.175,-5.143)--(4.193,-5.118)--(4.223,-5.094)--(4.263,-5.071)--(4.314,-5.050)--(4.374,-5.030)--(4.442,-5.013)--(4.517,-4.998)--(4.598,-4.986)--(4.685,-4.977)--(4.774,-4.970)--(4.866,-4.967)--(4.959,-4.967)--(5.051,-4.970)--(5.141,-4.977)--(5.227,-4.986)--(5.308,-4.998)--(5.384,-5.013)--(5.452,-5.030)--(5.511,-5.050)--(5.562,-5.071)--(5.602,-5.094)--(5.632,-5.118)--(5.651,-5.143)--(5.658,-5.169)--(5.653,-5.194)--(5.638,-5.219)--cycle;
+
+    \fill[fill={rgb,255:red,144;green,240;blue,144}] (4.913,-5.172) ellipse[x radius=0.745,y radius=0.205];
+
+    \draw[mdb canh] (p_c)--(p_C);
+
+    \draw[mdb phu,phma] (p_a)--(pA);
+
+    \draw[mdb phu] (p_b)--(p_B);
+
+    \draw[mdb phu,phma] (pS)--(pO);
+
+    \draw[mdb phu,phma] (p_e)--(p_E);
+
+    \draw[mdb phu,phma] (pU)--(pT);
+
+    \draw[mdb phu,phmb] (p_q)--(pN);
+
+    \draw[mdb canh,phma] (0.205,-4.278)--(0.205,-2.504);
+
+    \draw[mdb canh,phma] (3.186,-4.278)--(3.186,-2.504);
+
+    \draw[mdb canh,phma] (3.146,-2.409)--(1.696,-0.730);
+
+    \draw[mdb canh,phma] (0.245,-2.409)--(1.696,-0.730);
+
+    \draw[mdb canh,phma] (3.422,-4.285)--(3.422,-2.511);
+
+    \draw[mdb canh,phma] (6.403,-4.285)--(6.403,-2.511);
+
+    \draw[mdb canh,phma] (6.363,-4.380)--(4.913,-6.059);
+
+    \draw[mdb canh,phma] (3.462,-4.380)--(4.913,-6.059);
+
+    \draw[mdb canh] (0.205,-4.278) arc[start angle=180.00,end angle=360.00,x radius=1.491,y radius=0.410];
+
+    \draw[mdb phu,phmb] (3.186,-4.278) arc[start angle=0.00,end angle=180.00,x radius=1.491,y radius=0.410];
+
+    \draw[mdb canh] (0.245,-2.409) arc[start angle=166.64,end angle=373.36,x radius=1.491,y radius=0.410];
+
+    \draw[mdb phu] (3.146,-2.409) arc[start angle=13.36,end angle=166.64,x radius=1.491,y radius=0.410];
+
+    \draw[mdb canh] (3.422,-4.285) arc[start angle=180.00,end angle=360.00,x radius=1.491,y radius=0.410];
+
+    \draw[mdb phu] (6.403,-4.285) arc[start angle=0.00,end angle=180.00,x radius=1.491,y radius=0.410];
+
+    \draw[mdb canh] (4.913,-2.511) ellipse[x radius=1.491,y radius=0.410];
+
+    \draw[mdb canh,phmb] (1.696,-3.710) ellipse[x radius=1.491,y radius=0.410];
+
+    \draw[mdb canh] (4.913,-5.172) ellipse[x radius=0.745,y radius=0.205];
+
+    \foreach \p in {pS,pK,pM,pO,pU,pV,pN,pT} \fill[phmc] (\p) circle[radius=1.15pt];
+
+    \node at (5.084,-5.172) {$N$};
+
+    \node at (1.529,-4.477) {$O$};
+
+    \node at (1.918,-2.318) {$O''$};
+
+    \node at (5.135,-4.471) {$O''$};
+
+    \node at (1.896,-3.638) {$M$};
+
+    \node at (5.080,-2.312) {$O$};
+
+    \node at (1.696,-0.507) {$S$};
+
+    \node at (4.913,-6.282) {$S$};
+
+    \node at (4.574,-5.201) {$r''$};
+
+    \node at (5.107,-5.844) {$h''$};
+
+    \end{tikzpicture}%
+
+    '

@@ -1,0 +1,74 @@
+dhash: 3c82c079830c8306833cb9628306a386a3168306b72683648366831cc0793cc2
+ti_le: 0.758
+muc:
+- de: 10f8ec3d47ac
+  nguon: C910 FIG026
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - _O = tu_do 44.9 22.5
+    - _I = tu_do 44.9 96.7
+    - _R_O = quay _I _O 90 0.496
+    - _J = tinh_tien _R_O _O-_I
+    khoi:
+    - tru _O _I _R_O
+    net:
+    - _O-_R_O
+    dut:
+    - _O-_I
+    - _I-_J
+    chu:
+    - - $h$
+      - 52
+      - 59
+    - - $R$
+      - 60
+      - 88
+    cham:
+    - _O
+    - _I
+    - _R_O
+    - _J
+  tex: '% FIG026 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % _R_O = quay _I _O 90 0.496
+
+    % _J = tinh_tien _R_O _O-_I
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (p_O) at (1.034,-0.517);
+
+    \coordinate (p_I) at (1.034,-2.273);
+
+    \coordinate (p_R_O) at (1.904,-0.517);
+
+    \coordinate (p_J) at (1.904,-2.273);
+
+    \draw[mdb canh] (p_O)--(p_R_O);
+
+    \draw[mdb phu] (p_O)--(p_I);
+
+    \draw[mdb phu] (p_I)--(p_J);
+
+    \draw[mdb canh] (0.163,-0.517)--(0.163,-2.273);
+
+    \draw[mdb canh] (1.904,-0.517)--(1.904,-2.273);
+
+    \draw[mdb canh] (1.034,-0.517) ellipse[x radius=0.871,y radius=0.442];
+
+    \draw[mdb canh] (0.163,-2.273) arc[start angle=180.00,end angle=360.00,x radius=0.871,y radius=0.442];
+
+    \draw[mdb phu] (1.904,-2.273) arc[start angle=0.00,end angle=180.00,x radius=0.871,y radius=0.442];
+
+    \foreach \p in {p_O,p_I,p_R_O,p_J} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (1.221,-1.386) {$h$};
+
+    \node at (1.409,-2.067) {$R$};
+
+    \end{tikzpicture}%
+
+    '

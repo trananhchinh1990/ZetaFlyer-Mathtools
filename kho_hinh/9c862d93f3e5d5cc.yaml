@@ -1,0 +1,710 @@
+dhash: 5c84b190e658c2d49c4604475cc55545475554d504479cc6c43ce5f8b2725ec0
+ti_le: 0.991
+muc:
+- de: 54c94dc0fe19
+  nguon: C910 FIG079
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    det: 0.18
+    dung:
+    - _h1 = tu_do 0 0
+    - _h2 = tu_do 1000 0
+    - _w = quay _h2 _h1 -90
+    - _x1 = chia _h1-_h2 0.40100
+    - _y1 = chia _h1-_w 0.40200
+    - I = tinh_tien _x1 _h1-_y1
+    - _x2 = chia _h1-_h2 0.78000
+    - _y2 = chia _h1-_w 0.40200
+    - _Ei = tinh_tien _x2 _h1-_y2
+    - _x3 = chia _h1-_h2 0.40100
+    - _y3 = chia _h1-_w 0.18318
+    - _M = tinh_tien _x3 _h1-_y3
+    - _x4 = chia _h1-_h2 0.40100
+    - _y4 = chia _h1-_w 0.62082
+    - _N = tinh_tien _x4 _h1-_y4
+    - _x5 = chia _h1-_h2 0.71045
+    - _y5 = chia _h1-_w 0.18318
+    - _E = tinh_tien _x5 _h1-_y5
+    - _x6 = chia _h1-_h2 0.71045
+    - _y6 = chia _h1-_w 0.62082
+    - _G = tinh_tien _x6 _h1-_y6
+    - A = vanh _M _E 163
+    - B = vanh _M _E 73
+    - C = vanh _M _E 343
+    - D = vanh _M _E 253
+    - A' = vanh _N _G 163
+    - B' = vanh _N _G 73
+    - C' = vanh _N _G 343
+    - D' = vanh _N _G 253
+    - _t0 = vanh _M _E 0
+    - _t1 = vanh _M _E 10
+    - _t2 = vanh _M _E 20
+    - _t3 = vanh _M _E 30
+    - _t4 = vanh _M _E 40
+    - _t5 = vanh _M _E 50
+    - _t6 = vanh _M _E 60
+    - _t7 = vanh _M _E 70
+    - _t8 = vanh _M _E 80
+    - _t9 = vanh _M _E 90
+    - _t10 = vanh _M _E 100
+    - _t11 = vanh _M _E 110
+    - _t12 = vanh _M _E 120
+    - _t13 = vanh _M _E 130
+    - _t14 = vanh _M _E 140
+    - _t15 = vanh _M _E 150
+    - _t16 = vanh _M _E 160
+    - _t17 = vanh _M _E 170
+    - _t18 = vanh _M _E 180
+    - _t19 = vanh _M _E 190
+    - _t20 = vanh _M _E 200
+    - _t21 = vanh _M _E 210
+    - _t22 = vanh _M _E 220
+    - _t23 = vanh _M _E 230
+    - _t24 = vanh _M _E 240
+    - _t25 = vanh _M _E 250
+    - _t26 = vanh _M _E 260
+    - _t27 = vanh _M _E 270
+    - _t28 = vanh _M _E 280
+    - _t29 = vanh _M _E 290
+    - _t30 = vanh _M _E 300
+    - _t31 = vanh _M _E 310
+    - _t32 = vanh _M _E 320
+    - _t33 = vanh _M _E 330
+    - _t34 = vanh _M _E 340
+    - _t35 = vanh _M _E 350
+    - _b0 = vanh _N _G 0
+    - _b1 = vanh _N _G 10
+    - _b2 = vanh _N _G 20
+    - _b3 = vanh _N _G 30
+    - _b4 = vanh _N _G 40
+    - _b5 = vanh _N _G 50
+    - _b6 = vanh _N _G 60
+    - _b7 = vanh _N _G 70
+    - _b8 = vanh _N _G 80
+    - _b9 = vanh _N _G 90
+    - _b10 = vanh _N _G 100
+    - _b11 = vanh _N _G 110
+    - _b12 = vanh _N _G 120
+    - _b13 = vanh _N _G 130
+    - _b14 = vanh _N _G 140
+    - _b15 = vanh _N _G 150
+    - _b16 = vanh _N _G 160
+    - _b17 = vanh _N _G 170
+    - _b18 = vanh _N _G 180
+    - _b19 = vanh _N _G 190
+    - _b20 = vanh _N _G 200
+    - _b21 = vanh _N _G 210
+    - _b22 = vanh _N _G 220
+    - _b23 = vanh _N _G 230
+    - _b24 = vanh _N _G 240
+    - _b25 = vanh _N _G 250
+    - _b26 = vanh _N _G 260
+    - _b27 = vanh _N _G 270
+    - _b28 = vanh _N _G 280
+    - _b29 = vanh _N _G 290
+    - _b30 = vanh _N _G 300
+    - _b31 = vanh _N _G 310
+    - _b32 = vanh _N _G 320
+    - _b33 = vanh _N _G 330
+    - _b34 = vanh _N _G 340
+    - _b35 = vanh _N _G 350
+    khoi:
+    - cau I _Ei tron
+    net:
+    - _t18-_t19-_t20-_t21-_t22-_t23-_t24-_t25-_t26-_t27-_t28-_t29-_t30-_t31-_t32-_t33-_t34-_t35-_t0
+    - _b18-_b19-_b20-_b21-_b22-_b23-_b24-_b25-_b26-_b27-_b28-_b29-_b30-_b31-_b32-_b33-_b34-_b35-_b0
+    dut:
+    - _t0-_t1-_t2-_t3-_t4-_t5-_t6-_t7-_t8-_t9-_t10-_t11-_t12-_t13-_t14-_t15-_t16-_t17-_t18
+    - _b0-_b1-_b2-_b3-_b4-_b5-_b6-_b7-_b8-_b9-_b10-_b11-_b12-_b13-_b14-_b15-_b16-_b17-_b18
+    - A-B-C-D-A
+    - A'-B'-C'-D'-A'
+    - A-A'
+    - B-B'
+    - C-C'
+    - D-D'
+    - A-C'
+    - A'-C'
+    nhan:
+      I: $I$
+      A: $A$
+      B: $B$
+      C: $C$
+      D: $D$
+      A': $A'$
+      B': $B'$
+      C': $C'$
+      D': $D'$
+    cham:
+    - I
+    - A
+    - B
+    - C
+    - D
+    - A'
+    - B'
+    - C'
+    - D'
+    goc_sai: gốc vẽ hình hộp không phải lập phương (đáy không vuông, cao > cạnh), đề cho lập phương nội tiếp mặt cầu
+  tex: '% FIG079 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % _w = quay _h2 _h1 -90
+
+    % _x1 = chia _h1-_h2 0.0040100
+
+    % _y1 = chia _h1-_w 0.0040200
+
+    % I = tinh_tien _x1 _h1-_y1
+
+    % _x2 = chia _h1-_h2 0.0078000
+
+    % _y2 = chia _h1-_w 0.0040200
+
+    % _Ei = tinh_tien _x2 _h1-_y2
+
+    % _x3 = chia _h1-_h2 0.0040100
+
+    % _y3 = chia _h1-_w 0.0018318
+
+    % _M = tinh_tien _x3 _h1-_y3
+
+    % _x4 = chia _h1-_h2 0.0040100
+
+    % _y4 = chia _h1-_w 0.0062082
+
+    % _N = tinh_tien _x4 _h1-_y4
+
+    % _x5 = chia _h1-_h2 0.0071045
+
+    % _y5 = chia _h1-_w 0.0018318
+
+    % _E = tinh_tien _x5 _h1-_y5
+
+    % _x6 = chia _h1-_h2 0.0071045
+
+    % _y6 = chia _h1-_w 0.0062082
+
+    % _G = tinh_tien _x6 _h1-_y6
+
+    % A = vanh _M _E 163
+
+    % B = vanh _M _E 73
+
+    % C = vanh _M _E 343
+
+    % D = vanh _M _E 253
+
+    % A'' = vanh _N _G 163
+
+    % B'' = vanh _N _G 73
+
+    % C'' = vanh _N _G 343
+
+    % D'' = vanh _N _G 253
+
+    % _t0 = vanh _M _E 0
+
+    % _t1 = vanh _M _E 10
+
+    % _t2 = vanh _M _E 20
+
+    % _t3 = vanh _M _E 30
+
+    % _t4 = vanh _M _E 40
+
+    % _t5 = vanh _M _E 50
+
+    % _t6 = vanh _M _E 60
+
+    % _t7 = vanh _M _E 70
+
+    % _t8 = vanh _M _E 80
+
+    % _t9 = vanh _M _E 90
+
+    % _t10 = vanh _M _E 100
+
+    % _t11 = vanh _M _E 110
+
+    % _t12 = vanh _M _E 120
+
+    % _t13 = vanh _M _E 130
+
+    % _t14 = vanh _M _E 140
+
+    % _t15 = vanh _M _E 150
+
+    % _t16 = vanh _M _E 160
+
+    % _t17 = vanh _M _E 170
+
+    % _t18 = vanh _M _E 180
+
+    % _t19 = vanh _M _E 190
+
+    % _t20 = vanh _M _E 200
+
+    % _t21 = vanh _M _E 210
+
+    % _t22 = vanh _M _E 220
+
+    % _t23 = vanh _M _E 230
+
+    % _t24 = vanh _M _E 240
+
+    % _t25 = vanh _M _E 250
+
+    % _t26 = vanh _M _E 260
+
+    % _t27 = vanh _M _E 270
+
+    % _t28 = vanh _M _E 280
+
+    % _t29 = vanh _M _E 290
+
+    % _t30 = vanh _M _E 300
+
+    % _t31 = vanh _M _E 310
+
+    % _t32 = vanh _M _E 320
+
+    % _t33 = vanh _M _E 330
+
+    % _t34 = vanh _M _E 340
+
+    % _t35 = vanh _M _E 350
+
+    % _b0 = vanh _N _G 0
+
+    % _b1 = vanh _N _G 10
+
+    % _b2 = vanh _N _G 20
+
+    % _b3 = vanh _N _G 30
+
+    % _b4 = vanh _N _G 40
+
+    % _b5 = vanh _N _G 50
+
+    % _b6 = vanh _N _G 60
+
+    % _b7 = vanh _N _G 70
+
+    % _b8 = vanh _N _G 80
+
+    % _b9 = vanh _N _G 90
+
+    % _b10 = vanh _N _G 100
+
+    % _b11 = vanh _N _G 110
+
+    % _b12 = vanh _N _G 120
+
+    % _b13 = vanh _N _G 130
+
+    % _b14 = vanh _N _G 140
+
+    % _b15 = vanh _N _G 150
+
+    % _b16 = vanh _N _G 160
+
+    % _b17 = vanh _N _G 170
+
+    % _b18 = vanh _N _G 180
+
+    % _b19 = vanh _N _G 190
+
+    % _b20 = vanh _N _G 200
+
+    % _b21 = vanh _N _G 210
+
+    % _b22 = vanh _N _G 220
+
+    % _b23 = vanh _N _G 230
+
+    % _b24 = vanh _N _G 240
+
+    % _b25 = vanh _N _G 250
+
+    % _b26 = vanh _N _G 260
+
+    % _b27 = vanh _N _G 270
+
+    % _b28 = vanh _N _G 280
+
+    % _b29 = vanh _N _G 290
+
+    % _b30 = vanh _N _G 300
+
+    % _b31 = vanh _N _G 310
+
+    % _b32 = vanh _N _G 320
+
+    % _b33 = vanh _N _G 330
+
+    % _b34 = vanh _N _G 340
+
+    % _b35 = vanh _N _G 350
+
+    \definecolor{phma}{HTML}{0000FF}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pI) at (3.453,-3.374);
+
+    \coordinate (pA) at (0.948,-1.384);
+
+    \coordinate (pB) at (4.219,-1.071);
+
+    \coordinate (pC) at (5.958,-1.660);
+
+    \coordinate (pD) at (2.687,-1.973);
+
+    \coordinate (pAp) at (0.948,-5.088);
+
+    \coordinate (pBp) at (4.219,-4.775);
+
+    \coordinate (pCp) at (5.958,-5.364);
+
+    \coordinate (pDp) at (2.687,-5.677);
+
+    \coordinate (p_t0) at (6.072,-1.522);
+
+    \coordinate (p_t1) at (6.032,-1.440);
+
+    \coordinate (p_t2) at (5.914,-1.360);
+
+    \coordinate (p_t3) at (5.721,-1.286);
+
+    \coordinate (p_t4) at (5.459,-1.219);
+
+    \coordinate (p_t5) at (5.136,-1.161);
+
+    \coordinate (p_t6) at (4.762,-1.113);
+
+    \coordinate (p_t7) at (4.349,-1.079);
+
+    \coordinate (p_t8) at (3.908,-1.057);
+
+    \coordinate (p_t9) at (3.453,-1.050);
+
+    \coordinate (p_t10) at (2.998,-1.057);
+
+    \coordinate (p_t11) at (2.557,-1.079);
+
+    \coordinate (p_t12) at (2.143,-1.113);
+
+    \coordinate (p_t13) at (1.769,-1.161);
+
+    \coordinate (p_t14) at (1.446,-1.219);
+
+    \coordinate (p_t15) at (1.184,-1.286);
+
+    \coordinate (p_t16) at (0.992,-1.360);
+
+    \coordinate (p_t17) at (0.873,-1.440);
+
+    \coordinate (p_t18) at (0.834,-1.522);
+
+    \coordinate (p_t19) at (0.873,-1.604);
+
+    \coordinate (p_t20) at (0.992,-1.683);
+
+    \coordinate (p_t21) at (1.184,-1.757);
+
+    \coordinate (p_t22) at (1.446,-1.825);
+
+    \coordinate (p_t23) at (1.769,-1.883);
+
+    \coordinate (p_t24) at (2.143,-1.930);
+
+    \coordinate (p_t25) at (2.557,-1.965);
+
+    \coordinate (p_t26) at (2.998,-1.986);
+
+    \coordinate (p_t27) at (3.453,-1.993);
+
+    \coordinate (p_t28) at (3.908,-1.986);
+
+    \coordinate (p_t29) at (4.349,-1.965);
+
+    \coordinate (p_t30) at (4.762,-1.930);
+
+    \coordinate (p_t31) at (5.136,-1.883);
+
+    \coordinate (p_t32) at (5.459,-1.825);
+
+    \coordinate (p_t33) at (5.721,-1.757);
+
+    \coordinate (p_t34) at (5.914,-1.683);
+
+    \coordinate (p_t35) at (6.032,-1.604);
+
+    \coordinate (p_b0) at (6.072,-5.226);
+
+    \coordinate (p_b1) at (6.032,-5.144);
+
+    \coordinate (p_b2) at (5.914,-5.065);
+
+    \coordinate (p_b3) at (5.721,-4.990);
+
+    \coordinate (p_b4) at (5.459,-4.923);
+
+    \coordinate (p_b5) at (5.136,-4.865);
+
+    \coordinate (p_b6) at (4.762,-4.818);
+
+    \coordinate (p_b7) at (4.349,-4.783);
+
+    \coordinate (p_b8) at (3.908,-4.762);
+
+    \coordinate (p_b9) at (3.453,-4.755);
+
+    \coordinate (p_b10) at (2.998,-4.762);
+
+    \coordinate (p_b11) at (2.557,-4.783);
+
+    \coordinate (p_b12) at (2.143,-4.818);
+
+    \coordinate (p_b13) at (1.769,-4.865);
+
+    \coordinate (p_b14) at (1.446,-4.923);
+
+    \coordinate (p_b15) at (1.184,-4.990);
+
+    \coordinate (p_b16) at (0.992,-5.065);
+
+    \coordinate (p_b17) at (0.873,-5.144);
+
+    \coordinate (p_b18) at (0.834,-5.226);
+
+    \coordinate (p_b19) at (0.873,-5.308);
+
+    \coordinate (p_b20) at (0.992,-5.387);
+
+    \coordinate (p_b21) at (1.184,-5.462);
+
+    \coordinate (p_b22) at (1.446,-5.529);
+
+    \coordinate (p_b23) at (1.769,-5.587);
+
+    \coordinate (p_b24) at (2.143,-5.634);
+
+    \coordinate (p_b25) at (2.557,-5.669);
+
+    \coordinate (p_b26) at (2.998,-5.690);
+
+    \coordinate (p_b27) at (3.453,-5.697);
+
+    \coordinate (p_b28) at (3.908,-5.690);
+
+    \coordinate (p_b29) at (4.349,-5.669);
+
+    \coordinate (p_b30) at (4.762,-5.634);
+
+    \coordinate (p_b31) at (5.136,-5.587);
+
+    \coordinate (p_b32) at (5.459,-5.529);
+
+    \coordinate (p_b33) at (5.721,-5.462);
+
+    \coordinate (p_b34) at (5.914,-5.387);
+
+    \coordinate (p_b35) at (6.032,-5.308);
+
+    \draw[mdb canh] (p_t18)--(p_t19);
+
+    \draw[mdb canh] (p_t19)--(p_t20);
+
+    \draw[mdb canh] (p_t20)--(p_t21);
+
+    \draw[mdb canh] (p_t21)--(p_t22);
+
+    \draw[mdb canh] (p_t22)--(p_t23);
+
+    \draw[mdb canh] (p_t23)--(p_t24);
+
+    \draw[mdb canh] (p_t24)--(p_t25);
+
+    \draw[mdb canh] (p_t25)--(p_t26);
+
+    \draw[mdb canh] (p_t26)--(p_t27);
+
+    \draw[mdb canh] (p_t27)--(p_t28);
+
+    \draw[mdb canh] (p_t28)--(p_t29);
+
+    \draw[mdb canh] (p_t29)--(p_t30);
+
+    \draw[mdb canh] (p_t30)--(p_t31);
+
+    \draw[mdb canh] (p_t31)--(p_t32);
+
+    \draw[mdb canh] (p_t32)--(p_t33);
+
+    \draw[mdb canh] (p_t33)--(p_t34);
+
+    \draw[mdb canh] (p_t34)--(p_t35);
+
+    \draw[mdb canh] (p_t35)--(p_t0);
+
+    \draw[mdb canh] (p_b18)--(p_b19);
+
+    \draw[mdb canh] (p_b19)--(p_b20);
+
+    \draw[mdb canh] (p_b20)--(p_b21);
+
+    \draw[mdb canh] (p_b21)--(p_b22);
+
+    \draw[mdb canh] (p_b22)--(p_b23);
+
+    \draw[mdb canh,phma] (p_b23)--(p_b24);
+
+    \draw[mdb canh] (p_b24)--(p_b25);
+
+    \draw[mdb canh] (p_b25)--(p_b26);
+
+    \draw[mdb canh] (p_b26)--(p_b27);
+
+    \draw[mdb canh] (p_b27)--(p_b28);
+
+    \draw[mdb canh] (p_b28)--(p_b29);
+
+    \draw[mdb canh] (p_b29)--(p_b30);
+
+    \draw[mdb canh] (p_b30)--(p_b31);
+
+    \draw[mdb canh,phma] (p_b31)--(p_b32);
+
+    \draw[mdb canh] (p_b32)--(p_b33);
+
+    \draw[mdb canh] (p_b33)--(p_b34);
+
+    \draw[mdb canh] (p_b34)--(p_b35);
+
+    \draw[mdb canh] (p_b35)--(p_b0);
+
+    \draw[mdb phu] (p_t0)--(p_t1);
+
+    \draw[mdb phu] (p_t1)--(p_t2);
+
+    \draw[mdb phu] (p_t2)--(p_t3);
+
+    \draw[mdb phu] (p_t3)--(p_t4);
+
+    \draw[mdb phu] (p_t4)--(p_t5);
+
+    \draw[mdb phu] (p_t5)--(p_t6);
+
+    \draw[mdb phu] (p_t6)--(p_t7);
+
+    \draw[mdb phu] (p_t7)--(p_t8);
+
+    \draw[mdb phu] (p_t8)--(p_t9);
+
+    \draw[mdb phu] (p_t9)--(p_t10);
+
+    \draw[mdb phu] (p_t10)--(p_t11);
+
+    \draw[mdb phu] (p_t11)--(p_t12);
+
+    \draw[mdb phu] (p_t12)--(p_t13);
+
+    \draw[mdb phu] (p_t13)--(p_t14);
+
+    \draw[mdb phu] (p_t14)--(p_t15);
+
+    \draw[mdb phu] (p_t15)--(p_t16);
+
+    \draw[mdb phu,phma] (p_t16)--(p_t17);
+
+    \draw[mdb phu] (p_t17)--(p_t18);
+
+    \draw[mdb phu] (p_b0)--(p_b1);
+
+    \draw[mdb phu] (p_b1)--(p_b2);
+
+    \draw[mdb phu] (p_b2)--(p_b3);
+
+    \draw[mdb phu] (p_b3)--(p_b4);
+
+    \draw[mdb phu] (p_b4)--(p_b5);
+
+    \draw[mdb phu] (p_b5)--(p_b6);
+
+    \draw[mdb phu] (p_b6)--(p_b7);
+
+    \draw[mdb phu] (p_b7)--(p_b8);
+
+    \draw[mdb phu] (p_b8)--(p_b9);
+
+    \draw[mdb phu] (p_b9)--(p_b10);
+
+    \draw[mdb phu] (p_b10)--(p_b11);
+
+    \draw[mdb phu] (p_b11)--(p_b12);
+
+    \draw[mdb phu] (p_b12)--(p_b13);
+
+    \draw[mdb phu] (p_b13)--(p_b14);
+
+    \draw[mdb phu] (p_b14)--(p_b15);
+
+    \draw[mdb phu] (p_b15)--(p_b16);
+
+    \draw[mdb phu] (p_b16)--(p_b17);
+
+    \draw[mdb phu] (p_b17)--(p_b18);
+
+    \draw[mdb phu] (pA)--(pB);
+
+    \draw[mdb phu] (pB)--(pC);
+
+    \draw[mdb phu] (pC)--(pD);
+
+    \draw[mdb phu] (pD)--(pA);
+
+    \draw[mdb phu] (pAp)--(pBp);
+
+    \draw[mdb phu] (pBp)--(pCp);
+
+    \draw[mdb phu] (pCp)--(pDp);
+
+    \draw[mdb phu] (pDp)--(pAp);
+
+    \draw[mdb phu] (pA)--(pAp);
+
+    \draw[mdb phu] (pB)--(pBp);
+
+    \draw[mdb phu] (pC)--(pCp);
+
+    \draw[mdb phu] (pD)--(pDp);
+
+    \draw[mdb phu] (pA)--(pCp);
+
+    \draw[mdb phu] (pAp)--(pCp);
+
+    \draw[mdb canh] (3.453,-3.374) circle[radius=3.208];
+
+    \foreach \p in {pI,pA,pB,pC,pD,pAp,pBp,pCp,pDp} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (6.180,-5.550) {$C''$};
+
+    \node at (0.781,-1.185) {$A$};
+
+    \node at (0.591,-5.388) {$A''$};
+
+    \node at (5.766,-1.991) {$C$};
+
+    \node at (4.006,-1.324) {$B$};
+
+    \node at (2.778,-1.723) {$D$};
+
+    \node at (4.219,-5.033) {$B''$};
+
+    \node at (2.726,-5.898) {$D''$};
+
+    \node at (3.286,-3.573) {$I$};
+
+    \end{tikzpicture}%
+
+    '

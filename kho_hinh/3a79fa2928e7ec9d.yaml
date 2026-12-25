@@ -1,0 +1,74 @@
+dhash: 4e00b9806ec8d1c4e352832289b09ab29a7280d08ac2e072d1a46e48b9904e20
+ti_le: 1.175
+muc:
+- de: nb5ac6f2b5dc8
+  nguon: TU FIG010
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - (O) = tu_do 136 136 121
+    - M = tu_do 198 71
+    - (I) = tam O M
+    - N = tren (O) 257 133
+    net:
+    - O-M
+    - O-N
+    to:
+    - vanh (O) (I)
+    cham:
+    - O
+    - M
+    - N
+    nhan:
+      I: ''
+    chu:
+    - - $r$
+      - 156
+      - 87
+    - - $n^\circ$
+      - 184
+      - 115
+    - - $R$
+      - 194
+      - 167
+  tex: '% FIG010 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % (I) = tam O M
+
+    \definecolor{phma}{HTML}{0000FF}\definecolor{phmb}{HTML}{008800}\definecolor{phmc}{HTML}{FF0000}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (1.147,-1.141);
+
+    \coordinate (pM) at (1.685,-0.604);
+
+    \coordinate (pN) at (2.171,-1.141);
+
+    \fill[fill={rgb,255:red,255;green,191;blue,127}] [even odd rule] (1.147,-1.141) circle[radius=1.024] (1.147,-1.141) circle[radius=0.760];
+
+    \draw[mdb canh,phma] (pO)--(pM);
+
+    \draw[mdb canh,phma] (pO)--(pN);
+
+    \draw[mdb canh,phmb] (1.147,-1.141) circle[radius=1.024];
+
+    \draw[mdb canh,phmb] (1.147,-1.141) circle[radius=0.760];
+
+    \foreach \p in {pO,pM,pN} \fill[phmc] (\p) circle[radius=1.15pt];
+
+    \node at (2.010,-0.216) {$M$};
+
+    \node at (2.375,-1.177) {$N$};
+
+    \node at (0.942,-1.105) {$O$};
+
+    \node at (1.326,-0.731) {$r$};
+
+    \node at (1.557,-0.973) {$n^\circ$};
+
+    \node at (1.631,-1.415) {$R$};
+
+    \end{tikzpicture}%
+
+    '

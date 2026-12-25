@@ -1,0 +1,125 @@
+dhash: 02e2019817840c461a5266a9c6a494a395a144a332871ac21e961304359822e0
+ti_le: 1.667
+muc:
+- de: 700cd67e4ea7
+  nguon: LT11 FIG091
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - (O) = tu_do 730.3 314.6 298.6
+    - M = tu_do 43.2 316.7
+    - A B = tiep_diem M (O)
+    - H = giao AB MO
+    - P = giao MO (O) gan 425 316
+    - Q = giao MO (O) khac P
+    - T = trung_diem HQ
+    - E = doi_xung A P
+    net:
+    - M-A
+    - M-B
+    - M-O
+    - O-A
+    - O-B
+    - A-B
+    - O-Q
+    - A-E
+    - A-T
+    - A-Q
+    - E-B
+    kiem:
+    - MO vuong AB
+    - MA = MB
+    - HE vuong AT
+    cung: []
+    bang:
+    - - H-T
+      - T-Q
+    dut: []
+    goc_vuong: []
+  tex: '% FIG091 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % A B = tiep_diem M (O)
+
+    % H = giao AB MO
+
+    % P = giao MO (O) gan 425 316
+
+    % Q = giao MO (O) khac P
+
+    % T = trung_diem HQ
+
+    % E = doi_xung A P
+
+    % đã kiểm: MO vuong AB; MA = MB; HE vuong AT
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (6.173,-2.674);
+
+    \coordinate (pM) at (0.411,-2.674);
+
+    \coordinate (pA) at (5.072,-0.409);
+
+    \coordinate (pB) at (5.072,-4.939);
+
+    \coordinate (pH) at (5.072,-2.674);
+
+    \coordinate (pP) at (3.654,-2.674);
+
+    \coordinate (pQ) at (8.691,-2.674);
+
+    \coordinate (pT) at (6.881,-2.674);
+
+    \coordinate (pE) at (2.236,-4.939);
+
+    \draw[mdb canh] (pM)--(pA);
+
+    \draw[mdb canh] (pM)--(pB);
+
+    \draw[mdb canh] (pM)--(pO);
+
+    \draw[mdb canh] (pO)--(pA);
+
+    \draw[mdb canh] (pO)--(pB);
+
+    \draw[mdb canh] (pA)--(pB);
+
+    \draw[mdb canh] (pO)--(pQ);
+
+    \draw[mdb canh] (pA)--(pE);
+
+    \draw[mdb canh] (pA)--(pT);
+
+    \draw[mdb canh] (pA)--(pQ);
+
+    \draw[mdb canh] (pE)--(pB);
+
+    \draw[mdb canh] (6.173,-2.674) circle[radius=2.519];
+
+    \draw[mdb vach] (5.945,-2.757)--(6.008,-2.592);
+
+    \draw[mdb vach] (7.754,-2.757)--(7.818,-2.592);
+
+    \node at (4.951,-0.200) {$A$};
+
+    \node at (4.951,-5.149) {$B$};
+
+    \node at (3.464,-2.448) {$P$};
+
+    \node at (6.311,-2.914) {$O$};
+
+    \node at (8.891,-2.602) {$Q$};
+
+    \node at (4.882,-2.900) {$H$};
+
+    \node at (0.204,-2.674) {$M$};
+
+    \node at (6.842,-2.896) {$T$};
+
+    \node at (2.036,-5.012) {$E$};
+
+    \end{tikzpicture}%
+
+    '

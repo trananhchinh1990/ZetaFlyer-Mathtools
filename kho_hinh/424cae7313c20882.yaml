@@ -1,0 +1,68 @@
+dhash: 070005000b2016d02d485b24b312e5a0412d9d56a95b029fbd228006c03838e0
+ti_le: 0.673
+muc:
+- de: cb63088b140e
+  nguon: C910 FIG097
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - O = tu_do 105 216
+    - A = tu_do 7 216
+    - d = vuong_goc O OA
+    - S = tren d 105 35
+    khoi:
+    - non O S A
+    - nua_cau O A duoi
+    dut:
+    - O-A
+    - O-S
+    nhan:
+      A: ''
+    nhan_canh:
+      OA: $R$
+      OS: $h=2R$
+    kiem:
+    - OS = 2*OA
+    rang_buoc:
+    - OS = 2*OA
+  tex: '% FIG097 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % d = vuong_goc O OA
+
+    % đã kiểm: OS = 2*OA
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{8.5}{10.2}\selectfont}]
+
+    \coordinate (pO) at (2.087,-4.266);
+
+    \coordinate (pA) at (0.205,-4.266);
+
+    \coordinate (pS) at (2.087,-0.503);
+
+    \draw[mdb phu] (pO)--(pA);
+
+    \draw[mdb phu] (pO)--(pS);
+
+    \draw[mdb canh] (3.954,-4.212)--(2.087,-0.503);
+
+    \draw[mdb canh] (0.219,-4.212)--(2.087,-0.503);
+
+    \draw[mdb canh] (0.205,-4.266) arc[start angle=180.00,end angle=360.00,radius=1.881];
+
+    \draw[mdb canh] (0.219,-4.212) arc[start angle=173.09,end angle=366.91,x radius=1.881,y radius=0.453];
+
+    \draw[mdb phu] (3.954,-4.212) arc[start angle=6.91,end angle=173.09,x radius=1.881,y radius=0.453];
+
+    \node at (2.124,-0.295) {$S$};
+
+    \node at (2.280,-4.300) {$O$};
+
+    \node at (1.217,-4.072) {$R$};
+
+    \node at (2.628,-2.697) {$h=2R$};
+
+    \end{tikzpicture}%
+
+    '

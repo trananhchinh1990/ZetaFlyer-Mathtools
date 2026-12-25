@@ -1,0 +1,107 @@
+dhash: 0014004c80b0d164c0c8e390e2005d01d24296809800f200e000c000d0008000
+ti_le: 1.761
+muc:
+- de: fdd0b56703ec
+  nguon: TU FIG017
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - _P = tu_do 14 341
+    - _Q = tu_do 1072 341
+    - A = tu_do 136 134
+    - B = tu_do 943 30
+    - H = hinh_chieu A _P-_Q
+    - A' = doi_xung A _P-_Q
+    - T = tren _P-_Q 303 341
+    - T' = giao A'B _P-_Q
+    net:
+    - _P-_Q
+    - A-T-B
+    dut:
+    - A-A'
+    - A-T'
+    - A'-B
+    - A'-T
+    goc_vuong:
+    - AHT
+    to_goc_vuong: true
+    cham:
+    - A
+    - B
+    - H
+    - T
+    - T'
+    - A'
+    chu:
+    - - $d$
+      - 1047
+      - 293
+    kiem:
+    - AH = HA'
+    - AT = A'T
+    - A' T' B thang_hang
+  tex: '% FIG017 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % H = hinh_chieu A _P-_Q
+
+    % A'' = doi_xung A _P-_Q
+
+    % T'' = giao A''B _P-_Q
+
+    % đã kiểm: AH = HA''; AT = A''T; A'' T'' B thang_hang
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (p_P) at (0.101,-2.888);
+
+    \coordinate (p_Q) at (9.118,-2.888);
+
+    \coordinate (pA) at (1.145,-1.131);
+
+    \coordinate (pB) at (8.001,-0.216);
+
+    \coordinate (pH) at (1.145,-2.888);
+
+    \coordinate (pAp) at (1.145,-4.646);
+
+    \coordinate (pT) at (2.534,-2.888);
+
+    \coordinate (pTp) at (3.865,-2.888);
+
+    \draw[mdb vach,fill=black!22] (1.145,-2.698)--(1.335,-2.698)--(1.335,-2.888)--(1.145,-2.888)--cycle;
+
+    \draw[mdb canh] (p_P)--(p_Q);
+
+    \draw[mdb canh] (pA)--(pT);
+
+    \draw[mdb canh] (pT)--(pB);
+
+    \draw[mdb phu] (pA)--(pAp);
+
+    \draw[mdb phu] (pA)--(pTp);
+
+    \draw[mdb phu] (pAp)--(pB);
+
+    \draw[mdb phu] (pAp)--(pT);
+
+    \foreach \p in {pA,pB,pH,pT,pTp,pAp} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (2.672,-3.128) {$T$};
+
+    \node at (4.003,-3.128) {$T''$};
+
+    \node at (0.955,-3.114) {$H$};
+
+    \node at (0.939,-1.131) {$A$};
+
+    \node at (1.145,-4.869) {$A''$};
+
+    \node at (8.193,-0.327) {$B$};
+
+    \node at (8.861,-2.483) {$d$};
+
+    \end{tikzpicture}%
+
+    '

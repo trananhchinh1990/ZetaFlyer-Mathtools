@@ -1,0 +1,67 @@
+dhash: 02e0019c03062e4a5a4b3269462196a596a54621326b584b2e4a0306059d02e0
+ti_le: 1.634
+muc:
+- de: 700cd67e4ea7
+  nguon: LT11 FIG067
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - (O) = tu_do 688.7 296.8 275.8
+    - M = tu_do 54.0 298.7
+    - A B = tiep_diem M (O)
+    net:
+    - M-A
+    - M-B
+    - M-O
+    - O-A
+    - O-B
+    kiem:
+    - MO vuong AB
+    - MA = MB
+    - MA vuong OA
+    cung: []
+    dut: []
+    goc_vuong: []
+  tex: '% FIG067 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % A B = tiep_diem M (O)
+
+    % đã kiểm: MO vuong AB; MA = MB; MA vuong OA
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (5.819,-2.521);
+
+    \coordinate (pM) at (0.451,-2.521);
+
+    \coordinate (pA) at (4.805,-0.420);
+
+    \coordinate (pB) at (4.805,-4.622);
+
+    \draw[mdb canh] (pM)--(pA);
+
+    \draw[mdb canh] (pM)--(pB);
+
+    \draw[mdb canh] (pM)--(pO);
+
+    \draw[mdb canh] (pO)--(pA);
+
+    \draw[mdb canh] (pO)--(pB);
+
+    \draw[mdb canh] (5.819,-2.521) circle[radius=2.333];
+
+    \foreach \p in {pO,pM,pA,pB} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (4.684,-0.211) {$A$};
+
+    \node at (4.684,-4.831) {$B$};
+
+    \node at (6.025,-2.521) {$O$};
+
+    \node at (0.245,-2.521) {$M$};
+
+    \end{tikzpicture}%
+
+    '

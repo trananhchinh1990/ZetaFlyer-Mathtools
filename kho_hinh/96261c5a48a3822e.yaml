@@ -1,0 +1,118 @@
+dhash: 000001a001a00398074469446292b6ca94846ca4b68e1ad80630030c059801a0
+ti_le: 1.621
+muc:
+- de: e70e4bd4990c
+  nguon: B2 FIG004
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - A = tu_do 91 269
+    - O = tu_do 568 286
+    - (O) = tam O r 210
+    - B C = tiep_diem A (O)
+    - H = giao AO BC
+    - I = trung_diem AO
+    - D = doi_xung C BO
+    - E = tinh_tien B DC
+    net:
+    - A-B
+    - A-C
+    - A-O
+    - B-C
+    - B-O
+    - C-O
+    - B-D
+    - C-D
+    - E-D
+    - E-C
+    - B-I
+    - C-I
+    cham: tat_ca
+    kiem:
+    - OH*OA = OB*OB
+    - BE = DC
+    - E thuoc AB
+    - OA BC DE dong_quy
+  tex: '% FIG004 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % (O) = tam O r 210
+
+    % B C = tiep_diem A (O)
+
+    % H = giao AO BC
+
+    % I = trung_diem AO
+
+    % D = doi_xung C BO
+
+    % E = tinh_tien B DC
+
+    % đã kiểm: OH*OA = OB*OB; BE = DC; E thuoc AB; OA BC DE dong_quy
+
+    \definecolor{phma}{HTML}{333399}\definecolor{phmb}{HTML}{339933}\definecolor{phmc}{HTML}{FF0000}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (1.353,-4.061);
+
+    \coordinate (pO) at (8.541,-4.320);
+
+    \coordinate (pB) at (7.261,-1.438);
+
+    \coordinate (pC) at (7.057,-7.103);
+
+    \coordinate (pH) at (7.159,-4.270);
+
+    \coordinate (pI) at (4.947,-4.190);
+
+    \coordinate (pD) at (11.600,-5.086);
+
+    \coordinate (pE) at (2.718,-3.455);
+
+    \draw[mdb canh,phma] (pA)--(pB);
+
+    \draw[mdb canh,phma] (pA)--(pC);
+
+    \draw[mdb canh,phma] (pA)--(pO);
+
+    \draw[mdb canh,phma] (pB)--(pC);
+
+    \draw[mdb canh,phma] (pB)--(pO);
+
+    \draw[mdb canh,phma] (pC)--(pO);
+
+    \draw[mdb canh,phma] (pB)--(pD);
+
+    \draw[mdb canh,phma] (pC)--(pD);
+
+    \draw[mdb canh,phma] (pE)--(pD);
+
+    \draw[mdb canh,phma] (pE)--(pC);
+
+    \draw[mdb canh,phma] (pB)--(pI);
+
+    \draw[mdb canh,phma] (pC)--(pI);
+
+    \draw[mdb canh,phmb] (8.541,-4.320) circle[radius=3.154];
+
+    \foreach \p in {pA,pO,pB,pC,pH,pI,pD,pE} \fill[phmc] (\p) circle[radius=1.15pt];
+
+    \node at (6.936,-7.312) {$C$};
+
+    \node at (7.140,-1.229) {$B$};
+
+    \node at (7.395,-4.072) {$H$};
+
+    \node at (4.780,-4.389) {$I$};
+
+    \node at (11.800,-5.159) {$D$};
+
+    \node at (8.747,-4.320) {$O$};
+
+    \node at (2.597,-3.246) {$E$};
+
+    \node at (1.148,-4.025) {$A$};
+
+    \end{tikzpicture}%
+
+    '

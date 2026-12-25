@@ -1,0 +1,123 @@
+dhash: fe00bf82a7fa83feb17abe02a7e283fe81fabe02bf82a3fa83feb2a2be82dd40
+ti_le: 0.339
+muc:
+- de: 9f7b988711e6
+  nguon: C910 FIG100
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - O = tu_do 63 346
+    - A = tu_do 115 346
+    - I = quay A O 90 6
+    - _k = chia OI 1/6
+    - _m = trung_diem OI
+    - _n = chia OI 5/6
+    - _P1 = tinh_tien A O_k
+    - _P2 = tinh_tien A O_m
+    - _P3 = tinh_tien A O_n
+    - _T = tinh_tien A OI
+    - _z1 = chia I_k 0.9999999
+    - _z2 = chia I_m 0.9999999
+    - _z3 = chia I_n 0.9999999
+    khoi:
+    - tru O I A
+    - cau _k _P1 trong tron
+    - cau _m _P2 trong tron
+    - cau _n _P3 trong tron
+    - tru _k _z1 _P1
+    - tru _m _z2 _P2
+    - tru _n _z3 _P3
+    to:
+    - vung: cau _k _P1
+      mau: '#E4E4E4'
+    - vung: cau _m _P2
+      mau: '#E4E4E4'
+    - vung: cau _n _P3
+      mau: '#E4E4E4'
+    - vung: mat I _T
+      mau: '#BBBBBB'
+    cham: khong
+    nhan: khong
+    kiem:
+    - O-I = 6*O-A
+  tex: '% FIG100 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % I = quay A O 90 6
+
+    % _k = chia OI 1/6
+
+    % _m = trung_diem OI
+
+    % _n = chia OI 5/6
+
+    % _P1 = tinh_tien A O_k
+
+    % _P2 = tinh_tien A O_m
+
+    % _P3 = tinh_tien A O_n
+
+    % _T = tinh_tien A OI
+
+    % _z1 = chia I_k 0.9999999
+
+    % _z2 = chia I_m 0.9999999
+
+    % _z3 = chia I_n 0.9999999
+
+    % đã kiểm: O-I = 6*O-A
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \fill[fill={rgb,255:red,228;green,228;blue,228}] (1.040,-4.793) circle[radius=0.877];
+
+    \fill[fill={rgb,255:red,228;green,228;blue,228}] (1.040,-3.038) circle[radius=0.877];
+
+    \fill[fill={rgb,255:red,228;green,228;blue,228}] (1.040,-1.284) circle[radius=0.877];
+
+    \fill[fill={rgb,255:red,187;green,187;blue,187}] (1.041,-0.407) ellipse[x radius=0.877,y radius=0.290];
+
+    \draw[mdb canh] (0.163,-5.670)--(0.163,-0.407);
+
+    \draw[mdb canh] (1.917,-5.670)--(1.918,-0.407);
+
+    \draw[mdb phu] (1.040,-4.793) circle[radius=0.877];
+
+    \draw[mdb phu] (1.040,-3.038) circle[radius=0.877];
+
+    \draw[mdb phu] (1.040,-1.284) circle[radius=0.877];
+
+    \draw[mdb canh] (0.163,-4.793)--(0.163,-4.793);
+
+    \draw[mdb canh] (1.917,-4.793)--(1.917,-4.793);
+
+    \draw[mdb canh] (0.163,-3.038)--(0.163,-3.038);
+
+    \draw[mdb canh] (1.917,-3.039)--(1.917,-3.039);
+
+    \draw[mdb canh] (0.163,-1.284)--(0.163,-1.284);
+
+    \draw[mdb canh] (1.918,-1.284)--(1.918,-1.284);
+
+    \draw[mdb canh] (0.163,-5.670) arc[start angle=180.00,end angle=360.00,x radius=0.877,y radius=0.290];
+
+    \draw[mdb phu] (1.917,-5.670) arc[start angle=0.00,end angle=180.00,x radius=0.877,y radius=0.290];
+
+    \draw[mdb canh] (1.041,-0.407) ellipse[x radius=0.877,y radius=0.290];
+
+    \draw[mdb canh] (0.163,-4.793) arc[start angle=180.00,end angle=360.00,x radius=0.877,y radius=0.290];
+
+    \draw[mdb phu] (1.917,-4.793) arc[start angle=0.00,end angle=180.00,x radius=0.877,y radius=0.290];
+
+    \draw[mdb canh] (0.163,-3.038) arc[start angle=180.00,end angle=360.00,x radius=0.877,y radius=0.290];
+
+    \draw[mdb phu] (1.917,-3.039) arc[start angle=0.00,end angle=180.00,x radius=0.877,y radius=0.290];
+
+    \draw[mdb canh] (0.163,-1.284) arc[start angle=180.00,end angle=360.00,x radius=0.877,y radius=0.290];
+
+    \draw[mdb phu] (1.918,-1.284) arc[start angle=0.00,end angle=180.00,x radius=0.877,y radius=0.290];
+
+    \end{tikzpicture}%
+
+    '

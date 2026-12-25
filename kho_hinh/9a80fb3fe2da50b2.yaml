@@ -1,0 +1,109 @@
+dhash: 0000c128b31892b252ba5aba4cc85ab852ba92b2c318c1b80000c318cb290420
+ti_le: 2.332
+muc:
+- de: 54ce8b43c545
+  nguon: C910 FIG072
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - (_P) = tu_do 73 74 57
+    - _a = tren (_P) 73 17
+    - _b = doi_xung _a _P
+    - (_Q) = tu_do 238 74 57
+    - _c = tren (_Q) 238 17
+    - _d = doi_xung _c _Q
+    - (O) = tu_do 353 74 57
+    - A = tren (O) 353 17
+    - B = doi_xung A O
+    - _m = tu_do 137 73
+    - _n = tu_do 166 73
+    - _p = tu_do 249 73
+    - _q = tu_do 279 73
+    rang_buoc:
+    - _a-_P doc
+    - _c-_Q doc
+    - OA doc
+    net:
+    - _a-_b
+    - _c-_d
+    dut:
+    - A-B
+    cung:
+    - (_Q) _c-_d qua 181 74
+    elip:
+    - O A 0.76
+    - O A 0.47
+    - O A 0.24
+    mui_ten:
+    - _m->_n
+    - _p->_q
+    cham:
+    - _P
+    - _Q
+    - O
+    bo_qua:
+      mực: chú thích Hình 1, 2, 3 bỏ theo quy ước; một kinh tuyến phụ trang trí
+  tex: '% FIG072 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % _b = doi_xung _a _P
+
+    % _d = doi_xung _c _Q
+
+    % B = doi_xung A O
+
+    \definecolor{phma}{HTML}{335599}\definecolor{phmb}{HTML}{BB6633}\definecolor{phmc}{HTML}{EE1122}\definecolor{phmd}{HTML}{EE2244}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner
+    sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (p_P) at (1.916,-1.919);
+
+    \coordinate (p_a) at (1.916,-0.429);
+
+    \coordinate (p_b) at (1.916,-3.409);
+
+    \coordinate (p_Q) at (6.283,-1.919);
+
+    \coordinate (p_c) at (6.283,-0.432);
+
+    \coordinate (p_d) at (6.283,-3.406);
+
+    \coordinate (pO) at (9.347,-1.972);
+
+    \coordinate (pA) at (9.347,-0.482);
+
+    \coordinate (pB) at (9.347,-3.461);
+
+    \draw[mdb canh,phma] (p_a)--(p_b);
+
+    \draw[mdb canh,phma] (p_c)--(p_d);
+
+    \draw[mdb phu,phmb] (pA)--(pB);
+
+    \draw[mdb canh,phma] (1.916,-1.919) circle[radius=1.490];
+
+    \draw[mdb canh,phma] (9.347,-1.972) circle[radius=1.489];
+
+    \draw[mdb canh,phma] (6.283,-0.432) arc[start angle=90.00,end angle=270.00,radius=1.487];
+
+    \draw[mdb canh,phma] (9.347,-1.972) ellipse[x radius=1.489,y radius=1.132,rotate=90.00];
+
+    \draw[mdb canh,phma] (9.347,-1.972) ellipse[x radius=1.489,y radius=0.700,rotate=90.00];
+
+    \draw[mdb canh,phma] (9.347,-1.972) ellipse[x radius=1.489,y radius=0.357,rotate=90.00];
+
+    \draw[line width=0.5pt,phmc,-{Stealth[length=1.8mm]}] (3.632,-1.935)--(4.401,-1.935);
+
+    \draw[line width=0.5pt,phmc,-{Stealth[length=1.8mm]}] (6.601,-1.935)--(7.397,-1.935);
+
+    \foreach \p in {p_P,p_Q,pO} \fill[phmd] (\p) circle[radius=1.15pt];
+
+    \node at (9.386,-0.261) {$A$};
+
+    \node at (9.386,-3.682) {$B$};
+
+    \node at (9.176,-1.972) {$O$};
+
+    \end{tikzpicture}%
+
+    '

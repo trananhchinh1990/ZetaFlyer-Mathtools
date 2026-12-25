@@ -1,0 +1,98 @@
+dhash: 10008000b110580067202318360434b26d598d4e29670d2915720e44031c0b70
+ti_le: 1.165
+muc:
+- de: 1dd3e0abdf44
+  nguon: C8B2b FIG021
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - A = tu_do 340 514
+    - B = tu_do 911 514
+    - (O) = duong_kinh AB
+    - M = tren (O) 482 269
+    - N = doi_xung M AB
+    - K = giao BM NA
+    - H = hinh_chieu K AB
+    net:
+    - K-B
+    - K-N
+    - K-H
+    - H-B
+    - H-M
+    - M-N
+    - A-M
+    - O-M
+    - N-B
+    kiem:
+    - A H K M cung_tron
+    - NB*HK = AN*HB
+    - HM tiep_xuc (O)
+  tex: '% FIG021 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % (O) = duong_kinh AB
+
+    % N = doi_xung M AB
+
+    % K = giao BM NA
+
+    % H = hinh_chieu K AB
+
+    % đã kiểm: A H K M cung_tron; NB*HK = AN*HB; HM tiep_xuc (O)
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (2.868,-4.419);
+
+    \coordinate (pB) at (7.776,-4.419);
+
+    \coordinate (pO) at (5.322,-4.419);
+
+    \coordinate (pM) at (4.078,-2.304);
+
+    \coordinate (pN) at (4.078,-6.534);
+
+    \coordinate (pK) at (0.483,-0.248);
+
+    \coordinate (pH) at (0.483,-4.419);
+
+    \draw[mdb canh] (pK)--(pB);
+
+    \draw[mdb canh] (pK)--(pN);
+
+    \draw[mdb canh] (pK)--(pH);
+
+    \draw[mdb canh] (pH)--(pB);
+
+    \draw[mdb canh] (pH)--(pM);
+
+    \draw[mdb canh] (pM)--(pN);
+
+    \draw[mdb canh] (pA)--(pM);
+
+    \draw[mdb canh] (pO)--(pM);
+
+    \draw[mdb canh] (pN)--(pB);
+
+    \draw[mdb canh] (5.322,-4.419) circle[radius=2.454];
+
+    \foreach \p in {pA,pB,pO,pM,pN,pK,pH} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (4.078,-2.010) {$M$};
+
+    \node at (2.679,-4.645) {$A$};
+
+    \node at (7.968,-4.530) {$B$};
+
+    \node at (3.911,-6.733) {$N$};
+
+    \node at (0.404,-0.031) {$K$};
+
+    \node at (0.404,-4.635) {$H$};
+
+    \node at (5.443,-4.628) {$O$};
+
+    \end{tikzpicture}%
+
+    '

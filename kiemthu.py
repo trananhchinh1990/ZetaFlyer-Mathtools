@@ -476,6 +476,7 @@ def main():
     ap.add_argument('--jobs', type=int, default=os.cpu_count() or 1); ap.add_argument('--dem', action='store_true')
     a = ap.parse_args()
     if not a.dem: os.environ['MATHDB_KHOP_DEM'] = '0'          # [25g] kiểm đường tính thật, không lấy kết quả khớp từ cache
+    os.environ['MATHDB_KHO'] = tempfile.mkdtemp(prefix='kt_kho_')   # [25c] tắt kho hình: ca kiểm thử không được phụ thuộc hình đã lưu
     import deps_check                                           # [13e] thiếu gói/chương trình -> dừng, không báo nhầm thành ca KHÁC/LỖI (P2: 6 ca do thiếu sympy)
     if deps_check.main(): sys.exit('KIỂM THỬ: DỪNG — môi trường thiếu (xem dòng trên), cài rồi chạy lại')
     only = set(a.ca.split(',')) if a.ca else set(); cap = set(a.cap_nhat.split(',')) if a.cap_nhat else set()

@@ -1,0 +1,140 @@
+dhash: 80348136013001d2019609329336505850b691291128118913c9112991298036
+ti_le: 2.231
+muc:
+- de: 035fdbd58f71
+  nguon: C910 FIG047
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - _A = tu_do 9.7 11
+    - _B = tu_do 154.7 11
+    - _C = tu_do 154.7 51
+    - _D = tu_do 9.7 51
+    - _E = tu_do 9.5 79
+    - _F = tu_do 154.7 79
+    - _G = tu_do 154.7 119
+    - _H = tu_do 9.5 119
+    - _ma = tu_do 82 79
+    - _mb = tu_do 82 119
+    - _O1 = tu_do 236.5 9
+    - _I1 = tu_do 236.5 52
+    - _R_O1 = quay _I1 _O1 90 0.686
+    - _O2 = tu_do 212 79
+    - _I2 = tu_do 212 121
+    - _R_O2 = quay _I2 _O2 90 0.4643
+    - _O3 = tu_do 260 79
+    - _I3 = tu_do 260 121
+    - _R_O3 = quay _I3 _O3 90 0.469
+    - _ms0 = tu_do 159 31
+    - _me0 = tu_do 182 31
+    - _ms1 = tu_do 82.5 55
+    - _me1 = tu_do 82.5 76
+    - _ms2 = tu_do 159 99
+    - _me2 = tu_do 181 99
+    khoi:
+    - tru _O1 _I1 _R_O1
+    - tru _O2 _I2 _R_O2
+    - tru _O3 _I3 _R_O3
+    net:
+    - _A-_B-_C-_D-_A
+    - _E-_F-_G-_H-_E
+    dut:
+    - _ma-_mb
+    mui_ten:
+    - _ms0->_me0
+    - _ms1->_me1
+    - _ms2->_me2
+    bo_qua:
+      _ms0-_me0: mũi tên, đã vẽ bằng mui_ten
+      _ms1-_me1: mũi tên, đã vẽ bằng mui_ten
+      _ms2-_me2: mũi tên, đã vẽ bằng mui_ten
+      _ma-_ms1: mũi tên, đã vẽ bằng mui_ten
+  tex: '% FIG047 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % _R_O1 = quay _I1 _O1 90 0.686
+
+    % _R_O2 = quay _I2 _O2 90 0.4643
+
+    % _R_O3 = quay _I3 _O3 90 0.469
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (p_A) at (0.236,-0.292);
+
+    \coordinate (p_B) at (4.086,-0.292);
+
+    \coordinate (p_C) at (4.086,-1.354);
+
+    \coordinate (p_D) at (0.247,-1.352);
+
+    \coordinate (p_E) at (0.239,-2.096);
+
+    \coordinate (p_F) at (4.086,-2.096);
+
+    \coordinate (p_G) at (4.086,-3.157);
+
+    \coordinate (p_H) at (0.239,-3.157);
+
+    \coordinate (p_ma) at (2.175,-2.079);
+
+    \coordinate (p_mb) at (2.176,-3.150);
+
+    \draw[mdb canh] (p_A)--(p_B);
+
+    \draw[mdb canh] (p_B)--(p_C);
+
+    \draw[mdb canh] (p_C)--(p_D);
+
+    \draw[mdb canh] (p_D)--(p_A);
+
+    \draw[mdb canh] (p_E)--(p_F);
+
+    \draw[mdb canh] (p_F)--(p_G);
+
+    \draw[mdb canh] (p_G)--(p_H);
+
+    \draw[mdb canh] (p_H)--(p_E);
+
+    \draw[mdb phu] (p_ma)--(p_mb);
+
+    \draw[line width=0.5pt,-{Stealth[length=1.8mm]}] (4.218,-0.822)--(4.829,-0.822);
+
+    \draw[line width=0.5pt,-{Stealth[length=1.8mm]}] (2.189,-1.459)--(2.189,-2.017);
+
+    \draw[line width=0.5pt,-{Stealth[length=1.8mm]}] (4.218,-2.626)--(4.802,-2.626);
+
+    \draw[mdb canh] (5.506,-0.228)--(5.506,-1.345);
+
+    \draw[mdb canh] (7.038,-0.228)--(7.038,-1.345);
+
+    \draw[mdb canh] (5.100,-2.083)--(5.100,-3.231);
+
+    \draw[mdb canh] (6.166,-2.083)--(6.166,-3.231);
+
+    \draw[mdb canh] (6.351,-2.085)--(6.351,-3.216);
+
+    \draw[mdb canh] (7.413,-2.085)--(7.413,-3.216);
+
+    \draw[mdb canh] (6.272,-0.228) ellipse[x radius=0.766,y radius=0.225];
+
+    \draw[mdb canh] (5.506,-1.345) arc[start angle=180.00,end angle=360.00,x radius=0.766,y radius=0.225];
+
+    \draw[mdb phu] (7.038,-1.345) arc[start angle=0.00,end angle=180.00,x radius=0.766,y radius=0.225];
+
+    \draw[mdb canh] (5.633,-2.083) ellipse[x radius=0.533,y radius=0.157];
+
+    \draw[mdb canh] (5.100,-3.231) arc[start angle=180.00,end angle=360.00,x radius=0.533,y radius=0.157];
+
+    \draw[mdb phu] (6.166,-3.231) arc[start angle=0.00,end angle=180.00,x radius=0.533,y radius=0.157];
+
+    \draw[mdb canh] (6.882,-2.085) ellipse[x radius=0.531,y radius=0.156];
+
+    \draw[mdb canh] (6.351,-3.216) arc[start angle=180.00,end angle=360.00,x radius=0.531,y radius=0.156];
+
+    \draw[mdb phu] (7.413,-3.216) arc[start angle=0.00,end angle=180.00,x radius=0.531,y radius=0.156];
+
+    \end{tikzpicture}%
+
+    '

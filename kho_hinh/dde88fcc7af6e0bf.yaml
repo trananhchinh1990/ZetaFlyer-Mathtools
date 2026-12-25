@@ -1,0 +1,101 @@
+dhash: 004000c002c006800d8009000b800a800c800a80198018800b000d8006400040
+ti_le: 2.913
+muc:
+- de: 6f824c97584e
+  nguon: C8B2a FIG017
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - (O) = tu_do 348 152 94
+    - A = tren (O) 444 144
+    - B = tren (O) 411 224
+    - C = tren (O) 260 182
+    - D = tren (O) 416 83
+    - E = giao AB CD
+    - F = giao BC AD
+    rang_buoc:
+    - goc BEC = 30
+    - goc CFD = 40
+    net:
+    - E-C
+    - E-B
+    - C-F
+    - D-F
+    cham:
+    - O
+    - A
+    - B
+    - C
+    - D
+    - E
+    - F
+    chu:
+    - - $30^\circ$
+      - 461
+      - 72
+    - - $40^\circ$
+      - 466
+      - 228
+    goc_sai: gốc vẽ góc E khoảng 35 độ, F khoảng 50 độ, đề cho 30 và 40 độ
+    kiem:
+    - A B C D cung_tron
+    - goc BCD = 55
+  tex: '% FIG017 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % E = giao AB CD
+
+    % F = giao BC AD
+
+    % đã kiểm: A B C D cung_tron; goc BCD = 55
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (5.821,-2.547);
+
+    \coordinate (pA) at (7.381,-2.306);
+
+    \coordinate (pB) at (6.632,-3.901);
+
+    \coordinate (pC) at (4.327,-3.055);
+
+    \coordinate (pD) at (6.817,-1.322);
+
+    \coordinate (pE) at (8.342,-0.261);
+
+    \coordinate (pF) at (8.741,-4.676);
+
+    \draw[mdb canh] (pE)--(pC);
+
+    \draw[mdb canh] (pE)--(pB);
+
+    \draw[mdb canh] (pC)--(pF);
+
+    \draw[mdb canh] (pD)--(pF);
+
+    \draw[mdb canh] (5.821,-2.547) circle[radius=1.578];
+
+    \foreach \p in {pO,pA,pB,pC,pD,pE,pF} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (7.658,-2.306) {$A$};
+
+    \node at (6.735,-4.185) {$B$};
+
+    \node at (6.817,-1.029) {$D$};
+
+    \node at (4.160,-3.254) {$C$};
+
+    \node at (8.509,-0.460) {$E$};
+
+    \node at (8.908,-4.477) {$F$};
+
+    \node at (5.925,-2.726) {$O$};
+
+    \node at (7.887,-1.025) {$30^\circ$};
+
+    \node at (7.995,-4.002) {$40^\circ$};
+
+    \end{tikzpicture}%
+
+    '

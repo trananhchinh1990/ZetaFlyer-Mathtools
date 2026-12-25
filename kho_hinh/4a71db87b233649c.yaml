@@ -1,0 +1,74 @@
+dhash: 12b27961ccccd6949ab6ad2eb93a9232a3228ab29696c4dc6869b23207001311
+ti_le: 1.826
+muc:
+- de: b440212a83f3
+  nguon: C910 FIG019
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - _O1 = tu_do 54.4 49
+    - (C1) = tu_do 54.4 49 39.6
+    - _r10 = tu_do 54.4 48.4
+    - _r11 = tu_do 94 48.4
+    - _r12 = tu_do 94 49.6
+    - _r13 = tu_do 54.4 49.6
+    - _O2 = tu_do 145 49
+    - (C2) = tu_do 145 49 40
+    - _r20 = tu_do 145 48.4
+    - _r21 = tu_do 185 48.4
+    - _r22 = tu_do 185 49.6
+    - _r23 = tu_do 145 49.6
+    chu:
+    - - $r$
+      - 72
+      - 39
+    - - $r$
+      - 163
+      - 39
+    to:
+    - vung: tron (C1)
+      mau: '#FEFCCB'
+    - vung: _r10-_r11-_r12-_r13
+      mau: '#8A8A8A'
+    - vung: tron (C2)
+      mau: '#FEFCCB'
+    - vung: _r20-_r21-_r22-_r23
+      mau: '#8A8A8A'
+    nhan:
+      C1: ''
+      C2: ''
+    cham:
+    - _O1
+    - _O2
+  tex: '% FIG019 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+
+    \definecolor{phma}{HTML}{339966}\definecolor{phmb}{HTML}{BB2233}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (p_O1) at (1.445,-1.301);
+
+    \coordinate (p_O2) at (3.851,-1.301);
+
+    \fill[fill={rgb,255:red,254;green,252;blue,203}] (1.432,-1.284) circle[radius=1.064];
+
+    \fill[fill={rgb,255:red,138;green,138;blue,138}] (1.445,-1.285)--(2.496,-1.285)--(2.496,-1.317)--(1.445,-1.317)--cycle;
+
+    \fill[fill={rgb,255:red,254;green,252;blue,203}] (3.842,-1.285) circle[radius=1.063];
+
+    \fill[fill={rgb,255:red,138;green,138;blue,138}] (3.851,-1.285)--(4.913,-1.285)--(4.913,-1.317)--(3.851,-1.317)--cycle;
+
+    \draw[mdb canh,phma] (1.432,-1.284) circle[radius=1.064];
+
+    \draw[mdb canh,phma] (3.842,-1.285) circle[radius=1.063];
+
+    \foreach \p in {p_O1,p_O2} \fill[phmb] (\p) circle[radius=1.15pt];
+
+    \node at (1.912,-1.036) {$r$};
+
+    \node at (4.329,-1.036) {$r$};
+
+    \end{tikzpicture}%
+
+    '

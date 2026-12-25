@@ -1,0 +1,195 @@
+dhash: dc08cc08cc888888aa89e29892dc315c555253d233292388ab93cc91cc8cc48d
+ti_le: 3.909
+muc:
+- de: 3cbfae5a44af
+  nguon: C8B1 FIG010
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - A = tu_do 76 19
+    - B = tu_do 24 68
+    - C = tu_do 128 48
+    - (O) = ngoai_tiep ABC
+    - O2 = tu_do 217 74
+    - A2 = tu_do 214 19
+    - (O2) = tam O2 A2
+    - B2 = tren (O2) 163 68
+    - C2 = tu_do 290 61
+    - A3 = tu_do 345 37
+    - B3 = tu_do 304 110
+    - C3 = tu_do 415 109
+    - d = phan_giac B3A3C3
+    - O3 = tren d 352 92
+    - (O3) = tam O3 tiep A3B3
+    - A4 = tu_do 486 22
+    - B4 = tu_do 437 110
+    - C4 = tu_do 578 109
+    - (O4) = noi_tiep A4B4C4
+    net:
+    - A-B-C-A
+    - A2-B2-C2-A2
+    - A3-B3-C3-A3
+    - A4-B4-C4-A4
+    cham:
+    - O
+    - O2
+    - O3
+    - O4
+    nhan:
+      A2: $A$
+      B2: $B$
+      C2: $C$
+      O2: $O$
+      A3: $A$
+      B3: $B$
+      C3: $C$
+      O3: $O$
+      A4: $A$
+      B4: $B$
+      C4: $C$
+      O4: $O$
+    chu:
+    - - a)
+      - 81
+      - 143
+    - - b)
+      - 227
+      - 143
+    - - c)
+      - 347
+      - 143
+    - - d)
+      - 501
+      - 143
+    kiem:
+    - OA = OB = OC
+    - A3B3 tiep_xuc (O3)
+    - A3C3 tiep_xuc (O3)
+    - B4C4 tiep_xuc (O4)
+  tex: '% FIG010 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % (O) = ngoai_tiep ABC
+
+    % (O2) = tam O2 A2
+
+    % d = phan_giac B3A3C3
+
+    % (O3) = tam O3 tiep A3B3
+
+    % (O4) = noi_tiep A4B4C4
+
+    % đã kiểm: OA = OB = OC; A3B3 tiep_xuc (O3); A3C3 tiep_xuc (O3); B4C4 tiep_xuc (O4)
+
+    \definecolor{phma}{HTML}{335588}\definecolor{phmb}{HTML}{339977}\definecolor{phmc}{HTML}{DD1133}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (2.009,-0.493);
+
+    \coordinate (pB) at (0.625,-1.787);
+
+    \coordinate (pC) at (3.408,-1.276);
+
+    \coordinate (pO) at (2.098,-1.976);
+
+    \coordinate (pO2) at (5.784,-1.984);
+
+    \coordinate (pA2) at (5.700,-0.500);
+
+    \coordinate (pB2) at (4.310,-1.797);
+
+    \coordinate (pC2) at (7.695,-1.623);
+
+    \coordinate (pA3) at (9.153,-0.948);
+
+    \coordinate (pB3) at (8.069,-2.916);
+
+    \coordinate (pC3) at (11.045,-2.914);
+
+    \coordinate (pO3) at (9.352,-2.451);
+
+    \coordinate (pA4) at (12.893,-0.574);
+
+    \coordinate (pB4) at (11.591,-2.929);
+
+    \coordinate (pC4) at (15.347,-2.929);
+
+    \coordinate (pO4) at (13.114,-2.031);
+
+    \draw[mdb canh,phma] (pA)--(pB);
+
+    \draw[mdb canh,phma] (pB)--(pC);
+
+    \draw[mdb canh,phma] (pC)--(pA);
+
+    \draw[mdb canh,phma] (pA2)--(pB2);
+
+    \draw[mdb canh,phma] (pB2)--(pC2);
+
+    \draw[mdb canh,phma] (pC2)--(pA2);
+
+    \draw[mdb canh,phma] (pA3)--(pB3);
+
+    \draw[mdb canh,phma] (pB3)--(pC3);
+
+    \draw[mdb canh,phma] (pC3)--(pA3);
+
+    \draw[mdb canh,phma] (pA4)--(pB4);
+
+    \draw[mdb canh,phma] (pB4)--(pC4);
+
+    \draw[mdb canh,phma] (pC4)--(pA4);
+
+    \draw[mdb canh,phmb] (2.098,-1.976) circle[radius=1.486];
+
+    \draw[mdb canh,phmb] (5.784,-1.984) circle[radius=1.486];
+
+    \draw[mdb canh,phmb] (9.352,-2.451) circle[radius=0.899];
+
+    \draw[mdb canh,phmb] (13.114,-2.031) circle[radius=0.898];
+
+    \foreach \p in {pO,pO2,pO3,pO4} \fill[phmc] (\p) circle[radius=1.15pt];
+
+    \node at (2.009,-0.270) {$A$};
+
+    \node at (0.425,-1.859) {$B$};
+
+    \node at (3.601,-1.165) {$C$};
+
+    \node at (5.700,-0.277) {$A$};
+
+    \node at (4.110,-1.870) {$B$};
+
+    \node at (7.816,-1.832) {$C$};
+
+    \node at (9.153,-0.725) {$A$};
+
+    \node at (8.069,-3.139) {$B$};
+
+    \node at (11.006,-3.136) {$C$};
+
+    \node at (12.854,-0.352) {$A$};
+
+    \node at (11.552,-3.151) {$B$};
+
+    \node at (15.426,-3.146) {$C$};
+
+    \node at (5.817,-2.170) {$O$};
+
+    \node at (2.098,-2.164) {$O$};
+
+    \node at (9.507,-2.321) {$O$};
+
+    \node at (13.269,-1.901) {$O$};
+
+    \node at (2.142,-3.777) {a)};
+
+    \node at (6.010,-3.785) {b)};
+
+    \node at (9.189,-3.792) {c)};
+
+    \node at (13.269,-3.800) {d)};
+
+    \end{tikzpicture}%
+
+    '

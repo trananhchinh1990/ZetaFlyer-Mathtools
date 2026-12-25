@@ -1,0 +1,114 @@
+dhash: 0e0818e421124809d48cd13483049c84dad4c94c635932421ec407080b200300
+ti_le: 0.991
+muc:
+- de: 82563868745e
+  nguon: C910 FIG053
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - A = tu_do 157 134
+    - C = tu_do 47 180
+    - _ax = tu_do 157 254
+    - D = doi_xung C A-_ax
+    - (A) = tam A C
+    - _p = tu_do 164 128
+    - _q = tu_do 270 172
+    - _E = tu_do 40 191
+    - (W) = tam A _E
+    - _F = doi_xung _E A-_ax
+    - _G = giao A-_ax (W) gan 157 264
+    - _E1 = quay _E A -5
+    - _F1 = quay _F A 5
+    - _top = doi_xung _ax A
+    net:
+    - A-C
+    - A-D
+    chu:
+    - - $l$
+      - 224
+      - 135
+    - - $2.\pi.r$
+      - 155
+      - 281
+    to:
+    - vung: quat (A) C D
+      mau: '#CDEEFB'
+    kiem:
+    - AC = AD
+    an_tron:
+    - (W)
+    - (A)
+    cung:
+    - (W) _E-_F qua _G
+    - (A) C-D qua _ax
+    - (A) C-D qua _top
+    nhan:
+      W: ''
+    mui_ten:
+    - _p<->_q
+    - _E->_E1
+    - _F->_F1
+    bo_qua:
+      _p-_q: đã vẽ bằng mui_ten
+      mực: mũi tên kích thước AD, đã vẽ bằng mui_ten
+  tex: '% FIG053 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % D = doi_xung C A-_ax
+
+    % (A) = tam A C
+
+    % (W) = tam A _E
+
+    % _F = doi_xung _E A-_ax
+
+    % _G = giao A-_ax (W) gan 157 264
+
+    % _E1 = quay _E A -5
+
+    % _F1 = quay _F A 5
+
+    % _top = doi_xung _ax A
+
+    % đã kiểm: AC = AD
+
+    \definecolor{phma}{HTML}{335588}\definecolor{phmb}{HTML}{993344}\definecolor{phmc}{HTML}{339977}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (4.168,-3.527);
+
+    \coordinate (pC) at (1.222,-4.778);
+
+    \coordinate (pD) at (7.113,-4.781);
+
+    \fill[fill={rgb,255:red,205;green,238;blue,251}] (4.168,-3.527)--(1.222,-4.778) arc[start angle=-156.99,end angle=-23.08,radius=3.201]--cycle;
+
+    \draw[mdb canh,phma] (pA)--(pC);
+
+    \draw[mdb canh,phma] (pA)--(pD);
+
+    \draw[mdb canh,phmb] (1.049,-5.079) arc[start angle=-153.54,end angle=-26.53,radius=3.484];
+
+    \draw[mdb canh,phma] (1.222,-4.778) arc[start angle=-156.99,end angle=-23.08,radius=3.201];
+
+    \draw[mdb canh,phmc] (7.113,-4.781) arc[start angle=-23.08,end angle=203.01,radius=3.201];
+
+    \draw[line width=0.5pt,phmb,{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}] (4.350,-3.395)--(7.162,-4.562);
+
+    \draw[line width=0.5pt,phmb,-{Stealth[length=1.8mm]}] (1.049,-5.079)--(0.926,-4.801);
+
+    \draw[line width=0.5pt,phmb,-{Stealth[length=1.8mm]}] (7.286,-5.083)--(7.409,-4.805);
+
+    \node at (7.428,-4.599) {$D$};
+
+    \node at (0.908,-4.596) {$C$};
+
+    \node at (4.129,-3.305) {$A$};
+
+    \node at (5.941,-3.581) {$l$};
+
+    \node at (4.111,-7.453) {$2.\pi.r$};
+
+    \end{tikzpicture}%
+
+    '

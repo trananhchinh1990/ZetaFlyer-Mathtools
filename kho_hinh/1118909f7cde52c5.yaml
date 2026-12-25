@@ -1,0 +1,175 @@
+dhash: 001800e003ec6cd4609235b213b209730d3306a2032201a202d400cc00a00020
+ti_le: 1.919
+muc:
+- de: 1bcb99c58653
+  nguon: B2 FIG023
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    to_goc_vuong: true
+    dung:
+    - M = tu_do 258 198
+    - O = tu_do 994 349
+    - (O) = tam O r 285
+    - C D = tiep_diem M (O)
+    - I = giao OM (O) gan 716 292
+    - O' = trung_diem MO
+    - U = tren (O) 787 155
+    - W = giao MU (O) khac U
+    - e = vuong_goc O OM
+    - P = giao e MC
+    - Q = giao e MD
+    - H = giao CD OM
+    - _a = tren MU 28 215
+    - _b = tren MU 1340 109
+    net:
+    - M-P
+    - M-Q
+    - M-O
+    - C-D
+    - O-C
+    - O-D
+    - P-Q
+    - C-I
+    - _a-_b
+    dut:
+    - O'-C
+    - O'-D
+    goc_vuong:
+    - MCO
+    - MDO
+    - MOQ
+    goc:
+    - CIO
+    bang:
+    - - M-O'
+      - O'-O
+      - O'-C
+      - O'-D
+    nhan:
+      U: ''
+      W: ''
+      H: ''
+    chu:
+    - - $d$
+      - 23
+      - 194
+    cham: tat_ca
+    kiem:
+    - M C O D cung_tron
+    - OM vuong CD
+    - goc MCI = goc ICD
+  tex: '% FIG023 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % (O) = tam O r 285
+
+    % C D = tiep_diem M (O)
+
+    % I = giao OM (O) gan 716 292
+
+    % O'' = trung_diem MO
+
+    % W = giao MU (O) khac U
+
+    % e = vuong_goc O OM
+
+    % P = giao e MC
+
+    % Q = giao e MD
+
+    % H = giao CD OM
+
+    % đã kiểm: M C O D cung_tron; OM vuong CD; goc MCI = goc ICD
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pM) at (2.176,-1.679);
+
+    \coordinate (pO) at (8.403,-2.955);
+
+    \coordinate (pC) at (7.961,-0.595);
+
+    \coordinate (pD) at (7.069,-4.950);
+
+    \coordinate (pI) at (6.051,-2.473);
+
+    \coordinate (pOp) at (5.290,-2.317);
+
+    \coordinate (pU) at (6.645,-1.320);
+
+    \coordinate (pW) at (9.878,-1.060);
+
+    \coordinate (pP) at (8.924,-0.414);
+
+    \coordinate (pQ) at (7.883,-5.495);
+
+    \coordinate (pH) at (7.515,-2.773);
+
+    \coordinate (p_a) at (0.245,-1.834);
+
+    \coordinate (p_b) at (11.302,-0.945);
+
+    \draw[mdb vach,fill=black!22] (7.774,-0.630)--(7.809,-0.817)--(7.996,-0.782)--(7.961,-0.595)--cycle;
+
+    \draw[mdb vach,fill=black!22] (6.911,-4.844)--(7.016,-4.686)--(7.175,-4.792)--(7.069,-4.950)--cycle;
+
+    \draw[mdb vach,fill=black!22] (8.217,-2.916)--(8.179,-3.103)--(8.365,-3.141)--(8.403,-2.955)--cycle;
+
+    \draw[mdb vach] (6.278,-2.250) arc[start angle=44.52,end angle=-11.58,radius=0.317];
+
+    \draw[mdb canh] (pM)--(pP);
+
+    \draw[mdb canh] (pM)--(pQ);
+
+    \draw[mdb canh] (pM)--(pO);
+
+    \draw[mdb canh] (pC)--(pD);
+
+    \draw[mdb canh] (pO)--(pC);
+
+    \draw[mdb canh] (pO)--(pD);
+
+    \draw[mdb canh] (pP)--(pQ);
+
+    \draw[mdb canh] (pC)--(pI);
+
+    \draw[mdb canh] (p_a)--(p_b);
+
+    \draw[mdb phu] (pOp)--(pC);
+
+    \draw[mdb phu] (pOp)--(pD);
+
+    \draw[mdb canh] (8.403,-2.955) circle[radius=2.401];
+
+    \draw[mdb vach] (3.685,-2.072)--(3.781,-1.924);
+
+    \draw[mdb vach] (6.799,-2.710)--(6.895,-2.562);
+
+    \draw[mdb vach] (6.269,-1.783)--(6.234,-1.610);
+
+    \draw[mdb vach] (6.093,-3.653)--(6.265,-3.614);
+
+    \foreach \p in {pM,pO,pC,pD,pI,pOp,pU,pW,pP,pQ,pH} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (7.922,-0.373) {$C$};
+
+    \node at (6.902,-5.149) {$D$};
+
+    \node at (5.815,-2.671) {$I$};
+
+    \node at (8.603,-3.027) {$O$};
+
+    \node at (2.176,-1.456) {$M$};
+
+    \node at (5.100,-2.543) {$O''$};
+
+    \node at (9.091,-0.215) {$P$};
+
+    \node at (7.962,-5.712) {$Q$};
+
+    \node at (0.195,-1.642) {$d$};
+
+    \end{tikzpicture}%
+
+    '

@@ -1,0 +1,98 @@
+dhash: 017000cc0b9206a8592733616f41825586514565316159630e6a038600cc0170
+ti_le: 1.772
+muc:
+- de: 700cd67e4ea7
+  nguon: LT11 FIG101
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - (O) = tu_do 741 285 262
+    - M = tu_do 47 285
+    - A B = tiep_diem M (O)
+    - d = song_song A MB
+    - D = giao d (O) khac A
+    - C = giao MD (O) khac D
+    - P = giao AC MB
+    net:
+    - M-A
+    - M-B
+    - M-O
+    - O-A
+    - O-B
+    - A-B
+    - M-D
+    - A-D
+    - A-P
+    kiem:
+    - PM = PB
+  tex: '% FIG101 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % A B = tiep_diem M (O)
+
+    % d = song_song A MB
+
+    % D = giao d (O) khac A
+
+    % C = giao MD (O) khac D
+
+    % P = giao AC MB
+
+    % đã kiểm: PM = PB
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (6.277,-2.419);
+
+    \coordinate (pM) at (0.387,-2.419);
+
+    \coordinate (pA) at (5.458,-0.381);
+
+    \coordinate (pB) at (5.458,-4.457);
+
+    \coordinate (pD) at (8.279,-1.515);
+
+    \coordinate (pC) at (4.123,-1.991);
+
+    \coordinate (pP) at (2.922,-3.438);
+
+    \draw[mdb canh] (pM)--(pA);
+
+    \draw[mdb canh] (pM)--(pB);
+
+    \draw[mdb canh] (pM)--(pO);
+
+    \draw[mdb canh] (pO)--(pA);
+
+    \draw[mdb canh] (pO)--(pB);
+
+    \draw[mdb canh] (pA)--(pB);
+
+    \draw[mdb canh] (pM)--(pD);
+
+    \draw[mdb canh] (pA)--(pD);
+
+    \draw[mdb canh] (pA)--(pP);
+
+    \draw[mdb canh] (6.277,-2.419) circle[radius=2.196];
+
+    \foreach \p in {pO,pM,pA,pB,pD,pC,pP} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (5.291,-0.182) {$A$};
+
+    \node at (3.933,-1.765) {$C$};
+
+    \node at (5.291,-4.656) {$B$};
+
+    \node at (0.180,-2.419) {$M$};
+
+    \node at (8.446,-1.316) {$D$};
+
+    \node at (6.444,-2.618) {$O$};
+
+    \node at (2.755,-3.637) {$P$};
+
+    \end{tikzpicture}%
+
+    '

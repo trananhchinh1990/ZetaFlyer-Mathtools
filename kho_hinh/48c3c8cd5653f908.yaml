@@ -1,0 +1,98 @@
+dhash: 80c382d2d296928c929b92a3d28b9d9383c3848b990bb20ba003ca0290028002
+ti_le: 1.504
+muc:
+- de: 132bea9c5c49
+  nguon: TU FIG032
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - A = tu_do 39 37
+    - B = tu_do 39 229
+    - D = tu_do 377 37
+    - C = hbh DAB
+    - H = tren BD 232 119
+    - N = hinh_chieu H AD
+    - M = hinh_chieu H AB
+    rang_buoc:
+    - AB vuong AD
+    net:
+    - A-B-C-D-A
+    - B-D
+    - M-H-N
+    to:
+    - A-M-H-N
+    cham:
+    - A
+    - B
+    - C
+    - D
+    - M
+    - H
+    - N
+    kiem:
+    - HN // AB
+    - HM // AD
+    - B H D thang_hang
+  tex: '% FIG032 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % C = hbh DAB
+
+    % N = hinh_chieu H AD
+
+    % M = hinh_chieu H AB
+
+    % đã kiểm: HN // AB; HM // AD; B H D thang_hang
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (0.584,-0.549);
+
+    \coordinate (pB) at (0.584,-3.427);
+
+    \coordinate (pD) at (5.639,-0.549);
+
+    \coordinate (pC) at (5.639,-3.427);
+
+    \coordinate (pH) at (3.475,-1.781);
+
+    \coordinate (pN) at (3.475,-0.549);
+
+    \coordinate (pM) at (0.584,-1.781);
+
+    \fill[fill={rgb,255:red,230;green,230;blue,230}] (0.584,-0.549)--(0.584,-1.781)--(3.475,-1.781)--(3.475,-0.549)--cycle;
+
+    \draw[mdb canh] (pA)--(pB);
+
+    \draw[mdb canh] (pB)--(pC);
+
+    \draw[mdb canh] (pC)--(pD);
+
+    \draw[mdb canh] (pD)--(pA);
+
+    \draw[mdb canh] (pB)--(pD);
+
+    \draw[mdb canh] (pM)--(pH);
+
+    \draw[mdb canh] (pH)--(pN);
+
+    \foreach \p in {pA,pB,pC,pD,pM,pH,pN} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (3.596,-1.990) {$H$};
+
+    \node at (0.545,-3.648) {$B$};
+
+    \node at (5.639,-0.326) {$D$};
+
+    \node at (3.554,-0.332) {$N$};
+
+    \node at (0.384,-1.854) {$M$};
+
+    \node at (0.463,-0.340) {$A$};
+
+    \node at (5.639,-3.650) {$C$};
+
+    \end{tikzpicture}%
+
+    '

@@ -1,0 +1,964 @@
+dhash: 86c83124b1269122932293629362932293229126b1263125c6d8912293261126
+ti_le: 4.403
+muc:
+- de: 8353a9e5c680
+  nguon: C910 FIG003
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - _O0 = tu_do 124 12
+    - _E0 = tu_do 124 92
+    - _X = quay _E0 _O0 90 10.0
+    - _A2 = chia _O0-_X 2/20
+    - _g0ah = chia _O0-_X -3.009/20
+    - _g0av = chia _O0-_E0 -0.15/2
+    - _g0a = tinh_tien _g0ah _O0-_g0av
+    - _g0bh = chia _O0-_X -2.991/20
+    - _g0bv = chia _O0-_E0 -0.15/2
+    - _g0b = tinh_tien _g0bh _O0-_g0bv
+    - _g0ch = chia _O0-_X -2.991/20
+    - _g0cv = chia _O0-_E0 2.1/2
+    - _g0c = tinh_tien _g0ch _O0-_g0cv
+    - _g0dh = chia _O0-_X -3.009/20
+    - _g0dv = chia _O0-_E0 2.1/2
+    - _g0d = tinh_tien _g0dh _O0-_g0dv
+    - _g1ah = chia _O0-_X -2.009/20
+    - _g1av = chia _O0-_E0 -0.15/2
+    - _g1a = tinh_tien _g1ah _O0-_g1av
+    - _g1bh = chia _O0-_X -1.991/20
+    - _g1bv = chia _O0-_E0 -0.15/2
+    - _g1b = tinh_tien _g1bh _O0-_g1bv
+    - _g1ch = chia _O0-_X -1.991/20
+    - _g1cv = chia _O0-_E0 2.1/2
+    - _g1c = tinh_tien _g1ch _O0-_g1cv
+    - _g1dh = chia _O0-_X -2.009/20
+    - _g1dv = chia _O0-_E0 2.1/2
+    - _g1d = tinh_tien _g1dh _O0-_g1dv
+    - _g2ah = chia _O0-_X -1.009/20
+    - _g2av = chia _O0-_E0 -0.15/2
+    - _g2a = tinh_tien _g2ah _O0-_g2av
+    - _g2bh = chia _O0-_X -0.991/20
+    - _g2bv = chia _O0-_E0 -0.15/2
+    - _g2b = tinh_tien _g2bh _O0-_g2bv
+    - _g2ch = chia _O0-_X -0.991/20
+    - _g2cv = chia _O0-_E0 2.1/2
+    - _g2c = tinh_tien _g2ch _O0-_g2cv
+    - _g2dh = chia _O0-_X -1.009/20
+    - _g2dv = chia _O0-_E0 2.1/2
+    - _g2d = tinh_tien _g2dh _O0-_g2dv
+    - _g3ah = chia _O0-_X -0.009/20
+    - _g3av = chia _O0-_E0 -0.15/2
+    - _g3a = tinh_tien _g3ah _O0-_g3av
+    - _g3bh = chia _O0-_X 0.009/20
+    - _g3bv = chia _O0-_E0 -0.15/2
+    - _g3b = tinh_tien _g3bh _O0-_g3bv
+    - _g3ch = chia _O0-_X 0.009/20
+    - _g3cv = chia _O0-_E0 2.1/2
+    - _g3c = tinh_tien _g3ch _O0-_g3cv
+    - _g3dh = chia _O0-_X -0.009/20
+    - _g3dv = chia _O0-_E0 2.1/2
+    - _g3d = tinh_tien _g3dh _O0-_g3dv
+    - _g4ah = chia _O0-_X 0.991/20
+    - _g4av = chia _O0-_E0 -0.15/2
+    - _g4a = tinh_tien _g4ah _O0-_g4av
+    - _g4bh = chia _O0-_X 1.009/20
+    - _g4bv = chia _O0-_E0 -0.15/2
+    - _g4b = tinh_tien _g4bh _O0-_g4bv
+    - _g4ch = chia _O0-_X 1.009/20
+    - _g4cv = chia _O0-_E0 2.1/2
+    - _g4c = tinh_tien _g4ch _O0-_g4cv
+    - _g4dh = chia _O0-_X 0.991/20
+    - _g4dv = chia _O0-_E0 2.1/2
+    - _g4d = tinh_tien _g4dh _O0-_g4dv
+    - _g5ah = chia _O0-_X 1.991/20
+    - _g5av = chia _O0-_E0 -0.15/2
+    - _g5a = tinh_tien _g5ah _O0-_g5av
+    - _g5bh = chia _O0-_X 2.009/20
+    - _g5bv = chia _O0-_E0 -0.15/2
+    - _g5b = tinh_tien _g5bh _O0-_g5bv
+    - _g5ch = chia _O0-_X 2.009/20
+    - _g5cv = chia _O0-_E0 2.1/2
+    - _g5c = tinh_tien _g5ch _O0-_g5cv
+    - _g5dh = chia _O0-_X 1.991/20
+    - _g5dv = chia _O0-_E0 2.1/2
+    - _g5d = tinh_tien _g5dh _O0-_g5dv
+    - _g6ah = chia _O0-_X 2.991/20
+    - _g6av = chia _O0-_E0 -0.15/2
+    - _g6a = tinh_tien _g6ah _O0-_g6av
+    - _g6bh = chia _O0-_X 3.009/20
+    - _g6bv = chia _O0-_E0 -0.15/2
+    - _g6b = tinh_tien _g6bh _O0-_g6bv
+    - _g6ch = chia _O0-_X 3.009/20
+    - _g6cv = chia _O0-_E0 2.1/2
+    - _g6c = tinh_tien _g6ch _O0-_g6cv
+    - _g6dh = chia _O0-_X 2.991/20
+    - _g6dv = chia _O0-_E0 2.1/2
+    - _g6d = tinh_tien _g6dh _O0-_g6dv
+    - _g7ah = chia _O0-_X 3.991/20
+    - _g7av = chia _O0-_E0 -0.15/2
+    - _g7a = tinh_tien _g7ah _O0-_g7av
+    - _g7bh = chia _O0-_X 4.009/20
+    - _g7bv = chia _O0-_E0 -0.15/2
+    - _g7b = tinh_tien _g7bh _O0-_g7bv
+    - _g7ch = chia _O0-_X 4.009/20
+    - _g7cv = chia _O0-_E0 2.1/2
+    - _g7c = tinh_tien _g7ch _O0-_g7cv
+    - _g7dh = chia _O0-_X 3.991/20
+    - _g7dv = chia _O0-_E0 2.1/2
+    - _g7d = tinh_tien _g7dh _O0-_g7dv
+    - _g8ah = chia _O0-_X 4.991/20
+    - _g8av = chia _O0-_E0 -0.15/2
+    - _g8a = tinh_tien _g8ah _O0-_g8av
+    - _g8bh = chia _O0-_X 5.009/20
+    - _g8bv = chia _O0-_E0 -0.15/2
+    - _g8b = tinh_tien _g8bh _O0-_g8bv
+    - _g8ch = chia _O0-_X 5.009/20
+    - _g8cv = chia _O0-_E0 2.1/2
+    - _g8c = tinh_tien _g8ch _O0-_g8cv
+    - _g8dh = chia _O0-_X 4.991/20
+    - _g8dv = chia _O0-_E0 2.1/2
+    - _g8d = tinh_tien _g8dh _O0-_g8dv
+    - _g9ah = chia _O0-_X 5.991/20
+    - _g9av = chia _O0-_E0 -0.15/2
+    - _g9a = tinh_tien _g9ah _O0-_g9av
+    - _g9bh = chia _O0-_X 6.009/20
+    - _g9bv = chia _O0-_E0 -0.15/2
+    - _g9b = tinh_tien _g9bh _O0-_g9bv
+    - _g9ch = chia _O0-_X 6.009/20
+    - _g9cv = chia _O0-_E0 2.1/2
+    - _g9c = tinh_tien _g9ch _O0-_g9cv
+    - _g9dh = chia _O0-_X 5.991/20
+    - _g9dv = chia _O0-_E0 2.1/2
+    - _g9d = tinh_tien _g9dh _O0-_g9dv
+    - _g10ah = chia _O0-_X 6.991/20
+    - _g10av = chia _O0-_E0 -0.15/2
+    - _g10a = tinh_tien _g10ah _O0-_g10av
+    - _g10bh = chia _O0-_X 7.009/20
+    - _g10bv = chia _O0-_E0 -0.15/2
+    - _g10b = tinh_tien _g10bh _O0-_g10bv
+    - _g10ch = chia _O0-_X 7.009/20
+    - _g10cv = chia _O0-_E0 2.1/2
+    - _g10c = tinh_tien _g10ch _O0-_g10cv
+    - _g10dh = chia _O0-_X 6.991/20
+    - _g10dv = chia _O0-_E0 2.1/2
+    - _g10d = tinh_tien _g10dh _O0-_g10dv
+    - _g11ah = chia _O0-_X 7.991/20
+    - _g11av = chia _O0-_E0 -0.15/2
+    - _g11a = tinh_tien _g11ah _O0-_g11av
+    - _g11bh = chia _O0-_X 8.009/20
+    - _g11bv = chia _O0-_E0 -0.15/2
+    - _g11b = tinh_tien _g11bh _O0-_g11bv
+    - _g11ch = chia _O0-_X 8.009/20
+    - _g11cv = chia _O0-_E0 2.1/2
+    - _g11c = tinh_tien _g11ch _O0-_g11cv
+    - _g11dh = chia _O0-_X 7.991/20
+    - _g11dv = chia _O0-_E0 2.1/2
+    - _g11d = tinh_tien _g11dh _O0-_g11dv
+    - _g12ah = chia _O0-_X 8.991/20
+    - _g12av = chia _O0-_E0 -0.15/2
+    - _g12a = tinh_tien _g12ah _O0-_g12av
+    - _g12bh = chia _O0-_X 9.009/20
+    - _g12bv = chia _O0-_E0 -0.15/2
+    - _g12b = tinh_tien _g12bh _O0-_g12bv
+    - _g12ch = chia _O0-_X 9.009/20
+    - _g12cv = chia _O0-_E0 2.1/2
+    - _g12c = tinh_tien _g12ch _O0-_g12cv
+    - _g12dh = chia _O0-_X 8.991/20
+    - _g12dv = chia _O0-_E0 2.1/2
+    - _g12d = tinh_tien _g12dh _O0-_g12dv
+    - _g13ah = chia _O0-_X 9.991/20
+    - _g13av = chia _O0-_E0 -0.15/2
+    - _g13a = tinh_tien _g13ah _O0-_g13av
+    - _g13bh = chia _O0-_X 10.009/20
+    - _g13bv = chia _O0-_E0 -0.15/2
+    - _g13b = tinh_tien _g13bh _O0-_g13bv
+    - _g13ch = chia _O0-_X 10.009/20
+    - _g13cv = chia _O0-_E0 2.1/2
+    - _g13c = tinh_tien _g13ch _O0-_g13cv
+    - _g13dh = chia _O0-_X 9.991/20
+    - _g13dv = chia _O0-_E0 2.1/2
+    - _g13d = tinh_tien _g13dh _O0-_g13dv
+    - _g14ah = chia _O0-_X 10.991/20
+    - _g14av = chia _O0-_E0 -0.15/2
+    - _g14a = tinh_tien _g14ah _O0-_g14av
+    - _g14bh = chia _O0-_X 11.009/20
+    - _g14bv = chia _O0-_E0 -0.15/2
+    - _g14b = tinh_tien _g14bh _O0-_g14bv
+    - _g14ch = chia _O0-_X 11.009/20
+    - _g14cv = chia _O0-_E0 2.1/2
+    - _g14c = tinh_tien _g14ch _O0-_g14cv
+    - _g14dh = chia _O0-_X 10.991/20
+    - _g14dv = chia _O0-_E0 2.1/2
+    - _g14d = tinh_tien _g14dh _O0-_g14dv
+    - _g15ah = chia _O0-_X -3/20
+    - _g15av = chia _O0-_E0 -0.159/2
+    - _g15a = tinh_tien _g15ah _O0-_g15av
+    - _g15bh = chia _O0-_X 11/20
+    - _g15bv = chia _O0-_E0 -0.159/2
+    - _g15b = tinh_tien _g15bh _O0-_g15bv
+    - _g15ch = chia _O0-_X 11/20
+    - _g15cv = chia _O0-_E0 -0.141/2
+    - _g15c = tinh_tien _g15ch _O0-_g15cv
+    - _g15dh = chia _O0-_X -3/20
+    - _g15dv = chia _O0-_E0 -0.141/2
+    - _g15d = tinh_tien _g15dh _O0-_g15dv
+    - _g16ah = chia _O0-_X -3/20
+    - _g16av = chia _O0-_E0 -0.009/2
+    - _g16a = tinh_tien _g16ah _O0-_g16av
+    - _g16bh = chia _O0-_X 11/20
+    - _g16bv = chia _O0-_E0 -0.009/2
+    - _g16b = tinh_tien _g16bh _O0-_g16bv
+    - _g16ch = chia _O0-_X 11/20
+    - _g16cv = chia _O0-_E0 0.009/2
+    - _g16c = tinh_tien _g16ch _O0-_g16cv
+    - _g16dh = chia _O0-_X -3/20
+    - _g16dv = chia _O0-_E0 0.009/2
+    - _g16d = tinh_tien _g16dh _O0-_g16dv
+    - _g17ah = chia _O0-_X -3/20
+    - _g17av = chia _O0-_E0 0.991/2
+    - _g17a = tinh_tien _g17ah _O0-_g17av
+    - _g17bh = chia _O0-_X 11/20
+    - _g17bv = chia _O0-_E0 0.991/2
+    - _g17b = tinh_tien _g17bh _O0-_g17bv
+    - _g17ch = chia _O0-_X 11/20
+    - _g17cv = chia _O0-_E0 1.009/2
+    - _g17c = tinh_tien _g17ch _O0-_g17cv
+    - _g17dh = chia _O0-_X -3/20
+    - _g17dv = chia _O0-_E0 1.009/2
+    - _g17d = tinh_tien _g17dh _O0-_g17dv
+    - _g18ah = chia _O0-_X -3/20
+    - _g18av = chia _O0-_E0 1.991/2
+    - _g18a = tinh_tien _g18ah _O0-_g18av
+    - _g18bh = chia _O0-_X 11/20
+    - _g18bv = chia _O0-_E0 1.991/2
+    - _g18b = tinh_tien _g18bh _O0-_g18bv
+    - _g18ch = chia _O0-_X 11/20
+    - _g18cv = chia _O0-_E0 2.009/2
+    - _g18c = tinh_tien _g18ch _O0-_g18cv
+    - _g18dh = chia _O0-_X -3/20
+    - _g18dv = chia _O0-_E0 2.009/2
+    - _g18d = tinh_tien _g18dh _O0-_g18dv
+    - _g19ah = chia _O0-_X -3/20
+    - _g19av = chia _O0-_E0 2.091/2
+    - _g19a = tinh_tien _g19ah _O0-_g19av
+    - _g19bh = chia _O0-_X 11/20
+    - _g19bv = chia _O0-_E0 2.091/2
+    - _g19b = tinh_tien _g19bh _O0-_g19bv
+    - _g19ch = chia _O0-_X 11/20
+    - _g19cv = chia _O0-_E0 2.109/2
+    - _g19c = tinh_tien _g19ch _O0-_g19cv
+    - _g19dh = chia _O0-_X -3/20
+    - _g19dv = chia _O0-_E0 2.109/2
+    - _g19d = tinh_tien _g19dh _O0-_g19dv
+    - _O = tu_do 53 52
+    - _A = tu_do 99 52
+    - _B _C _D _E _F = deu _A _O
+    - _1 = giao _A-_C _B-_F
+    - _2 = giao _B-_D _A-_C
+    - _3 = giao _C-_E _B-_D
+    - _4 = giao _D-_F _C-_E
+    - _5 = giao _E-_A _D-_F
+    - _6 = giao _F-_B _E-_A
+    - _s3 = tinh_tien _E0 _O0-_A2
+    - _c0 = tu_do 262 12
+    - _c1 = tu_do 301 12
+    - _c2 = tu_do 301 32
+    - _c3 = tu_do 321 32
+    - _c4 = tu_do 321 72
+    - _c5 = tu_do 301 72
+    - _c6 = tu_do 301 92
+    - _c7 = tu_do 262 92
+    - _c8 = tu_do 262 72
+    - _c9 = tu_do 242 72
+    - _c10 = tu_do 242 32
+    - _c11 = tu_do 262 32
+    - _H = tu_do 442 52
+    - _Oh = tu_do 396 52
+    - _H2 _H3 _H4 _H5 _H6 = deu _H _Oh
+    - _P = tu_do 510 13
+    - _Q = tu_do 510 54
+    - _R _S _U _V = deu _P _Q
+    - _7 = giao _P-_S _R-_V
+    - _8 = giao _R-_U _P-_S
+    - _9 = giao _S-_V _R-_U
+    - _10 = giao _U-_P _S-_V
+    - _11 = giao _V-_R _U-_P
+    net:
+    - _g0d-_g14c
+    - _g0a-_g14b
+    - _g15a-_g19d
+    - _g14a-_g14d
+    chu:
+    - - a)
+      - 30
+      - 117
+    - - b)
+      - 159
+      - 117
+    - - c)
+      - 279
+      - 117
+    - - d)
+      - 394
+      - 117
+    - - e)
+      - 505
+      - 117
+    to:
+    - vung: _g0a-_g0b-_g0c-_g0d
+      mau: '#C4C4C4'
+    - vung: _g1a-_g1b-_g1c-_g1d
+      mau: '#C4C4C4'
+    - vung: _g2a-_g2b-_g2c-_g2d
+      mau: '#C4C4C4'
+    - vung: _g3a-_g3b-_g3c-_g3d
+      mau: '#C4C4C4'
+    - vung: _g4a-_g4b-_g4c-_g4d
+      mau: '#C4C4C4'
+    - vung: _g5a-_g5b-_g5c-_g5d
+      mau: '#C4C4C4'
+    - vung: _g6a-_g6b-_g6c-_g6d
+      mau: '#C4C4C4'
+    - vung: _g7a-_g7b-_g7c-_g7d
+      mau: '#C4C4C4'
+    - vung: _g8a-_g8b-_g8c-_g8d
+      mau: '#C4C4C4'
+    - vung: _g9a-_g9b-_g9c-_g9d
+      mau: '#C4C4C4'
+    - vung: _g10a-_g10b-_g10c-_g10d
+      mau: '#C4C4C4'
+    - vung: _g11a-_g11b-_g11c-_g11d
+      mau: '#C4C4C4'
+    - vung: _g12a-_g12b-_g12c-_g12d
+      mau: '#C4C4C4'
+    - vung: _g13a-_g13b-_g13c-_g13d
+      mau: '#C4C4C4'
+    - vung: _g14a-_g14b-_g14c-_g14d
+      mau: '#C4C4C4'
+    - vung: _g15a-_g15b-_g15c-_g15d
+      mau: '#C4C4C4'
+    - vung: _g16a-_g16b-_g16c-_g16d
+      mau: '#C4C4C4'
+    - vung: _g17a-_g17b-_g17c-_g17d
+      mau: '#C4C4C4'
+    - vung: _g18a-_g18b-_g18c-_g18d
+      mau: '#C4C4C4'
+    - vung: _g19a-_g19b-_g19c-_g19d
+      mau: '#C4C4C4'
+    - vung: _A-_1-_B-_2-_C-_3-_D-_4-_E-_5-_F-_6
+      mau: '#A35BA3'
+    - vung: _O0-_A2-_s3-_E0
+      mau: '#1E9048'
+    - vung: _c0-_c1-_c2-_c3-_c4-_c5-_c6-_c7-_c8-_c9-_c10-_c11
+      mau: '#F59B22'
+    - vung: _H-_H2-_H3-_H4-_H5-_H6
+      mau: '#0563A5'
+    - vung: _P-_7-_R-_8-_S-_9-_U-_10-_V-_11
+      mau: '#FFC222'
+  tex: '% FIG003 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % _X = quay _E0 _O0 90 10.0
+
+    % _A2 = chia _O0-_X 2/20
+
+    % _g0ah = chia _O0-_X -3.009/20
+
+    % _g0av = chia _O0-_E0 -0.15/2
+
+    % _g0a = tinh_tien _g0ah _O0-_g0av
+
+    % _g0bh = chia _O0-_X -2.991/20
+
+    % _g0bv = chia _O0-_E0 -0.15/2
+
+    % _g0b = tinh_tien _g0bh _O0-_g0bv
+
+    % _g0ch = chia _O0-_X -2.991/20
+
+    % _g0cv = chia _O0-_E0 2.1/2
+
+    % _g0c = tinh_tien _g0ch _O0-_g0cv
+
+    % _g0dh = chia _O0-_X -3.009/20
+
+    % _g0dv = chia _O0-_E0 2.1/2
+
+    % _g0d = tinh_tien _g0dh _O0-_g0dv
+
+    % _g1ah = chia _O0-_X -2.009/20
+
+    % _g1av = chia _O0-_E0 -0.15/2
+
+    % _g1a = tinh_tien _g1ah _O0-_g1av
+
+    % _g1bh = chia _O0-_X -1.991/20
+
+    % _g1bv = chia _O0-_E0 -0.15/2
+
+    % _g1b = tinh_tien _g1bh _O0-_g1bv
+
+    % _g1ch = chia _O0-_X -1.991/20
+
+    % _g1cv = chia _O0-_E0 2.1/2
+
+    % _g1c = tinh_tien _g1ch _O0-_g1cv
+
+    % _g1dh = chia _O0-_X -2.009/20
+
+    % _g1dv = chia _O0-_E0 2.1/2
+
+    % _g1d = tinh_tien _g1dh _O0-_g1dv
+
+    % _g2ah = chia _O0-_X -1.009/20
+
+    % _g2av = chia _O0-_E0 -0.15/2
+
+    % _g2a = tinh_tien _g2ah _O0-_g2av
+
+    % _g2bh = chia _O0-_X -0.991/20
+
+    % _g2bv = chia _O0-_E0 -0.15/2
+
+    % _g2b = tinh_tien _g2bh _O0-_g2bv
+
+    % _g2ch = chia _O0-_X -0.991/20
+
+    % _g2cv = chia _O0-_E0 2.1/2
+
+    % _g2c = tinh_tien _g2ch _O0-_g2cv
+
+    % _g2dh = chia _O0-_X -1.009/20
+
+    % _g2dv = chia _O0-_E0 2.1/2
+
+    % _g2d = tinh_tien _g2dh _O0-_g2dv
+
+    % _g3ah = chia _O0-_X -0.009/20
+
+    % _g3av = chia _O0-_E0 -0.15/2
+
+    % _g3a = tinh_tien _g3ah _O0-_g3av
+
+    % _g3bh = chia _O0-_X 0.009/20
+
+    % _g3bv = chia _O0-_E0 -0.15/2
+
+    % _g3b = tinh_tien _g3bh _O0-_g3bv
+
+    % _g3ch = chia _O0-_X 0.009/20
+
+    % _g3cv = chia _O0-_E0 2.1/2
+
+    % _g3c = tinh_tien _g3ch _O0-_g3cv
+
+    % _g3dh = chia _O0-_X -0.009/20
+
+    % _g3dv = chia _O0-_E0 2.1/2
+
+    % _g3d = tinh_tien _g3dh _O0-_g3dv
+
+    % _g4ah = chia _O0-_X 0.991/20
+
+    % _g4av = chia _O0-_E0 -0.15/2
+
+    % _g4a = tinh_tien _g4ah _O0-_g4av
+
+    % _g4bh = chia _O0-_X 1.009/20
+
+    % _g4bv = chia _O0-_E0 -0.15/2
+
+    % _g4b = tinh_tien _g4bh _O0-_g4bv
+
+    % _g4ch = chia _O0-_X 1.009/20
+
+    % _g4cv = chia _O0-_E0 2.1/2
+
+    % _g4c = tinh_tien _g4ch _O0-_g4cv
+
+    % _g4dh = chia _O0-_X 0.991/20
+
+    % _g4dv = chia _O0-_E0 2.1/2
+
+    % _g4d = tinh_tien _g4dh _O0-_g4dv
+
+    % _g5ah = chia _O0-_X 1.991/20
+
+    % _g5av = chia _O0-_E0 -0.15/2
+
+    % _g5a = tinh_tien _g5ah _O0-_g5av
+
+    % _g5bh = chia _O0-_X 2.009/20
+
+    % _g5bv = chia _O0-_E0 -0.15/2
+
+    % _g5b = tinh_tien _g5bh _O0-_g5bv
+
+    % _g5ch = chia _O0-_X 2.009/20
+
+    % _g5cv = chia _O0-_E0 2.1/2
+
+    % _g5c = tinh_tien _g5ch _O0-_g5cv
+
+    % _g5dh = chia _O0-_X 1.991/20
+
+    % _g5dv = chia _O0-_E0 2.1/2
+
+    % _g5d = tinh_tien _g5dh _O0-_g5dv
+
+    % _g6ah = chia _O0-_X 2.991/20
+
+    % _g6av = chia _O0-_E0 -0.15/2
+
+    % _g6a = tinh_tien _g6ah _O0-_g6av
+
+    % _g6bh = chia _O0-_X 3.009/20
+
+    % _g6bv = chia _O0-_E0 -0.15/2
+
+    % _g6b = tinh_tien _g6bh _O0-_g6bv
+
+    % _g6ch = chia _O0-_X 3.009/20
+
+    % _g6cv = chia _O0-_E0 2.1/2
+
+    % _g6c = tinh_tien _g6ch _O0-_g6cv
+
+    % _g6dh = chia _O0-_X 2.991/20
+
+    % _g6dv = chia _O0-_E0 2.1/2
+
+    % _g6d = tinh_tien _g6dh _O0-_g6dv
+
+    % _g7ah = chia _O0-_X 3.991/20
+
+    % _g7av = chia _O0-_E0 -0.15/2
+
+    % _g7a = tinh_tien _g7ah _O0-_g7av
+
+    % _g7bh = chia _O0-_X 4.009/20
+
+    % _g7bv = chia _O0-_E0 -0.15/2
+
+    % _g7b = tinh_tien _g7bh _O0-_g7bv
+
+    % _g7ch = chia _O0-_X 4.009/20
+
+    % _g7cv = chia _O0-_E0 2.1/2
+
+    % _g7c = tinh_tien _g7ch _O0-_g7cv
+
+    % _g7dh = chia _O0-_X 3.991/20
+
+    % _g7dv = chia _O0-_E0 2.1/2
+
+    % _g7d = tinh_tien _g7dh _O0-_g7dv
+
+    % _g8ah = chia _O0-_X 4.991/20
+
+    % _g8av = chia _O0-_E0 -0.15/2
+
+    % _g8a = tinh_tien _g8ah _O0-_g8av
+
+    % _g8bh = chia _O0-_X 5.009/20
+
+    % _g8bv = chia _O0-_E0 -0.15/2
+
+    % _g8b = tinh_tien _g8bh _O0-_g8bv
+
+    % _g8ch = chia _O0-_X 5.009/20
+
+    % _g8cv = chia _O0-_E0 2.1/2
+
+    % _g8c = tinh_tien _g8ch _O0-_g8cv
+
+    % _g8dh = chia _O0-_X 4.991/20
+
+    % _g8dv = chia _O0-_E0 2.1/2
+
+    % _g8d = tinh_tien _g8dh _O0-_g8dv
+
+    % _g9ah = chia _O0-_X 5.991/20
+
+    % _g9av = chia _O0-_E0 -0.15/2
+
+    % _g9a = tinh_tien _g9ah _O0-_g9av
+
+    % _g9bh = chia _O0-_X 6.009/20
+
+    % _g9bv = chia _O0-_E0 -0.15/2
+
+    % _g9b = tinh_tien _g9bh _O0-_g9bv
+
+    % _g9ch = chia _O0-_X 6.009/20
+
+    % _g9cv = chia _O0-_E0 2.1/2
+
+    % _g9c = tinh_tien _g9ch _O0-_g9cv
+
+    % _g9dh = chia _O0-_X 5.991/20
+
+    % _g9dv = chia _O0-_E0 2.1/2
+
+    % _g9d = tinh_tien _g9dh _O0-_g9dv
+
+    % _g10ah = chia _O0-_X 6.991/20
+
+    % _g10av = chia _O0-_E0 -0.15/2
+
+    % _g10a = tinh_tien _g10ah _O0-_g10av
+
+    % _g10bh = chia _O0-_X 7.009/20
+
+    % _g10bv = chia _O0-_E0 -0.15/2
+
+    % _g10b = tinh_tien _g10bh _O0-_g10bv
+
+    % _g10ch = chia _O0-_X 7.009/20
+
+    % _g10cv = chia _O0-_E0 2.1/2
+
+    % _g10c = tinh_tien _g10ch _O0-_g10cv
+
+    % _g10dh = chia _O0-_X 6.991/20
+
+    % _g10dv = chia _O0-_E0 2.1/2
+
+    % _g10d = tinh_tien _g10dh _O0-_g10dv
+
+    % _g11ah = chia _O0-_X 7.991/20
+
+    % _g11av = chia _O0-_E0 -0.15/2
+
+    % _g11a = tinh_tien _g11ah _O0-_g11av
+
+    % _g11bh = chia _O0-_X 8.009/20
+
+    % _g11bv = chia _O0-_E0 -0.15/2
+
+    % _g11b = tinh_tien _g11bh _O0-_g11bv
+
+    % _g11ch = chia _O0-_X 8.009/20
+
+    % _g11cv = chia _O0-_E0 2.1/2
+
+    % _g11c = tinh_tien _g11ch _O0-_g11cv
+
+    % _g11dh = chia _O0-_X 7.991/20
+
+    % _g11dv = chia _O0-_E0 2.1/2
+
+    % _g11d = tinh_tien _g11dh _O0-_g11dv
+
+    % _g12ah = chia _O0-_X 8.991/20
+
+    % _g12av = chia _O0-_E0 -0.15/2
+
+    % _g12a = tinh_tien _g12ah _O0-_g12av
+
+    % _g12bh = chia _O0-_X 9.009/20
+
+    % _g12bv = chia _O0-_E0 -0.15/2
+
+    % _g12b = tinh_tien _g12bh _O0-_g12bv
+
+    % _g12ch = chia _O0-_X 9.009/20
+
+    % _g12cv = chia _O0-_E0 2.1/2
+
+    % _g12c = tinh_tien _g12ch _O0-_g12cv
+
+    % _g12dh = chia _O0-_X 8.991/20
+
+    % _g12dv = chia _O0-_E0 2.1/2
+
+    % _g12d = tinh_tien _g12dh _O0-_g12dv
+
+    % _g13ah = chia _O0-_X 9.991/20
+
+    % _g13av = chia _O0-_E0 -0.15/2
+
+    % _g13a = tinh_tien _g13ah _O0-_g13av
+
+    % _g13bh = chia _O0-_X 10.009/20
+
+    % _g13bv = chia _O0-_E0 -0.15/2
+
+    % _g13b = tinh_tien _g13bh _O0-_g13bv
+
+    % _g13ch = chia _O0-_X 10.009/20
+
+    % _g13cv = chia _O0-_E0 2.1/2
+
+    % _g13c = tinh_tien _g13ch _O0-_g13cv
+
+    % _g13dh = chia _O0-_X 9.991/20
+
+    % _g13dv = chia _O0-_E0 2.1/2
+
+    % _g13d = tinh_tien _g13dh _O0-_g13dv
+
+    % _g14ah = chia _O0-_X 10.991/20
+
+    % _g14av = chia _O0-_E0 -0.15/2
+
+    % _g14a = tinh_tien _g14ah _O0-_g14av
+
+    % _g14bh = chia _O0-_X 11.009/20
+
+    % _g14bv = chia _O0-_E0 -0.15/2
+
+    % _g14b = tinh_tien _g14bh _O0-_g14bv
+
+    % _g14ch = chia _O0-_X 11.009/20
+
+    % _g14cv = chia _O0-_E0 2.1/2
+
+    % _g14c = tinh_tien _g14ch _O0-_g14cv
+
+    % _g14dh = chia _O0-_X 10.991/20
+
+    % _g14dv = chia _O0-_E0 2.1/2
+
+    % _g14d = tinh_tien _g14dh _O0-_g14dv
+
+    % _g15ah = chia _O0-_X -3/20
+
+    % _g15av = chia _O0-_E0 -0.159/2
+
+    % _g15a = tinh_tien _g15ah _O0-_g15av
+
+    % _g15bh = chia _O0-_X 11/20
+
+    % _g15bv = chia _O0-_E0 -0.159/2
+
+    % _g15b = tinh_tien _g15bh _O0-_g15bv
+
+    % _g15ch = chia _O0-_X 11/20
+
+    % _g15cv = chia _O0-_E0 -0.141/2
+
+    % _g15c = tinh_tien _g15ch _O0-_g15cv
+
+    % _g15dh = chia _O0-_X -3/20
+
+    % _g15dv = chia _O0-_E0 -0.141/2
+
+    % _g15d = tinh_tien _g15dh _O0-_g15dv
+
+    % _g16ah = chia _O0-_X -3/20
+
+    % _g16av = chia _O0-_E0 -0.009/2
+
+    % _g16a = tinh_tien _g16ah _O0-_g16av
+
+    % _g16bh = chia _O0-_X 11/20
+
+    % _g16bv = chia _O0-_E0 -0.009/2
+
+    % _g16b = tinh_tien _g16bh _O0-_g16bv
+
+    % _g16ch = chia _O0-_X 11/20
+
+    % _g16cv = chia _O0-_E0 0.009/2
+
+    % _g16c = tinh_tien _g16ch _O0-_g16cv
+
+    % _g16dh = chia _O0-_X -3/20
+
+    % _g16dv = chia _O0-_E0 0.009/2
+
+    % _g16d = tinh_tien _g16dh _O0-_g16dv
+
+    % _g17ah = chia _O0-_X -3/20
+
+    % _g17av = chia _O0-_E0 0.991/2
+
+    % _g17a = tinh_tien _g17ah _O0-_g17av
+
+    % _g17bh = chia _O0-_X 11/20
+
+    % _g17bv = chia _O0-_E0 0.991/2
+
+    % _g17b = tinh_tien _g17bh _O0-_g17bv
+
+    % _g17ch = chia _O0-_X 11/20
+
+    % _g17cv = chia _O0-_E0 1.009/2
+
+    % _g17c = tinh_tien _g17ch _O0-_g17cv
+
+    % _g17dh = chia _O0-_X -3/20
+
+    % _g17dv = chia _O0-_E0 1.009/2
+
+    % _g17d = tinh_tien _g17dh _O0-_g17dv
+
+    % _g18ah = chia _O0-_X -3/20
+
+    % _g18av = chia _O0-_E0 1.991/2
+
+    % _g18a = tinh_tien _g18ah _O0-_g18av
+
+    % _g18bh = chia _O0-_X 11/20
+
+    % _g18bv = chia _O0-_E0 1.991/2
+
+    % _g18b = tinh_tien _g18bh _O0-_g18bv
+
+    % _g18ch = chia _O0-_X 11/20
+
+    % _g18cv = chia _O0-_E0 2.009/2
+
+    % _g18c = tinh_tien _g18ch _O0-_g18cv
+
+    % _g18dh = chia _O0-_X -3/20
+
+    % _g18dv = chia _O0-_E0 2.009/2
+
+    % _g18d = tinh_tien _g18dh _O0-_g18dv
+
+    % _g19ah = chia _O0-_X -3/20
+
+    % _g19av = chia _O0-_E0 2.091/2
+
+    % _g19a = tinh_tien _g19ah _O0-_g19av
+
+    % _g19bh = chia _O0-_X 11/20
+
+    % _g19bv = chia _O0-_E0 2.091/2
+
+    % _g19b = tinh_tien _g19bh _O0-_g19bv
+
+    % _g19ch = chia _O0-_X 11/20
+
+    % _g19cv = chia _O0-_E0 2.109/2
+
+    % _g19c = tinh_tien _g19ch _O0-_g19cv
+
+    % _g19dh = chia _O0-_X -3/20
+
+    % _g19dv = chia _O0-_E0 2.109/2
+
+    % _g19d = tinh_tien _g19dh _O0-_g19dv
+
+    % _B _C _D _E _F = deu _A _O
+
+    % _1 = giao _A-_C _B-_F
+
+    % _2 = giao _B-_D _A-_C
+
+    % _3 = giao _C-_E _B-_D
+
+    % _4 = giao _D-_F _C-_E
+
+    % _5 = giao _E-_A _D-_F
+
+    % _6 = giao _F-_B _E-_A
+
+    % _s3 = tinh_tien _E0 _O0-_A2
+
+    % _H2 _H3 _H4 _H5 _H6 = deu _H _Oh
+
+    % _R _S _U _V = deu _P _Q
+
+    % _7 = giao _P-_S _R-_V
+
+    % _8 = giao _R-_U _P-_S
+
+    % _9 = giao _S-_V _R-_U
+
+    % _10 = giao _U-_P _S-_V
+
+    % _11 = giao _V-_R _U-_P
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (p_g0a) at (0.120,-0.164);
+
+    \coordinate (p_g0d) at (0.120,-2.538);
+
+    \coordinate (p_g14a) at (14.892,-0.164);
+
+    \coordinate (p_g14b) at (14.911,-0.164);
+
+    \coordinate (p_g14c) at (14.911,-2.538);
+
+    \coordinate (p_g14d) at (14.892,-2.538);
+
+    \coordinate (p_g15a) at (0.130,-0.155);
+
+    \coordinate (p_g19d) at (0.130,-2.548);
+
+    \fill[fill={rgb,255:red,196;green,196;blue,196}] (0.120,-0.164)--(0.139,-0.164)--(0.139,-2.538)--(0.120,-2.538)--cycle;
+
+    \fill[fill={rgb,255:red,196;green,196;blue,196}] (1.175,-0.164)--(1.194,-0.164)--(1.194,-2.538)--(1.175,-2.538)--cycle;
+
+    \fill[fill={rgb,255:red,196;green,196;blue,196}] (2.230,-0.164)--(2.249,-0.164)--(2.249,-2.538)--(2.230,-2.538)--cycle;
+
+    \fill[fill={rgb,255:red,196;green,196;blue,196}] (3.285,-0.164)--(3.304,-0.164)--(3.304,-2.538)--(3.285,-2.538)--cycle;
+
+    \fill[fill={rgb,255:red,196;green,196;blue,196}] (4.341,-0.164)--(4.360,-0.164)--(4.360,-2.538)--(4.341,-2.538)--cycle;
+
+    \fill[fill={rgb,255:red,196;green,196;blue,196}] (5.396,-0.164)--(5.415,-0.164)--(5.415,-2.538)--(5.396,-2.538)--cycle;
+
+    \fill[fill={rgb,255:red,196;green,196;blue,196}] (6.451,-0.164)--(6.470,-0.164)--(6.470,-2.538)--(6.451,-2.538)--cycle;
+
+    \fill[fill={rgb,255:red,196;green,196;blue,196}] (7.506,-0.164)--(7.525,-0.164)--(7.525,-2.538)--(7.506,-2.538)--cycle;
+
+    \fill[fill={rgb,255:red,196;green,196;blue,196}] (8.561,-0.164)--(8.580,-0.164)--(8.580,-2.538)--(8.561,-2.538)--cycle;
+
+    \fill[fill={rgb,255:red,196;green,196;blue,196}] (9.616,-0.164)--(9.635,-0.164)--(9.635,-2.538)--(9.616,-2.538)--cycle;
+
+    \fill[fill={rgb,255:red,196;green,196;blue,196}] (10.671,-0.164)--(10.690,-0.164)--(10.690,-2.538)--(10.671,-2.538)--cycle;
+
+    \fill[fill={rgb,255:red,196;green,196;blue,196}] (11.726,-0.164)--(11.745,-0.164)--(11.745,-2.538)--(11.726,-2.538)--cycle;
+
+    \fill[fill={rgb,255:red,196;green,196;blue,196}] (12.782,-0.164)--(12.801,-0.164)--(12.801,-2.538)--(12.782,-2.538)--cycle;
+
+    \fill[fill={rgb,255:red,196;green,196;blue,196}] (13.837,-0.164)--(13.856,-0.164)--(13.856,-2.538)--(13.837,-2.538)--cycle;
+
+    \fill[fill={rgb,255:red,196;green,196;blue,196}] (14.892,-0.164)--(14.911,-0.164)--(14.911,-2.538)--(14.892,-2.538)--cycle;
+
+    \fill[fill={rgb,255:red,196;green,196;blue,196}] (0.130,-0.155)--(14.901,-0.155)--(14.901,-0.174)--(0.130,-0.174)--cycle;
+
+    \fill[fill={rgb,255:red,196;green,196;blue,196}] (0.130,-0.313)--(14.901,-0.313)--(14.901,-0.332)--(0.130,-0.332)--cycle;
+
+    \fill[fill={rgb,255:red,196;green,196;blue,196}] (0.130,-1.368)--(14.901,-1.368)--(14.901,-1.387)--(0.130,-1.387)--cycle;
+
+    \fill[fill={rgb,255:red,196;green,196;blue,196}] (0.130,-2.423)--(14.901,-2.423)--(14.901,-2.442)--(0.130,-2.442)--cycle;
+
+    \fill[fill={rgb,255:red,196;green,196;blue,196}] (0.130,-2.529)--(14.901,-2.529)--(14.901,-2.548)--(0.130,-2.548)--cycle;
+
+    \fill[fill={rgb,255:red,163;green,91;blue,163}] (2.623,-1.378)--(2.014,-1.730)--(2.014,-2.433)--(1.404,-2.081)--(0.795,-2.433)--(0.795,-1.729)--(0.185,-1.378)--(0.795,-1.026)--(0.795,-0.322)--(1.404,-0.674)--(2.014,-0.322)--(2.014,-1.026)--cycle;
+
+    \fill[fill={rgb,255:red,30;green,144;blue,72}] (3.295,-0.323)--(5.405,-0.323)--(5.405,-2.433)--(3.295,-2.433)--cycle;
+
+    \fill[fill={rgb,255:red,245;green,155;blue,34}] (6.942,-0.318)--(7.975,-0.318)--(7.975,-0.848)--(8.505,-0.848)--(8.505,-1.908)--(7.975,-1.908)--(7.975,-2.437)--(6.941,-2.438)--(6.941,-1.908)--(6.412,-1.908)--(6.412,-0.848)--(6.942,-0.848)--cycle;
+
+    \fill[fill={rgb,255:red,5;green,99;blue,165}] (11.711,-1.378)--(11.101,-2.433)--(9.883,-2.433)--(9.273,-1.378)--(9.883,-0.322)--(11.101,-0.322)--cycle;
+
+    \fill[fill={rgb,255:red,255;green,194;blue,34}] (13.512,-0.345)--(13.756,-1.095)--(14.545,-1.095)--(13.907,-1.559)--(14.150,-2.309)--(13.512,-1.846)--(12.874,-2.309)--(13.118,-1.559)--(12.479,-1.095)--(13.268,-1.095)--cycle;
+
+    \draw[mdb canh] (p_g0d)--(p_g14c);
+
+    \draw[mdb canh] (p_g0a)--(p_g14b);
+
+    \draw[mdb canh] (p_g15a)--(p_g19d);
+
+    \draw[mdb canh] (p_g14a)--(p_g14d);
+
+    \node at (0.795,-3.100) {a)};
+
+    \node at (4.213,-3.100) {b)};
+
+    \node at (7.392,-3.100) {c)};
+
+    \node at (10.439,-3.100) {d)};
+
+    \node at (13.380,-3.100) {e)};
+
+    \end{tikzpicture}%
+
+    '

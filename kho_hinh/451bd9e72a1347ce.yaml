@@ -1,0 +1,80 @@
+dhash: 2f085dc4b2207e12ed81e0a8e2586a417512b0205e042d081e9017200b000500
+ti_le: 1.05
+muc:
+- de: d98bacf8e42e
+  nguon: C910 FIG089
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - O = tu_do 111 80
+    - B = tu_do 191 80
+    - S = quay B O -90 2
+    - (_w) = tam O B
+    - _T _U = tiep_diem S (_w)
+    - A = giao S_T OB
+    - _A2 = doi_xung A O
+    rang_buoc:
+    - OB ngang
+    phong: 3.6
+    an_tron:
+    - (_w)
+    khoi:
+    - non O S A
+    - cau O B
+    to:
+    - vung: non O S A
+      mau: '#AEAFD0'
+    - vung: cau O B
+      mau: '#8C8C8C'
+    dut:
+    - _A2-A
+    cham: khong
+    nhan: khong
+    kiem:
+    - OS = 2*OB
+    goc_sai: gốc vẽ chiều cao nón ≈ 1,6 bán kính cầu, đề cho đường kính cầu bằng chiều cao bình
+  tex: '% FIG089 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % S = quay B O -90 2
+
+    % (_w) = tam O B
+
+    % _T _U = tiep_diem S (_w)
+
+    % A = giao S_T OB
+
+    % _A2 = doi_xung A O
+
+    % đã kiểm: OS = 2*OB
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (7.850,-5.510);
+
+    \coordinate (p_A2) at (13.063,-5.510);
+
+    \fill[fill={rgb,255:red,174;green,175;blue,208}] (10.456,-10.025)--(8.011,-6.052)--(7.913,-5.853)--(7.860,-5.648)--(7.852,-5.440)--(7.890,-5.234)--(7.974,-5.033)--(8.101,-4.840)--(8.269,-4.659)--(8.476,-4.493)--(8.718,-4.344)--(8.990,-4.216)--(9.288,-4.111)--(9.607,-4.031)--(9.941,-3.977)--(10.284,-3.949)--(10.629,-3.949)--(10.972,-3.977)--(11.306,-4.031)--(11.624,-4.111)--(11.923,-4.216)--(12.195,-4.344)--(12.437,-4.493)--(12.644,-4.659)--(12.812,-4.840)--(12.939,-5.033)--(13.023,-5.234)--(13.061,-5.440)--(13.053,-5.648)--(13.000,-5.853)--(12.902,-6.052)--cycle;
+
+    \fill[fill={rgb,255:red,140;green,140;blue,140}] (10.456,-5.510) circle[radius=2.258];
+
+    \draw[mdb phu] (p_A2)--(pA);
+
+    \draw[mdb canh] (12.902,-6.052)--(10.456,-10.025);
+
+    \draw[mdb canh] (8.011,-6.052)--(10.456,-10.025);
+
+    \draw[mdb canh] (10.456,-5.510) circle[radius=2.258];
+
+    \draw[mdb canh] (8.199,-4.728) arc[start angle=150.00,end angle=390.00,x radius=2.607,y radius=1.564];
+
+    \draw[mdb canh] (8.199,-5.510) arc[start angle=180.00,end angle=360.00,x radius=2.258,y radius=1.355];
+
+    \draw[mdb phu] (12.714,-5.510) arc[start angle=0.00,end angle=180.00,x radius=2.258,y radius=1.355];
+
+    \draw[mdb phu] (12.714,-4.728) arc[start angle=30.00,end angle=150.00,x radius=2.607,y radius=1.564];
+
+    \end{tikzpicture}%
+
+    '

@@ -1,0 +1,99 @@
+dhash: 02e00188031e2e5e5ac5368968b186a59ea546a132c958cb2e4a0306059c02e0
+ti_le: 1.638
+muc:
+- de: 700cd67e4ea7
+  nguon: LT11 FIG087
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - (O) = tu_do 777.8 335.3 312.1
+    - M = tu_do 59.7 337.5
+    - A B = tiep_diem M (O)
+    - C = tren (O) 480 238
+    - D = giao MC (O) khac C
+    - I = giao MO (O) gan 465 338
+    net:
+    - M-A
+    - M-B
+    - M-O
+    - O-A
+    - O-B
+    - A-B
+    - M-D
+    - O-D
+    - A-D
+    kiem:
+    - MA*MA = MC*MD
+    - MO vuong AB
+    - MA = MB
+    - goc MAI = goc IAB
+    cung: []
+    dut: []
+    goc_vuong: []
+  tex: '% FIG087 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % A B = tiep_diem M (O)
+
+    % D = giao MC (O) khac C
+
+    % I = giao MO (O) gan 465 338
+
+    % đã kiểm: MA*MA = MC*MD; MO vuong AB; MA = MB; goc MAI = goc IAB
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (6.582,-2.838);
+
+    \coordinate (pM) at (0.502,-2.838);
+
+    \coordinate (pA) at (5.437,-0.461);
+
+    \coordinate (pB) at (5.437,-5.215);
+
+    \coordinate (pC) at (4.073,-2.020);
+
+    \coordinate (pD) at (8.484,-1.010);
+
+    \coordinate (pI) at (3.943,-2.838);
+
+    \draw[mdb canh] (pM)--(pA);
+
+    \draw[mdb canh] (pM)--(pB);
+
+    \draw[mdb canh] (pM)--(pO);
+
+    \draw[mdb canh] (pO)--(pA);
+
+    \draw[mdb canh] (pO)--(pB);
+
+    \draw[mdb canh] (pA)--(pB);
+
+    \draw[mdb canh] (pM)--(pD);
+
+    \draw[mdb canh] (pO)--(pD);
+
+    \draw[mdb canh] (pA)--(pD);
+
+    \draw[mdb canh] (6.582,-2.838) circle[radius=2.638];
+
+    \foreach \p in {pO,pM,pA,pB,pC,pD,pI} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (5.270,-0.262) {$A$};
+
+    \node at (5.316,-5.425) {$B$};
+
+    \node at (8.651,-0.811) {$D$};
+
+    \node at (6.749,-3.037) {$O$};
+
+    \node at (0.296,-2.838) {$M$};
+
+    \node at (3.754,-3.064) {$I$};
+
+    \node at (3.906,-1.821) {$C$};
+
+    \end{tikzpicture}%
+
+    '

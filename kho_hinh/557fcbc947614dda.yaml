@@ -1,0 +1,79 @@
+dhash: 050003200b9006c415402d2029245b90319ab5296f0c6924c5aec31663283e81
+ti_le: 0.934
+muc:
+- de: a00b6d13868a
+  nguon: C910 FIG060
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - O = tu_do 66 110
+    - A = tu_do 118 110
+    - d = vuong_goc O OA
+    - S = tren d 66 6
+    khoi:
+    - non O S A
+    dut:
+    - O-S
+    - O-A
+    goc_vuong:
+    - SOA
+    nhan:
+      A: ''
+      S: ''
+    cham:
+    - O
+    to:
+    - non O S A
+    chu:
+    - - $l$
+      - 88
+      - 33
+    - - $h$
+      - 73
+      - 65
+    - - $r$
+      - 87
+      - 101
+  tex: '% FIG060 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % d = vuong_goc O OA
+
+    \definecolor{phma}{HTML}{336688}\definecolor{phmb}{HTML}{CC2244}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (1.757,-2.961);
+
+    \coordinate (pA) at (3.151,-2.961);
+
+    \coordinate (pS) at (1.757,-0.132);
+
+    \fill[fill={rgb,255:red,202;green,238;blue,252}] (1.757,-0.132)--(0.384,-2.878)--(0.365,-2.936)--(0.366,-2.994)--(0.388,-3.052)--(0.429,-3.108)--(0.489,-3.162)--(0.568,-3.214)--(0.664,-3.262)--(0.775,-3.305)--(0.901,-3.344)--(1.039,-3.377)--(1.187,-3.403)--(1.344,-3.424)--(1.507,-3.438)--(1.673,-3.445)--(1.840,-3.445)--(2.007,-3.438)--(2.169,-3.424)--(2.326,-3.403)--(2.475,-3.377)--(2.613,-3.344)--(2.738,-3.305)--(2.850,-3.262)--(2.946,-3.214)--(3.024,-3.162)--(3.085,-3.108)--(3.126,-3.052)--(3.147,-2.994)--(3.149,-2.936)--(3.130,-2.878)--cycle;
+
+    \draw[mdb vach] (1.757,-2.770)--(1.947,-2.770)--(1.947,-2.961);
+
+    \draw[mdb phu,phma] (pO)--(pS);
+
+    \draw[mdb phu,phma] (pO)--(pA);
+
+    \draw[mdb canh,phma] (3.130,-2.878)--(1.757,-0.132);
+
+    \draw[mdb canh,phma] (0.384,-2.878)--(1.757,-0.132);
+
+    \draw[mdb canh,phma] (0.384,-2.878) arc[start angle=170.13,end angle=369.87,x radius=1.394,y radius=0.485];
+
+    \draw[mdb phu,phma] (3.130,-2.878) arc[start angle=9.87,end angle=170.13,x radius=1.394,y radius=0.485];
+
+    \foreach \p in {pO} \fill[phmb] (\p) circle[radius=1.15pt];
+
+    \node at (1.678,-3.178) {$O$};
+
+    \node at (2.341,-0.878) {$l$};
+
+    \node at (1.942,-1.729) {$h$};
+
+    \node at (2.314,-2.687) {$r$};
+
+    \end{tikzpicture}%
+
+    '

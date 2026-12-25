@@ -1,0 +1,129 @@
+dhash: 180018806f00cb108a800b420e48194e1a4e0b480ce28ae0cb006e0038005800
+ti_le: 1.234
+muc:
+- de: cf17914470b6
+  nguon: B2 FIG022
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - O = tu_do 355 443
+    - A = tu_do 1023 443
+    - (O) = tam O r 332
+    - B C = tiep_diem A (O)
+    - H = giao OA BC
+    - D = tren (O) 675 357
+    - t = tiep_tuyen D (O)
+    - E = giao t AB
+    - F = giao t AC
+    - d = vuong_goc O OA
+    - T = giao d AB
+    - V = giao d AC
+    net:
+    - A-T
+    - A-V
+    - T-V
+    - O-A
+    - B-C
+    - O-B
+    - O-C
+    - O-D
+    - O-E
+    - O-F
+    - E-F
+    cham: khong
+    kiem:
+    - OA vuong BC
+    - OH*OA = OB*OB
+  tex: '% FIG022 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % (O) = tam O r 332
+
+    % B C = tiep_diem A (O)
+
+    % H = giao OA BC
+
+    % t = tiep_tuyen D (O)
+
+    % E = giao t AB
+
+    % F = giao t AC
+
+    % d = vuong_goc O OA
+
+    % T = giao d AB
+
+    % V = giao d AC
+
+    % đã kiểm: OA vuong BC; OH*OA = OB*OB
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (3.004,-3.766);
+
+    \coordinate (pA) at (8.643,-3.766);
+
+    \coordinate (pB) at (4.399,-1.333);
+
+    \coordinate (pC) at (4.399,-6.199);
+
+    \coordinate (pH) at (4.399,-3.766);
+
+    \coordinate (pD) at (5.707,-3.018);
+
+    \coordinate (pE) at (5.399,-1.906);
+
+    \coordinate (pF) at (6.288,-5.116);
+
+    \coordinate (pT) at (3.004,-0.533);
+
+    \coordinate (pV) at (3.004,-6.999);
+
+    \draw[mdb canh] (pA)--(pT);
+
+    \draw[mdb canh] (pA)--(pV);
+
+    \draw[mdb canh] (pT)--(pV);
+
+    \draw[mdb canh] (pO)--(pA);
+
+    \draw[mdb canh] (pB)--(pC);
+
+    \draw[mdb canh] (pO)--(pB);
+
+    \draw[mdb canh] (pO)--(pC);
+
+    \draw[mdb canh] (pO)--(pD);
+
+    \draw[mdb canh] (pO)--(pE);
+
+    \draw[mdb canh] (pO)--(pF);
+
+    \draw[mdb canh] (pE)--(pF);
+
+    \draw[mdb canh] (3.004,-3.766) circle[radius=2.805];
+
+    \node at (2.798,-3.766) {$O$};
+
+    \node at (4.566,-1.134) {$B$};
+
+    \node at (4.520,-6.408) {$C$};
+
+    \node at (5.520,-1.697) {$E$};
+
+    \node at (4.209,-3.992) {$H$};
+
+    \node at (5.899,-2.907) {$D$};
+
+    \node at (6.408,-5.326) {$F$};
+
+    \node at (8.848,-3.802) {$A$};
+
+    \node at (2.804,-0.461) {$T$};
+
+    \node at (2.799,-7.035) {$V$};
+
+    \end{tikzpicture}%
+
+    '

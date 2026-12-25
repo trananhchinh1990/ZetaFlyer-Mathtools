@@ -1,0 +1,192 @@
+dhash: 300030007200d100b080ba80b98098c0d480dc20a6909498d52cb40634031503
+ti_le: 1.597
+muc:
+- de: eab82acc840e
+  nguon: B1 FIG015
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - A = tu_do 151 40
+    - B = tu_do 30 331
+    - C = tu_do 555 332
+    - D = hinh_chieu A BC
+    - f = phan_giac BAC
+    - O = giao f BC
+    - M = hinh_chieu O AB
+    - N = hinh_chieu O AC
+    - e = vuong_goc O BC
+    - I = giao e MN
+    - K = giao AI BC
+    - g = song_song I BC
+    - P = giao g AB
+    - Q = giao g AC
+    - (_w) = duong_kinh AO
+    net:
+    - A-B-C-A
+    - A-D
+    - A-O
+    - A-K
+    - M-O-N
+    - M-N
+    - D-M
+    - D-N
+    - P-Q
+    - O-I
+    - P-O-Q
+    goc_vuong:
+    - AMO
+    - ANO
+    - PIO
+    goc:
+    - BAO
+    - OAC
+    - goc: ADB
+      so: 2
+    - goc: AOM
+      so: 2
+    - NDC
+    bang:
+    - - PI
+      - IQ
+    cham: tat_ca
+    kiem:
+    - D M N O cung_tron
+    - goc BDM = goc ODN
+    - BK = KC
+  tex: '% FIG015 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % D = hinh_chieu A BC
+
+    % f = phan_giac BAC
+
+    % O = giao f BC
+
+    % M = hinh_chieu O AB
+
+    % N = hinh_chieu O AC
+
+    % e = vuong_goc O BC
+
+    % I = giao e MN
+
+    % K = giao AI BC
+
+    % g = song_song I BC
+
+    % P = giao g AB
+
+    % Q = giao g AC
+
+    % (_w) = duong_kinh AO
+
+    % đã kiểm: D M N O cung_tron; goc BDM = goc ODN; BK = KC
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (3.274,-0.888);
+
+    \coordinate (pB) at (0.598,-7.252);
+
+    \coordinate (pC) at (12.242,-7.252);
+
+    \coordinate (pD) at (3.274,-7.252);
+
+    \coordinate (pO) at (5.089,-7.252);
+
+    \coordinate (pM) at (1.273,-5.648);
+
+    \coordinate (pN) at (7.485,-3.876);
+
+    \coordinate (pI) at (5.089,-4.559);
+
+    \coordinate (pK) at (6.420,-7.252);
+
+    \coordinate (pP) at (1.730,-4.559);
+
+    \coordinate (pQ) at (8.448,-4.559);
+
+    \draw[mdb vach] (1.346,-5.472)--(1.522,-5.546)--(1.448,-5.721);
+
+    \draw[mdb vach] (7.329,-3.766)--(7.219,-3.921)--(7.374,-4.031);
+
+    \draw[mdb vach] (4.898,-4.559)--(4.898,-4.750)--(5.089,-4.750);
+
+    \draw[mdb vach] (3.151,-1.181) arc[start angle=-112.81,end angle=-74.08,radius=0.317];
+
+    \draw[mdb vach] (3.384,-1.275) arc[start angle=-74.08,end angle=-35.36,radius=0.402];
+
+    \draw[mdb vach] (3.274,-6.935) arc[start angle=90.00,end angle=180.00,radius=0.317];
+
+    \draw[mdb vach] (3.274,-6.875) arc[start angle=90.00,end angle=180.00,radius=0.377];
+
+    \draw[mdb vach] (5.002,-6.947) arc[start angle=105.92,end angle=157.19,radius=0.317];
+
+    \draw[mdb vach] (4.985,-6.889) arc[start angle=105.92,end angle=157.19,radius=0.377];
+
+    \draw[mdb vach] (3.588,-7.001) arc[start angle=38.72,end angle=-0.00,radius=0.402];
+
+    \draw[mdb canh] (pA)--(pB);
+
+    \draw[mdb canh] (pB)--(pC);
+
+    \draw[mdb canh] (pC)--(pA);
+
+    \draw[mdb canh] (pA)--(pD);
+
+    \draw[mdb canh] (pA)--(pO);
+
+    \draw[mdb canh] (pA)--(pK);
+
+    \draw[mdb canh] (pM)--(pO);
+
+    \draw[mdb canh] (pO)--(pN);
+
+    \draw[mdb canh] (pM)--(pN);
+
+    \draw[mdb canh] (pD)--(pM);
+
+    \draw[mdb canh] (pD)--(pN);
+
+    \draw[mdb canh] (pP)--(pQ);
+
+    \draw[mdb canh] (pO)--(pI);
+
+    \draw[mdb canh] (pP)--(pO);
+
+    \draw[mdb canh] (pO)--(pQ);
+
+    \draw[mdb canh] (4.181,-4.070) circle[radius=3.309];
+
+    \draw[mdb vach] (3.378,-4.641)--(3.442,-4.477);
+
+    \draw[mdb vach] (6.736,-4.641)--(6.800,-4.477);
+
+    \foreach \p in {pA,pB,pC,pD,pO,pM,pN,pI,pK,pP,pQ} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (5.128,-7.474) {$O$};
+
+    \node at (3.235,-7.474) {$D$};
+
+    \node at (3.235,-0.667) {$A$};
+
+    \node at (0.996,-5.648) {$M$};
+
+    \node at (7.694,-3.700) {$N$};
+
+    \node at (5.245,-4.289) {$I$};
+
+    \node at (1.548,-4.406) {$P$};
+
+    \node at (8.630,-4.406) {$Q$};
+
+    \node at (6.420,-7.475) {$K$};
+
+    \node at (0.559,-7.474) {$B$};
+
+    \node at (12.363,-7.462) {$C$};
+
+    \end{tikzpicture}%
+
+    '

@@ -1,0 +1,53 @@
+dhash: 27081cc0f0306c61cdc499cea432a80ab832acb69226d4146c09b0701cc02708
+ti_le: 1.0
+muc:
+- de: nab460f060744
+  nguon: TU FIG008
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - (O) = tu_do 140 140 124
+    - B = tren (O) 264 136
+    net:
+    - O-B
+    to:
+    - tron (O)
+    cham:
+    - O
+    nhan:
+      B: ''
+    chu:
+    - - $S=\pi R^2$
+      - 146
+      - 76
+    - - $R$
+      - 199
+      - 180
+  tex: '% FIG008 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+
+    \definecolor{phma}{HTML}{0000FF}\definecolor{phmb}{HTML}{008800}\definecolor{phmc}{HTML}{FF0000}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (1.186,-1.186);
+
+    \coordinate (pB) at (2.237,-1.152);
+
+    \fill[fill={rgb,255:red,191;green,191;blue,191}] (1.186,-1.186) circle[radius=1.051];
+
+    \draw[mdb canh,phma] (pO)--(pB);
+
+    \draw[mdb canh,phmb] (1.186,-1.186) circle[radius=1.051];
+
+    \foreach \p in {pO} \fill[phmc] (\p) circle[radius=1.15pt];
+
+    \node at (0.980,-1.186) {$O$};
+
+    \node at (1.237,-0.644) {$S=\pi R^2$};
+
+    \node at (1.686,-1.525) {$R$};
+
+    \end{tikzpicture}%
+
+    '

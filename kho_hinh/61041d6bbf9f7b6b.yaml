@@ -1,0 +1,388 @@
+dhash: 303034503032e164e4e4e5e6e5e6a1e3a6c3a7e6b1e2a0e4e164703230502030
+ti_le: 1.459
+muc:
+- de: 54ce8b43c545
+  nguon: C910 FIG070
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - _h1 = tu_do 0 0
+    - _h2 = tu_do 1000 0
+    - O2 = tu_do 168 79
+    - A2 = tu_do 168 30
+    - B2 = doi_xung A2 O2
+    - (O2) = tam O2 A2
+    - _t2 = chia B2-A2 1.2
+    - _b2 = chia A2-B2 1.23
+    - O = tu_do 55 79
+    - A = tinh_tien O O2A2
+    - B = doi_xung A O
+    - (O) = tam O A
+    - _t = tinh_tien O O2-_t2
+    - _b = tinh_tien O O2-_b2
+    - _s0 = quay A O 0
+    - _s1 = quay A O 15
+    - _s2 = quay A O 30
+    - _s3 = quay A O 45
+    - _s4 = quay A O 60
+    - _s5 = quay A O 75
+    - _s6 = quay A O 90
+    - _s7 = quay A O 105
+    - _s8 = quay A O 120
+    - _s9 = quay A O 135
+    - _s10 = quay A O 150
+    - _s11 = quay A O 165
+    - _s12 = quay A O 180
+    - _c0 = quay A2 O2 0
+    - _f0 = hinh_chieu _c0 A2B2
+    - _c1 = quay A2 O2 15
+    - _f1 = hinh_chieu _c1 A2B2
+    - _g1 = chia _f1-_c1 0.714
+    - _c2 = quay A2 O2 30
+    - _f2 = hinh_chieu _c2 A2B2
+    - _g2 = chia _f2-_c2 0.714
+    - _c3 = quay A2 O2 45
+    - _f3 = hinh_chieu _c3 A2B2
+    - _g3 = chia _f3-_c3 0.714
+    - _c4 = quay A2 O2 60
+    - _f4 = hinh_chieu _c4 A2B2
+    - _g4 = chia _f4-_c4 0.714
+    - _c5 = quay A2 O2 75
+    - _f5 = hinh_chieu _c5 A2B2
+    - _g5 = chia _f5-_c5 0.714
+    - _c6 = quay A2 O2 90
+    - _f6 = hinh_chieu _c6 A2B2
+    - _g6 = chia _f6-_c6 0.714
+    - _c7 = quay A2 O2 105
+    - _f7 = hinh_chieu _c7 A2B2
+    - _g7 = chia _f7-_c7 0.714
+    - _c8 = quay A2 O2 120
+    - _f8 = hinh_chieu _c8 A2B2
+    - _g8 = chia _f8-_c8 0.714
+    - _c9 = quay A2 O2 135
+    - _f9 = hinh_chieu _c9 A2B2
+    - _g9 = chia _f9-_c9 0.714
+    - _c10 = quay A2 O2 150
+    - _f10 = hinh_chieu _c10 A2B2
+    - _g10 = chia _f10-_c10 0.714
+    - _c11 = quay A2 O2 165
+    - _f11 = hinh_chieu _c11 A2B2
+    - _g11 = chia _f11-_c11 0.714
+    - _c12 = quay A2 O2 180
+    - _f12 = hinh_chieu _c12 A2B2
+    - _g0 = trung_diem A2A2
+    - _g12 = trung_diem B2B2
+    - _m = tu_do 79 85
+    - _n = tu_do 108 85
+    - _r1 = tu_do 52 61
+    - _r2 = tu_do 49 65
+    - _r3 = tu_do 55 68
+    - _r4 = tu_do 61 65
+    - _r5 = tu_do 58 61
+    cung:
+    - '(O) AB qua 6 79 #336699'
+    rang_buoc:
+    - O2A2 = 0.049*_h1-_h2
+    kiem:
+    - OA = O2A2
+    net:
+    - _t-_b
+    - A-B
+    - _t2-A2
+    - B2-_b2
+    - _g0-_g1-_g2-_g3-_g4-_g5-_g6-_g7-_g8-_g9-_g10-_g11-_g12
+    - _r1-_r2-_r3-_r4
+    dut:
+    - A2-B2
+    mui_ten:
+    - _m->_n
+    - _r4->_r5
+    bo_qua:
+      _m-_n: đã vẽ bằng mui_ten
+    nhan:
+      A: $A$
+      B: $B$
+      O: $O$
+      A2: $A$
+      B2: $B$
+      O2: $O$
+    cham:
+    - O
+    - O2
+    chu:
+    - - $R$
+      - 63
+      - 109
+    - - $R$
+      - 177
+      - 109
+    to:
+    - vung: _s0-_s1-_s2-_s3-_s4-_s5-_s6-_s7-_s8-_s9-_s10-_s11-_s12
+      mau: '#FFEB00'
+    - vung: _c0-_c1-_c2-_c3-_c4-_c5-_c6-_c7-_c8-_c9-_c10-_c11-_c12
+      mau: '#F4F8A8'
+    - tron (O2)
+    - vung: _g0-_g1-_g2-_g3-_g4-_g5-_g6-_g7-_g8-_g9-_g10-_g11-_g12
+      mau: '#58C878'
+  tex: '% FIG070 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % B2 = doi_xung A2 O2
+
+    % (O2) = tam O2 A2
+
+    % _t2 = chia B2-A2 1.2
+
+    % _b2 = chia A2-B2 1.23
+
+    % A = tinh_tien O O2A2
+
+    % B = doi_xung A O
+
+    % (O) = tam O A
+
+    % _t = tinh_tien O O2-_t2
+
+    % _b = tinh_tien O O2-_b2
+
+    % _s0 = quay A O 0
+
+    % _s1 = quay A O 15
+
+    % _s2 = quay A O 30
+
+    % _s3 = quay A O 45
+
+    % _s4 = quay A O 60
+
+    % _s5 = quay A O 75
+
+    % _s6 = quay A O 90
+
+    % _s7 = quay A O 105
+
+    % _s8 = quay A O 120
+
+    % _s9 = quay A O 135
+
+    % _s10 = quay A O 150
+
+    % _s11 = quay A O 165
+
+    % _s12 = quay A O 180
+
+    % _c0 = quay A2 O2 0
+
+    % _f0 = hinh_chieu _c0 A2B2
+
+    % _c1 = quay A2 O2 15
+
+    % _f1 = hinh_chieu _c1 A2B2
+
+    % _g1 = chia _f1-_c1 0.714
+
+    % _c2 = quay A2 O2 30
+
+    % _f2 = hinh_chieu _c2 A2B2
+
+    % _g2 = chia _f2-_c2 0.714
+
+    % _c3 = quay A2 O2 45
+
+    % _f3 = hinh_chieu _c3 A2B2
+
+    % _g3 = chia _f3-_c3 0.714
+
+    % _c4 = quay A2 O2 60
+
+    % _f4 = hinh_chieu _c4 A2B2
+
+    % _g4 = chia _f4-_c4 0.714
+
+    % _c5 = quay A2 O2 75
+
+    % _f5 = hinh_chieu _c5 A2B2
+
+    % _g5 = chia _f5-_c5 0.714
+
+    % _c6 = quay A2 O2 90
+
+    % _f6 = hinh_chieu _c6 A2B2
+
+    % _g6 = chia _f6-_c6 0.714
+
+    % _c7 = quay A2 O2 105
+
+    % _f7 = hinh_chieu _c7 A2B2
+
+    % _g7 = chia _f7-_c7 0.714
+
+    % _c8 = quay A2 O2 120
+
+    % _f8 = hinh_chieu _c8 A2B2
+
+    % _g8 = chia _f8-_c8 0.714
+
+    % _c9 = quay A2 O2 135
+
+    % _f9 = hinh_chieu _c9 A2B2
+
+    % _g9 = chia _f9-_c9 0.714
+
+    % _c10 = quay A2 O2 150
+
+    % _f10 = hinh_chieu _c10 A2B2
+
+    % _g10 = chia _f10-_c10 0.714
+
+    % _c11 = quay A2 O2 165
+
+    % _f11 = hinh_chieu _c11 A2B2
+
+    % _g11 = chia _f11-_c11 0.714
+
+    % _c12 = quay A2 O2 180
+
+    % _f12 = hinh_chieu _c12 A2B2
+
+    % _g0 = trung_diem A2A2
+
+    % _g12 = trung_diem B2B2
+
+    % đã kiểm: OA = O2A2
+
+    \definecolor{phma}{HTML}{226699}\definecolor{phmb}{HTML}{993355}\definecolor{phmc}{HTML}{33AA66}\definecolor{phmd}{HTML}{FFEE00}\definecolor{phme}{HTML}{336699}\definecolor{phmf}{HTML}{BB4433}\begin{tikzpicture}[line
+    cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO2) at (4.458,-2.075);
+
+    \coordinate (pA2) at (4.458,-0.761);
+
+    \coordinate (pB2) at (4.458,-3.389);
+
+    \coordinate (p_t2) at (4.458,-0.235);
+
+    \coordinate (p_b2) at (4.458,-3.994);
+
+    \coordinate (pO) at (1.648,-2.027);
+
+    \coordinate (pA) at (1.648,-0.713);
+
+    \coordinate (pB) at (1.648,-3.341);
+
+    \coordinate (p_t) at (1.648,-0.187);
+
+    \coordinate (p_b) at (1.648,-3.946);
+
+    \coordinate (p_g1) at (4.215,-0.806);
+
+    \coordinate (p_g2) at (3.989,-0.937);
+
+    \coordinate (p_g3) at (3.794,-1.146);
+
+    \coordinate (p_g4) at (3.645,-1.418);
+
+    \coordinate (p_g5) at (3.551,-1.735);
+
+    \coordinate (p_g6) at (3.519,-2.075);
+
+    \coordinate (p_g7) at (3.551,-2.415);
+
+    \coordinate (p_g8) at (3.645,-2.732);
+
+    \coordinate (p_g9) at (3.794,-3.004);
+
+    \coordinate (p_g10) at (3.989,-3.213);
+
+    \coordinate (p_g11) at (4.215,-3.344);
+
+    \coordinate (p_g0) at (4.458,-0.761);
+
+    \coordinate (p_g12) at (4.458,-3.389);
+
+    \coordinate (p_r1) at (1.435,-1.793);
+
+    \coordinate (p_r2) at (1.434,-1.794);
+
+    \coordinate (p_r3) at (1.511,-1.795);
+
+    \coordinate (p_r4) at (1.615,-1.714);
+
+    \fill[fill={rgb,255:red,255;green,235;blue,0}] (1.648,-0.713)--(1.308,-0.757)--(0.991,-0.889)--(0.718,-1.097)--(0.510,-1.370)--(0.378,-1.687)--(0.333,-2.027)--(0.378,-2.367)--(0.510,-2.684)--(0.718,-2.956)--(0.991,-3.165)--(1.308,-3.296)--(1.648,-3.341)--cycle;
+
+    \fill[fill={rgb,255:red,244;green,248;blue,168}] (4.458,-0.761)--(4.118,-0.806)--(3.801,-0.937)--(3.529,-1.146)--(3.320,-1.418)--(3.188,-1.735)--(3.144,-2.075)--(3.188,-2.415)--(3.320,-2.732)--(3.529,-3.004)--(3.801,-3.213)--(4.118,-3.344)--(4.458,-3.389)--cycle;
+
+    \fill[fill={rgb,255:red,255;green,251;blue,178}] (4.458,-2.075) circle[radius=1.314];
+
+    \fill[fill={rgb,255:red,88;green,200;blue,120}] (4.458,-0.761)--(4.215,-0.806)--(3.989,-0.937)--(3.794,-1.146)--(3.645,-1.418)--(3.551,-1.735)--(3.519,-2.075)--(3.551,-2.415)--(3.645,-2.732)--(3.794,-3.004)--(3.989,-3.213)--(4.215,-3.344)--(4.458,-3.389)--cycle;
+
+    \draw[mdb canh,phma] (p_t)--(p_b);
+
+    \draw[mdb canh,phmb] (pA)--(pB);
+
+    \draw[mdb canh,phma] (p_t2)--(pA2);
+
+    \draw[mdb canh,phma] (pB2)--(p_b2);
+
+    \draw[mdb canh,phma] (p_g0)--(p_g1);
+
+    \draw[mdb canh,phma] (p_g1)--(p_g2);
+
+    \draw[mdb canh,phmc] (p_g2)--(p_g3);
+
+    \draw[mdb canh,phma] (p_g3)--(p_g4);
+
+    \draw[mdb canh,phmc] (p_g4)--(p_g5);
+
+    \draw[mdb canh,phma] (p_g5)--(p_g6);
+
+    \draw[mdb canh,phma] (p_g6)--(p_g7);
+
+    \draw[mdb canh,phma] (p_g7)--(p_g8);
+
+    \draw[mdb canh,phma] (p_g8)--(p_g9);
+
+    \draw[mdb canh,phma] (p_g9)--(p_g10);
+
+    \draw[mdb canh,phma] (p_g10)--(p_g11);
+
+    \draw[mdb canh,phma] (p_g11)--(p_g12);
+
+    \draw[mdb canh,phmb] (p_r1)--(p_r2);
+
+    \draw[mdb canh,phmb] (p_r2)--(p_r3);
+
+    \draw[mdb canh,phmb] (p_r3)--(p_r4);
+
+    \draw[mdb phu,phmc] (pA2)--(pB2);
+
+    \draw[mdb canh,phma] (4.458,-2.075) circle[radius=1.314];
+
+    \draw[mdb canh,phme] (1.648,-0.713) arc[start angle=90.00,end angle=270.00,radius=1.314];
+
+    \draw[line width=0.5pt,phmb,-{Stealth[length=1.8mm]}] (2.095,-2.249)--(2.865,-2.253);
+
+    \draw[line width=0.5pt,phmb,-{Stealth[length=1.8mm]}] (1.615,-1.714)--(1.542,-1.609);
+
+    \foreach \p in {pO,pO2} \fill[phmf] (\p) circle[radius=1.15pt];
+
+    \node at (1.448,-2.100) {$O$};
+
+    \node at (4.647,-0.535) {$A$};
+
+    \node at (4.647,-3.615) {$B$};
+
+    \node at (1.458,-0.487) {$A$};
+
+    \node at (1.458,-3.567) {$B$};
+
+    \node at (4.662,-2.111) {$O$};
+
+    \node at (1.667,-2.884) {$R$};
+
+    \node at (4.693,-2.901) {$R$};
+
+    \end{tikzpicture}%
+
+    '

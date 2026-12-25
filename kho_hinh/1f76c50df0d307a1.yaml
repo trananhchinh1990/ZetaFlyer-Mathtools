@@ -1,0 +1,128 @@
+dhash: a000a000a0008000a800b040b000a4802c60c998d0cd9064871280e8813c0b4e
+ti_le: 1.075
+muc:
+- de: 187115312c77
+  nguon: B2 FIG018
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - A = tu_do 40 532
+    - B = tu_do 571 540
+    - O = trung_diem AB
+    - (O) = duong_kinh AB
+    - a = vuong_goc A AB
+    - M = tren (O) 253 275
+    - I = giao BM a
+    - p = phan_giac IAM
+    - E = giao p (O) khac A
+    - F = giao p BM
+    - K = giao BE AM
+    - H = giao BE a
+    - _x = tren a 47 3
+    net:
+    - A-_x
+    - A-B
+    - B-I
+    - A-M
+    - A-F
+    - B-H
+    cung:
+    - (O) AB qua M
+    goc:
+    - IAM
+    chu:
+    - - $x$
+      - 26
+      - 53
+    cham: tat_ca
+    kiem:
+    - E F M K cung_tron
+    - BA = BF
+    - FK // AH
+  tex: '% FIG018 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % O = trung_diem AB
+
+    % (O) = duong_kinh AB
+
+    % a = vuong_goc A AB
+
+    % I = giao BM a
+
+    % p = phan_giac IAM
+
+    % E = giao p (O) khac A
+
+    % F = giao p BM
+
+    % K = giao BE AM
+
+    % H = giao BE a
+
+    % đã kiểm: E F M K cung_tron; BA = BF; FK // AH
+
+    \definecolor{phma}{HTML}{000088}\definecolor{phmb}{HTML}{008800}\definecolor{phmc}{HTML}{FF0000}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (0.572,-7.151);
+
+    \coordinate (pB) at (7.691,-7.151);
+
+    \coordinate (pO) at (4.132,-7.151);
+
+    \coordinate (pM) at (3.378,-3.672);
+
+    \coordinate (pI) at (0.572,-1.409);
+
+    \coordinate (pE) at (1.361,-4.916);
+
+    \coordinate (pF) at (2.150,-2.681);
+
+    \coordinate (pK) at (2.150,-5.195);
+
+    \coordinate (pH) at (0.572,-4.638);
+
+    \coordinate (p_x) at (0.572,-0.065);
+
+    \draw[mdb vach,phma] (0.572,-6.833) arc[start angle=90.00,end angle=51.11,radius=0.317];
+
+    \draw[mdb canh,phma] (pA)--(p_x);
+
+    \draw[mdb canh,phma] (pA)--(pB);
+
+    \draw[mdb canh,phma] (pB)--(pI);
+
+    \draw[mdb canh,phma] (pA)--(pM);
+
+    \draw[mdb canh,phma] (pA)--(pF);
+
+    \draw[mdb canh,phma] (pB)--(pH);
+
+    \draw[mdb canh,phmb] (7.691,-7.151) arc[start angle=0.00,end angle=180.00,radius=3.559];
+
+    \foreach \p in {pA,pB,pO,pM,pI,pE,pF,pK,pH} \fill[phmc] (\p) circle[radius=1.15pt];
+
+    \node at (0.390,-7.304) {$A$};
+
+    \node at (1.187,-4.615) {$E$};
+
+    \node at (3.469,-3.422) {$M$};
+
+    \node at (7.858,-7.350) {$B$};
+
+    \node at (2.253,-5.478) {$K$};
+
+    \node at (2.317,-2.482) {$F$};
+
+    \node at (0.380,-4.526) {$H$};
+
+    \node at (0.380,-1.520) {$I$};
+
+    \node at (4.132,-7.374) {$O$};
+
+    \node at (0.295,-0.739) {$x$};
+
+    \end{tikzpicture}%
+
+    '

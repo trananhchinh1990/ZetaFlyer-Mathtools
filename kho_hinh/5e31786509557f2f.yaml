@@ -1,0 +1,99 @@
+dhash: 080029003d006c70d8989a88b20437542704613ccf9ac0b0a0e49fc848c00140
+ti_le: 0.972
+muc:
+- de: d28062163d47
+  nguon: C8B2a FIG025
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - (O) = tu_do 204 233 182
+    - A = tren (O) 161 66
+    - B = tren (O) 381 272
+    - C = tren (O) 273 391
+    - D = tren (O) 63 342
+    net:
+    - A-D
+    - A-C
+    - B-D
+    - B-C
+    - D-C
+    dut_tron:
+    - (O)
+    cham:
+    - A
+    - B
+    - C
+    - D
+    nhan:
+      O: ''
+    goc:
+    - goc: DAC
+      so: 2
+      to: true
+    - goc: DBC
+      so: 2
+      to: true
+    chu:
+    - - $\alpha$
+      - 160
+      - 143
+    - - $\alpha$
+      - 316
+      - 310
+    kiem:
+    - goc DAC = goc DBC
+    - A B C D cung_tron
+  tex: '% FIG025 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+
+    % đã kiểm: goc DAC = goc DBC; A B C D cung_tron
+
+    \definecolor{phma}{HTML}{000088}\definecolor{phmb}{HTML}{007700}\definecolor{phmc}{HTML}{FF0000}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (1.302,-0.563);
+
+    \coordinate (pB) at (3.036,-2.267);
+
+    \coordinate (pC) at (2.139,-3.322);
+
+    \coordinate (pD) at (0.514,-2.903);
+
+    \fill[black!22] (1.302,-0.563)--(1.201,-0.864) arc[start angle=-108.60,end angle=-73.13,radius=0.317]--cycle;\draw[mdb vach,phma] (1.201,-0.864) arc[start angle=-108.60,end angle=-73.13,radius=0.317];
+
+    \draw[mdb vach,phma] (1.181,-0.920) arc[start angle=-108.60,end angle=-73.13,radius=0.377];
+
+    \fill[black!22] (3.036,-2.267)--(2.728,-2.345) arc[start angle=-165.85,end angle=-130.38,radius=0.317]--cycle;\draw[mdb vach,phma] (2.728,-2.345) arc[start angle=-165.85,end angle=-130.38,radius=0.317];
+
+    \draw[mdb vach,phma] (2.670,-2.359) arc[start angle=-165.85,end angle=-130.38,radius=0.377];
+
+    \draw[mdb canh,phma] (pA)--(pD);
+
+    \draw[mdb canh,phma] (pA)--(pC);
+
+    \draw[mdb canh,phma] (pB)--(pD);
+
+    \draw[mdb canh,phma] (pB)--(pC);
+
+    \draw[mdb canh,phma] (pD)--(pC);
+
+    \draw[mdb phu,phmb] (1.621,-1.972) circle[radius=1.445];
+
+    \foreach \p in {pA,pB,pC,pD} \fill[phmc] (\p) circle[radius=1.15pt];
+
+    \node at (3.236,-2.340) {$B$};
+
+    \node at (1.223,-0.346) {$A$};
+
+    \node at (0.332,-3.056) {$D$};
+
+    \node at (2.306,-3.521) {$C$};
+
+    \node at (1.269,-1.211) {$\alpha$};
+
+    \node at (2.507,-2.626) {$\alpha$};
+
+    \end{tikzpicture}%
+
+    '

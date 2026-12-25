@@ -1,0 +1,1892 @@
+dhash: 15085874b1ec6b18d974d3249964ab6aab22b1269b249164a72881b2d0e4e000
+ti_le: 1.009
+muc:
+- de: 087cd1fa60b5
+  nguon: C910 FIG080
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - _h1 = tu_do 0 0
+    - _h2 = tu_do 1000 0
+    - _w = quay _h2 _h1 -90
+    - _x1 = chia _h1-_h2 0.03500
+    - _y1 = chia _h1-_w 0.10800
+    - A = tinh_tien _x1 _h1-_y1
+    - _x2 = chia _h1-_h2 0.10200
+    - _y2 = chia _h1-_w 0.02800
+    - B = tinh_tien _x2 _h1-_y2
+    - _x3 = chia _h1-_h2 0.29300
+    - _y3 = chia _h1-_w 0.02800
+    - C = tinh_tien _x3 _h1-_y3
+    - _x4 = chia _h1-_h2 0.22600
+    - _y4 = chia _h1-_w 0.10800
+    - D = tinh_tien _x4 _h1-_y4
+    - _x5 = chia _h1-_h2 0.03500
+    - _y5 = chia _h1-_w 0.29900
+    - A' = tinh_tien _x5 _h1-_y5
+    - _x6 = chia _h1-_h2 0.10200
+    - _y6 = chia _h1-_w 0.21900
+    - B' = tinh_tien _x6 _h1-_y6
+    - _x7 = chia _h1-_h2 0.29300
+    - _y7 = chia _h1-_w 0.21900
+    - C' = tinh_tien _x7 _h1-_y7
+    - _x8 = chia _h1-_h2 0.22600
+    - _y8 = chia _h1-_w 0.29900
+    - D' = tinh_tien _x8 _h1-_y8
+    - _x9 = chia _h1-_h2 0.16400
+    - _y9 = chia _h1-_w 0.16400
+    - O = tinh_tien _x9 _h1-_y9
+    - _x10 = chia _h1-_h2 0.16400
+    - _y10 = chia _h1-_w 0.06800
+    - _N = tinh_tien _x10 _h1-_y10
+    - _x11 = chia _h1-_h2 0.16400
+    - _y11 = chia _h1-_w 0.26000
+    - _S = tinh_tien _x11 _h1-_y11
+    - _x12 = chia _h1-_h2 0.06800
+    - _y12 = chia _h1-_w 0.16400
+    - _W = tinh_tien _x12 _h1-_y12
+    - _x13 = chia _h1-_h2 0.26000
+    - _y13 = chia _h1-_w 0.16400
+    - _E = tinh_tien _x13 _h1-_y13
+    - _x14 = chia _h1-_h2 0.16400
+    - _y14 = chia _h1-_w 0.16400
+    - _cZ = tinh_tien _x14 _h1-_y14
+    - _x15 = chia _h1-_h2 0.26000
+    - _y15 = chia _h1-_w 0.16400
+    - _p15 = tinh_tien _x15 _h1-_y15
+    - (Z) = tam _cZ _p15
+    - _x16 = chia _h1-_h2 0.26000
+    - _y16 = chia _h1-_w 0.16400
+    - _p16 = tinh_tien _x16 _h1-_y16
+    - _x17 = chia _h1-_h2 0.25918
+    - _y17 = chia _h1-_w 0.16974
+    - _p17 = tinh_tien _x17 _h1-_y17
+    - _x18 = chia _h1-_h2 0.25673
+    - _y18 = chia _h1-_w 0.17539
+    - _p18 = tinh_tien _x18 _h1-_y18
+    - _x19 = chia _h1-_h2 0.25269
+    - _y19 = chia _h1-_w 0.18084
+    - _p19 = tinh_tien _x19 _h1-_y19
+    - _x20 = chia _h1-_h2 0.24714
+    - _y20 = chia _h1-_w 0.18600
+    - _p20 = tinh_tien _x20 _h1-_y20
+    - _x21 = chia _h1-_h2 0.24016
+    - _y21 = chia _h1-_w 0.19079
+    - _p21 = tinh_tien _x21 _h1-_y21
+    - _x22 = chia _h1-_h2 0.23188
+    - _y22 = chia _h1-_w 0.19511
+    - _p22 = tinh_tien _x22 _h1-_y22
+    - _x23 = chia _h1-_h2 0.22244
+    - _y23 = chia _h1-_w 0.19891
+    - _p23 = tinh_tien _x23 _h1-_y23
+    - _x24 = chia _h1-_h2 0.21200
+    - _y24 = chia _h1-_w 0.20211
+    - _p24 = tinh_tien _x24 _h1-_y24
+    - _x25 = chia _h1-_h2 0.20074
+    - _y25 = chia _h1-_w 0.20465
+    - _p25 = tinh_tien _x25 _h1-_y25
+    - _x26 = chia _h1-_h2 0.18885
+    - _y26 = chia _h1-_w 0.20650
+    - _p26 = tinh_tien _x26 _h1-_y26
+    - _x27 = chia _h1-_h2 0.17653
+    - _y27 = chia _h1-_w 0.20762
+    - _p27 = tinh_tien _x27 _h1-_y27
+    - _x28 = chia _h1-_h2 0.16400
+    - _y28 = chia _h1-_w 0.20800
+    - _p28 = tinh_tien _x28 _h1-_y28
+    - _x29 = chia _h1-_h2 0.15147
+    - _y29 = chia _h1-_w 0.20762
+    - _p29 = tinh_tien _x29 _h1-_y29
+    - _x30 = chia _h1-_h2 0.13915
+    - _y30 = chia _h1-_w 0.20650
+    - _p30 = tinh_tien _x30 _h1-_y30
+    - _x31 = chia _h1-_h2 0.12726
+    - _y31 = chia _h1-_w 0.20465
+    - _p31 = tinh_tien _x31 _h1-_y31
+    - _x32 = chia _h1-_h2 0.11600
+    - _y32 = chia _h1-_w 0.20211
+    - _p32 = tinh_tien _x32 _h1-_y32
+    - _x33 = chia _h1-_h2 0.10556
+    - _y33 = chia _h1-_w 0.19891
+    - _p33 = tinh_tien _x33 _h1-_y33
+    - _x34 = chia _h1-_h2 0.09612
+    - _y34 = chia _h1-_w 0.19511
+    - _p34 = tinh_tien _x34 _h1-_y34
+    - _x35 = chia _h1-_h2 0.08784
+    - _y35 = chia _h1-_w 0.19079
+    - _p35 = tinh_tien _x35 _h1-_y35
+    - _x36 = chia _h1-_h2 0.08086
+    - _y36 = chia _h1-_w 0.18600
+    - _p36 = tinh_tien _x36 _h1-_y36
+    - _x37 = chia _h1-_h2 0.07531
+    - _y37 = chia _h1-_w 0.18084
+    - _p37 = tinh_tien _x37 _h1-_y37
+    - _x38 = chia _h1-_h2 0.07127
+    - _y38 = chia _h1-_w 0.17539
+    - _p38 = tinh_tien _x38 _h1-_y38
+    - _x39 = chia _h1-_h2 0.06882
+    - _y39 = chia _h1-_w 0.16974
+    - _p39 = tinh_tien _x39 _h1-_y39
+    - _x40 = chia _h1-_h2 0.06800
+    - _y40 = chia _h1-_w 0.16400
+    - _p40 = tinh_tien _x40 _h1-_y40
+    - _x41 = chia _h1-_h2 0.06882
+    - _y41 = chia _h1-_w 0.15826
+    - _p41 = tinh_tien _x41 _h1-_y41
+    - _x42 = chia _h1-_h2 0.07127
+    - _y42 = chia _h1-_w 0.15261
+    - _p42 = tinh_tien _x42 _h1-_y42
+    - _x43 = chia _h1-_h2 0.07531
+    - _y43 = chia _h1-_w 0.14716
+    - _p43 = tinh_tien _x43 _h1-_y43
+    - _x44 = chia _h1-_h2 0.08086
+    - _y44 = chia _h1-_w 0.14200
+    - _p44 = tinh_tien _x44 _h1-_y44
+    - _x45 = chia _h1-_h2 0.08784
+    - _y45 = chia _h1-_w 0.13721
+    - _p45 = tinh_tien _x45 _h1-_y45
+    - _x46 = chia _h1-_h2 0.09612
+    - _y46 = chia _h1-_w 0.13289
+    - _p46 = tinh_tien _x46 _h1-_y46
+    - _x47 = chia _h1-_h2 0.10556
+    - _y47 = chia _h1-_w 0.12909
+    - _p47 = tinh_tien _x47 _h1-_y47
+    - _x48 = chia _h1-_h2 0.11600
+    - _y48 = chia _h1-_w 0.12589
+    - _p48 = tinh_tien _x48 _h1-_y48
+    - _x49 = chia _h1-_h2 0.12726
+    - _y49 = chia _h1-_w 0.12335
+    - _p49 = tinh_tien _x49 _h1-_y49
+    - _x50 = chia _h1-_h2 0.13915
+    - _y50 = chia _h1-_w 0.12150
+    - _p50 = tinh_tien _x50 _h1-_y50
+    - _x51 = chia _h1-_h2 0.15147
+    - _y51 = chia _h1-_w 0.12038
+    - _p51 = tinh_tien _x51 _h1-_y51
+    - _x52 = chia _h1-_h2 0.16400
+    - _y52 = chia _h1-_w 0.12000
+    - _p52 = tinh_tien _x52 _h1-_y52
+    - _x53 = chia _h1-_h2 0.17653
+    - _y53 = chia _h1-_w 0.12038
+    - _p53 = tinh_tien _x53 _h1-_y53
+    - _x54 = chia _h1-_h2 0.18885
+    - _y54 = chia _h1-_w 0.12150
+    - _p54 = tinh_tien _x54 _h1-_y54
+    - _x55 = chia _h1-_h2 0.20074
+    - _y55 = chia _h1-_w 0.12335
+    - _p55 = tinh_tien _x55 _h1-_y55
+    - _x56 = chia _h1-_h2 0.21200
+    - _y56 = chia _h1-_w 0.12589
+    - _p56 = tinh_tien _x56 _h1-_y56
+    - _x57 = chia _h1-_h2 0.22244
+    - _y57 = chia _h1-_w 0.12909
+    - _p57 = tinh_tien _x57 _h1-_y57
+    - _x58 = chia _h1-_h2 0.23188
+    - _y58 = chia _h1-_w 0.13289
+    - _p58 = tinh_tien _x58 _h1-_y58
+    - _x59 = chia _h1-_h2 0.24016
+    - _y59 = chia _h1-_w 0.13721
+    - _p59 = tinh_tien _x59 _h1-_y59
+    - _x60 = chia _h1-_h2 0.24714
+    - _y60 = chia _h1-_w 0.14200
+    - _p60 = tinh_tien _x60 _h1-_y60
+    - _x61 = chia _h1-_h2 0.25269
+    - _y61 = chia _h1-_w 0.14716
+    - _p61 = tinh_tien _x61 _h1-_y61
+    - _x62 = chia _h1-_h2 0.25673
+    - _y62 = chia _h1-_w 0.15261
+    - _p62 = tinh_tien _x62 _h1-_y62
+    - _x63 = chia _h1-_h2 0.25918
+    - _y63 = chia _h1-_w 0.15826
+    - _p63 = tinh_tien _x63 _h1-_y63
+    - _x64 = chia _h1-_h2 0.26000
+    - _y64 = chia _h1-_w 0.16400
+    - _p64 = tinh_tien _x64 _h1-_y64
+    dut_tron:
+    - (Z)
+    net:
+    - A-B-C-D-A
+    - A-A'-D'-D
+    - C-C'-D'
+    - A-C
+    - C-D'
+    dut:
+    - B-B'
+    - A'-B'-C'
+    - A-B'-D'
+    - _W-_E
+    - _N-_S
+    - _p16-_p17-_p18-_p19-_p20-_p21-_p22-_p23-_p24-_p25-_p26-_p27-_p28-_p29-_p30-_p31-_p32-_p33-_p34-_p35-_p36-_p37-_p38-_p39-_p40-_p41-_p42-_p43-_p44-_p45-_p46-_p47-_p48-_p49-_p50-_p51-_p52-_p53-_p54-_p55-_p56-_p57-_p58-_p59-_p60-_p61-_p62-_p63-_p64
+    nhan:
+      A: $A$
+      B: $B$
+      C: $C$
+      D: $D$
+      A': $A'$
+      B': $B'$
+      C': $C'$
+      D': $D'$
+      O: $O$
+      Z: ''
+    cham:
+    - A
+    - B
+    - C
+    - D
+    - A'
+    - B'
+    - C'
+    - D'
+    - O
+    - _N
+    - _S
+    - _W
+    - _E
+  tex: '% FIG080 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % _w = quay _h2 _h1 -90
+
+    % _x1 = chia _h1-_h2 0.0003500
+
+    % _y1 = chia _h1-_w 0.0010800
+
+    % A = tinh_tien _x1 _h1-_y1
+
+    % _x2 = chia _h1-_h2 0.0010200
+
+    % _y2 = chia _h1-_w 0.0002800
+
+    % B = tinh_tien _x2 _h1-_y2
+
+    % _x3 = chia _h1-_h2 0.0029300
+
+    % _y3 = chia _h1-_w 0.0002800
+
+    % C = tinh_tien _x3 _h1-_y3
+
+    % _x4 = chia _h1-_h2 0.0022600
+
+    % _y4 = chia _h1-_w 0.0010800
+
+    % D = tinh_tien _x4 _h1-_y4
+
+    % _x5 = chia _h1-_h2 0.0003500
+
+    % _y5 = chia _h1-_w 0.0029900
+
+    % A'' = tinh_tien _x5 _h1-_y5
+
+    % _x6 = chia _h1-_h2 0.0010200
+
+    % _y6 = chia _h1-_w 0.0021900
+
+    % B'' = tinh_tien _x6 _h1-_y6
+
+    % _x7 = chia _h1-_h2 0.0029300
+
+    % _y7 = chia _h1-_w 0.0021900
+
+    % C'' = tinh_tien _x7 _h1-_y7
+
+    % _x8 = chia _h1-_h2 0.0022600
+
+    % _y8 = chia _h1-_w 0.0029900
+
+    % D'' = tinh_tien _x8 _h1-_y8
+
+    % _x9 = chia _h1-_h2 0.0016400
+
+    % _y9 = chia _h1-_w 0.0016400
+
+    % O = tinh_tien _x9 _h1-_y9
+
+    % _x10 = chia _h1-_h2 0.0016400
+
+    % _y10 = chia _h1-_w 0.0006800
+
+    % _N = tinh_tien _x10 _h1-_y10
+
+    % _x11 = chia _h1-_h2 0.0016400
+
+    % _y11 = chia _h1-_w 0.0026000
+
+    % _S = tinh_tien _x11 _h1-_y11
+
+    % _x12 = chia _h1-_h2 0.0006800
+
+    % _y12 = chia _h1-_w 0.0016400
+
+    % _W = tinh_tien _x12 _h1-_y12
+
+    % _x13 = chia _h1-_h2 0.0026000
+
+    % _y13 = chia _h1-_w 0.0016400
+
+    % _E = tinh_tien _x13 _h1-_y13
+
+    % _x14 = chia _h1-_h2 0.0016400
+
+    % _y14 = chia _h1-_w 0.0016400
+
+    % _cZ = tinh_tien _x14 _h1-_y14
+
+    % _x15 = chia _h1-_h2 0.0026000
+
+    % _y15 = chia _h1-_w 0.0016400
+
+    % _p15 = tinh_tien _x15 _h1-_y15
+
+    % (Z) = tam _cZ _p15
+
+    % _x16 = chia _h1-_h2 0.0026000
+
+    % _y16 = chia _h1-_w 0.0016400
+
+    % _p16 = tinh_tien _x16 _h1-_y16
+
+    % _x17 = chia _h1-_h2 0.0025918
+
+    % _y17 = chia _h1-_w 0.0016974
+
+    % _p17 = tinh_tien _x17 _h1-_y17
+
+    % _x18 = chia _h1-_h2 0.0025673
+
+    % _y18 = chia _h1-_w 0.0017539
+
+    % _p18 = tinh_tien _x18 _h1-_y18
+
+    % _x19 = chia _h1-_h2 0.0025269
+
+    % _y19 = chia _h1-_w 0.0018084
+
+    % _p19 = tinh_tien _x19 _h1-_y19
+
+    % _x20 = chia _h1-_h2 0.0024714
+
+    % _y20 = chia _h1-_w 0.0018600
+
+    % _p20 = tinh_tien _x20 _h1-_y20
+
+    % _x21 = chia _h1-_h2 0.0024016
+
+    % _y21 = chia _h1-_w 0.0019079
+
+    % _p21 = tinh_tien _x21 _h1-_y21
+
+    % _x22 = chia _h1-_h2 0.0023188
+
+    % _y22 = chia _h1-_w 0.0019511
+
+    % _p22 = tinh_tien _x22 _h1-_y22
+
+    % _x23 = chia _h1-_h2 0.0022244
+
+    % _y23 = chia _h1-_w 0.0019891
+
+    % _p23 = tinh_tien _x23 _h1-_y23
+
+    % _x24 = chia _h1-_h2 0.0021200
+
+    % _y24 = chia _h1-_w 0.0020211
+
+    % _p24 = tinh_tien _x24 _h1-_y24
+
+    % _x25 = chia _h1-_h2 0.0020074
+
+    % _y25 = chia _h1-_w 0.0020465
+
+    % _p25 = tinh_tien _x25 _h1-_y25
+
+    % _x26 = chia _h1-_h2 0.0018885
+
+    % _y26 = chia _h1-_w 0.0020650
+
+    % _p26 = tinh_tien _x26 _h1-_y26
+
+    % _x27 = chia _h1-_h2 0.0017653
+
+    % _y27 = chia _h1-_w 0.0020762
+
+    % _p27 = tinh_tien _x27 _h1-_y27
+
+    % _x28 = chia _h1-_h2 0.0016400
+
+    % _y28 = chia _h1-_w 0.0020800
+
+    % _p28 = tinh_tien _x28 _h1-_y28
+
+    % _x29 = chia _h1-_h2 0.0015147
+
+    % _y29 = chia _h1-_w 0.0020762
+
+    % _p29 = tinh_tien _x29 _h1-_y29
+
+    % _x30 = chia _h1-_h2 0.0013915
+
+    % _y30 = chia _h1-_w 0.0020650
+
+    % _p30 = tinh_tien _x30 _h1-_y30
+
+    % _x31 = chia _h1-_h2 0.0012726
+
+    % _y31 = chia _h1-_w 0.0020465
+
+    % _p31 = tinh_tien _x31 _h1-_y31
+
+    % _x32 = chia _h1-_h2 0.0011600
+
+    % _y32 = chia _h1-_w 0.0020211
+
+    % _p32 = tinh_tien _x32 _h1-_y32
+
+    % _x33 = chia _h1-_h2 0.0010556
+
+    % _y33 = chia _h1-_w 0.0019891
+
+    % _p33 = tinh_tien _x33 _h1-_y33
+
+    % _x34 = chia _h1-_h2 0.0009612
+
+    % _y34 = chia _h1-_w 0.0019511
+
+    % _p34 = tinh_tien _x34 _h1-_y34
+
+    % _x35 = chia _h1-_h2 0.0008784
+
+    % _y35 = chia _h1-_w 0.0019079
+
+    % _p35 = tinh_tien _x35 _h1-_y35
+
+    % _x36 = chia _h1-_h2 0.0008086
+
+    % _y36 = chia _h1-_w 0.0018600
+
+    % _p36 = tinh_tien _x36 _h1-_y36
+
+    % _x37 = chia _h1-_h2 0.0007531
+
+    % _y37 = chia _h1-_w 0.0018084
+
+    % _p37 = tinh_tien _x37 _h1-_y37
+
+    % _x38 = chia _h1-_h2 0.0007127
+
+    % _y38 = chia _h1-_w 0.0017539
+
+    % _p38 = tinh_tien _x38 _h1-_y38
+
+    % _x39 = chia _h1-_h2 0.0006882
+
+    % _y39 = chia _h1-_w 0.0016974
+
+    % _p39 = tinh_tien _x39 _h1-_y39
+
+    % _x40 = chia _h1-_h2 0.0006800
+
+    % _y40 = chia _h1-_w 0.0016400
+
+    % _p40 = tinh_tien _x40 _h1-_y40
+
+    % _x41 = chia _h1-_h2 0.0006882
+
+    % _y41 = chia _h1-_w 0.0015826
+
+    % _p41 = tinh_tien _x41 _h1-_y41
+
+    % _x42 = chia _h1-_h2 0.0007127
+
+    % _y42 = chia _h1-_w 0.0015261
+
+    % _p42 = tinh_tien _x42 _h1-_y42
+
+    % _x43 = chia _h1-_h2 0.0007531
+
+    % _y43 = chia _h1-_w 0.0014716
+
+    % _p43 = tinh_tien _x43 _h1-_y43
+
+    % _x44 = chia _h1-_h2 0.0008086
+
+    % _y44 = chia _h1-_w 0.0014200
+
+    % _p44 = tinh_tien _x44 _h1-_y44
+
+    % _x45 = chia _h1-_h2 0.0008784
+
+    % _y45 = chia _h1-_w 0.0013721
+
+    % _p45 = tinh_tien _x45 _h1-_y45
+
+    % _x46 = chia _h1-_h2 0.0009612
+
+    % _y46 = chia _h1-_w 0.0013289
+
+    % _p46 = tinh_tien _x46 _h1-_y46
+
+    % _x47 = chia _h1-_h2 0.0010556
+
+    % _y47 = chia _h1-_w 0.0012909
+
+    % _p47 = tinh_tien _x47 _h1-_y47
+
+    % _x48 = chia _h1-_h2 0.0011600
+
+    % _y48 = chia _h1-_w 0.0012589
+
+    % _p48 = tinh_tien _x48 _h1-_y48
+
+    % _x49 = chia _h1-_h2 0.0012726
+
+    % _y49 = chia _h1-_w 0.0012335
+
+    % _p49 = tinh_tien _x49 _h1-_y49
+
+    % _x50 = chia _h1-_h2 0.0013915
+
+    % _y50 = chia _h1-_w 0.0012150
+
+    % _p50 = tinh_tien _x50 _h1-_y50
+
+    % _x51 = chia _h1-_h2 0.0015147
+
+    % _y51 = chia _h1-_w 0.0012038
+
+    % _p51 = tinh_tien _x51 _h1-_y51
+
+    % _x52 = chia _h1-_h2 0.0016400
+
+    % _y52 = chia _h1-_w 0.0012000
+
+    % _p52 = tinh_tien _x52 _h1-_y52
+
+    % _x53 = chia _h1-_h2 0.0017653
+
+    % _y53 = chia _h1-_w 0.0012038
+
+    % _p53 = tinh_tien _x53 _h1-_y53
+
+    % _x54 = chia _h1-_h2 0.0018885
+
+    % _y54 = chia _h1-_w 0.0012150
+
+    % _p54 = tinh_tien _x54 _h1-_y54
+
+    % _x55 = chia _h1-_h2 0.0020074
+
+    % _y55 = chia _h1-_w 0.0012335
+
+    % _p55 = tinh_tien _x55 _h1-_y55
+
+    % _x56 = chia _h1-_h2 0.0021200
+
+    % _y56 = chia _h1-_w 0.0012589
+
+    % _p56 = tinh_tien _x56 _h1-_y56
+
+    % _x57 = chia _h1-_h2 0.0022244
+
+    % _y57 = chia _h1-_w 0.0012909
+
+    % _p57 = tinh_tien _x57 _h1-_y57
+
+    % _x58 = chia _h1-_h2 0.0023188
+
+    % _y58 = chia _h1-_w 0.0013289
+
+    % _p58 = tinh_tien _x58 _h1-_y58
+
+    % _x59 = chia _h1-_h2 0.0024016
+
+    % _y59 = chia _h1-_w 0.0013721
+
+    % _p59 = tinh_tien _x59 _h1-_y59
+
+    % _x60 = chia _h1-_h2 0.0024714
+
+    % _y60 = chia _h1-_w 0.0014200
+
+    % _p60 = tinh_tien _x60 _h1-_y60
+
+    % _x61 = chia _h1-_h2 0.0025269
+
+    % _y61 = chia _h1-_w 0.0014716
+
+    % _p61 = tinh_tien _x61 _h1-_y61
+
+    % _x62 = chia _h1-_h2 0.0025673
+
+    % _y62 = chia _h1-_w 0.0015261
+
+    % _p62 = tinh_tien _x62 _h1-_y62
+
+    % _x63 = chia _h1-_h2 0.0025918
+
+    % _y63 = chia _h1-_w 0.0015826
+
+    % _p63 = tinh_tien _x63 _h1-_y63
+
+    % _x64 = chia _h1-_h2 0.0026000
+
+    % _y64 = chia _h1-_w 0.0016400
+
+    % _p64 = tinh_tien _x64 _h1-_y64
+
+    \definecolor{phma}{HTML}{880000}\definecolor{phmb}{HTML}{007700}\definecolor{phmc}{HTML}{443300}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (0.871,-2.801);
+
+    \coordinate (pB) at (2.576,-0.766);
+
+    \coordinate (pC) at (7.436,-0.766);
+
+    \coordinate (pD) at (5.731,-2.801);
+
+    \coordinate (pAp) at (0.871,-7.661);
+
+    \coordinate (pBp) at (2.576,-5.626);
+
+    \coordinate (pCp) at (7.436,-5.626);
+
+    \coordinate (pDp) at (5.731,-7.661);
+
+    \coordinate (pO) at (4.153,-4.226);
+
+    \coordinate (p_N) at (4.153,-1.784);
+
+    \coordinate (p_S) at (4.153,-6.669);
+
+    \coordinate (p_W) at (1.710,-4.226);
+
+    \coordinate (p_E) at (6.596,-4.226);
+
+    \coordinate (p_p16) at (6.596,-4.226);
+
+    \coordinate (p_p17) at (6.575,-4.372);
+
+    \coordinate (p_p18) at (6.513,-4.516);
+
+    \coordinate (p_p19) at (6.410,-4.655);
+
+    \coordinate (p_p20) at (6.269,-4.786);
+
+    \coordinate (p_p21) at (6.091,-4.908);
+
+    \coordinate (p_p22) at (5.880,-5.018);
+
+    \coordinate (p_p23) at (5.640,-5.115);
+
+    \coordinate (p_p24) at (5.375,-5.196);
+
+    \coordinate (p_p25) at (5.088,-5.261);
+
+    \coordinate (p_p26) at (4.786,-5.308);
+
+    \coordinate (p_p27) at (4.472,-5.336);
+
+    \coordinate (p_p28) at (4.153,-5.346);
+
+    \coordinate (p_p29) at (3.834,-5.336);
+
+    \coordinate (p_p30) at (3.521,-5.308);
+
+    \coordinate (p_p31) at (3.218,-5.261);
+
+    \coordinate (p_p32) at (2.932,-5.196);
+
+    \coordinate (p_p33) at (2.666,-5.115);
+
+    \coordinate (p_p34) at (2.426,-5.018);
+
+    \coordinate (p_p35) at (2.215,-4.908);
+
+    \coordinate (p_p36) at (2.038,-4.786);
+
+    \coordinate (p_p37) at (1.896,-4.655);
+
+    \coordinate (p_p38) at (1.794,-4.516);
+
+    \coordinate (p_p39) at (1.731,-4.372);
+
+    \coordinate (p_p40) at (1.710,-4.226);
+
+    \coordinate (p_p41) at (1.731,-4.080);
+
+    \coordinate (p_p42) at (1.794,-3.936);
+
+    \coordinate (p_p43) at (1.896,-3.798);
+
+    \coordinate (p_p44) at (2.038,-3.666);
+
+    \coordinate (p_p45) at (2.215,-3.545);
+
+    \coordinate (p_p46) at (2.426,-3.435);
+
+    \coordinate (p_p47) at (2.666,-3.338);
+
+    \coordinate (p_p48) at (2.932,-3.257);
+
+    \coordinate (p_p49) at (3.218,-3.192);
+
+    \coordinate (p_p50) at (3.521,-3.145);
+
+    \coordinate (p_p51) at (3.834,-3.116);
+
+    \coordinate (p_p52) at (4.153,-3.107);
+
+    \coordinate (p_p53) at (4.472,-3.116);
+
+    \coordinate (p_p54) at (4.786,-3.145);
+
+    \coordinate (p_p55) at (5.088,-3.192);
+
+    \coordinate (p_p56) at (5.375,-3.257);
+
+    \coordinate (p_p57) at (5.640,-3.338);
+
+    \coordinate (p_p58) at (5.880,-3.435);
+
+    \coordinate (p_p59) at (6.091,-3.545);
+
+    \coordinate (p_p60) at (6.269,-3.666);
+
+    \coordinate (p_p61) at (6.410,-3.798);
+
+    \coordinate (p_p62) at (6.513,-3.936);
+
+    \coordinate (p_p63) at (6.575,-4.080);
+
+    \coordinate (p_p64) at (6.596,-4.226);
+
+    \draw[mdb canh] (pA)--(pB);
+
+    \draw[mdb canh] (pB)--(pC);
+
+    \draw[mdb canh] (pC)--(pD);
+
+    \draw[mdb canh] (pD)--(pA);
+
+    \draw[mdb canh] (pA)--(pAp);
+
+    \draw[mdb canh] (pAp)--(pDp);
+
+    \draw[mdb canh] (pDp)--(pD);
+
+    \draw[mdb canh] (pC)--(pCp);
+
+    \draw[mdb canh] (pCp)--(pDp);
+
+    \draw[mdb canh] (pA)--(pC);
+
+    \draw[mdb canh] (pC)--(pDp);
+
+    \draw[mdb phu] (pB)--(pBp);
+
+    \draw[mdb phu] (pAp)--(pBp);
+
+    \draw[mdb phu] (pBp)--(pCp);
+
+    \draw[mdb phu] (pA)--(pBp);
+
+    \draw[mdb phu] (pBp)--(pDp);
+
+    \draw[mdb phu] (p_W)--(p_E);
+
+    \draw[mdb phu] (p_N)--(p_S);
+
+    \draw[mdb phu] (p_p16)--(p_p17);
+
+    \draw[mdb phu,phma] (p_p17)--(p_p18);
+
+    \draw[mdb phu,phma] (p_p18)--(p_p19);
+
+    \draw[mdb phu,phma] (p_p19)--(p_p20);
+
+    \draw[mdb phu,phma] (p_p20)--(p_p21);
+
+    \draw[mdb phu,phma] (p_p21)--(p_p22);
+
+    \draw[mdb phu,phma] (p_p22)--(p_p23);
+
+    \draw[mdb phu,phma] (p_p23)--(p_p24);
+
+    \draw[mdb phu,phma] (p_p24)--(p_p25);
+
+    \draw[mdb phu,phma] (p_p25)--(p_p26);
+
+    \draw[mdb phu,phma] (p_p26)--(p_p27);
+
+    \draw[mdb phu,phma] (p_p27)--(p_p28);
+
+    \draw[mdb phu,phma] (p_p28)--(p_p29);
+
+    \draw[mdb phu,phma] (p_p29)--(p_p30);
+
+    \draw[mdb phu,phma] (p_p30)--(p_p31);
+
+    \draw[mdb phu,phma] (p_p31)--(p_p32);
+
+    \draw[mdb phu,phma] (p_p32)--(p_p33);
+
+    \draw[mdb phu,phma] (p_p33)--(p_p34);
+
+    \draw[mdb phu,phma] (p_p34)--(p_p35);
+
+    \draw[mdb phu,phma] (p_p35)--(p_p36);
+
+    \draw[mdb phu,phma] (p_p36)--(p_p37);
+
+    \draw[mdb phu,phma] (p_p37)--(p_p38);
+
+    \draw[mdb phu,phma] (p_p38)--(p_p39);
+
+    \draw[mdb phu,phmb] (p_p39)--(p_p40);
+
+    \draw[mdb phu] (p_p40)--(p_p41);
+
+    \draw[mdb phu,phma] (p_p41)--(p_p42);
+
+    \draw[mdb phu,phma] (p_p42)--(p_p43);
+
+    \draw[mdb phu,phma] (p_p43)--(p_p44);
+
+    \draw[mdb phu,phma] (p_p44)--(p_p45);
+
+    \draw[mdb phu,phma] (p_p45)--(p_p46);
+
+    \draw[mdb phu,phma] (p_p46)--(p_p47);
+
+    \draw[mdb phu,phma] (p_p47)--(p_p48);
+
+    \draw[mdb phu,phma] (p_p48)--(p_p49);
+
+    \draw[mdb phu,phma] (p_p49)--(p_p50);
+
+    \draw[mdb phu,phma] (p_p50)--(p_p51);
+
+    \draw[mdb phu,phma] (p_p51)--(p_p52);
+
+    \draw[mdb phu,phma] (p_p52)--(p_p53);
+
+    \draw[mdb phu,phma] (p_p53)--(p_p54);
+
+    \draw[mdb phu,phma] (p_p54)--(p_p55);
+
+    \draw[mdb phu,phma] (p_p55)--(p_p56);
+
+    \draw[mdb phu,phma] (p_p56)--(p_p57);
+
+    \draw[mdb phu,phma] (p_p57)--(p_p58);
+
+    \draw[mdb phu,phma] (p_p58)--(p_p59);
+
+    \draw[mdb phu,phma] (p_p59)--(p_p60);
+
+    \draw[mdb phu,phma] (p_p60)--(p_p61);
+
+    \draw[mdb phu,phma] (p_p61)--(p_p62);
+
+    \draw[mdb phu,phmc] (p_p62)--(p_p63);
+
+    \draw[mdb phu,phma] (p_p63)--(p_p64);
+
+    \draw[mdb phu,phmb] (4.153,-4.226) circle[radius=2.443];
+
+    \foreach \p in {pA,pB,pC,pD,pAp,pBp,pCp,pDp,pO,p_N,p_S,p_W,p_E} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (2.825,-5.417) {$B''$};
+
+    \node at (7.640,-0.730) {$C$};
+
+    \node at (0.704,-2.602) {$A$};
+
+    \node at (5.965,-7.797) {$D''$};
+
+    \node at (5.610,-2.592) {$D$};
+
+    \node at (4.343,-4.452) {$O$};
+
+    \node at (2.393,-0.613) {$B$};
+
+    \node at (0.629,-7.749) {$A''$};
+
+    \node at (7.683,-5.626) {$C''$};
+
+    \end{tikzpicture}%
+
+    '
+- de: 9677dcbf9fb3
+  nguon: C910 FIG083
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - _h1 = tu_do 0 0
+    - _h2 = tu_do 1000 0
+    - _w = quay _h2 _h1 -90
+    - _x1 = chia _h1-_h2 0.03500
+    - _y1 = chia _h1-_w 0.10800
+    - A = tinh_tien _x1 _h1-_y1
+    - _x2 = chia _h1-_h2 0.10200
+    - _y2 = chia _h1-_w 0.02800
+    - B = tinh_tien _x2 _h1-_y2
+    - _x3 = chia _h1-_h2 0.29300
+    - _y3 = chia _h1-_w 0.02800
+    - C = tinh_tien _x3 _h1-_y3
+    - _x4 = chia _h1-_h2 0.22600
+    - _y4 = chia _h1-_w 0.10800
+    - D = tinh_tien _x4 _h1-_y4
+    - _x5 = chia _h1-_h2 0.03500
+    - _y5 = chia _h1-_w 0.29900
+    - A' = tinh_tien _x5 _h1-_y5
+    - _x6 = chia _h1-_h2 0.10200
+    - _y6 = chia _h1-_w 0.21900
+    - B' = tinh_tien _x6 _h1-_y6
+    - _x7 = chia _h1-_h2 0.29300
+    - _y7 = chia _h1-_w 0.21900
+    - C' = tinh_tien _x7 _h1-_y7
+    - _x8 = chia _h1-_h2 0.22600
+    - _y8 = chia _h1-_w 0.29900
+    - D' = tinh_tien _x8 _h1-_y8
+    - _x9 = chia _h1-_h2 0.16400
+    - _y9 = chia _h1-_w 0.16400
+    - O = tinh_tien _x9 _h1-_y9
+    - _x10 = chia _h1-_h2 0.16400
+    - _y10 = chia _h1-_w 0.06800
+    - _N = tinh_tien _x10 _h1-_y10
+    - _x11 = chia _h1-_h2 0.16400
+    - _y11 = chia _h1-_w 0.26000
+    - _S = tinh_tien _x11 _h1-_y11
+    - _x12 = chia _h1-_h2 0.06800
+    - _y12 = chia _h1-_w 0.16400
+    - _W = tinh_tien _x12 _h1-_y12
+    - _x13 = chia _h1-_h2 0.26000
+    - _y13 = chia _h1-_w 0.16400
+    - _E = tinh_tien _x13 _h1-_y13
+    - _x14 = chia _h1-_h2 0.16400
+    - _y14 = chia _h1-_w 0.16400
+    - _cZ = tinh_tien _x14 _h1-_y14
+    - _x15 = chia _h1-_h2 0.26000
+    - _y15 = chia _h1-_w 0.16400
+    - _p15 = tinh_tien _x15 _h1-_y15
+    - (Z) = tam _cZ _p15
+    - _x16 = chia _h1-_h2 0.26000
+    - _y16 = chia _h1-_w 0.16400
+    - _p16 = tinh_tien _x16 _h1-_y16
+    - _x17 = chia _h1-_h2 0.25918
+    - _y17 = chia _h1-_w 0.16974
+    - _p17 = tinh_tien _x17 _h1-_y17
+    - _x18 = chia _h1-_h2 0.25673
+    - _y18 = chia _h1-_w 0.17539
+    - _p18 = tinh_tien _x18 _h1-_y18
+    - _x19 = chia _h1-_h2 0.25269
+    - _y19 = chia _h1-_w 0.18084
+    - _p19 = tinh_tien _x19 _h1-_y19
+    - _x20 = chia _h1-_h2 0.24714
+    - _y20 = chia _h1-_w 0.18600
+    - _p20 = tinh_tien _x20 _h1-_y20
+    - _x21 = chia _h1-_h2 0.24016
+    - _y21 = chia _h1-_w 0.19079
+    - _p21 = tinh_tien _x21 _h1-_y21
+    - _x22 = chia _h1-_h2 0.23188
+    - _y22 = chia _h1-_w 0.19511
+    - _p22 = tinh_tien _x22 _h1-_y22
+    - _x23 = chia _h1-_h2 0.22244
+    - _y23 = chia _h1-_w 0.19891
+    - _p23 = tinh_tien _x23 _h1-_y23
+    - _x24 = chia _h1-_h2 0.21200
+    - _y24 = chia _h1-_w 0.20211
+    - _p24 = tinh_tien _x24 _h1-_y24
+    - _x25 = chia _h1-_h2 0.20074
+    - _y25 = chia _h1-_w 0.20465
+    - _p25 = tinh_tien _x25 _h1-_y25
+    - _x26 = chia _h1-_h2 0.18885
+    - _y26 = chia _h1-_w 0.20650
+    - _p26 = tinh_tien _x26 _h1-_y26
+    - _x27 = chia _h1-_h2 0.17653
+    - _y27 = chia _h1-_w 0.20762
+    - _p27 = tinh_tien _x27 _h1-_y27
+    - _x28 = chia _h1-_h2 0.16400
+    - _y28 = chia _h1-_w 0.20800
+    - _p28 = tinh_tien _x28 _h1-_y28
+    - _x29 = chia _h1-_h2 0.15147
+    - _y29 = chia _h1-_w 0.20762
+    - _p29 = tinh_tien _x29 _h1-_y29
+    - _x30 = chia _h1-_h2 0.13915
+    - _y30 = chia _h1-_w 0.20650
+    - _p30 = tinh_tien _x30 _h1-_y30
+    - _x31 = chia _h1-_h2 0.12726
+    - _y31 = chia _h1-_w 0.20465
+    - _p31 = tinh_tien _x31 _h1-_y31
+    - _x32 = chia _h1-_h2 0.11600
+    - _y32 = chia _h1-_w 0.20211
+    - _p32 = tinh_tien _x32 _h1-_y32
+    - _x33 = chia _h1-_h2 0.10556
+    - _y33 = chia _h1-_w 0.19891
+    - _p33 = tinh_tien _x33 _h1-_y33
+    - _x34 = chia _h1-_h2 0.09612
+    - _y34 = chia _h1-_w 0.19511
+    - _p34 = tinh_tien _x34 _h1-_y34
+    - _x35 = chia _h1-_h2 0.08784
+    - _y35 = chia _h1-_w 0.19079
+    - _p35 = tinh_tien _x35 _h1-_y35
+    - _x36 = chia _h1-_h2 0.08086
+    - _y36 = chia _h1-_w 0.18600
+    - _p36 = tinh_tien _x36 _h1-_y36
+    - _x37 = chia _h1-_h2 0.07531
+    - _y37 = chia _h1-_w 0.18084
+    - _p37 = tinh_tien _x37 _h1-_y37
+    - _x38 = chia _h1-_h2 0.07127
+    - _y38 = chia _h1-_w 0.17539
+    - _p38 = tinh_tien _x38 _h1-_y38
+    - _x39 = chia _h1-_h2 0.06882
+    - _y39 = chia _h1-_w 0.16974
+    - _p39 = tinh_tien _x39 _h1-_y39
+    - _x40 = chia _h1-_h2 0.06800
+    - _y40 = chia _h1-_w 0.16400
+    - _p40 = tinh_tien _x40 _h1-_y40
+    - _x41 = chia _h1-_h2 0.06882
+    - _y41 = chia _h1-_w 0.15826
+    - _p41 = tinh_tien _x41 _h1-_y41
+    - _x42 = chia _h1-_h2 0.07127
+    - _y42 = chia _h1-_w 0.15261
+    - _p42 = tinh_tien _x42 _h1-_y42
+    - _x43 = chia _h1-_h2 0.07531
+    - _y43 = chia _h1-_w 0.14716
+    - _p43 = tinh_tien _x43 _h1-_y43
+    - _x44 = chia _h1-_h2 0.08086
+    - _y44 = chia _h1-_w 0.14200
+    - _p44 = tinh_tien _x44 _h1-_y44
+    - _x45 = chia _h1-_h2 0.08784
+    - _y45 = chia _h1-_w 0.13721
+    - _p45 = tinh_tien _x45 _h1-_y45
+    - _x46 = chia _h1-_h2 0.09612
+    - _y46 = chia _h1-_w 0.13289
+    - _p46 = tinh_tien _x46 _h1-_y46
+    - _x47 = chia _h1-_h2 0.10556
+    - _y47 = chia _h1-_w 0.12909
+    - _p47 = tinh_tien _x47 _h1-_y47
+    - _x48 = chia _h1-_h2 0.11600
+    - _y48 = chia _h1-_w 0.12589
+    - _p48 = tinh_tien _x48 _h1-_y48
+    - _x49 = chia _h1-_h2 0.12726
+    - _y49 = chia _h1-_w 0.12335
+    - _p49 = tinh_tien _x49 _h1-_y49
+    - _x50 = chia _h1-_h2 0.13915
+    - _y50 = chia _h1-_w 0.12150
+    - _p50 = tinh_tien _x50 _h1-_y50
+    - _x51 = chia _h1-_h2 0.15147
+    - _y51 = chia _h1-_w 0.12038
+    - _p51 = tinh_tien _x51 _h1-_y51
+    - _x52 = chia _h1-_h2 0.16400
+    - _y52 = chia _h1-_w 0.12000
+    - _p52 = tinh_tien _x52 _h1-_y52
+    - _x53 = chia _h1-_h2 0.17653
+    - _y53 = chia _h1-_w 0.12038
+    - _p53 = tinh_tien _x53 _h1-_y53
+    - _x54 = chia _h1-_h2 0.18885
+    - _y54 = chia _h1-_w 0.12150
+    - _p54 = tinh_tien _x54 _h1-_y54
+    - _x55 = chia _h1-_h2 0.20074
+    - _y55 = chia _h1-_w 0.12335
+    - _p55 = tinh_tien _x55 _h1-_y55
+    - _x56 = chia _h1-_h2 0.21200
+    - _y56 = chia _h1-_w 0.12589
+    - _p56 = tinh_tien _x56 _h1-_y56
+    - _x57 = chia _h1-_h2 0.22244
+    - _y57 = chia _h1-_w 0.12909
+    - _p57 = tinh_tien _x57 _h1-_y57
+    - _x58 = chia _h1-_h2 0.23188
+    - _y58 = chia _h1-_w 0.13289
+    - _p58 = tinh_tien _x58 _h1-_y58
+    - _x59 = chia _h1-_h2 0.24016
+    - _y59 = chia _h1-_w 0.13721
+    - _p59 = tinh_tien _x59 _h1-_y59
+    - _x60 = chia _h1-_h2 0.24714
+    - _y60 = chia _h1-_w 0.14200
+    - _p60 = tinh_tien _x60 _h1-_y60
+    - _x61 = chia _h1-_h2 0.25269
+    - _y61 = chia _h1-_w 0.14716
+    - _p61 = tinh_tien _x61 _h1-_y61
+    - _x62 = chia _h1-_h2 0.25673
+    - _y62 = chia _h1-_w 0.15261
+    - _p62 = tinh_tien _x62 _h1-_y62
+    - _x63 = chia _h1-_h2 0.25918
+    - _y63 = chia _h1-_w 0.15826
+    - _p63 = tinh_tien _x63 _h1-_y63
+    - _x64 = chia _h1-_h2 0.26000
+    - _y64 = chia _h1-_w 0.16400
+    - _p64 = tinh_tien _x64 _h1-_y64
+    dut_tron:
+    - (Z)
+    net:
+    - A-B
+    - B-C
+    - C-D
+    - D-A
+    - A-A'
+    - A'-D'
+    - D'-D
+    - C-C'
+    - C'-D'
+    - A-C
+    - C-D'
+    dut:
+    - B-B'
+    - A'-B'
+    - B'-C'
+    - A-B'
+    - B'-D'
+    - _W-_E
+    - _N-_S
+    - _p16-_p17
+    - _p17-_p18
+    - _p18-_p19
+    - _p19-_p20
+    - _p20-_p21
+    - _p21-_p22
+    - _p22-_p23
+    - _p23-_p24
+    - _p24-_p25
+    - _p25-_p26
+    - _p26-_p27
+    - _p27-_p28
+    - _p28-_p29
+    - _p29-_p30
+    - _p30-_p31
+    - _p31-_p32
+    - _p32-_p33
+    - _p33-_p34
+    - _p34-_p35
+    - _p35-_p36
+    - _p36-_p37
+    - _p37-_p38
+    - _p38-_p39
+    - _p39-_p40
+    - _p40-_p41
+    - _p41-_p42
+    - _p42-_p43
+    - _p43-_p44
+    - _p44-_p45
+    - _p45-_p46
+    - _p46-_p47
+    - _p47-_p48
+    - _p48-_p49
+    - _p49-_p50
+    - _p50-_p51
+    - _p51-_p52
+    - _p52-_p53
+    - _p53-_p54
+    - _p54-_p55
+    - _p55-_p56
+    - _p56-_p57
+    - _p57-_p58
+    - _p58-_p59
+    - _p59-_p60
+    - _p60-_p61
+    - _p61-_p62
+    - _p62-_p63
+    - _p63-_p64
+    nhan:
+      A: $A$
+      B: $B$
+      C: $C$
+      D: $D$
+      A': $A'$
+      B': $B'$
+      C': $C'$
+      D': $D'$
+      O: $O$
+      Z: ''
+    cham:
+    - A
+    - B
+    - C
+    - D
+    - A'
+    - B'
+    - C'
+    - D'
+    - O
+    - _N
+    - _S
+    - _W
+    - _E
+    goc_vuong: []
+    kiem: []
+  tex: '% FIG083 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % _w = quay _h2 _h1 -90
+
+    % _x1 = chia _h1-_h2 0.0003500
+
+    % _y1 = chia _h1-_w 0.0010800
+
+    % A = tinh_tien _x1 _h1-_y1
+
+    % _x2 = chia _h1-_h2 0.0010200
+
+    % _y2 = chia _h1-_w 0.0002800
+
+    % B = tinh_tien _x2 _h1-_y2
+
+    % _x3 = chia _h1-_h2 0.0029300
+
+    % _y3 = chia _h1-_w 0.0002800
+
+    % C = tinh_tien _x3 _h1-_y3
+
+    % _x4 = chia _h1-_h2 0.0022600
+
+    % _y4 = chia _h1-_w 0.0010800
+
+    % D = tinh_tien _x4 _h1-_y4
+
+    % _x5 = chia _h1-_h2 0.0003500
+
+    % _y5 = chia _h1-_w 0.0029900
+
+    % A'' = tinh_tien _x5 _h1-_y5
+
+    % _x6 = chia _h1-_h2 0.0010200
+
+    % _y6 = chia _h1-_w 0.0021900
+
+    % B'' = tinh_tien _x6 _h1-_y6
+
+    % _x7 = chia _h1-_h2 0.0029300
+
+    % _y7 = chia _h1-_w 0.0021900
+
+    % C'' = tinh_tien _x7 _h1-_y7
+
+    % _x8 = chia _h1-_h2 0.0022600
+
+    % _y8 = chia _h1-_w 0.0029900
+
+    % D'' = tinh_tien _x8 _h1-_y8
+
+    % _x9 = chia _h1-_h2 0.0016400
+
+    % _y9 = chia _h1-_w 0.0016400
+
+    % O = tinh_tien _x9 _h1-_y9
+
+    % _x10 = chia _h1-_h2 0.0016400
+
+    % _y10 = chia _h1-_w 0.0006800
+
+    % _N = tinh_tien _x10 _h1-_y10
+
+    % _x11 = chia _h1-_h2 0.0016400
+
+    % _y11 = chia _h1-_w 0.0026000
+
+    % _S = tinh_tien _x11 _h1-_y11
+
+    % _x12 = chia _h1-_h2 0.0006800
+
+    % _y12 = chia _h1-_w 0.0016400
+
+    % _W = tinh_tien _x12 _h1-_y12
+
+    % _x13 = chia _h1-_h2 0.0026000
+
+    % _y13 = chia _h1-_w 0.0016400
+
+    % _E = tinh_tien _x13 _h1-_y13
+
+    % _x14 = chia _h1-_h2 0.0016400
+
+    % _y14 = chia _h1-_w 0.0016400
+
+    % _cZ = tinh_tien _x14 _h1-_y14
+
+    % _x15 = chia _h1-_h2 0.0026000
+
+    % _y15 = chia _h1-_w 0.0016400
+
+    % _p15 = tinh_tien _x15 _h1-_y15
+
+    % (Z) = tam _cZ _p15
+
+    % _x16 = chia _h1-_h2 0.0026000
+
+    % _y16 = chia _h1-_w 0.0016400
+
+    % _p16 = tinh_tien _x16 _h1-_y16
+
+    % _x17 = chia _h1-_h2 0.0025918
+
+    % _y17 = chia _h1-_w 0.0016974
+
+    % _p17 = tinh_tien _x17 _h1-_y17
+
+    % _x18 = chia _h1-_h2 0.0025673
+
+    % _y18 = chia _h1-_w 0.0017539
+
+    % _p18 = tinh_tien _x18 _h1-_y18
+
+    % _x19 = chia _h1-_h2 0.0025269
+
+    % _y19 = chia _h1-_w 0.0018084
+
+    % _p19 = tinh_tien _x19 _h1-_y19
+
+    % _x20 = chia _h1-_h2 0.0024714
+
+    % _y20 = chia _h1-_w 0.0018600
+
+    % _p20 = tinh_tien _x20 _h1-_y20
+
+    % _x21 = chia _h1-_h2 0.0024016
+
+    % _y21 = chia _h1-_w 0.0019079
+
+    % _p21 = tinh_tien _x21 _h1-_y21
+
+    % _x22 = chia _h1-_h2 0.0023188
+
+    % _y22 = chia _h1-_w 0.0019511
+
+    % _p22 = tinh_tien _x22 _h1-_y22
+
+    % _x23 = chia _h1-_h2 0.0022244
+
+    % _y23 = chia _h1-_w 0.0019891
+
+    % _p23 = tinh_tien _x23 _h1-_y23
+
+    % _x24 = chia _h1-_h2 0.0021200
+
+    % _y24 = chia _h1-_w 0.0020211
+
+    % _p24 = tinh_tien _x24 _h1-_y24
+
+    % _x25 = chia _h1-_h2 0.0020074
+
+    % _y25 = chia _h1-_w 0.0020465
+
+    % _p25 = tinh_tien _x25 _h1-_y25
+
+    % _x26 = chia _h1-_h2 0.0018885
+
+    % _y26 = chia _h1-_w 0.0020650
+
+    % _p26 = tinh_tien _x26 _h1-_y26
+
+    % _x27 = chia _h1-_h2 0.0017653
+
+    % _y27 = chia _h1-_w 0.0020762
+
+    % _p27 = tinh_tien _x27 _h1-_y27
+
+    % _x28 = chia _h1-_h2 0.0016400
+
+    % _y28 = chia _h1-_w 0.0020800
+
+    % _p28 = tinh_tien _x28 _h1-_y28
+
+    % _x29 = chia _h1-_h2 0.0015147
+
+    % _y29 = chia _h1-_w 0.0020762
+
+    % _p29 = tinh_tien _x29 _h1-_y29
+
+    % _x30 = chia _h1-_h2 0.0013915
+
+    % _y30 = chia _h1-_w 0.0020650
+
+    % _p30 = tinh_tien _x30 _h1-_y30
+
+    % _x31 = chia _h1-_h2 0.0012726
+
+    % _y31 = chia _h1-_w 0.0020465
+
+    % _p31 = tinh_tien _x31 _h1-_y31
+
+    % _x32 = chia _h1-_h2 0.0011600
+
+    % _y32 = chia _h1-_w 0.0020211
+
+    % _p32 = tinh_tien _x32 _h1-_y32
+
+    % _x33 = chia _h1-_h2 0.0010556
+
+    % _y33 = chia _h1-_w 0.0019891
+
+    % _p33 = tinh_tien _x33 _h1-_y33
+
+    % _x34 = chia _h1-_h2 0.0009612
+
+    % _y34 = chia _h1-_w 0.0019511
+
+    % _p34 = tinh_tien _x34 _h1-_y34
+
+    % _x35 = chia _h1-_h2 0.0008784
+
+    % _y35 = chia _h1-_w 0.0019079
+
+    % _p35 = tinh_tien _x35 _h1-_y35
+
+    % _x36 = chia _h1-_h2 0.0008086
+
+    % _y36 = chia _h1-_w 0.0018600
+
+    % _p36 = tinh_tien _x36 _h1-_y36
+
+    % _x37 = chia _h1-_h2 0.0007531
+
+    % _y37 = chia _h1-_w 0.0018084
+
+    % _p37 = tinh_tien _x37 _h1-_y37
+
+    % _x38 = chia _h1-_h2 0.0007127
+
+    % _y38 = chia _h1-_w 0.0017539
+
+    % _p38 = tinh_tien _x38 _h1-_y38
+
+    % _x39 = chia _h1-_h2 0.0006882
+
+    % _y39 = chia _h1-_w 0.0016974
+
+    % _p39 = tinh_tien _x39 _h1-_y39
+
+    % _x40 = chia _h1-_h2 0.0006800
+
+    % _y40 = chia _h1-_w 0.0016400
+
+    % _p40 = tinh_tien _x40 _h1-_y40
+
+    % _x41 = chia _h1-_h2 0.0006882
+
+    % _y41 = chia _h1-_w 0.0015826
+
+    % _p41 = tinh_tien _x41 _h1-_y41
+
+    % _x42 = chia _h1-_h2 0.0007127
+
+    % _y42 = chia _h1-_w 0.0015261
+
+    % _p42 = tinh_tien _x42 _h1-_y42
+
+    % _x43 = chia _h1-_h2 0.0007531
+
+    % _y43 = chia _h1-_w 0.0014716
+
+    % _p43 = tinh_tien _x43 _h1-_y43
+
+    % _x44 = chia _h1-_h2 0.0008086
+
+    % _y44 = chia _h1-_w 0.0014200
+
+    % _p44 = tinh_tien _x44 _h1-_y44
+
+    % _x45 = chia _h1-_h2 0.0008784
+
+    % _y45 = chia _h1-_w 0.0013721
+
+    % _p45 = tinh_tien _x45 _h1-_y45
+
+    % _x46 = chia _h1-_h2 0.0009612
+
+    % _y46 = chia _h1-_w 0.0013289
+
+    % _p46 = tinh_tien _x46 _h1-_y46
+
+    % _x47 = chia _h1-_h2 0.0010556
+
+    % _y47 = chia _h1-_w 0.0012909
+
+    % _p47 = tinh_tien _x47 _h1-_y47
+
+    % _x48 = chia _h1-_h2 0.0011600
+
+    % _y48 = chia _h1-_w 0.0012589
+
+    % _p48 = tinh_tien _x48 _h1-_y48
+
+    % _x49 = chia _h1-_h2 0.0012726
+
+    % _y49 = chia _h1-_w 0.0012335
+
+    % _p49 = tinh_tien _x49 _h1-_y49
+
+    % _x50 = chia _h1-_h2 0.0013915
+
+    % _y50 = chia _h1-_w 0.0012150
+
+    % _p50 = tinh_tien _x50 _h1-_y50
+
+    % _x51 = chia _h1-_h2 0.0015147
+
+    % _y51 = chia _h1-_w 0.0012038
+
+    % _p51 = tinh_tien _x51 _h1-_y51
+
+    % _x52 = chia _h1-_h2 0.0016400
+
+    % _y52 = chia _h1-_w 0.0012000
+
+    % _p52 = tinh_tien _x52 _h1-_y52
+
+    % _x53 = chia _h1-_h2 0.0017653
+
+    % _y53 = chia _h1-_w 0.0012038
+
+    % _p53 = tinh_tien _x53 _h1-_y53
+
+    % _x54 = chia _h1-_h2 0.0018885
+
+    % _y54 = chia _h1-_w 0.0012150
+
+    % _p54 = tinh_tien _x54 _h1-_y54
+
+    % _x55 = chia _h1-_h2 0.0020074
+
+    % _y55 = chia _h1-_w 0.0012335
+
+    % _p55 = tinh_tien _x55 _h1-_y55
+
+    % _x56 = chia _h1-_h2 0.0021200
+
+    % _y56 = chia _h1-_w 0.0012589
+
+    % _p56 = tinh_tien _x56 _h1-_y56
+
+    % _x57 = chia _h1-_h2 0.0022244
+
+    % _y57 = chia _h1-_w 0.0012909
+
+    % _p57 = tinh_tien _x57 _h1-_y57
+
+    % _x58 = chia _h1-_h2 0.0023188
+
+    % _y58 = chia _h1-_w 0.0013289
+
+    % _p58 = tinh_tien _x58 _h1-_y58
+
+    % _x59 = chia _h1-_h2 0.0024016
+
+    % _y59 = chia _h1-_w 0.0013721
+
+    % _p59 = tinh_tien _x59 _h1-_y59
+
+    % _x60 = chia _h1-_h2 0.0024714
+
+    % _y60 = chia _h1-_w 0.0014200
+
+    % _p60 = tinh_tien _x60 _h1-_y60
+
+    % _x61 = chia _h1-_h2 0.0025269
+
+    % _y61 = chia _h1-_w 0.0014716
+
+    % _p61 = tinh_tien _x61 _h1-_y61
+
+    % _x62 = chia _h1-_h2 0.0025673
+
+    % _y62 = chia _h1-_w 0.0015261
+
+    % _p62 = tinh_tien _x62 _h1-_y62
+
+    % _x63 = chia _h1-_h2 0.0025918
+
+    % _y63 = chia _h1-_w 0.0015826
+
+    % _p63 = tinh_tien _x63 _h1-_y63
+
+    % _x64 = chia _h1-_h2 0.0026000
+
+    % _y64 = chia _h1-_w 0.0016400
+
+    % _p64 = tinh_tien _x64 _h1-_y64
+
+    \definecolor{phma}{HTML}{880000}\definecolor{phmb}{HTML}{007700}\definecolor{phmc}{HTML}{443300}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (0.872,-2.805);
+
+    \coordinate (pB) at (2.579,-0.767);
+
+    \coordinate (pC) at (7.445,-0.767);
+
+    \coordinate (pD) at (5.738,-2.805);
+
+    \coordinate (pAp) at (0.872,-7.671);
+
+    \coordinate (pBp) at (2.579,-5.633);
+
+    \coordinate (pCp) at (7.445,-5.633);
+
+    \coordinate (pDp) at (5.738,-7.671);
+
+    \coordinate (pO) at (4.158,-4.232);
+
+    \coordinate (p_N) at (4.158,-1.786);
+
+    \coordinate (p_S) at (4.158,-6.677);
+
+    \coordinate (p_W) at (1.713,-4.232);
+
+    \coordinate (p_E) at (6.604,-4.232);
+
+    \coordinate (p_p16) at (6.604,-4.232);
+
+    \coordinate (p_p17) at (6.583,-4.378);
+
+    \coordinate (p_p18) at (6.521,-4.522);
+
+    \coordinate (p_p19) at (6.418,-4.661);
+
+    \coordinate (p_p20) at (6.277,-4.792);
+
+    \coordinate (p_p21) at (6.099,-4.914);
+
+    \coordinate (p_p22) at (5.888,-5.024);
+
+    \coordinate (p_p23) at (5.647,-5.121);
+
+    \coordinate (p_p24) at (5.381,-5.203);
+
+    \coordinate (p_p25) at (5.094,-5.267);
+
+    \coordinate (p_p26) at (4.792,-5.314);
+
+    \coordinate (p_p27) at (4.478,-5.343);
+
+    \coordinate (p_p28) at (4.158,-5.353);
+
+    \coordinate (p_p29) at (3.839,-5.343);
+
+    \coordinate (p_p30) at (3.525,-5.314);
+
+    \coordinate (p_p31) at (3.222,-5.267);
+
+    \coordinate (p_p32) at (2.935,-5.203);
+
+    \coordinate (p_p33) at (2.669,-5.121);
+
+    \coordinate (p_p34) at (2.429,-5.024);
+
+    \coordinate (p_p35) at (2.218,-4.914);
+
+    \coordinate (p_p36) at (2.040,-4.792);
+
+    \coordinate (p_p37) at (1.899,-4.661);
+
+    \coordinate (p_p38) at (1.796,-4.522);
+
+    \coordinate (p_p39) at (1.733,-4.378);
+
+    \coordinate (p_p40) at (1.713,-4.232);
+
+    \coordinate (p_p41) at (1.733,-4.085);
+
+    \coordinate (p_p42) at (1.796,-3.941);
+
+    \coordinate (p_p43) at (1.899,-3.803);
+
+    \coordinate (p_p44) at (2.040,-3.671);
+
+    \coordinate (p_p45) at (2.218,-3.549);
+
+    \coordinate (p_p46) at (2.429,-3.439);
+
+    \coordinate (p_p47) at (2.669,-3.342);
+
+    \coordinate (p_p48) at (2.935,-3.261);
+
+    \coordinate (p_p49) at (3.222,-3.196);
+
+    \coordinate (p_p50) at (3.525,-3.149);
+
+    \coordinate (p_p51) at (3.839,-3.120);
+
+    \coordinate (p_p52) at (4.158,-3.111);
+
+    \coordinate (p_p53) at (4.478,-3.120);
+
+    \coordinate (p_p54) at (4.792,-3.149);
+
+    \coordinate (p_p55) at (5.094,-3.196);
+
+    \coordinate (p_p56) at (5.381,-3.261);
+
+    \coordinate (p_p57) at (5.647,-3.342);
+
+    \coordinate (p_p58) at (5.888,-3.439);
+
+    \coordinate (p_p59) at (6.099,-3.549);
+
+    \coordinate (p_p60) at (6.277,-3.671);
+
+    \coordinate (p_p61) at (6.418,-3.803);
+
+    \coordinate (p_p62) at (6.521,-3.941);
+
+    \coordinate (p_p63) at (6.583,-4.085);
+
+    \coordinate (p_p64) at (6.604,-4.232);
+
+    \draw[mdb canh] (pA)--(pB);
+
+    \draw[mdb canh] (pB)--(pC);
+
+    \draw[mdb canh] (pC)--(pD);
+
+    \draw[mdb canh] (pD)--(pA);
+
+    \draw[mdb canh] (pA)--(pAp);
+
+    \draw[mdb canh] (pAp)--(pDp);
+
+    \draw[mdb canh] (pDp)--(pD);
+
+    \draw[mdb canh] (pC)--(pCp);
+
+    \draw[mdb canh] (pCp)--(pDp);
+
+    \draw[mdb canh] (pA)--(pC);
+
+    \draw[mdb canh] (pC)--(pDp);
+
+    \draw[mdb phu] (pB)--(pBp);
+
+    \draw[mdb phu] (pAp)--(pBp);
+
+    \draw[mdb phu] (pBp)--(pCp);
+
+    \draw[mdb phu] (pA)--(pBp);
+
+    \draw[mdb phu] (pBp)--(pDp);
+
+    \draw[mdb phu] (p_W)--(p_E);
+
+    \draw[mdb phu] (p_N)--(p_S);
+
+    \draw[mdb phu] (p_p16)--(p_p17);
+
+    \draw[mdb phu,phma] (p_p17)--(p_p18);
+
+    \draw[mdb phu,phma] (p_p18)--(p_p19);
+
+    \draw[mdb phu,phma] (p_p19)--(p_p20);
+
+    \draw[mdb phu,phma] (p_p20)--(p_p21);
+
+    \draw[mdb phu,phma] (p_p21)--(p_p22);
+
+    \draw[mdb phu,phma] (p_p22)--(p_p23);
+
+    \draw[mdb phu,phma] (p_p23)--(p_p24);
+
+    \draw[mdb phu,phma] (p_p24)--(p_p25);
+
+    \draw[mdb phu,phma] (p_p25)--(p_p26);
+
+    \draw[mdb phu,phma] (p_p26)--(p_p27);
+
+    \draw[mdb phu,phma] (p_p27)--(p_p28);
+
+    \draw[mdb phu,phma] (p_p28)--(p_p29);
+
+    \draw[mdb phu,phma] (p_p29)--(p_p30);
+
+    \draw[mdb phu,phma] (p_p30)--(p_p31);
+
+    \draw[mdb phu,phma] (p_p31)--(p_p32);
+
+    \draw[mdb phu,phma] (p_p32)--(p_p33);
+
+    \draw[mdb phu,phma] (p_p33)--(p_p34);
+
+    \draw[mdb phu,phma] (p_p34)--(p_p35);
+
+    \draw[mdb phu,phma] (p_p35)--(p_p36);
+
+    \draw[mdb phu,phma] (p_p36)--(p_p37);
+
+    \draw[mdb phu,phma] (p_p37)--(p_p38);
+
+    \draw[mdb phu,phma] (p_p38)--(p_p39);
+
+    \draw[mdb phu,phmb] (p_p39)--(p_p40);
+
+    \draw[mdb phu] (p_p40)--(p_p41);
+
+    \draw[mdb phu,phma] (p_p41)--(p_p42);
+
+    \draw[mdb phu,phma] (p_p42)--(p_p43);
+
+    \draw[mdb phu,phma] (p_p43)--(p_p44);
+
+    \draw[mdb phu,phma] (p_p44)--(p_p45);
+
+    \draw[mdb phu,phma] (p_p45)--(p_p46);
+
+    \draw[mdb phu,phma] (p_p46)--(p_p47);
+
+    \draw[mdb phu,phma] (p_p47)--(p_p48);
+
+    \draw[mdb phu,phma] (p_p48)--(p_p49);
+
+    \draw[mdb phu,phma] (p_p49)--(p_p50);
+
+    \draw[mdb phu,phma] (p_p50)--(p_p51);
+
+    \draw[mdb phu,phma] (p_p51)--(p_p52);
+
+    \draw[mdb phu,phma] (p_p52)--(p_p53);
+
+    \draw[mdb phu,phma] (p_p53)--(p_p54);
+
+    \draw[mdb phu,phma] (p_p54)--(p_p55);
+
+    \draw[mdb phu,phma] (p_p55)--(p_p56);
+
+    \draw[mdb phu,phma] (p_p56)--(p_p57);
+
+    \draw[mdb phu,phma] (p_p57)--(p_p58);
+
+    \draw[mdb phu,phma] (p_p58)--(p_p59);
+
+    \draw[mdb phu,phma] (p_p59)--(p_p60);
+
+    \draw[mdb phu,phma] (p_p60)--(p_p61);
+
+    \draw[mdb phu,phma] (p_p61)--(p_p62);
+
+    \draw[mdb phu,phmc] (p_p62)--(p_p63);
+
+    \draw[mdb phu,phma] (p_p63)--(p_p64);
+
+    \draw[mdb phu,phmb] (4.158,-4.232) circle[radius=2.446];
+
+    \foreach \p in {pA,pB,pC,pD,pAp,pBp,pCp,pDp,pO,p_N,p_S,p_W,p_E} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (2.828,-5.424) {$B''$};
+
+    \node at (7.650,-0.731) {$C$};
+
+    \node at (0.705,-2.606) {$A$};
+
+    \node at (5.972,-7.806) {$D''$};
+
+    \node at (5.617,-2.596) {$D$};
+
+    \node at (4.348,-4.458) {$O$};
+
+    \node at (2.397,-0.614) {$B$};
+
+    \node at (0.630,-7.759) {$A''$};
+
+    \node at (7.693,-5.633) {$C''$};
+
+    \end{tikzpicture}%
+
+    '

@@ -1,0 +1,92 @@
+dhash: 3c00e07c8002800eb07abe02801e9702892eb932971299328d6e830660f83e00
+ti_le: 0.728
+muc:
+- de: d1a61cb3dc66
+  nguon: C910 FIG107
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - O = tu_do 113 249
+    - A = tu_do 205 249
+    - M = quay A O 90
+    - I = quay A O 90 2.14
+    - C = trung_diem OM
+    - _h = chia OA 1/2
+    - _Q = tinh_tien _h OC
+    - _Am = tinh_tien A OM
+    - _a = doi_xung _Am M
+    khoi:
+    - tru O M A
+    - tru M I _Am
+    - cau C _Q trong tron
+    dut:
+    - _a-_Am
+    - O-M
+    cham:
+    - C
+    nhan: khong
+    kiem:
+    - O-M = O-A
+    - C-_Q = 0.5*O-A
+    goc_sai: gốc vẽ mực nước cao ≈ 1,1 bán kính đáy, đề cho bi ngập vừa đúng mực nước 5,4 = bán kính đáy
+  tex: '% FIG107 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % M = quay A O 90
+
+    % I = quay A O 90 2.14
+
+    % C = trung_diem OM
+
+    % _h = chia OA 1/2
+
+    % _Q = tinh_tien _h OC
+
+    % _Am = tinh_tien A OM
+
+    % _a = doi_xung _Am M
+
+    % đã kiểm: O-M = O-A; C-_Q = 0.5*O-A
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (2.409,-5.285);
+
+    \coordinate (pM) at (2.409,-3.327);
+
+    \coordinate (pC) at (2.409,-4.306);
+
+    \coordinate (p_Am) at (4.367,-3.327);
+
+    \coordinate (p_a) at (0.451,-3.327);
+
+    \draw[mdb phu] (p_a)--(p_Am);
+
+    \draw[mdb phu] (pO)--(pM);
+
+    \draw[mdb canh] (0.451,-5.285)--(0.451,-3.327);
+
+    \draw[mdb canh] (4.367,-5.285)--(4.367,-3.327);
+
+    \draw[mdb canh] (0.451,-3.327)--(0.451,-1.095);
+
+    \draw[mdb canh] (4.367,-3.327)--(4.367,-1.095);
+
+    \draw[mdb phu] (2.409,-4.306) circle[radius=0.979];
+
+    \draw[mdb canh] (0.451,-5.285) arc[start angle=180.00,end angle=360.00,x radius=1.958,y radius=0.897];
+
+    \draw[mdb phu] (4.367,-5.285) arc[start angle=0.00,end angle=180.00,x radius=1.958,y radius=0.897];
+
+    \draw[mdb canh] (0.451,-3.327) arc[start angle=180.00,end angle=360.00,x radius=1.958,y radius=0.897];
+
+    \draw[mdb phu] (4.367,-3.327) arc[start angle=0.00,end angle=180.00,x radius=1.958,y radius=0.897];
+
+    \draw[mdb canh] (2.409,-1.095) ellipse[x radius=1.958,y radius=0.897];
+
+    \foreach \p in {pC} \fill[black] (\p) circle[radius=1.15pt];
+
+    \end{tikzpicture}%
+
+    '

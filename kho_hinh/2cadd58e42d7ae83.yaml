@@ -1,0 +1,123 @@
+dhash: 1ac438307989d274b31ea9c36b854b69e8a5a813190bc9e4d83ce80c30709cc0
+ti_le: 1.009
+muc:
+- de: 700cd67e4ea7
+  nguon: LT11 FIG054
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    cham: tat_ca
+    dung:
+    - A = tu_do 307.4 84.9
+    - B = tu_do 113.5 784.8
+    - C = tu_do 955.3 776.3
+    - (O) = ngoai_tiep ABC
+    - D = hinh_chieu A BC
+    - E = hinh_chieu B AC
+    - F = hinh_chieu C AB
+    - H = truc_tam ABC
+    - I = giao EF (O) gan 60 655
+    - J = giao EF (O) gan 945 260
+    net:
+    - A-B
+    - B-C
+    - C-A
+    - A-D
+    - B-E
+    - C-F
+    - I-J
+    - A-I
+    - A-J
+    kiem:
+    - A F H E cung_tron
+    - B F E C cung_tron
+    - AI = AJ
+    cung: []
+    dut: []
+    goc_vuong: []
+  tex: '% FIG054 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % (O) = ngoai_tiep ABC
+
+    % D = hinh_chieu A BC
+
+    % E = hinh_chieu B AC
+
+    % F = hinh_chieu C AB
+
+    % H = truc_tam ABC
+
+    % I = giao EF (O) gan 60 655
+
+    % J = giao EF (O) gan 945 260
+
+    % đã kiểm: A F H E cung_tron; B F E C cung_tron; AI = AJ
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (2.875,-0.657);
+
+    \coordinate (pB) at (1.103,-6.838);
+
+    \coordinate (pC) at (7.990,-6.838);
+
+    \coordinate (pO) at (4.546,-4.481);
+
+    \coordinate (pD) at (2.875,-6.838);
+
+    \coordinate (pE) at (5.191,-3.456);
+
+    \coordinate (pF) at (1.626,-5.014);
+
+    \coordinate (pH) at (2.875,-5.372);
+
+    \coordinate (pI) at (0.501,-5.506);
+
+    \coordinate (pJ) at (8.046,-2.208);
+
+    \draw[mdb canh] (pA)--(pB);
+
+    \draw[mdb canh] (pB)--(pC);
+
+    \draw[mdb canh] (pC)--(pA);
+
+    \draw[mdb canh] (pA)--(pD);
+
+    \draw[mdb canh] (pB)--(pE);
+
+    \draw[mdb canh] (pC)--(pF);
+
+    \draw[mdb canh] (pI)--(pJ);
+
+    \draw[mdb canh] (pA)--(pI);
+
+    \draw[mdb canh] (pA)--(pJ);
+
+    \draw[mdb canh] (4.546,-4.481) circle[radius=4.173];
+
+    \foreach \p in {pA,pB,pC,pO,pD,pE,pF,pH,pI,pJ} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (2.754,-0.448) {$A$};
+
+    \node at (3.066,-5.704) {$H$};
+
+    \node at (0.936,-7.037) {$B$};
+
+    \node at (8.157,-7.037) {$C$};
+
+    \node at (5.306,-3.140) {$E$};
+
+    \node at (1.459,-4.815) {$F$};
+
+    \node at (0.308,-5.617) {$I$};
+
+    \node at (8.213,-2.009) {$J$};
+
+    \node at (2.954,-7.055) {$D$};
+
+    \node at (4.690,-4.653) {$O$};
+
+    \end{tikzpicture}%
+
+    '

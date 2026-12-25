@@ -1,0 +1,171 @@
+dhash: 170438f0780cdd06bd06f522e4b8e49c26b9921a1b300d200740030005a00080
+ti_le: 0.753
+muc:
+- de: f82bcdfbcc76
+  nguon: C8B2b FIG029
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - A = tu_do 288 110
+    - B = tu_do 154 576
+    - C = tu_do 836 569
+    - (O) = ngoai_tiep ABC
+    - E = hinh_chieu B AC
+    - F = hinh_chieu C AB
+    - H = truc_tam ABC
+    - b = tiep_tuyen B (O)
+    - c = tiep_tuyen C (O)
+    - S = giao b c
+    - M = giao BC OS
+    - N = giao AM EF
+    - P = giao AS BC
+    net:
+    - A-B-C-A
+    - B-E
+    - C-F
+    - E-F
+    - A-M
+    - A-S
+    - N-P
+    - O-S
+    - B-O-C
+    - B-S-C
+    goc_vuong:
+    - BEC
+    - BFC
+    - OBS
+    - OCS
+    - NPC
+    - OMC
+    nhan:
+      H: ''
+    cham: tat_ca
+    to:
+    - vung: ABP
+      mau: '#FDE9FD'
+    - vung: AEN
+      mau: '#F3EBE0'
+    kiem:
+    - AB*MB = AE*BS
+    - NP vuong BC
+  tex: '% FIG029 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % (O) = ngoai_tiep ABC
+
+    % E = hinh_chieu B AC
+
+    % F = hinh_chieu C AB
+
+    % H = truc_tam ABC
+
+    % b = tiep_tuyen B (O)
+
+    % c = tiep_tuyen C (O)
+
+    % S = giao b c
+
+    % M = giao BC OS
+
+    % N = giao AM EF
+
+    % P = giao AS BC
+
+    % đã kiểm: AB*MB = AE*BS; NP vuong BC
+
+    \definecolor{phma}{HTML}{000077}\definecolor{phmb}{HTML}{007700}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (2.244,-0.911);
+
+    \coordinate (pB) at (1.169,-4.854);
+
+    \coordinate (pC) at (6.426,-4.854);
+
+    \coordinate (pO) at (3.798,-3.452);
+
+    \coordinate (pE) at (3.643,-2.230);
+
+    \coordinate (pF) at (1.533,-3.521);
+
+    \coordinate (pH) at (2.244,-3.714);
+
+    \coordinate (pS) at (3.798,-9.782);
+
+    \coordinate (pM) at (3.798,-4.854);
+
+    \coordinate (pN) at (2.934,-2.663);
+
+    \coordinate (pP) at (2.934,-4.854);
+
+    \fill[fill={rgb,255:red,253;green,233;blue,253}] (2.244,-0.911)--(1.169,-4.854)--(2.934,-4.854)--cycle;
+
+    \fill[fill={rgb,255:red,243;green,235;blue,224}] (2.244,-0.911)--(3.643,-2.230)--(2.934,-2.663)--cycle;
+
+    \draw[mdb vach,fill=black!22] (3.512,-2.369)--(3.651,-2.499)--(3.781,-2.361)--(3.643,-2.230)--cycle;
+
+    \draw[mdb vach,fill=black!22] (1.483,-3.704)--(1.666,-3.754)--(1.716,-3.571)--(1.533,-3.521)--cycle;
+
+    \draw[mdb vach,fill=black!22] (1.338,-4.764)--(1.427,-4.932)--(1.259,-5.022)--(1.169,-4.854)--cycle;
+
+    \draw[mdb vach,fill=black!22] (6.258,-4.764)--(6.168,-4.932)--(6.336,-5.022)--(6.426,-4.854)--cycle;
+
+    \draw[mdb vach,fill=black!22] (2.934,-4.663)--(3.125,-4.663)--(3.125,-4.854)--(2.934,-4.854)--cycle;
+
+    \draw[mdb vach,fill=black!22] (3.798,-4.663)--(3.988,-4.663)--(3.988,-4.854)--(3.798,-4.854)--cycle;
+
+    \draw[mdb canh,phma] (pA)--(pB);
+
+    \draw[mdb canh,phma] (pB)--(pC);
+
+    \draw[mdb canh,phma] (pC)--(pA);
+
+    \draw[mdb canh,phma] (pB)--(pE);
+
+    \draw[mdb canh,phma] (pC)--(pF);
+
+    \draw[mdb canh,phma] (pE)--(pF);
+
+    \draw[mdb canh,phma] (pA)--(pM);
+
+    \draw[mdb canh,phma] (pA)--(pS);
+
+    \draw[mdb canh,phma] (pN)--(pP);
+
+    \draw[mdb canh,phma] (pO)--(pS);
+
+    \draw[mdb canh,phma] (pB)--(pO);
+
+    \draw[mdb canh,phma] (pO)--(pC);
+
+    \draw[mdb canh,phma] (pB)--(pS);
+
+    \draw[mdb canh,phma] (pS)--(pC);
+
+    \draw[mdb canh,phmb] (3.798,-3.452) circle[radius=2.978];
+
+    \foreach \p in {pA,pB,pC,pO,pE,pF,pH,pS,pM,pN,pP} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (0.987,-5.007) {$B$};
+
+    \node at (6.593,-5.053) {$C$};
+
+    \node at (3.073,-2.281) {$N$};
+
+    \node at (2.123,-0.702) {$A$};
+
+    \node at (3.987,-5.080) {$M$};
+
+    \node at (2.745,-5.080) {$P$};
+
+    \node at (3.810,-2.031) {$E$};
+
+    \node at (1.340,-3.409) {$F$};
+
+    \node at (3.759,-10.003) {$S$};
+
+    \node at (3.631,-3.253) {$O$};
+
+    \end{tikzpicture}%
+
+    '

@@ -1,0 +1,74 @@
+dhash: 1000b080bc805b0039707418f324a18aea6245338199884e1106400c60391860
+ti_le: 0.862
+muc:
+- de: 132bea9c5c49
+  nguon: TU FIG030
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - A = tu_do 184 186
+    - B = tu_do 47 509
+    - C = tu_do 551 512
+    - (O) = ngoai_tiep ABC
+    rang_buoc:
+    - BC ngang
+    - AB*AC = 3*R(O)^2
+    net:
+    - A-B-C-A
+    dut_tron:
+    - (O)
+    kiem:
+    - AB*AC = 3*R(O)^2
+    cham:
+    - A
+    - B
+    - C
+    - O
+    vat:
+    - - cay
+      - A
+      - 150
+    goc_sai: gốc vẽ AB·AC ≈ 2,5R², đề cho AB·AC = 3R²
+  tex: '% FIG030 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % (O) = ngoai_tiep ABC
+
+    % đã kiểm: AB*AC = 3*R(O)^2
+
+    \definecolor{phma}{HTML}{0000FF}\definecolor{phmb}{HTML}{008800}\definecolor{phmc}{HTML}{668811}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (2.026,-1.372);
+
+    \coordinate (pB) at (0.617,-4.746);
+
+    \coordinate (pC) at (4.445,-4.746);
+
+    \coordinate (pO) at (2.531,-3.564);
+
+    \begin{scope}[shift={(2.026,-1.372)},scale=1.267,line width=0.45pt]\fill[brown!70!black] (-.09,0)--(-.045,.12)--(-.05,.45)--(.05,.45)--(.045,.12)--(.09,0)--cycle;\fill[green!45!black] (-.2,.56) circle[radius=.2]
+    (.2,.56) circle[radius=.2] (0,.78) circle[radius=.22] (-.17,.7) circle[radius=.18] (.18,.7) circle[radius=.18];\fill[green!60!black] (-.22,.62) circle[radius=.11] (.1,.6) circle[radius=.12] (.02,.84)
+    circle[radius=.12];\end{scope}
+
+    \draw[mdb canh,phma] (pA)--(pB);
+
+    \draw[mdb canh,phma] (pB)--(pC);
+
+    \draw[mdb canh,phma] (pC)--(pA);
+
+    \draw[mdb phu,phmb] (2.531,-3.564) circle[radius=2.249];
+
+    \foreach \p in {pA,pB,pC,pO} \fill[phmc] (\p) circle[radius=1.15pt];
+
+    \node at (2.458,-1.529) {$A$};
+
+    \node at (0.434,-4.899) {$B$};
+
+    \node at (4.627,-4.899) {$C$};
+
+    \node at (2.675,-3.736) {$O$};
+
+    \end{tikzpicture}%
+
+    '

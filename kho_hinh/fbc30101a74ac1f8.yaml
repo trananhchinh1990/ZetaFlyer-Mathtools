@@ -1,0 +1,51 @@
+dhash: 07101cc430f1261869a9486cc36cc33c48ac6948331258e44e892d082d080000
+ti_le: 0.991
+muc:
+- de: 82563868745e
+  nguon: C910 FIG052
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - _O1 = tu_do 56.4 49.8
+    - (C1) = tu_do 56.4 49.8 40.0
+    - _r10 = tu_do 56.4 49.2
+    - _r11 = tu_do 96.4 49.2
+    - _r12 = tu_do 96.4 50.4
+    - _r13 = tu_do 56.4 50.4
+    chu:
+    - - $r$
+      - 74
+      - 41
+    to:
+    - vung: tron (C1)
+      mau: '#FEFCCB'
+    - vung: _r10-_r11-_r12-_r13
+      mau: '#8A8A8A'
+    nhan:
+      C1: ''
+    cham:
+    - _O1
+    bo_qua:
+      mực: chú thích "Hình 1" (bỏ theo yêu cầu)
+  tex: '% FIG052 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+
+    \definecolor{phma}{HTML}{339966}\definecolor{phmb}{HTML}{AA6633}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (p_O1) at (1.501,-1.325);
+
+    \fill[fill={rgb,255:red,254;green,252;blue,203}] (1.488,-1.287) circle[radius=1.067];
+
+    \fill[fill={rgb,255:red,138;green,138;blue,138}] (1.501,-1.309)--(2.565,-1.309)--(2.565,-1.341)--(1.501,-1.341)--cycle;
+
+    \draw[mdb canh,phma] (1.488,-1.287) circle[radius=1.067];
+
+    \foreach \p in {p_O1} \fill[phmb] (\p) circle[radius=1.15pt];
+
+    \node at (1.969,-1.091) {$r$};
+
+    \end{tikzpicture}%
+
+    '

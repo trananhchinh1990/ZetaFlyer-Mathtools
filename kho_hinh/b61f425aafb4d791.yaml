@@ -1,0 +1,240 @@
+dhash: 010007000b42b344cf1c49da3264726052683260b2646a506a5852625328c348
+ti_le: 0.928
+muc:
+- de: dea6cfa64980
+  nguon: TU FIG036
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - O = tu_do 292 183
+    - _e = tu_do 385 183
+    - _y = quay _e O -90
+    - _f = chia O-_e 2
+    - _X = chia O-_y 4
+    - _L = chia O-_e 2.3
+    - _n = doi_xung _L O
+    - _N = chia O-_y 5.29
+    - _u = tinh_tien _N O-_L
+    - _v = tinh_tien _N O-_n
+    - C = tren_parabol O _v _u 0.50204
+    - B = doi_xung C O-_y
+    - _h = song_song _X O-_e
+    - A = hinh_chieu B _h
+    - D = hinh_chieu C _h
+    - _x0 = chia O-_e -2.85
+    - _x1 = chia O-_e 2.85
+    - _y0 = chia O-_y 4.9
+    - _y1 = chia O-_y -1.2
+    - _1 = chia O-_y 1
+    - _2 = chia O-_y 2
+    - _3 = chia O-_y 3
+    - _m1 = chia O-_e -1
+    - _m2 = chia O-_e -2
+    - _h1 = chia O-_e 0.5
+    - _h2 = chia O-_e 1.5
+    - _h3 = chia O-_e -0.5
+    - _h4 = chia O-_e -1.5
+    rang_buoc:
+    - O-_e = 1
+    - O-_e ngang
+    mui_ten:
+    - _x0->_x1
+    - _y0->_y1
+    parabol:
+    - O _v _u
+    net:
+    - A-B-C-D-A
+    kiem:
+    - BC = 2.3094
+    - CD = 2.66667
+    - O-_X = 4
+    cham:
+    - A
+    - B
+    - C
+    - D
+    - O
+    - _e
+    - _f
+    - _m1
+    - _m2
+    - _1
+    - _2
+    - _3
+    - _X
+    - _h1
+    - _h2
+    - _h3
+    - _h4
+    nhan:
+      O: ''
+    chu:
+    - - $-2$
+      - 103
+      - 215
+    - - $-1$
+      - 192
+      - 215
+    - - $1$
+      - 387
+      - 215
+    - - $2$
+      - 482
+      - 215
+    - - $-1$
+      - 252
+      - 276
+    - - $-2$
+      - 252
+      - 369
+    - - $-3$
+      - 252
+      - 462
+    - - $-4$
+      - 252
+      - 535
+    - - $x$
+      - 575
+      - 205
+    - - $y$
+      - 318
+      - 55
+  tex: '% FIG036 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % _y = quay _e O -90
+
+    % _f = chia O-_e 2
+
+    % _X = chia O-_y 4
+
+    % _L = chia O-_e 2.3
+
+    % _n = doi_xung _L O
+
+    % _N = chia O-_y 5.29
+
+    % _u = tinh_tien _N O-_L
+
+    % _v = tinh_tien _N O-_n
+
+    % B = doi_xung C O-_y
+
+    % _h = song_song _X O-_e
+
+    % A = hinh_chieu B _h
+
+    % D = hinh_chieu C _h
+
+    % _x0 = chia O-_e -2.85
+
+    % _x1 = chia O-_e 2.85
+
+    % _y0 = chia O-_y 4.9
+
+    % _y1 = chia O-_y -1.2
+
+    % _1 = chia O-_y 1
+
+    % _2 = chia O-_y 2
+
+    % _3 = chia O-_y 3
+
+    % _m1 = chia O-_e -1
+
+    % _m2 = chia O-_e -2
+
+    % _h1 = chia O-_e 0.5
+
+    % _h2 = chia O-_e 1.5
+
+    % _h3 = chia O-_e -0.5
+
+    % _h4 = chia O-_e -1.5
+
+    % đã kiểm: BC = 2.3094; CD = 2.66667; O-_X = 4
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (2.471,-1.548);
+
+    \coordinate (p_e) at (3.259,-1.548);
+
+    \coordinate (p_f) at (4.047,-1.548);
+
+    \coordinate (p_X) at (2.471,-4.700);
+
+    \coordinate (pC) at (3.381,-2.599);
+
+    \coordinate (pB) at (1.562,-2.599);
+
+    \coordinate (pA) at (1.562,-4.700);
+
+    \coordinate (pD) at (3.381,-4.700);
+
+    \coordinate (p_1) at (2.471,-2.336);
+
+    \coordinate (p_2) at (2.471,-3.124);
+
+    \coordinate (p_3) at (2.471,-3.912);
+
+    \coordinate (p_m1) at (1.684,-1.548);
+
+    \coordinate (p_m2) at (0.896,-1.548);
+
+    \coordinate (p_h1) at (2.865,-1.548);
+
+    \coordinate (p_h2) at (3.653,-1.548);
+
+    \coordinate (p_h3) at (2.077,-1.548);
+
+    \coordinate (p_h4) at (1.290,-1.548);
+
+    \draw[mdb canh] (pA)--(pB);
+
+    \draw[mdb canh] (pB)--(pC);
+
+    \draw[mdb canh] (pC)--(pD);
+
+    \draw[mdb canh] (pD)--(pA);
+
+    \draw[mdb canh] (0.659,-5.716)..controls (1.867,-0.159) and (3.075,-0.159)..(4.283,-5.716);
+
+    \draw[line width=0.5pt,-{Stealth[length=1.8mm]}] (0.226,-1.548)--(4.717,-1.548);
+
+    \draw[line width=0.5pt,-{Stealth[length=1.8mm]}] (2.471,-5.409)--(2.471,-0.603);
+
+    \foreach \p in {pA,pB,pC,pD,pO,p_e,p_f,p_m1,p_m2,p_1,p_2,p_3,p_X,p_h1,p_h2,p_h3,p_h4} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (3.563,-2.446) {$C$};
+
+    \node at (1.379,-2.446) {$B$};
+
+    \node at (1.395,-4.899) {$A$};
+
+    \node at (3.563,-4.853) {$D$};
+
+    \node at (0.872,-1.821) {$-2$};
+
+    \node at (1.626,-1.821) {$-1$};
+
+    \node at (3.277,-1.821) {$1$};
+
+    \node at (4.081,-1.821) {$2$};
+
+    \node at (2.134,-2.337) {$-1$};
+
+    \node at (2.134,-3.125) {$-2$};
+
+    \node at (2.134,-3.912) {$-3$};
+
+    \node at (2.134,-4.530) {$-4$};
+
+    \node at (4.869,-1.736) {$x$};
+
+    \node at (2.693,-0.466) {$y$};
+
+    \end{tikzpicture}%
+
+    '

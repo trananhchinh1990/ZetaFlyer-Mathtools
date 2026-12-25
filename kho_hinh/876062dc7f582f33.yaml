@@ -1,0 +1,181 @@
+dhash: 00000a2802f48e128900db001b049b00cb14fb941b001b0089908d9402c08820
+ti_le: 1.649
+muc:
+- de: b440212a83f3
+  nguon: C910 FIG018
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - D = tu_do 132.7 50.6
+    - C = tu_do 132.7 137
+    - _RD = quay C D 90 0.544
+    - A = vanh D _RD 314
+    - B = tinh_tien A D-C
+    - _ua = tu_do 132.7 14
+    - _ub = tu_do 132.7 50.6
+    - _va = tu_do 132.7 149
+    - _vb = tu_do 132.7 162
+    - _ka = tu_do 190 26
+    - _kb = tu_do 160 26
+    - _ms0 = tu_do 160 26
+    - _me0 = tu_do 150 52
+    - _ms1 = tu_do 69 49
+    - _me1 = tu_do 110 49
+    - _ms2 = tu_do 76 92
+    - _me2 = tu_do 132 92
+    - _ms3 = tu_do 189 98
+    - _me3 = tu_do 167 98
+    - _ms4 = tu_do 66 140
+    - _me4 = tu_do 114 140
+    - _ms5 = tu_do 190 139
+    - _me5 = tu_do 145 139
+    khoi:
+    - tru D C _RD
+    net:
+    - A-B
+    - D-A
+    - _ua-_ub
+    - _va-_vb
+    - _ka-_kb
+    dut:
+    - D-C
+    - C-B
+    chu:
+    - - Bán kính đáy
+      - 229
+      - 26
+    - - Mặt đáy
+      - 39
+      - 48
+    - - Chiều cao
+      - 46
+      - 92
+    - - Đường sinh
+      - 226
+      - 98
+    - - Mặt đáy
+      - 39
+      - 139
+    - - Bán kính đáy
+      - 229
+      - 139
+    to:
+    - vung: tru D C _RD
+      mau: '#DCEE8E'
+    - vung: mat D _RD
+      mau: '#F8D98C'
+    - vung: D-A-B-C
+      mau: '#A8D42A'
+    mui_ten:
+    - _ms0->_me0
+    - _ms1->_me1
+    - _ms2->_me2
+    - _ms3->_me3
+    - _ms4->_me4
+    - _ms5->_me5
+    bo_qua:
+      _ms0-_me0: mũi tên, đã vẽ bằng mui_ten
+      _ms1-_me1: mũi tên, đã vẽ bằng mui_ten
+      _ms2-_me2: mũi tên, đã vẽ bằng mui_ten
+      _ms3-_me3: mũi tên, đã vẽ bằng mui_ten
+      _ms4-_me4: mũi tên, đã vẽ bằng mui_ten
+      _ms5-_me5: mũi tên, đã vẽ bằng mui_ten
+      _kb-_me0: đường dẫn mũi tên chú thích
+  tex: '% FIG018 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % _RD = quay C D 90 0.544
+
+    % A = vanh D _RD 314
+
+    % B = tinh_tien A D-C
+
+    \definecolor{phma}{HTML}{DD2211}\definecolor{phmb}{HTML}{DD7722}\definecolor{phmc}{HTML}{DD1122}\definecolor{phmd}{HTML}{BB7711}\definecolor{phme}{HTML}{336688}\begin{tikzpicture}[line cap=round,line
+    join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pD) at (3.535,-1.312);
+
+    \coordinate (pC) at (3.535,-3.615);
+
+    \coordinate (pA) at (4.405,-1.535);
+
+    \coordinate (pB) at (4.405,-3.838);
+
+    \coordinate (p_ua) at (3.530,-0.372);
+
+    \coordinate (p_ub) at (3.530,-1.340);
+
+    \coordinate (p_va) at (3.529,-3.954);
+
+    \coordinate (p_vb) at (3.529,-4.299);
+
+    \coordinate (p_ka) at (5.016,-0.690);
+
+    \coordinate (p_kb) at (4.273,-0.690);
+
+    \fill[fill={rgb,255:red,220;green,238;blue,142}] (4.787,-1.312)--(4.776,-1.270)--(4.741,-1.229)--(4.684,-1.189)--(4.605,-1.152)--(4.506,-1.117)--(4.390,-1.086)--(4.257,-1.060)--(4.111,-1.038)--(3.954,-1.021)--(3.789,-1.010)--(3.620,-1.004)--(3.449,-1.004)--(3.280,-1.010)--(3.115,-1.021)--(2.958,-1.038)--(2.812,-1.060)--(2.679,-1.086)--(2.563,-1.117)--(2.464,-1.152)--(2.385,-1.189)--(2.328,-1.229)--(2.293,-1.270)--(2.282,-1.312)--(2.282,-3.615)--(2.293,-3.657)--(2.328,-3.699)--(2.385,-3.738)--(2.464,-3.776)--(2.563,-3.810)--(2.679,-3.841)--(2.812,-3.868)--(2.958,-3.890)--(3.115,-3.906)--(3.280,-3.918)--(3.449,-3.924)--(3.620,-3.924)--(3.789,-3.918)--(3.954,-3.906)--(4.111,-3.890)--(4.257,-3.868)--(4.390,-3.841)--(4.506,-3.810)--(4.605,-3.776)--(4.684,-3.738)--(4.741,-3.699)--(4.776,-3.657)--(4.787,-3.615)--cycle;
+
+    \fill[fill={rgb,255:red,248;green,217;blue,140}] (3.535,-1.312) ellipse[x radius=1.253,y radius=0.309];
+
+    \fill[fill={rgb,255:red,168;green,212;blue,42}] (3.535,-1.312)--(4.405,-1.535)--(4.405,-3.838)--(3.535,-3.615)--cycle;
+
+    \draw[mdb canh,phma] (pA)--(pB);
+
+    \draw[mdb canh,phmb] (pD)--(pA);
+
+    \draw[mdb canh,phmc] (p_ua)--(p_ub);
+
+    \draw[mdb canh,phmc] (p_va)--(p_vb);
+
+    \draw[mdb canh,phmc] (p_ka)--(p_kb);
+
+    \draw[mdb phu,phmd] (pD)--(pC);
+
+    \draw[mdb phu,phmb] (pC)--(pB);
+
+    \draw[line width=0.5pt,phmc,-{Stealth[length=1.8mm]}] (4.246,-0.690)--(3.981,-1.380);
+
+    \draw[line width=0.5pt,phmc,-{Stealth[length=1.8mm]}] (1.831,-1.300)--(2.919,-1.300);
+
+    \draw[line width=0.5pt,phmc,-{Stealth[length=1.8mm]}] (2.017,-2.441)--(3.503,-2.441);
+
+    \draw[line width=0.5pt,phmc,-{Stealth[length=1.8mm]}] (5.016,-2.601)--(4.432,-2.601);
+
+    \draw[line width=0.5pt,phmc,-{Stealth[length=1.8mm]}] (1.751,-3.715)--(3.025,-3.715);
+
+    \draw[line width=0.5pt,phmc,-{Stealth[length=1.8mm]}] (5.042,-3.689)--(3.848,-3.689);
+
+    \draw[mdb canh,phme] (2.282,-1.312)--(2.282,-3.615);
+
+    \draw[mdb canh,phme] (4.787,-1.312)--(4.787,-3.615);
+
+    \draw[mdb canh,phme] (3.535,-1.312) ellipse[x radius=1.253,y radius=0.309];
+
+    \draw[mdb canh,phme] (2.282,-3.615) arc[start angle=180.00,end angle=360.00,x radius=1.253,y radius=0.309];
+
+    \draw[mdb phu] (4.787,-3.615) arc[start angle=0.00,end angle=180.00,x radius=1.253,y radius=0.309];
+
+    \node at (4.526,-4.047) {$B$};
+
+    \node at (3.328,-1.312) {$D$};
+
+    \node at (4.595,-1.761) {$A$};
+
+    \node at (3.330,-3.651) {$C$};
+
+    \node at (6.077,-0.690) {Bán kính đáy};
+
+    \node at (1.035,-1.273) {Mặt đáy};
+
+    \node at (1.221,-2.441) {Chiều cao};
+
+    \node at (5.998,-2.601) {Đường sinh};
+
+    \node at (1.035,-3.688) {Mặt đáy};
+
+    \node at (6.077,-3.689) {Bán kính đáy};
+
+    \end{tikzpicture}%
+
+    '

@@ -1,0 +1,117 @@
+dhash: 002801180032034a059a0b1206503cb072ac592856a8592819a8d2cad16a1068
+ti_le: 1.826
+muc:
+- de: fdd0b56703ec
+  nguon: TU FIG020
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - C = tu_do 192 327
+    - D = tu_do 527 323
+    - A = quay D C 90 0.875
+    - B = quay C D -90 1.625
+    - _P = chia CD -0.4
+    - _Q = chia CD 1.35
+    - M = chia CD 0.71
+    - X = trung_diem AB
+    rang_buoc:
+    - CD = 80
+    - CD ngang
+    net:
+    - _P-_Q
+    - A-C
+    - B-D
+    - A-B
+    - A-M-B
+    cham:
+    - A
+    - B
+    - C
+    - D
+    - M
+    - _P
+    - _Q
+    nhan_canh:
+      AC: $70$ m
+      BD: $130$ m
+    nhan:
+      X: $100$ m
+    huong_nhan:
+      C: 270
+      X: tren_trai
+    kiem:
+    - AC vuong CD
+    - BD vuong CD
+    - AC = 70
+    - BD = 130
+    - AB = 100
+    goc_sai: 'gốc vẽ AB : AC : BD ≈ 367 : 131 : 286, đề cho 100 : 70 : 130'
+  tex: '% FIG020 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % A = quay D C 90 0.875
+
+    % B = quay C D -90 1.625
+
+    % _P = chia CD -0.4
+
+    % _Q = chia CD 1.35
+
+    % M = chia CD 0.71
+
+    % X = trung_diem AB
+
+    % đã kiểm: AC vuong CD; BD vuong CD; AC = 70; BD = 130; AB = 100
+
+    \definecolor{phma}{HTML}{000088}\definecolor{phmb}{HTML}{333399}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pC) at (2.581,-3.714);
+
+    \coordinate (pD) at (6.055,-3.714);
+
+    \coordinate (pA) at (2.581,-0.674);
+
+    \coordinate (pB) at (6.055,1.931);
+
+    \coordinate (p_P) at (1.192,-3.714);
+
+    \coordinate (p_Q) at (7.271,-3.714);
+
+    \coordinate (pM) at (5.048,-3.714);
+
+    \coordinate (pX) at (4.318,0.628);
+
+    \draw[mdb canh,phma] (p_P)--(p_Q);
+
+    \draw[mdb canh,phma] (pA)--(pC);
+
+    \draw[mdb canh,phma] (pB)--(pD);
+
+    \draw[mdb canh,phma] (pA)--(pB);
+
+    \draw[mdb canh,phma] (pA)--(pM);
+
+    \draw[mdb canh,phma] (pM)--(pB);
+
+    \foreach \p in {pA,pB,pC,pD,pM,p_P,p_Q} \fill[phmb] (\p) circle[radius=1.15pt];
+
+    \node at (4.927,-3.923) {$M$};
+
+    \node at (2.399,-0.521) {$A$};
+
+    \node at (6.134,2.148) {$B$};
+
+    \node at (2.581,-3.937) {$C$};
+
+    \node at (6.055,-3.937) {$D$};
+
+    \node at (3.701,0.737) {$100$ m};
+
+    \node at (3.016,-2.194) {$70$ m};
+
+    \node at (6.594,-0.891) {$130$ m};
+
+    \end{tikzpicture}%
+
+    '

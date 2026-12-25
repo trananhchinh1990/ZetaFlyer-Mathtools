@@ -1,0 +1,81 @@
+dhash: 1c803070c00c9486a05a81f68136817e3d03010e3d03a13b810e818ec07c3c80
+ti_le: 1.0
+muc:
+- de: e44e7ccb52c5
+  nguon: C910 FIG087
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - O = tu_do 123 201
+    - A = tu_do 231 201
+    - d = vuong_goc O OA
+    - I = tren d 123 94
+    - _B = tinh_tien A OI
+    - _C = doi_xung _B I
+    rang_buoc:
+    - OA = 5
+    - OI = 6
+    khoi:
+    - tru O I A
+    - nua_cau I _B tren
+    dut:
+    - O-I
+    - I-_B
+    - O-A
+    cham: khong
+    nhan: khong
+    chu:
+    - - $5$ cm
+      - 170
+      - 76
+    - - $6$ cm
+      - 208
+      - 145
+    goc_sai: 'gốc vẽ h : r ≈ 1, đề cho h = 6, r = 5'
+  tex: '% FIG087 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % d = vuong_goc O OA
+
+    % _B = tinh_tien A OI
+
+    % _C = doi_xung _B I
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (2.449,-3.950);
+
+    \coordinate (pA) at (4.219,-3.950);
+
+    \coordinate (pI) at (2.449,-1.826);
+
+    \coordinate (p_B) at (4.219,-1.826);
+
+    \draw[mdb phu] (pO)--(pI);
+
+    \draw[mdb phu] (pI)--(p_B);
+
+    \draw[mdb phu] (pO)--(pA);
+
+    \draw[mdb canh] (0.679,-3.950)--(0.679,-1.826);
+
+    \draw[mdb canh] (4.219,-3.950)--(4.219,-1.826);
+
+    \draw[mdb canh] (4.219,-1.826) arc[start angle=-0.00,end angle=180.00,radius=1.770];
+
+    \draw[mdb canh] (0.679,-3.950) arc[start angle=180.00,end angle=360.00,x radius=1.770,y radius=0.739];
+
+    \draw[mdb phu] (4.219,-3.950) arc[start angle=0.00,end angle=180.00,x radius=1.770,y radius=0.739];
+
+    \draw[mdb canh] (0.679,-1.826) arc[start angle=180.00,end angle=360.00,x radius=1.770,y radius=0.739];
+
+    \draw[mdb phu] (4.219,-1.826) arc[start angle=0.00,end angle=180.00,x radius=1.770,y radius=0.739];
+
+    \node at (3.242,-1.632) {$5$ cm};
+
+    \node at (3.861,-2.843) {$6$ cm};
+
+    \end{tikzpicture}%
+
+    '

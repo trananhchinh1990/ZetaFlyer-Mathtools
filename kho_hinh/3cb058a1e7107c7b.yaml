@@ -1,0 +1,102 @@
+dhash: 1110450491327171c0c4c182a182b1b2f3b2b9b2bdbaded4fcf8717180826061
+ti_le: 1.275
+muc:
+- de: f93602b2288c
+  nguon: C910 FIG109
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - A = tu_do 151 217
+    - B = tu_do 291 217
+    - C = chia AB 1.6
+    - D = chia AC 0.375
+    - X = tu_do 50 217
+    - Y = tu_do 508 217
+    - U = tu_do 268 2
+    - V = tu_do 268 310
+    rang_buoc:
+    - AB ngang
+    mui_ten:
+    - X->Y
+    - U<->V
+    to:
+    - vung: cau A B
+      mau: '#C0A468'
+    - vung: cau C D
+      mau: '#3A6A9F'
+    cham:
+    - A
+    - D
+    - B
+    - C
+    nhan:
+      X: ''
+      Y: ''
+      U: ''
+      V: ''
+    chu:
+    - - $10$
+      - 243
+      - 98
+    - - $-10$
+      - 165
+      - 250
+    - - $0$
+      - 278
+      - 250
+    - - $10$
+      - 398
+      - 250
+    - - $20$
+      - 515
+      - 250
+    goc_sai: gốc vẽ khoảng cách hai tâm ≈ 1,69R, đề cho 40 = 1,6R
+  tex: '% FIG109 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % C = chia AB 1.6
+
+    % D = chia AC 0.375
+
+    \definecolor{phma}{HTML}{885533}\definecolor{phmb}{HTML}{000099}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (1.745,-2.508);
+
+    \coordinate (pB) at (3.363,-2.508);
+
+    \coordinate (pC) at (4.334,-2.508);
+
+    \coordinate (pD) at (2.716,-2.508);
+
+    \fill[fill={rgb,255:red,192;green,164;blue,104}] (1.745,-2.508) circle[radius=1.618];
+
+    \fill[fill={rgb,255:red,58;green,106;blue,159}] (4.334,-2.508) circle[radius=1.618];
+
+    \draw[line width=0.5pt,phma,-{Stealth[length=1.8mm]}] (0.578,-2.508)--(5.871,-2.508);
+
+    \draw[line width=0.5pt,phmb,{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}] (3.097,-0.023)--(3.097,-3.582);
+
+    \foreach \p in {pA,pD,pB,pC} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (3.284,-2.291) {$B$};
+
+    \node at (2.595,-2.717) {$D$};
+
+    \node at (1.624,-2.717) {$A$};
+
+    \node at (4.454,-2.717) {$C$};
+
+    \node at (2.808,-1.133) {$10$};
+
+    \node at (1.907,-2.889) {$-10$};
+
+    \node at (3.213,-2.889) {$0$};
+
+    \node at (4.599,-2.889) {$10$};
+
+    \node at (5.951,-2.889) {$20$};
+
+    \end{tikzpicture}%
+
+    '

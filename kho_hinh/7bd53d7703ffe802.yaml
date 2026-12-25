@@ -1,0 +1,335 @@
+dhash: 129004c03ca064247db018a479a46ba4d308d989c9605e6059585ac08c401688
+ti_le: 1.128
+muc:
+- de: 82778568db3d
+  nguon: C910 FIG014
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - O = tu_do 84 75
+    - _P = tu_do 115 63.5
+    - _Q = quay _P O 60
+    - _vm2x0a = chia O-_P -2
+    - _vm2x0b = chia O-_Q 0
+    - _vm2x0 = tinh_tien _vm2x0a O-_vm2x0b
+    - _vm1x0a = chia O-_P -1
+    - _vm1x0b = chia O-_Q 0
+    - _vm1x0 = tinh_tien _vm1x0a O-_vm1x0b
+    - _vm2x1a = chia O-_P -2
+    - _vm2x1b = chia O-_Q 1
+    - _vm2x1 = tinh_tien _vm2x1a O-_vm2x1b
+    - _vm1x1a = chia O-_P -1
+    - _vm1x1b = chia O-_Q 1
+    - _vm1x1 = tinh_tien _vm1x1a O-_vm1x1b
+    - _vm1x2a = chia O-_P -1
+    - _vm1x2b = chia O-_Q 2
+    - _vm1x2 = tinh_tien _vm1x2a O-_vm1x2b
+    - _vm2x2a = chia O-_P -2
+    - _vm2x2b = chia O-_Q 2
+    - _vm2x2 = tinh_tien _vm2x2a O-_vm2x2b
+    - _v0xm2a = chia O-_P 0
+    - _v0xm2b = chia O-_Q -2
+    - _v0xm2 = tinh_tien _v0xm2a O-_v0xm2b
+    - _v0xm1a = chia O-_P 0
+    - _v0xm1b = chia O-_Q -1
+    - _v0xm1 = tinh_tien _v0xm1a O-_v0xm1b
+    - _vm1xm1a = chia O-_P -1
+    - _vm1xm1b = chia O-_Q -1
+    - _vm1xm1 = tinh_tien _vm1xm1a O-_vm1xm1b
+    - _v0x1a = chia O-_P 0
+    - _v0x1b = chia O-_Q 1
+    - _v0x1 = tinh_tien _v0x1a O-_v0x1b
+    - _v1xm2a = chia O-_P 1
+    - _v1xm2b = chia O-_Q -2
+    - _v1xm2 = tinh_tien _v1xm2a O-_v1xm2b
+    - _v1xm1a = chia O-_P 1
+    - _v1xm1b = chia O-_Q -1
+    - _v1xm1 = tinh_tien _v1xm1a O-_v1xm1b
+    - _v1x0a = chia O-_P 1
+    - _v1x0b = chia O-_Q 0
+    - _v1x0 = tinh_tien _v1x0a O-_v1x0b
+    - _v1x1a = chia O-_P 1
+    - _v1x1b = chia O-_Q 1
+    - _v1x1 = tinh_tien _v1x1a O-_v1x1b
+    - _v0x2a = chia O-_P 0
+    - _v0x2b = chia O-_Q 2
+    - _v0x2 = tinh_tien _v0x2a O-_v0x2b
+    - _v2xm2a = chia O-_P 2
+    - _v2xm2b = chia O-_Q -2
+    - _v2xm2 = tinh_tien _v2xm2a O-_v2xm2b
+    - _v2xm1a = chia O-_P 2
+    - _v2xm1b = chia O-_Q -1
+    - _v2xm1 = tinh_tien _v2xm1a O-_v2xm1b
+    - _v2x0a = chia O-_P 2
+    - _v2x0b = chia O-_Q 0
+    - _v2x0 = tinh_tien _v2x0a O-_v2x0b
+    net:
+    - _vm2x0-_vm2x1
+    - _vm1xm1-_vm1x2
+    - _v0xm2-_v0x2
+    - _v1xm2-_v1x1
+    - _v2xm1-_v2x0
+    - _vm2x2-_vm1x2
+    - _vm2x1-_v1x1
+    - _vm2x0-_v2x0
+    - _vm1xm1-_v2xm1
+    - _v1xm2-_v2xm2
+    - _vm2x2-_v2xm2
+    - _vm1x2-_v2xm1
+    - _vm2x1-_v1xm2
+    - _v0x2-_v1x1
+    - _vm1xm1-_v0xm2
+    to:
+    - vung: _vm2x0-_vm1x0-_vm2x1
+      mau: '#FCF9C4'
+    - vung: _vm1x0-_vm1x1-_vm2x1
+      mau: '#FCF9C4'
+    - vung: _vm1x1-_vm1x2-_vm2x2
+      mau: '#FCF9C4'
+    - vung: _v0xm2-_v0xm1-_vm1xm1
+      mau: '#FCF9C4'
+    - vung: _vm1xm1-_v0xm1-_vm1x0
+      mau: '#FCF9C4'
+    - vung: _v0xm1-O-_vm1x0
+      mau: '#FCF9C4'
+    - vung: _vm1x0-O-_vm1x1
+      mau: '#FCF9C4'
+    - vung: O-_v0x1-_vm1x1
+      mau: '#FCF9C4'
+    - vung: _vm1x1-_v0x1-_vm1x2
+      mau: '#FCF9C4'
+    - vung: _v1xm2-_v1xm1-_v0xm1
+      mau: '#FCF9C4'
+    - vung: _v0xm1-_v1xm1-O
+      mau: '#FCF9C4'
+    - vung: _v1xm1-_v1x0-O
+      mau: '#FCF9C4'
+    - vung: O-_v1x0-_v0x1
+      mau: '#FCF9C4'
+    - vung: _v1x0-_v1x1-_v0x1
+      mau: '#FCF9C4'
+    - vung: _v0x1-_v1x1-_v0x2
+      mau: '#FCF9C4'
+    - vung: _v1xm2-_v2xm2-_v1xm1
+      mau: '#FCF9C4'
+    - vung: _v1xm1-_v2xm1-_v1x0
+      mau: '#FCF9C4'
+    - vung: _v2xm1-_v2x0-_v1x0
+      mau: '#FCF9C4'
+    cham:
+    - O
+  tex: '% FIG014 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % _Q = quay _P O 60
+
+    % _vm2x0a = chia O-_P -2
+
+    % _vm2x0b = chia O-_Q 0
+
+    % _vm2x0 = tinh_tien _vm2x0a O-_vm2x0b
+
+    % _vm1x0a = chia O-_P -1
+
+    % _vm1x0b = chia O-_Q 0
+
+    % _vm1x0 = tinh_tien _vm1x0a O-_vm1x0b
+
+    % _vm2x1a = chia O-_P -2
+
+    % _vm2x1b = chia O-_Q 1
+
+    % _vm2x1 = tinh_tien _vm2x1a O-_vm2x1b
+
+    % _vm1x1a = chia O-_P -1
+
+    % _vm1x1b = chia O-_Q 1
+
+    % _vm1x1 = tinh_tien _vm1x1a O-_vm1x1b
+
+    % _vm1x2a = chia O-_P -1
+
+    % _vm1x2b = chia O-_Q 2
+
+    % _vm1x2 = tinh_tien _vm1x2a O-_vm1x2b
+
+    % _vm2x2a = chia O-_P -2
+
+    % _vm2x2b = chia O-_Q 2
+
+    % _vm2x2 = tinh_tien _vm2x2a O-_vm2x2b
+
+    % _v0xm2a = chia O-_P 0
+
+    % _v0xm2b = chia O-_Q -2
+
+    % _v0xm2 = tinh_tien _v0xm2a O-_v0xm2b
+
+    % _v0xm1a = chia O-_P 0
+
+    % _v0xm1b = chia O-_Q -1
+
+    % _v0xm1 = tinh_tien _v0xm1a O-_v0xm1b
+
+    % _vm1xm1a = chia O-_P -1
+
+    % _vm1xm1b = chia O-_Q -1
+
+    % _vm1xm1 = tinh_tien _vm1xm1a O-_vm1xm1b
+
+    % _v0x1a = chia O-_P 0
+
+    % _v0x1b = chia O-_Q 1
+
+    % _v0x1 = tinh_tien _v0x1a O-_v0x1b
+
+    % _v1xm2a = chia O-_P 1
+
+    % _v1xm2b = chia O-_Q -2
+
+    % _v1xm2 = tinh_tien _v1xm2a O-_v1xm2b
+
+    % _v1xm1a = chia O-_P 1
+
+    % _v1xm1b = chia O-_Q -1
+
+    % _v1xm1 = tinh_tien _v1xm1a O-_v1xm1b
+
+    % _v1x0a = chia O-_P 1
+
+    % _v1x0b = chia O-_Q 0
+
+    % _v1x0 = tinh_tien _v1x0a O-_v1x0b
+
+    % _v1x1a = chia O-_P 1
+
+    % _v1x1b = chia O-_Q 1
+
+    % _v1x1 = tinh_tien _v1x1a O-_v1x1b
+
+    % _v0x2a = chia O-_P 0
+
+    % _v0x2b = chia O-_Q 2
+
+    % _v0x2 = tinh_tien _v0x2a O-_v0x2b
+
+    % _v2xm2a = chia O-_P 2
+
+    % _v2xm2b = chia O-_Q -2
+
+    % _v2xm2 = tinh_tien _v2xm2a O-_v2xm2b
+
+    % _v2xm1a = chia O-_P 2
+
+    % _v2xm1b = chia O-_Q -1
+
+    % _v2xm1 = tinh_tien _v2xm1a O-_v2xm1b
+
+    % _v2x0a = chia O-_P 2
+
+    % _v2x0b = chia O-_Q 0
+
+    % _v2x0 = tinh_tien _v2x0a O-_v2x0b
+
+    \definecolor{phma}{HTML}{334466}\definecolor{phmb}{HTML}{DD2233}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (2.224,-2.001);
+
+    \coordinate (p_vm2x0) at (0.531,-2.618);
+
+    \coordinate (p_vm2x1) at (0.687,-1.731);
+
+    \coordinate (p_vm1x2) at (1.689,-0.535);
+
+    \coordinate (p_vm2x2) at (0.843,-0.843);
+
+    \coordinate (p_v0xm2) at (1.912,-3.776);
+
+    \coordinate (p_vm1xm1) at (1.221,-3.197);
+
+    \coordinate (p_v1xm2) at (2.759,-3.467);
+
+    \coordinate (p_v1x1) at (3.226,-0.805);
+
+    \coordinate (p_v0x2) at (2.536,-0.226);
+
+    \coordinate (p_v2xm2) at (3.605,-3.158);
+
+    \coordinate (p_v2xm1) at (3.761,-2.271);
+
+    \coordinate (p_v2x0) at (3.917,-1.383);
+
+    \fill[fill={rgb,255:red,252;green,249;blue,196}] (0.531,-2.618)--(1.377,-2.310)--(0.687,-1.731)--cycle;
+
+    \fill[fill={rgb,255:red,252;green,249;blue,196}] (1.377,-2.310)--(1.533,-1.422)--(0.687,-1.731)--cycle;
+
+    \fill[fill={rgb,255:red,252;green,249;blue,196}] (1.533,-1.422)--(1.689,-0.535)--(0.843,-0.843)--cycle;
+
+    \fill[fill={rgb,255:red,252;green,249;blue,196}] (1.912,-3.776)--(2.068,-2.888)--(1.221,-3.197)--cycle;
+
+    \fill[fill={rgb,255:red,252;green,249;blue,196}] (1.221,-3.197)--(2.068,-2.888)--(1.377,-2.310)--cycle;
+
+    \fill[fill={rgb,255:red,252;green,249;blue,196}] (2.068,-2.888)--(2.224,-2.001)--(1.377,-2.310)--cycle;
+
+    \fill[fill={rgb,255:red,252;green,249;blue,196}] (1.377,-2.310)--(2.224,-2.001)--(1.533,-1.422)--cycle;
+
+    \fill[fill={rgb,255:red,252;green,249;blue,196}] (2.224,-2.001)--(2.380,-1.113)--(1.533,-1.422)--cycle;
+
+    \fill[fill={rgb,255:red,252;green,249;blue,196}] (1.533,-1.422)--(2.380,-1.113)--(1.689,-0.535)--cycle;
+
+    \fill[fill={rgb,255:red,252;green,249;blue,196}] (2.759,-3.467)--(2.915,-2.580)--(2.068,-2.888)--cycle;
+
+    \fill[fill={rgb,255:red,252;green,249;blue,196}] (2.068,-2.888)--(2.915,-2.580)--(2.224,-2.001)--cycle;
+
+    \fill[fill={rgb,255:red,252;green,249;blue,196}] (2.915,-2.580)--(3.070,-1.692)--(2.224,-2.001)--cycle;
+
+    \fill[fill={rgb,255:red,252;green,249;blue,196}] (2.224,-2.001)--(3.070,-1.692)--(2.380,-1.113)--cycle;
+
+    \fill[fill={rgb,255:red,252;green,249;blue,196}] (3.070,-1.692)--(3.226,-0.805)--(2.380,-1.113)--cycle;
+
+    \fill[fill={rgb,255:red,252;green,249;blue,196}] (2.380,-1.113)--(3.226,-0.805)--(2.536,-0.226)--cycle;
+
+    \fill[fill={rgb,255:red,252;green,249;blue,196}] (2.759,-3.467)--(3.605,-3.158)--(2.915,-2.580)--cycle;
+
+    \fill[fill={rgb,255:red,252;green,249;blue,196}] (2.915,-2.580)--(3.761,-2.271)--(3.070,-1.692)--cycle;
+
+    \fill[fill={rgb,255:red,252;green,249;blue,196}] (3.761,-2.271)--(3.917,-1.383)--(3.070,-1.692)--cycle;
+
+    \draw[mdb canh,phma] (p_vm2x0)--(p_vm2x1);
+
+    \draw[mdb canh,phma] (p_vm1xm1)--(p_vm1x2);
+
+    \draw[mdb canh,phma] (p_v0xm2)--(p_v0x2);
+
+    \draw[mdb canh,phma] (p_v1xm2)--(p_v1x1);
+
+    \draw[mdb canh,phma] (p_v2xm1)--(p_v2x0);
+
+    \draw[mdb canh,phma] (p_vm2x2)--(p_vm1x2);
+
+    \draw[mdb canh,phma] (p_vm2x1)--(p_v1x1);
+
+    \draw[mdb canh,phma] (p_vm2x0)--(p_v2x0);
+
+    \draw[mdb canh,phma] (p_vm1xm1)--(p_v2xm1);
+
+    \draw[mdb canh,phma] (p_v1xm2)--(p_v2xm2);
+
+    \draw[mdb canh,phma] (p_vm2x2)--(p_v2xm2);
+
+    \draw[mdb canh,phma] (p_vm1x2)--(p_v2xm1);
+
+    \draw[mdb canh,phma] (p_vm2x1)--(p_v1xm2);
+
+    \draw[mdb canh,phma] (p_v0x2)--(p_v1x1);
+
+    \draw[mdb canh,phma] (p_vm1xm1)--(p_v0xm2);
+
+    \foreach \p in {pO} \fill[phmb] (\p) circle[radius=1.15pt];
+
+    \node at (2.527,-1.640) {$O$};
+
+    \end{tikzpicture}%
+
+    '

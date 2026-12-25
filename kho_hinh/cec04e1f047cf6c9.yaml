@@ -1,0 +1,196 @@
+dhash: 240000a0380049b09b909ac49dc619b219b21192a9a6a504c24846b030000020
+ti_le: 1.649
+muc:
+- de: e5a043a61db6
+  nguon: C8B2b FIG005
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    cham: tat_ca
+    to_goc_vuong: true
+    mau_hinh: phang
+    dung:
+    - O = tu_do 562 615
+    - A = tu_do 1025 615
+    - O' = tren OA 1391 615
+    - (O) = tam O A
+    - (O') = tam O' A
+    - d = vuong_goc A OA
+    - (_K) = duong_kinh OO'
+    - M = giao d (_K) gan 1025 230
+    - B = doi_xung A OM
+    - C = doi_xung A O'M
+    - E = giao AB OM
+    - F = giao AC O'M
+    an_tron:
+    - (_K)
+    net:
+    - O-B
+    - B-C
+    - C-O'
+    - O'-O
+    - B-A
+    - A-C
+    - A-M
+    - O-M
+    - M-O'
+    - E-F
+    goc_vuong:
+    - OBC
+    - O'CB
+    - OMO'
+    goc:
+    - goc: BMA
+      to: true
+    - goc: AMO'
+      to: true
+      vach: 1
+    - goc: O'MC
+      to: true
+      vach: 1
+    - AOE
+    - MFE
+    bang:
+    - - B-M
+      - M-C
+      - M-A
+    kiem:
+    - OM vuong O'M
+    - MB = MA
+    - (O) tiep_xuc (O')
+    - O E F O' cung_tron
+    cung: []
+    chu:
+    - - $1$
+      - 1105
+      - 265
+    - - $2$
+      - 1055
+      - 302
+    - - $3$
+      - 990
+      - 310
+    - - $4$
+      - 945
+      - 258
+    dut: []
+  tex: '% FIG005 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % (O) = tam O A
+
+    % (O'') = tam O'' A
+
+    % d = vuong_goc A OA
+
+    % (_K) = duong_kinh OO''
+
+    % M = giao d (_K) gan 1025 248.42
+
+    % B = doi_xung A OM
+
+    % C = doi_xung A O''M
+
+    % E = giao AB OM
+
+    % F = giao AC O''M
+
+    % đã kiểm: OM vuong O''M; MB = MA; (O) tiep_xuc (O''); O E F O'' cung_tron
+
+    \definecolor{phma}{HTML}{EE3333}\definecolor{phmb}{HTML}{DD3333}\definecolor{phmc}{HTML}{117722}\definecolor{phmd}{HTML}{33AAEE}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner
+    sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (4.420,-5.206);
+
+    \coordinate (pA) at (8.051,-5.206);
+
+    \coordinate (pOp) at (10.902,-5.206);
+
+    \coordinate (pM) at (8.051,-1.989);
+
+    \coordinate (pB) at (4.857,-1.602);
+
+    \coordinate (pC) at (11.245,-2.376);
+
+    \coordinate (pE) at (6.454,-3.404);
+
+    \coordinate (pF) at (9.648,-3.791);
+
+    \draw[mdb vach,fill=black!22] (4.835,-1.791)--(5.024,-1.814)--(5.047,-1.624)--(4.857,-1.602)--cycle;
+
+    \draw[mdb vach,fill=black!22] (11.222,-2.565)--(11.033,-2.542)--(11.056,-2.353)--(11.245,-2.376)--cycle;
+
+    \draw[mdb vach,fill=black!22] (7.909,-2.115)--(8.035,-2.258)--(8.178,-2.131)--(8.051,-1.989)--cycle;
+
+    \fill[black!22] (8.051,-1.989)--(7.736,-1.951) arc[start angle=173.09,end angle=270.00,radius=0.317]--cycle;\draw[mdb vach,phma] (7.736,-1.951) arc[start angle=173.09,end angle=270.00,radius=0.317];
+
+    \fill[black!22] (8.051,-1.989)--(8.051,-2.391) arc[start angle=-90.00,end angle=-48.46,radius=0.402]--cycle;\draw[mdb vach,phmb] (8.051,-2.391) arc[start angle=-90.00,end angle=-48.46,radius=0.402];
+
+    \draw[mdb vach,phmb] (8.173,-2.309)--(8.215,-2.421);
+
+    \fill[black!22] (8.051,-1.989)--(8.374,-2.353) arc[start angle=-48.46,end angle=-6.91,radius=0.487]--cycle;\draw[mdb vach,phmc] (8.374,-2.353) arc[start angle=-48.46,end angle=-6.91,radius=0.487];
+
+    \draw[mdb vach,phmc] (8.429,-2.187)--(8.535,-2.243);
+
+    \draw[mdb vach,phmd] (4.738,-5.206) arc[start angle=-0.00,end angle=41.54,radius=0.317];
+
+    \draw[mdb vach,phmd] (9.438,-3.553) arc[start angle=131.54,end angle=173.09,radius=0.317];
+
+    \draw[mdb canh] (pO)--(pB);
+
+    \draw[mdb canh] (pB)--(pC);
+
+    \draw[mdb canh] (pC)--(pOp);
+
+    \draw[mdb canh] (pOp)--(pO);
+
+    \draw[mdb canh] (pB)--(pA);
+
+    \draw[mdb canh] (pA)--(pC);
+
+    \draw[mdb canh] (pA)--(pM);
+
+    \draw[mdb canh] (pO)--(pM);
+
+    \draw[mdb canh] (pM)--(pOp);
+
+    \draw[mdb canh] (pE)--(pF);
+
+    \draw[mdb canh] (4.420,-5.206) circle[radius=3.631];
+
+    \draw[mdb canh] (10.902,-5.206) circle[radius=2.851];
+
+    \draw[mdb vach] (6.413,-1.873)--(6.496,-1.717);
+
+    \draw[mdb vach] (9.606,-2.260)--(9.690,-2.105);
+
+    \draw[mdb vach] (7.969,-3.565)--(8.133,-3.629);
+
+    \foreach \p in {pO,pA,pOp,pM,pB,pC,pE,pF} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (8.264,-5.459) {$A$};
+
+    \node at (8.012,-1.767) {$M$};
+
+    \node at (9.648,-3.427) {$F$};
+
+    \node at (4.621,-1.800) {$B$};
+
+    \node at (11.206,-2.155) {$C$};
+
+    \node at (6.454,-3.040) {$E$};
+
+    \node at (4.216,-5.170) {$O$};
+
+    \node at (10.781,-5.415) {$O''$};
+
+    \node at (8.655,-2.241) {$1$};
+
+    \node at (8.264,-2.555) {$2$};
+
+    \node at (7.755,-2.624) {$3$};
+
+    \node at (7.402,-2.184) {$4$};
+
+    \end{tikzpicture}%
+
+    '

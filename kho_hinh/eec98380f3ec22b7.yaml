@@ -1,0 +1,105 @@
+dhash: 1904f230e4f8186958791b45e00ddbc51a7d58395478e612d324116852902800
+ti_le: 1.025
+muc:
+- de: 55c291d216db
+  nguon: C910 FIG081
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - O = tu_do 96 93
+    - A = tu_do 107 93
+    - d = vuong_goc O OA
+    - I = tren d 96 40
+    - S = tren d 96 147
+    - C = tinh_tien A OI
+    - _B = doi_xung C I
+    - _T = quay C I 90
+    - _x = chia _T-I 0
+    rang_buoc:
+    - OA = 1
+    - OI = 5
+    - OS = 5
+    - OA ngang
+    khoi:
+    - tru O I A
+    - non O S A
+    - nua_cau I C tren
+    dut:
+    - _B-C
+    nhan: khong
+    cham: khong
+    kich_thuoc:
+    - - O-I
+      - $5$ cm
+      - 70
+      - 66
+    - - O-S
+      - $5$ cm
+      - 70
+      - 120
+    - - I-_T
+      - $1$ cm
+      - 70
+      - 25
+    goc_sai: gốc vẽ nửa cầu dẹt, bề ngang rộng gấp 1,6 lần chiều cao trụ; số ghi trên hình (nửa cầu cao 1 cm, trụ 5 cm, nón 5 cm, cùng bán kính) cho bán kính 1 cm
+  tex: '% FIG081 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % d = vuong_goc O OA
+
+    % C = tinh_tien A OI
+
+    % _B = doi_xung C I
+
+    % _T = quay C I 90
+
+    % _x = chia _T-I 0
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pC) at (2.732,-1.054);
+
+    \coordinate (p_B) at (2.094,-1.054);
+
+    \draw[mdb phu] (p_B)--(pC);
+
+    \draw[mdb canh] (2.094,-2.650)--(2.094,-1.054);
+
+    \draw[mdb canh] (2.732,-2.650)--(2.732,-1.054);
+
+    \draw[mdb canh] (2.730,-2.673)--(2.413,-4.247);
+
+    \draw[mdb canh] (2.096,-2.673)--(2.413,-4.247);
+
+    \draw[mdb canh] (2.732,-1.054) arc[start angle=0.00,end angle=180.00,radius=0.319];
+
+    \draw[mdb canh] (2.094,-2.650) arc[start angle=180.00,end angle=360.00,x radius=0.319,y radius=0.192];
+
+    \draw[mdb phu] (2.732,-2.650) arc[start angle=0.00,end angle=180.00,x radius=0.319,y radius=0.192];
+
+    \draw[mdb canh] (2.094,-1.054) arc[start angle=180.00,end angle=360.00,x radius=0.319,y radius=0.192];
+
+    \draw[mdb phu] (2.732,-1.054) arc[start angle=0.00,end angle=180.00,x radius=0.319,y radius=0.192];
+
+    \draw[mdb phu,black!60] (2.413,-2.650)--(1.862,-2.650) (2.413,-1.054)--(1.862,-1.054);
+
+    \draw[line width=0.45pt,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (1.933,-2.650)--(1.933,-1.054);
+
+    \draw[mdb phu,black!60] (2.413,-2.650)--(1.862,-2.650) (2.413,-4.247)--(1.862,-4.247);
+
+    \draw[line width=0.45pt,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (1.933,-2.650)--(1.933,-4.247);
+
+    \draw[mdb phu,black!60] (2.413,-1.054)--(1.862,-1.054) (2.413,-0.734)--(1.862,-0.734);
+
+    \draw[line width=0.45pt,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (1.933,-1.054)--(1.933,-0.734);
+
+    \node at (1.491,-1.852) {$5$ cm};
+
+    \node at (1.491,-3.448) {$5$ cm};
+
+    \node at (1.491,-0.894) {$1$ cm};
+
+    \end{tikzpicture}%
+
+    '

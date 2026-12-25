@@ -802,7 +802,7 @@ def ke_thua(v, plan, f=None, anh=None, sau=0):
     if k not in plan or sau > 6: raise Loi(f'ke_thua: {k} không có trong dung.yaml (hoặc vòng lặp)')
     g = ke_thua(copy.deepcopy(plan[k]), plan, k, anh, sau + 1)
     if anh: khop_ke_thua(g, anh(f), anh(k))
-    ra = {x: y for x, y in g.items() if x not in ('ke_thua', 'qa_da_bao', 'goc_sai', 'bo_qua')}
+    ra = {x: y for x, y in g.items() if x not in ('ke_thua', 'qa_da_bao', 'goc_sai', 'bo_qua', 'tu_kho', 'gan_trung')}
     ten = lambda d: re.sub(r'\s', '', str(d).split('=')[0])
     for x, y in v.items():
         if x in ('ke_thua', 'bo_net', 'bo_diem'): continue

@@ -1,0 +1,120 @@
+dhash: 02e3019c131c2ed25ac23603638184ae94a746a132cb5aca2ed60304059802e0
+ti_le: 1.676
+muc:
+- de: 700cd67e4ea7
+  nguon: LT11 FIG078
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - (O) = tu_do 752.5 322.6 302.6
+    - M = tu_do 56.3 324.7
+    - A B = tiep_diem M (O)
+    - C = tren (O) 468 220
+    - D = giao MC (O) khac C
+    - H = giao AB MO
+    - I = giao MO (O) gan 448 323
+    - K = giao MO (O) khac I
+    net:
+    - M-A
+    - M-B
+    - M-O
+    - O-A
+    - O-B
+    - A-B
+    - M-D
+    - O-K
+    - C-H
+    - C-O
+    - C-K
+    kiem:
+    - MA*MA = MC*MD
+    - MO vuong AB
+    - MA = MB
+    - MC*MD = MH*MO
+    - goc DCK = goc KCH
+    cung: []
+    dut: []
+    goc_vuong: []
+  tex: '% FIG078 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % A B = tiep_diem M (O)
+
+    % D = giao MC (O) khac C
+
+    % H = giao AB MO
+
+    % I = giao MO (O) gan 448 323
+
+    % K = giao MO (O) khac I
+
+    % đã kiểm: MA*MA = MC*MD; MO vuong AB; MA = MB; MC*MD = MH*MO; goc DCK = goc KCH
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (6.370,-2.737);
+
+    \coordinate (pM) at (0.480,-2.737);
+
+    \coordinate (pA) at (5.262,-0.435);
+
+    \coordinate (pB) at (5.262,-5.039);
+
+    \coordinate (pC) at (3.967,-1.870);
+
+    \coordinate (pD) at (8.088,-0.845);
+
+    \coordinate (pH) at (5.262,-2.737);
+
+    \coordinate (pI) at (3.815,-2.737);
+
+    \coordinate (pK) at (8.926,-2.737);
+
+    \draw[mdb canh] (pM)--(pA);
+
+    \draw[mdb canh] (pM)--(pB);
+
+    \draw[mdb canh] (pM)--(pO);
+
+    \draw[mdb canh] (pO)--(pA);
+
+    \draw[mdb canh] (pO)--(pB);
+
+    \draw[mdb canh] (pA)--(pB);
+
+    \draw[mdb canh] (pM)--(pD);
+
+    \draw[mdb canh] (pO)--(pK);
+
+    \draw[mdb canh] (pC)--(pH);
+
+    \draw[mdb canh] (pC)--(pO);
+
+    \draw[mdb canh] (pC)--(pK);
+
+    \draw[mdb canh] (6.370,-2.737) circle[radius=2.555];
+
+    \foreach \p in {pO,pM,pA,pB,pC,pD,pH,pI,pK} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (3.800,-1.671) {$C$};
+
+    \node at (5.072,-2.963) {$H$};
+
+    \node at (6.509,-2.977) {$O$};
+
+    \node at (5.095,-0.236) {$A$};
+
+    \node at (5.141,-5.249) {$B$};
+
+    \node at (0.274,-2.737) {$M$};
+
+    \node at (9.118,-2.848) {$K$};
+
+    \node at (3.625,-2.963) {$I$};
+
+    \node at (8.255,-0.646) {$D$};
+
+    \end{tikzpicture}%
+
+    '

@@ -1,0 +1,83 @@
+dhash: 9f18e7c867c97ca97b216b286c686e6c66ec6e2c6d4c6c4e6e4e6e4e63c97f0d
+ti_le: 0.749
+muc:
+- de: d7610b0678e0
+  nguon: C910 FIG103
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    det: 0.27
+    dung:
+    - O = tu_do 58 170
+    - A = tu_do 91 170
+    - I = quay A O 90 6
+    - C = chia OI 1/6
+    - S = chia OI 1/3
+    - _Q = tinh_tien A OC
+    - B = tinh_tien A OI
+    - _z = chia CI 0.0000001
+    khoi:
+    - tru O I A
+    - non I S B trong
+    - cau C _Q trong tron
+    - tru C _z _Q
+    to:
+    - vung: non I S B
+      mau: '#C4C4C4'
+    - vung: mat O A
+      mau: '#B8B8B8'
+    cham: khong
+    nhan: khong
+    kiem:
+    - O-I = 6*O-A
+    goc_sai: gốc vẽ chiều cao cốc ≈ 4,6 bán kính, đề cho bằng 3 lần đường kính đáy
+  tex: '% FIG103 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % I = quay A O 90 6
+
+    % C = chia OI 1/6
+
+    % S = chia OI 1/3
+
+    % _Q = tinh_tien A OC
+
+    % B = tinh_tien A OI
+
+    % _z = chia CI 0.0000001
+
+    % đã kiểm: O-I = 6*O-A
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \fill[fill={rgb,255:red,196;green,196;blue,196}] (1.404,-2.952)--(0.771,-0.428)--(0.771,-0.409)--(0.778,-0.390)--(0.793,-0.371)--(0.816,-0.353)--(0.847,-0.335)--(0.884,-0.319)--(0.929,-0.304)--(0.979,-0.290)--(1.035,-0.278)--(1.095,-0.267)--(1.160,-0.259)--(1.227,-0.252)--(1.297,-0.248)--(1.368,-0.246)--(1.440,-0.246)--(1.511,-0.248)--(1.581,-0.252)--(1.648,-0.259)--(1.712,-0.267)--(1.773,-0.278)--(1.829,-0.290)--(1.879,-0.303)--(1.923,-0.319)--(1.961,-0.335)--(1.991,-0.353)--(2.015,-0.371)--(2.030,-0.390)--(2.037,-0.409)--(2.036,-0.428)--cycle;
+
+    \fill[fill={rgb,255:red,184;green,184;blue,184}] (1.405,-4.220) ellipse[x radius=0.634,y radius=0.171];
+
+    \draw[mdb canh] (0.771,-4.220)--(0.770,-0.417);
+
+    \draw[mdb canh] (2.038,-4.220)--(2.038,-0.417);
+
+    \draw[mdb phu] (2.036,-0.428)--(1.404,-2.952);
+
+    \draw[mdb phu] (0.771,-0.428)--(1.404,-2.952);
+
+    \draw[mdb phu] (1.404,-3.586) circle[radius=0.634];
+
+    \draw[mdb canh] (0.771,-3.586)--(0.771,-3.586);
+
+    \draw[mdb canh] (2.038,-3.586)--(2.038,-3.586);
+
+    \draw[mdb canh] (0.771,-4.220) arc[start angle=180.00,end angle=360.00,x radius=0.634,y radius=0.171];
+
+    \draw[mdb phu] (2.038,-4.220) arc[start angle=0.00,end angle=180.00,x radius=0.634,y radius=0.171];
+
+    \draw[mdb canh] (1.404,-0.417) ellipse[x radius=0.634,y radius=0.171];
+
+    \draw[mdb canh] (0.771,-3.586) arc[start angle=180.00,end angle=360.00,x radius=0.634,y radius=0.171];
+
+    \draw[mdb phu] (2.038,-3.586) arc[start angle=0.00,end angle=180.00,x radius=0.634,y radius=0.171];
+
+    \end{tikzpicture}%
+
+    '

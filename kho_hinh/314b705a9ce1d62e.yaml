@@ -1,0 +1,166 @@
+dhash: 090001803100392041000312cb00cb18b70a07200f200e0017400558a27c8800
+ti_le: 1.61
+muc:
+- de: 82563868745e
+  nguon: C910 FIG051
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - O = tu_do 139.6 116.5
+    - A = tu_do 139.6 29.3
+    - _RO = quay A O -90 0.5378
+    - C = vanh O _RO 226
+    - _ua = tu_do 139.6 7.7
+    - _ub = tu_do 139.6 29.3
+    - _va = tu_do 139.6 129
+    - _vb = tu_do 139.6 148
+    - _ma = tu_do 192 142
+    - _mb = tu_do 161 142
+    - _na = tu_do 94 151
+    - _nb = tu_do 126 151
+    - _ms0 = tu_do 94 29
+    - _me0 = tu_do 137 29
+    - _ms1 = tu_do 92 75.5
+    - _me1 = tu_do 121 75.5
+    - _ms2 = tu_do 192 83
+    - _me2 = tu_do 141 83
+    - _ms3 = tu_do 161 142
+    - _me3 = tu_do 161 118
+    - _ms4 = tu_do 126 151
+    - _me4 = tu_do 129 122
+    khoi:
+    - non O A _RO
+    net:
+    - A-C
+    - _ua-_ub
+    - _va-_vb
+    - _ma-_mb
+    - _na-_nb
+    dut:
+    - A-O
+    - O-C
+    chu:
+    - - Đỉnh
+      - 77
+      - 28
+    - - Đường sinh
+      - 57
+      - 74
+    - - Chiều cao
+      - 221
+      - 82
+    - - Mặt đáy
+      - 216
+      - 141
+    - - Bán kính đáy
+      - 53
+      - 150
+    to:
+    - vung: non O A _RO
+      mau: '#FBF3D2'
+    - vung: A-O-C
+      mau: '#F5A614'
+    mui_ten:
+    - _ms0->_me0
+    - _ms1->_me1
+    - _ms2->_me2
+    - _ms3->_me3
+    - _ms4->_me4
+    bo_qua:
+      _ms0-_me0: mũi tên, đã vẽ bằng mui_ten
+      _ms1-_me1: mũi tên, đã vẽ bằng mui_ten
+      _ms2-_me2: mũi tên, đã vẽ bằng mui_ten
+      _ms3-_me3: mũi tên, đã vẽ bằng mui_ten
+      _ms4-_me4: mũi tên, đã vẽ bằng mui_ten
+      _ub-_ms0: mũi tên chú thích
+      _nb-_me4: mũi tên chú thích
+      _mb-_me3: mũi tên chú thích
+      A-_ms0: mũi tên chú thích Đỉnh
+  tex: '% FIG051 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % _RO = quay A O -90 0.5378
+
+    % C = vanh O _RO 226
+
+    \definecolor{phma}{HTML}{55AA33}\definecolor{phmb}{HTML}{33AA66}\definecolor{phmc}{HTML}{883344}\definecolor{phmd}{HTML}{DDAA22}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner
+    sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (3.689,-3.098);
+
+    \coordinate (pA) at (3.689,-0.756);
+
+    \coordinate (pC) at (2.814,-3.329);
+
+    \coordinate (p_ua) at (3.689,-0.212);
+
+    \coordinate (p_ub) at (3.689,-0.780);
+
+    \coordinate (p_va) at (3.689,-3.419);
+
+    \coordinate (p_vb) at (3.689,-3.902);
+
+    \coordinate (p_ma) at (5.095,-3.742);
+
+    \coordinate (p_mb) at (4.277,-3.741);
+
+    \coordinate (p_na) at (2.495,-4.007);
+
+    \coordinate (p_nb) at (3.318,-4.007);
+
+    \fill[fill={rgb,255:red,251;green,243;blue,210}] (3.689,-0.756)--(2.441,-3.054)--(2.429,-3.092)--(2.435,-3.130)--(2.458,-3.167)--(2.499,-3.203)--(2.555,-3.238)--(2.628,-3.271)--(2.715,-3.301)--(2.816,-3.329)--(2.928,-3.354)--(3.052,-3.374)--(3.184,-3.392)--(3.323,-3.405)--(3.467,-3.413)--(3.615,-3.418)--(3.763,-3.418)--(3.910,-3.413)--(4.054,-3.405)--(4.193,-3.392)--(4.326,-3.374)--(4.449,-3.354)--(4.562,-3.329)--(4.662,-3.301)--(4.750,-3.271)--(4.822,-3.238)--(4.879,-3.203)--(4.919,-3.167)--(4.942,-3.130)--(4.948,-3.092)--(4.937,-3.054)--cycle;
+
+    \fill[fill={rgb,255:red,245;green,166;blue,20}] (3.689,-0.756)--(3.689,-3.098)--(2.814,-3.329)--cycle;
+
+    \draw[mdb canh,phma] (pA)--(pC);
+
+    \draw[mdb canh,phmb] (p_ua)--(p_ub);
+
+    \draw[mdb canh,phmb] (p_va)--(p_vb);
+
+    \draw[mdb canh,phmc] (p_ma)--(p_mb);
+
+    \draw[mdb canh,phmc] (p_na)--(p_nb);
+
+    \draw[mdb phu,phmd] (pA)--(pO);
+
+    \draw[mdb phu,phma] (pO)--(pC);
+
+    \draw[line width=0.5pt,phmc,-{Stealth[length=1.8mm]}] (2.494,-0.770)--(3.636,-0.770);
+
+    \draw[line width=0.5pt,phmc,-{Stealth[length=1.8mm]}] (2.441,-2.004)--(3.211,-2.004);
+
+    \draw[line width=0.5pt,phmc,-{Stealth[length=1.8mm]}] (5.095,-2.203)--(3.742,-2.203);
+
+    \draw[line width=0.5pt,phmc,-{Stealth[length=1.8mm]}] (4.273,-3.768)--(4.272,-3.131);
+
+    \draw[line width=0.5pt,phmc,-{Stealth[length=1.8mm]}] (3.344,-4.007)--(3.423,-3.238);
+
+    \draw[mdb canh,phmb] (4.937,-3.054)--(3.689,-0.756);
+
+    \draw[mdb canh,phmb] (2.441,-3.054)--(3.689,-0.756);
+
+    \draw[mdb canh,phmb] (2.441,-3.054) arc[start angle=172.14,end angle=367.86,x radius=1.260,y radius=0.320];
+
+    \draw[mdb phu,phmb] (4.937,-3.054) arc[start angle=7.86,end angle=172.14,x radius=1.260,y radius=0.320];
+
+    \node at (3.881,-0.645) {$A$};
+
+    \node at (3.893,-3.062) {$O$};
+
+    \node at (2.735,-3.545) {$C$};
+
+    \node at (2.043,-0.743) {Đỉnh};
+
+    \node at (1.513,-1.964) {Đường sinh};
+
+    \node at (5.865,-2.176) {Chiều cao};
+
+    \node at (5.732,-3.742) {Mặt đáy};
+
+    \node at (1.407,-3.981) {Bán kính đáy};
+
+    \end{tikzpicture}%
+
+    '

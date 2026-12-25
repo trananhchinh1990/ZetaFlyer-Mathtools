@@ -1,0 +1,57 @@
+dhash: 460998c030306e1842c9470d61796d1ab710532439692d4114900e840b104926
+ti_le: 0.915
+muc:
+- de: 24c5b394da74
+  nguon: C910 FIG078
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - O = tu_do 64 50
+    - A = tu_do 109 50
+    - d = vuong_goc O OA
+    - S = tren d 64 132
+    khoi:
+    - non O S A
+    - nua_cau O A tren
+    dut:
+    - O-A
+    - O-S
+    nhan: khong
+    nhan_canh:
+      OA: $4$ cm
+      OS: $10$ cm
+  tex: '% FIG078 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % d = vuong_goc O OA
+
+    \definecolor{phma}{HTML}{3399AA}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{8.5}{10.2}\selectfont}]
+
+    \coordinate (pO) at (2.206,-1.725);
+
+    \coordinate (pA) at (3.707,-1.725);
+
+    \coordinate (pS) at (2.206,-4.600);
+
+    \draw[mdb phu] (pO)--(pA);
+
+    \draw[mdb phu] (pO)--(pS);
+
+    \draw[mdb canh] (3.681,-1.825)--(2.206,-4.600);
+
+    \draw[mdb canh] (0.732,-1.826)--(2.206,-4.600);
+
+    \draw[mdb canh,phma] (3.707,-1.725) arc[start angle=0.01,end angle=180.01,radius=1.501];
+
+    \draw[mdb canh] (0.705,-1.725) arc[start angle=180.00,end angle=360.00,x radius=1.501,y radius=0.538];
+
+    \draw[mdb phu] (3.707,-1.725) arc[start angle=0.00,end angle=180.00,x radius=1.501,y radius=0.538];
+
+    \node at (2.922,-1.526) {$4$ cm};
+
+    \node at (1.764,-2.792) {$10$ cm};
+
+    \end{tikzpicture}%
+
+    '

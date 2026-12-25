@@ -1,0 +1,137 @@
+dhash: 00680e4818c031c066506c995999c52cc96cc30c472d68286558303018e00700
+ti_le: 1.189
+muc:
+- de: ne4e5b5074923
+  nguon: C8B1 FIG004
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - B = tu_do 24 69
+    - C = tu_do 134 69
+    - (O) = duong_kinh BC
+    - A = tren (O) 102 19
+    net:
+    - B-C
+    - B-A-C
+    - A-O
+    goc_vuong:
+    - BAC
+    bang:
+    - - B-O
+      - O-C
+    kiem:
+    - OA = OB
+    - goc BAC = 90
+  tex: '% FIG004 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % (O) = duong_kinh BC
+
+    % đã kiểm: OA = OB; goc BAC = 90
+
+    \definecolor{phma}{HTML}{335588}\definecolor{phmb}{HTML}{339977}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pB) at (0.571,-1.780);
+
+    \coordinate (pC) at (3.465,-1.780);
+
+    \coordinate (pO) at (2.018,-1.780);
+
+    \coordinate (pA) at (2.642,-0.475);
+
+    \draw[mdb vach] (2.481,-0.576)--(2.583,-0.738)--(2.744,-0.636);
+
+    \draw[mdb canh,phma] (pB)--(pC);
+
+    \draw[mdb canh,phma] (pB)--(pA);
+
+    \draw[mdb canh,phma] (pA)--(pC);
+
+    \draw[mdb canh,phma] (pA)--(pO);
+
+    \draw[mdb canh,phmb] (2.018,-1.780) circle[radius=1.447];
+
+    \draw[mdb vach] (1.263,-1.862)--(1.327,-1.698);
+
+    \draw[mdb vach] (2.709,-1.862)--(2.773,-1.698);
+
+    \node at (2.763,-0.266) {$A$};
+
+    \node at (3.657,-1.891) {$C$};
+
+    \node at (0.365,-1.780) {$B$};
+
+    \node at (2.097,-1.997) {$O$};
+
+    \end{tikzpicture}%
+
+    '
+- de: f810ddafc9e3
+  nguon: C8B1 FIG011
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - B = tu_do 24 69
+    - C = tu_do 134 69
+    - (O) = duong_kinh BC
+    - A = tren (O) 102 19
+    net:
+    - B-C
+    - B-A
+    - A-C
+    - A-O
+    goc_vuong:
+    - BAC
+    bang:
+    - - B-O
+      - O-C
+    kiem:
+    - OA = OB
+    - goc BAC = 90
+    dut: []
+  tex: '% FIG011 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % (O) = duong_kinh BC
+
+    % đã kiểm: OA = OB; goc BAC = 90
+
+    \definecolor{phma}{HTML}{335588}\definecolor{phmb}{HTML}{339977}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pB) at (0.586,-1.826);
+
+    \coordinate (pC) at (3.555,-1.826);
+
+    \coordinate (pO) at (2.070,-1.826);
+
+    \coordinate (pA) at (2.711,-0.487);
+
+    \draw[mdb vach] (2.550,-0.589)--(2.651,-0.750)--(2.813,-0.648);
+
+    \draw[mdb canh,phma] (pB)--(pC);
+
+    \draw[mdb canh,phma] (pB)--(pA);
+
+    \draw[mdb canh,phma] (pA)--(pC);
+
+    \draw[mdb canh,phma] (pA)--(pO);
+
+    \draw[mdb canh,phmb] (2.070,-1.826) circle[radius=1.484];
+
+    \draw[mdb vach] (1.296,-1.909)--(1.360,-1.744);
+
+    \draw[mdb vach] (2.781,-1.909)--(2.845,-1.744);
+
+    \node at (2.832,-0.278) {$A$};
+
+    \node at (3.747,-1.937) {$C$};
+
+    \node at (0.380,-1.826) {$B$};
+
+    \node at (2.149,-2.043) {$O$};
+
+    \end{tikzpicture}%
+
+    '

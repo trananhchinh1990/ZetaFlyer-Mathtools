@@ -1,0 +1,128 @@
+dhash: 10005200500010003200b340b1a030c07860ac4069106c78700c6cc6c61e83e0
+ti_le: 1.283
+muc:
+- de: n8b111b6bb53f
+  nguon: LT11 FIG001
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    cham: khong
+    mau_hinh: phang
+    dung:
+    - A = tu_do 280 72
+    - B = tu_do 148 690
+    - C = tu_do 933 688
+    - D = tren BC 425 688
+    - E = tren AB 200 440
+    - d = song_song E BC
+    - M = giao d AD
+    - F = giao d AC
+    - _1 = tren d 28 440
+    - _2 = tren d 795 440
+    - _p = tu_do 280 405
+    - _q = tu_do 535 478
+    - _r = tu_do 280 643
+    - _s = tu_do 675 765
+    - (_U) = ngoai_tiep E-_p-M
+    - (_V) = ngoai_tiep M-_q-F
+    - (_X) = ngoai_tiep B-_r-D
+    - (_Y) = ngoai_tiep D-_s-C
+    net:
+    - A-B-C-A
+    - A-D
+    - _1-_2
+    cung:
+    - (_U) EM qua _p
+    - (_V) MF qua _q
+    - (_X) BD qua _r
+    - (_Y) DC qua _s
+    to:
+    - vung: ABD
+      mau: '#D9D9D9'
+    chu:
+    - - $d$
+      - 30
+      - 412
+    bo_qua:
+      B-M: nét gạch chéo của miền tô
+      E-_p: cung đánh dấu
+      mực: cung đánh dấu, gạch chéo
+    kiem:
+    - EM*DC = MF*BD
+  tex: '% FIG001 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % d = song_song E BC
+
+    % M = giao d AD
+
+    % F = giao d AC
+
+    % (_U) = ngoai_tiep E-_p-M
+
+    % (_V) = ngoai_tiep M-_q-F
+
+    % (_X) = ngoai_tiep B-_r-D
+
+    % (_Y) = ngoai_tiep D-_s-C
+
+    % đã kiểm: EM*DC = MF*BD
+
+    \definecolor{phma}{HTML}{FF0000}\definecolor{phmb}{HTML}{0022FF}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (2.135,-0.546);
+
+    \coordinate (pB) at (1.120,-5.235);
+
+    \coordinate (pC) at (7.090,-5.235);
+
+    \coordinate (pD) at (3.230,-5.235);
+
+    \coordinate (pE) at (1.529,-3.345);
+
+    \coordinate (pM) at (2.789,-3.345);
+
+    \coordinate (pF) at (5.093,-3.345);
+
+    \coordinate (p_1) at (0.214,-3.345);
+
+    \coordinate (p_2) at (6.047,-3.345);
+
+    \fill[fill={rgb,255:red,217;green,217;blue,217}] (2.135,-0.546)--(1.120,-5.235)--(3.230,-5.235)--cycle;
+
+    \draw[mdb canh] (pA)--(pB);
+
+    \draw[mdb canh] (pB)--(pC);
+
+    \draw[mdb canh] (pC)--(pA);
+
+    \draw[mdb canh] (pA)--(pD);
+
+    \draw[mdb canh] (p_1)--(p_2);
+
+    \draw[mdb canh,phma] (2.789,-3.345) arc[start angle=43.83,end angle=136.17,radius=0.873];
+
+    \draw[mdb canh,phmb] (2.789,-3.345) arc[start angle=-118.75,end angle=-61.25,radius=2.395];
+
+    \draw[mdb canh,phma] (3.230,-5.235) arc[start angle=50.29,end angle=129.71,radius=1.652];
+
+    \draw[mdb canh,phmb] (3.230,-5.235) arc[start angle=-119.51,end angle=-60.49,radius=3.918];
+
+    \node at (2.599,-3.571) {$M$};
+
+    \node at (3.109,-5.444) {$D$};
+
+    \node at (1.339,-3.119) {$E$};
+
+    \node at (5.282,-3.119) {$F$};
+
+    \node at (2.014,-0.336) {$A$};
+
+    \node at (0.927,-5.124) {$B$};
+
+    \node at (7.290,-5.308) {$C$};
+
+    \node at (0.230,-3.126) {$d$};
+
+    \end{tikzpicture}%
+
+    '

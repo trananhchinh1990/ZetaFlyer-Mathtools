@@ -1,0 +1,133 @@
+dhash: 00d0014c05c603a325a5596136f16c2189a3bb23b666a8e4a020c4809000a000
+ti_le: 1.479
+muc:
+- de: a1489408f44f
+  nguon: B2 FIG008
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    goc_sai: gốc vẽ góc OBM khoảng 96°, B không phải tiếp điểm; đề cho MB là tiếp tuyến tại B
+    mau_hinh: phang
+    dung:
+    - M = tu_do 89 504
+    - O = tu_do 1025 366
+    - (O) = tam O r 310
+    - A B = tiep_diem M (O)
+    - H = giao AB MO
+    - d = vuong_goc O OA
+    - I = giao d AB
+    - S = giao d MB
+    - G = doi_xung O S
+    - E = giao MO AG
+    net:
+    - M-A
+    - M-B
+    - A-O
+    - B-O
+    - A-B
+    - M-O
+    - O-G
+    - M-G
+    - A-G
+    goc:
+    - SMO
+    - SOM
+    bang:
+    - - G-S
+      - S-O
+    cham: tat_ca
+    kiem:
+    - SO = SM
+    - SI+SO = MB
+    - M A O B cung_tron
+  tex: '% FIG008 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % (O) = tam O r 310
+
+    % A B = tiep_diem M (O)
+
+    % H = giao AB MO
+
+    % d = vuong_goc O OA
+
+    % I = giao d AB
+
+    % S = giao d MB
+
+    % G = doi_xung O S
+
+    % E = giao MO AG
+
+    % đã kiểm: SO = SM; SI+SO = MB; M A O B cung_tron
+
+    \definecolor{phma}{HTML}{0000FF}\definecolor{phmb}{HTML}{008800}\definecolor{phmc}{HTML}{FF0000}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pM) at (0.766,-4.232);
+
+    \coordinate (pO) at (8.637,-3.107);
+
+    \coordinate (pA) at (7.431,-0.780);
+
+    \coordinate (pB) at (8.131,-5.679);
+
+    \coordinate (pH) at (7.781,-3.230);
+
+    \coordinate (pI) at (7.824,-3.528);
+
+    \coordinate (pS) at (4.898,-5.044);
+
+    \coordinate (pG) at (1.159,-6.980);
+
+    \coordinate (pE) at (4.475,-3.702);
+
+    \draw[mdb vach] (1.078,-4.293) arc[start angle=-11.12,end angle=8.13,radius=0.317];
+
+    \draw[mdb vach,phma] (8.355,-3.253) arc[start angle=-152.62,end angle=-171.87,radius=0.317];
+
+    \draw[mdb canh,phma] (pM)--(pA);
+
+    \draw[mdb canh,phma] (pM)--(pB);
+
+    \draw[mdb canh,phma] (pA)--(pO);
+
+    \draw[mdb canh,phma] (pB)--(pO);
+
+    \draw[mdb canh,phma] (pA)--(pB);
+
+    \draw[mdb canh,phma] (pM)--(pO);
+
+    \draw[mdb canh,phma] (pO)--(pG);
+
+    \draw[mdb canh,phma] (pM)--(pG);
+
+    \draw[mdb canh,phma] (pA)--(pG);
+
+    \draw[mdb canh,phmb] (8.637,-3.107) circle[radius=2.621];
+
+    \draw[mdb vach] (3.038,-6.100)--(3.019,-5.924);
+
+    \draw[mdb vach] (6.777,-4.163)--(6.758,-3.988);
+
+    \foreach \p in {pM,pO,pA,pB,pH,pI,pS,pG,pE} \fill[phmc] (\p) circle[radius=1.15pt];
+
+    \node at (7.310,-0.571) {$A$};
+
+    \node at (7.545,-3.031) {$H$};
+
+    \node at (8.060,-3.727) {$I$};
+
+    \node at (0.562,-4.268) {$M$};
+
+    \node at (8.804,-2.908) {$O$};
+
+    \node at (7.964,-5.878) {$B$};
+
+    \node at (4.308,-3.503) {$E$};
+
+    \node at (4.943,-5.300) {$S$};
+
+    \node at (0.977,-7.133) {$G$};
+
+    \end{tikzpicture}%
+
+    '

@@ -1,0 +1,120 @@
+dhash: 165c2d2429845a9458d432c6b2ccaaa4aaa468a4eab48a119212a1a026200208
+ti_le: 1.201
+muc:
+- de: dea6cfa64980
+  nguon: TU FIG035
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - _A = tu_do 128 402
+    - _B = tu_do 505 402
+    - _t = trung_truc _A-_B
+    - _M = trung_diem _A-_B
+    - _V = tren _t 315 22
+    - _P = tren_parabol _V _A _B -0.5
+    - _Q = tren_parabol _V _A _B 0.5
+    - _R = hinh_chieu _P _A-_B
+    - _S = hinh_chieu _Q _A-_B
+    - _1 = chia _A-_B -0.25
+    - _2 = chia _A-_B 1.25
+    - _7 = chia _A-_B 0.18
+    - _8 = quay _7 _A -90
+    - _3 = tinh_tien _2 _A-_8
+    - _4 = tinh_tien _1 _A-_8
+    rang_buoc:
+    - _A-_B ngang
+    - _V-_M = _A-_B
+    parabol:
+    - _V _A _B
+    net:
+    - _P-_Q
+    - _P-_R
+    - _Q-_S
+    - _1-_2
+    kiem:
+    - _V-_M = _A-_B
+    - _P-_Q // _A-_B
+    - _P-_R = _Q-_S
+    cham: khong
+    nhan: khong
+    kich_thuoc:
+    - - _A-_B
+      - $4$ m
+      - 315
+      - 520
+    - - _M-_V
+      - $4$ m
+      - 607
+      - 200
+    bo_qua:
+      mực: phần gạch chéo mặt đất và đầu mũi tên kích thước
+    to:
+    - vung: _1-_2-_3-_4
+      kieu: gach
+  tex: '% FIG035 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % _t = trung_truc _A-_B
+
+    % _M = trung_diem _A-_B
+
+    % _R = hinh_chieu _P _A-_B
+
+    % _S = hinh_chieu _Q _A-_B
+
+    % _1 = chia _A-_B -0.25
+
+    % _2 = chia _A-_B 1.25
+
+    % _7 = chia _A-_B 0.18
+
+    % _8 = quay _7 _A -90
+
+    % _3 = tinh_tien _2 _A-_8
+
+    % _4 = tinh_tien _1 _A-_8
+
+    % đã kiểm: _V-_M = _A-_B; _P-_Q // _A-_B; _P-_R = _Q-_S
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (p_P) at (1.906,-1.007);
+
+    \coordinate (p_Q) at (3.504,-1.007);
+
+    \coordinate (p_R) at (1.906,-3.405);
+
+    \coordinate (p_S) at (3.504,-3.405);
+
+    \coordinate (p_1) at (0.307,-3.405);
+
+    \coordinate (p_2) at (5.103,-3.405);
+
+    \path[mdb soc] (0.307,-3.405)--(5.103,-3.405)--(5.103,-3.980)--(0.307,-3.980)--cycle;
+
+    \draw[mdb canh] (p_P)--(p_Q);
+
+    \draw[mdb canh] (p_P)--(p_R);
+
+    \draw[mdb canh] (p_Q)--(p_S);
+
+    \draw[mdb canh] (p_1)--(p_2);
+
+    \draw[mdb canh] (1.106,-3.405)..controls (2.172,0.858) and (3.238,0.858)..(4.304,-3.405);
+
+    \draw[mdb phu,black!60] (1.106,-3.405)--(1.106,-4.476) (4.304,-3.405)--(4.304,-4.476);
+
+    \draw[line width=0.45pt,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (1.106,-4.405)--(4.304,-4.405);
+
+    \draw[mdb phu,black!60] (2.705,-3.405)--(5.213,-3.405) (2.705,-0.208)--(5.213,-0.208);
+
+    \draw[line width=0.45pt,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (5.142,-3.405)--(5.142,-0.208);
+
+    \node at (2.705,-4.625) {$4$ m};
+
+    \node at (5.480,-1.806) {$4$ m};
+
+    \end{tikzpicture}%
+
+    '

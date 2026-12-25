@@ -1,0 +1,137 @@
+dhash: 040006000c8098009524a4b46c986c006d007da96ca8b5001b000c8004000d00
+ti_le: 1.608
+muc:
+- de: 54ce8b43c545
+  nguon: C910 FIG071
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - O = tu_do 95 77
+    - E = tu_do 144 77
+    - A = quay E O 90
+    - B = doi_xung A O
+    - _t = tu_do 95 8
+    - _b = tu_do 95 149
+    - _1 = tu_do 43 43
+    - _2 = tu_do 90 43
+    - _3 = tu_do 94 72
+    - _4 = tu_do 156 53
+    - _5 = tu_do 97 53
+    - _6 = tu_do 157 94
+    - _7 = tu_do 128 94
+    - _8 = tu_do 122 79
+    rang_buoc:
+    - OE ngang
+    - A-_t doc
+    - B-_b doc
+    khoi:
+    - cau O E
+    net:
+    - _t-A
+    - B-_b
+    - _1-_2
+    - _6-_7
+    dut:
+    - A-B
+    - O-E
+    mui_ten:
+    - _2->_3
+    - _4->_5
+    - _7->_8
+    nhan:
+      E: ''
+    cham:
+    - O
+    - A
+    - B
+    chu:
+    - - Tâm
+      - 21
+      - 42
+    - - Đường kính
+      - 193
+      - 52
+    - - Bán kính
+      - 185
+      - 94
+    - - $R$
+      - 115
+      - 70
+    to:
+    - cau O E
+  tex: '% FIG071 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % A = quay E O 90
+
+    % B = doi_xung A O
+
+    \definecolor{phma}{HTML}{339966}\definecolor{phmb}{HTML}{EE2222}\definecolor{phmc}{HTML}{446633}\definecolor{phmd}{HTML}{338855}\definecolor{phme}{HTML}{DD5522}\begin{tikzpicture}[line cap=round,line
+    join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (2.500,-2.041);
+
+    \coordinate (pE) at (3.803,-2.041);
+
+    \coordinate (pA) at (2.500,-0.737);
+
+    \coordinate (pB) at (2.500,-3.344);
+
+    \coordinate (p_t) at (2.500,-0.484);
+
+    \coordinate (p_b) at (2.500,-3.944);
+
+    \coordinate (p_1) at (1.142,-1.115);
+
+    \coordinate (p_2) at (2.363,-1.115);
+
+    \coordinate (p_6) at (4.143,-2.495);
+
+    \coordinate (p_7) at (3.430,-2.495);
+
+    \fill[fill={rgb,255:red,255;green,244;blue,216}] (2.500,-2.041) circle[radius=1.304];
+
+    \draw[mdb canh,phma] (p_t)--(pA);
+
+    \draw[mdb canh] (pB)--(p_b);
+
+    \draw[mdb canh,phmb] (p_1)--(p_2);
+
+    \draw[mdb canh,phmb] (p_6)--(p_7);
+
+    \draw[mdb phu,phmc] (pA)--(pB);
+
+    \draw[mdb phu,phmb] (pO)--(pE);
+
+    \draw[line width=0.5pt,phmb,-{Stealth[length=1.8mm]}] (2.363,-1.115)--(2.495,-1.911);
+
+    \draw[line width=0.5pt,phmb,-{Stealth[length=1.8mm]}] (4.141,-1.407)--(2.575,-1.407);
+
+    \draw[line width=0.5pt,phmb,-{Stealth[length=1.8mm]}] (3.430,-2.495)--(3.238,-2.097);
+
+    \draw[mdb canh,phma] (2.500,-2.041) circle[radius=1.304];
+
+    \draw[mdb canh,phma] (1.196,-2.041) arc[start angle=180.00,end angle=360.00,x radius=1.304,y radius=0.371];
+
+    \draw[mdb phu,phmd] (3.803,-2.041) arc[start angle=0.00,end angle=180.00,x radius=1.304,y radius=0.371];
+
+    \foreach \p in {pO,pA,pB} \fill[phme] (\p) circle[radius=1.15pt];
+
+    \node at (2.293,-2.041) {$O$};
+
+    \node at (2.689,-0.511) {$A$};
+
+    \node at (2.689,-3.570) {$B$};
+
+    \node at (0.557,-1.115) {Tâm};
+
+    \node at (5.123,-1.380) {Đường kính};
+
+    \node at (4.911,-2.495) {Bán kính};
+
+    \node at (3.053,-1.858) {$R$};
+
+    \end{tikzpicture}%
+
+    '

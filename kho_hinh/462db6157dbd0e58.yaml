@@ -1,0 +1,91 @@
+dhash: 072019e052e0e1906e19dd09d0c4c57c958ec184d06d48a96418303018c40710
+ti_le: 1.151
+muc:
+- de: d28062163d47
+  nguon: C8B2a FIG024
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - (O) = tu_do 97 85 75
+    - A = tren (O) 22 85
+    - D = doi_xung A O
+    - B = tren (O) 40 37
+    - C = tren (O) 135 20
+    - E = giao AC BD
+    net:
+    - A-B-C-D-A
+    - A-C
+    - B-D
+    goc_vuong:
+    - ABD
+    - ACD
+    cham:
+    - O
+    - A
+    - B
+    - C
+    - D
+    - E
+    nhan:
+      E: ''
+    kiem:
+    - goc ABD = 90
+    - goc ACD = 90
+    - A B C D cung_tron
+  tex: '% FIG024 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % D = doi_xung A O
+
+    % E = giao AC BD
+
+    % đã kiểm: goc ABD = 90; goc ACD = 90; A B C D cung_tron
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (2.293,-2.020);
+
+    \coordinate (pA) at (0.511,-2.020);
+
+    \coordinate (pD) at (4.075,-2.020);
+
+    \coordinate (pB) at (0.928,-0.874);
+
+    \coordinate (pC) at (3.183,-0.477);
+
+    \coordinate (pE) at (1.889,-1.224);
+
+    \draw[mdb vach] (0.863,-1.053)--(1.042,-1.118)--(1.107,-0.939);
+
+    \draw[mdb vach] (3.018,-0.572)--(3.113,-0.737)--(3.278,-0.642);
+
+    \draw[mdb canh] (pA)--(pB);
+
+    \draw[mdb canh] (pB)--(pC);
+
+    \draw[mdb canh] (pC)--(pD);
+
+    \draw[mdb canh] (pD)--(pA);
+
+    \draw[mdb canh] (pA)--(pC);
+
+    \draw[mdb canh] (pB)--(pD);
+
+    \draw[mdb canh] (2.293,-2.020) circle[radius=1.782];
+
+    \foreach \p in {pO,pA,pB,pC,pD,pE} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (3.304,-0.267) {$C$};
+
+    \node at (0.746,-0.721) {$B$};
+
+    \node at (4.281,-2.020) {$D$};
+
+    \node at (0.304,-2.020) {$A$};
+
+    \node at (2.413,-2.229) {$O$};
+
+    \end{tikzpicture}%
+
+    '

@@ -1,0 +1,392 @@
+dhash: 0004d180d1a4c5acc5acc18ccb8ccb0ccb8cc71ac69c879ac70e030cc304c304
+ti_le: 3.069
+muc:
+- de: 93d9a5b1cd15
+  nguon: C910 FIG058
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - O = tu_do 71 116
+    - A = tu_do 124 116
+    - d = vuong_goc O OA
+    - S = tren d 71 12
+    - _B = doi_xung A O
+    - O2 = tu_do 266 121
+    - A2 = tu_do 319 121
+    - S2 = tu_do 299 17
+    - H2 = hinh_chieu S2 O2A2
+    - _P0 = vanh O2 A2 0
+    - _P1 = vanh O2 A2 15
+    - _P2 = vanh O2 A2 30
+    - _P3 = vanh O2 A2 45
+    - _P4 = vanh O2 A2 60
+    - _P5 = vanh O2 A2 75
+    - _P6 = vanh O2 A2 90
+    - _P7 = vanh O2 A2 105
+    - _P8 = vanh O2 A2 120
+    - _P9 = vanh O2 A2 135
+    - _P10 = vanh O2 A2 150
+    - _P11 = vanh O2 A2 165
+    - _P12 = vanh O2 A2 180
+    - _P13 = vanh O2 A2 195
+    - _P14 = vanh O2 A2 210
+    - _P15 = vanh O2 A2 225
+    - _P16 = vanh O2 A2 240
+    - _P17 = vanh O2 A2 255
+    - _P18 = vanh O2 A2 270
+    - _P19 = vanh O2 A2 285
+    - _P20 = vanh O2 A2 300
+    - _P21 = vanh O2 A2 315
+    - _P22 = vanh O2 A2 330
+    - _P23 = vanh O2 A2 345
+    - O3 = tu_do 464 116
+    - A3 = tu_do 516 116
+    - dc = vuong_goc O3 O3A3
+    - I3 = tren dc 464 45
+    - _C = doi_xung A3 O3
+    - _e = vuong_goc I3 dc
+    - B3 = tren _e 493 45
+    - _D = doi_xung B3 I3
+    khoi:
+    - non O S A
+    - non_cut O3 I3 A3 B3
+    net:
+    - S2-_P12
+    - S2-_P0
+    - _P12-_P13-_P14-_P15-_P16-_P17-_P18-_P19-_P20-_P21-_P22-_P23-_P0
+    - I3-_D
+    dut:
+    - O-S
+    - O-A
+    - _P0-_P1-_P2-_P3-_P4-_P5-_P6-_P7-_P8-_P9-_P10-_P11-_P12
+    - S2-O2
+    - S2-H2
+    - O2-A2
+    - O3-I3
+    - O3-_C
+    goc_vuong:
+    - SOA
+    - S2H2A2
+    - I3O3A3
+    - O3I3B3
+    nhan:
+      O: $O$
+      O2: $O$
+      O3: $O$
+      A: ''
+      S: ''
+      A2: ''
+      S2: ''
+      H2: ''
+      A3: ''
+      I3: ''
+      B3: ''
+    cham:
+    - O
+    - O2
+    - O3
+    bo_qua:
+      O-S: gốc vẽ đứt
+      S2-O2: gốc vẽ đứt
+      S2-H2: gốc vẽ đứt
+    chu:
+    - - $h$
+      - 79
+      - 71
+    - - $r$
+      - 92
+      - 107
+    - - $h$
+      - 290
+      - 70
+    - - $r$
+      - 288
+      - 130
+    - - $h$
+      - 473
+      - 78
+    - - $r$
+      - 444
+      - 109
+    - - a)
+      - 67
+      - 162
+    - - b)
+      - 263
+      - 162
+    - - c)
+      - 463
+      - 162
+    to:
+    - non O S A
+    - non_cut O3 I3 A3 B3
+    - vung: S2-_P12-_P13-_P14-_P15-_P16-_P17-_P18-_P19-_P20-_P21-_P22-_P23-_P0
+      mau: '#F8C8E8'
+  tex: '% FIG058 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % d = vuong_goc O OA
+
+    % _B = doi_xung A O
+
+    % H2 = hinh_chieu S2 O2A2
+
+    % _P0 = vanh O2 A2 0
+
+    % _P1 = vanh O2 A2 15
+
+    % _P2 = vanh O2 A2 30
+
+    % _P3 = vanh O2 A2 45
+
+    % _P4 = vanh O2 A2 60
+
+    % _P5 = vanh O2 A2 75
+
+    % _P6 = vanh O2 A2 90
+
+    % _P7 = vanh O2 A2 105
+
+    % _P8 = vanh O2 A2 120
+
+    % _P9 = vanh O2 A2 135
+
+    % _P10 = vanh O2 A2 150
+
+    % _P11 = vanh O2 A2 165
+
+    % _P12 = vanh O2 A2 180
+
+    % _P13 = vanh O2 A2 195
+
+    % _P14 = vanh O2 A2 210
+
+    % _P15 = vanh O2 A2 225
+
+    % _P16 = vanh O2 A2 240
+
+    % _P17 = vanh O2 A2 255
+
+    % _P18 = vanh O2 A2 270
+
+    % _P19 = vanh O2 A2 285
+
+    % _P20 = vanh O2 A2 300
+
+    % _P21 = vanh O2 A2 315
+
+    % _P22 = vanh O2 A2 330
+
+    % _P23 = vanh O2 A2 345
+
+    % dc = vuong_goc O3 O3A3
+
+    % _C = doi_xung A3 O3
+
+    % _e = vuong_goc I3 dc
+
+    % _D = doi_xung B3 I3
+
+    \definecolor{phma}{HTML}{773388}\definecolor{phmb}{HTML}{772288}\definecolor{phmc}{HTML}{33AA66}\definecolor{phmd}{HTML}{336688}\definecolor{phme}{HTML}{773377}\definecolor{phmf}{HTML}{669933}\definecolor{phmg}{HTML}{EEEE33}\definecolor{phmh}{HTML}{CC6633}\begin{tikzpicture}[line
+    cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (1.804,-3.113);
+
+    \coordinate (pA) at (3.153,-3.113);
+
+    \coordinate (pS) at (1.804,-0.273);
+
+    \coordinate (pO2) at (7.008,-3.257);
+
+    \coordinate (pA2) at (8.365,-3.248);
+
+    \coordinate (pS2) at (7.889,-0.427);
+
+    \coordinate (pH2) at (7.908,-3.251);
+
+    \coordinate (p_P0) at (8.365,-3.248);
+
+    \coordinate (p_P1) at (8.318,-3.112);
+
+    \coordinate (p_P2) at (8.181,-2.986);
+
+    \coordinate (p_P3) at (7.965,-2.879);
+
+    \coordinate (p_P4) at (7.683,-2.797);
+
+    \coordinate (p_P5) at (7.356,-2.747);
+
+    \coordinate (p_P6) at (7.004,-2.731);
+
+    \coordinate (p_P7) at (6.653,-2.751);
+
+    \coordinate (p_P8) at (6.326,-2.806);
+
+    \coordinate (p_P9) at (6.046,-2.892);
+
+    \coordinate (p_P10) at (5.831,-3.002);
+
+    \coordinate (p_P11) at (5.696,-3.130);
+
+    \coordinate (p_P12) at (5.651,-3.267);
+
+    \coordinate (p_P13) at (5.698,-3.402);
+
+    \coordinate (p_P14) at (5.834,-3.528);
+
+    \coordinate (p_P15) at (6.051,-3.636);
+
+    \coordinate (p_P16) at (6.332,-3.718);
+
+    \coordinate (p_P17) at (6.660,-3.768);
+
+    \coordinate (p_P18) at (7.011,-3.784);
+
+    \coordinate (p_P19) at (7.363,-3.763);
+
+    \coordinate (p_P20) at (7.690,-3.709);
+
+    \coordinate (p_P21) at (7.970,-3.623);
+
+    \coordinate (p_P22) at (8.185,-3.513);
+
+    \coordinate (p_P23) at (8.320,-3.385);
+
+    \coordinate (pO3) at (12.318,-3.125);
+
+    \coordinate (pI3) at (12.320,-1.208);
+
+    \coordinate (p_C) at (10.876,-3.123);
+
+    \coordinate (p_D) at (11.498,-1.207);
+
+    \fill[fill={rgb,255:red,202;green,238;blue,252}] (1.804,-0.273)--(0.478,-3.017)--(0.457,-3.080)--(0.457,-3.143)--(0.476,-3.206)--(0.515,-3.268)--(0.572,-3.327)--(0.648,-3.383)--(0.740,-3.435)--(0.848,-3.483)--(0.970,-3.525)--(1.104,-3.561)--(1.249,-3.590)--(1.402,-3.613)--(1.560,-3.628)--(1.722,-3.636)--(1.886,-3.636)--(2.048,-3.628)--(2.206,-3.613)--(2.359,-3.590)--(2.503,-3.561)--(2.638,-3.525)--(2.760,-3.483)--(2.868,-3.435)--(2.960,-3.383)--(3.036,-3.327)--(3.093,-3.268)--(3.132,-3.206)--(3.151,-3.143)--(3.150,-3.080)--(3.130,-3.017)--cycle;
+
+    \fill[fill={rgb,255:red,253;green,251;blue,178}] (13.760,-3.126)--(13.747,-3.202)--(13.707,-3.276)--(13.641,-3.348)--(13.550,-3.416)--(13.436,-3.478)--(13.302,-3.534)--(13.149,-3.582)--(12.981,-3.621)--(12.801,-3.652)--(12.611,-3.672)--(12.416,-3.682)--(12.219,-3.682)--(12.024,-3.672)--(11.835,-3.651)--(11.654,-3.620)--(11.486,-3.581)--(11.334,-3.532)--(11.199,-3.477)--(11.086,-3.414)--(10.995,-3.346)--(10.930,-3.274)--(10.890,-3.200)--(10.876,-3.123)--(11.498,-1.207)--(11.506,-1.164)--(11.529,-1.121)--(11.566,-1.081)--(11.618,-1.042)--(11.683,-1.007)--(11.759,-0.975)--(11.846,-0.947)--(11.942,-0.925)--(12.045,-0.908)--(12.153,-0.896)--(12.264,-0.890)--(12.376,-0.890)--(12.487,-0.896)--(12.595,-0.908)--(12.698,-0.926)--(12.794,-0.948)--(12.881,-0.976)--(12.957,-1.008)--(13.022,-1.043)--(13.073,-1.082)--(13.111,-1.123)--(13.134,-1.165)--(13.141,-1.209)--cycle;
+
+    \fill[fill={rgb,255:red,248;green,200;blue,232}] (7.889,-0.427)--(5.651,-3.267)--(5.698,-3.402)--(5.834,-3.528)--(6.051,-3.636)--(6.332,-3.718)--(6.660,-3.768)--(7.011,-3.784)--(7.363,-3.763)--(7.690,-3.709)--(7.970,-3.623)--(8.185,-3.513)--(8.320,-3.385)--(8.365,-3.248)--cycle;
+
+    \draw[mdb vach] (1.804,-2.923)--(1.994,-2.923)--(1.994,-3.113);
+
+    \draw[mdb vach] (7.907,-3.114)--(8.044,-3.113)--(8.045,-3.250);
+
+    \draw[mdb vach] (12.318,-2.934)--(12.509,-2.934)--(12.509,-3.125);
+
+    \draw[mdb vach] (12.320,-1.399)--(12.510,-1.399)--(12.510,-1.208);
+
+    \draw[mdb canh,phma] (pS2)--(p_P12);
+
+    \draw[mdb canh,phma] (pS2)--(p_P0);
+
+    \draw[mdb canh,phma] (p_P12)--(p_P13);
+
+    \draw[mdb canh,phma] (p_P13)--(p_P14);
+
+    \draw[mdb canh,phma] (p_P14)--(p_P15);
+
+    \draw[mdb canh,phma] (p_P15)--(p_P16);
+
+    \draw[mdb canh,phma] (p_P16)--(p_P17);
+
+    \draw[mdb canh,phma] (p_P17)--(p_P18);
+
+    \draw[mdb canh,phma] (p_P18)--(p_P19);
+
+    \draw[mdb canh,phma] (p_P19)--(p_P20);
+
+    \draw[mdb canh,phma] (p_P20)--(p_P21);
+
+    \draw[mdb canh,phma] (p_P21)--(p_P22);
+
+    \draw[mdb canh,phmb] (p_P22)--(p_P23);
+
+    \draw[mdb canh,phma] (p_P23)--(p_P0);
+
+    \draw[mdb canh,phmc] (pI3)--(p_D);
+
+    \draw[mdb phu,phmd] (pO)--(pS);
+
+    \draw[mdb phu,phmd] (pO)--(pA);
+
+    \draw[mdb phu,phma] (p_P0)--(p_P1);
+
+    \draw[mdb phu,phmb] (p_P1)--(p_P2);
+
+    \draw[mdb phu,phma] (p_P2)--(p_P3);
+
+    \draw[mdb phu,phma] (p_P3)--(p_P4);
+
+    \draw[mdb phu,phma] (p_P4)--(p_P5);
+
+    \draw[mdb phu,phma] (p_P5)--(p_P6);
+
+    \draw[mdb phu,phma] (p_P6)--(p_P7);
+
+    \draw[mdb phu,phma] (p_P7)--(p_P8);
+
+    \draw[mdb phu,phma] (p_P8)--(p_P9);
+
+    \draw[mdb phu,phma] (p_P9)--(p_P10);
+
+    \draw[mdb phu,phma] (p_P10)--(p_P11);
+
+    \draw[mdb phu,phma] (p_P11)--(p_P12);
+
+    \draw[mdb phu,phma] (pS2)--(pO2);
+
+    \draw[mdb phu,phma] (pS2)--(pH2);
+
+    \draw[mdb phu,phme] (pO2)--(pA2);
+
+    \draw[mdb phu,phmf] (pO3)--(pI3);
+
+    \draw[mdb phu,phmg] (pO3)--(p_C);
+
+    \draw[mdb canh,phmd] (3.130,-3.017)--(1.804,-0.273);
+
+    \draw[mdb canh,phmd] (0.478,-3.017)--(1.804,-0.273);
+
+    \draw[mdb canh,phmc] (10.876,-3.123)--(11.498,-1.207);
+
+    \draw[mdb canh,phmc] (13.760,-3.126)--(13.141,-1.209);
+
+    \draw[mdb canh,phmd] (0.478,-3.017) arc[start angle=169.39,end angle=370.61,x radius=1.349,y radius=0.523];
+
+    \draw[mdb phu,phmd] (3.130,-3.017) arc[start angle=10.61,end angle=169.39,x radius=1.349,y radius=0.523];
+
+    \draw[mdb canh,phmg] (10.876,-3.123) arc[start angle=180.00,end angle=360.00,x radius=1.442,y radius=0.559];
+
+    \draw[mdb phu,phmg] (13.760,-3.126) arc[start angle=0.00,end angle=180.00,x radius=1.442,y radius=0.559];
+
+    \draw[mdb canh,phmc] (12.320,-1.208) ellipse[x radius=0.822,y radius=0.319];
+
+    \foreach \p in {pO,pO2,pO3} \fill[phmh] (\p) circle[radius=1.15pt];
+
+    \node at (1.725,-3.330) {$O$};
+
+    \node at (12.439,-3.334) {$O$};
+
+    \node at (7.047,-3.479) {$O$};
+
+    \node at (2.094,-1.879) {$h$};
+
+    \node at (2.438,-2.832) {$r$};
+
+    \node at (7.684,-1.855) {$h$};
+
+    \node at (7.630,-3.444) {$r$};
+
+    \node at (12.532,-2.069) {$h$};
+
+    \node at (11.764,-2.890) {$r$};
+
+    \node at (1.774,-4.289) {a)};
+
+    \node at (6.967,-4.292) {b)};
+
+    \node at (12.266,-4.294) {c)};
+
+    \end{tikzpicture}%
+
+    '

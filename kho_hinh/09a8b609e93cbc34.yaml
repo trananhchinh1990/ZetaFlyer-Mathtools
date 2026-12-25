@@ -1,0 +1,160 @@
+dhash: c010c00040b2c038c036d036c83ca8b2a434a4a4a23433381138539052b05030
+ti_le: 2.198
+muc:
+- de: n887c976e9f76
+  nguon: LT11 FIG009
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    to_goc_vuong: true
+    mau_hinh: phang
+    dung:
+    - A = tu_do 164 52
+    - B = tu_do 35 457
+    - C = tu_do 650 457
+    - H = hinh_chieu A BC
+    - p = phan_giac BAC
+    - D = giao p BC
+    - M = trung_diem BC
+    - A' = tu_do 1087 167
+    - a = vuong_goc A' AB
+    - B' = tren a 815 80
+    - b = vuong_goc B' BC
+    - c = vuong_goc A' AC
+    - C' = giao b c
+    - H' = hinh_chieu A' B'C'
+    - q = phan_giac B'A'C'
+    - D' = giao q B'C'
+    - M' = trung_diem B'C'
+    net:
+    - A-B-C-A
+    - A-H
+    - A-D
+    - A-M
+    - A'-B'-C'-A'
+    - A'-H'
+    - A'-D'
+    - A'-M'
+    goc_vuong:
+    - AHC
+    - A'H'C'
+    bang:
+    - - BM
+      - MC
+    kiem:
+    - BC vuong B'C'
+    - AM vuong A'M'
+    - AD vuong A'D'
+  tex: '% FIG009 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % H = hinh_chieu A BC
+
+    % p = phan_giac BAC
+
+    % D = giao p BC
+
+    % M = trung_diem BC
+
+    % a = vuong_goc A'' AB
+
+    % b = vuong_goc B'' BC
+
+    % c = vuong_goc A'' AC
+
+    % C'' = giao b c
+
+    % H'' = hinh_chieu A'' B''C''
+
+    % q = phan_giac B''A''C''
+
+    % D'' = giao q B''C''
+
+    % M'' = trung_diem B''C''
+
+    % đã kiểm: BC vuong B''C''; AM vuong A''M''; AD vuong A''D''
+
+    \definecolor{phma}{HTML}{007711}\definecolor{phmb}{HTML}{0000FF}\definecolor{phmc}{HTML}{FF0000}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (1.542,-0.507);
+
+    \coordinate (pB) at (0.317,-4.326);
+
+    \coordinate (pC) at (6.117,-4.326);
+
+    \coordinate (pH) at (1.542,-4.326);
+
+    \coordinate (pD) at (2.650,-4.326);
+
+    \coordinate (pM) at (3.217,-4.326);
+
+    \coordinate (pAp) at (10.245,-1.595);
+
+    \coordinate (pBp) at (7.696,-0.778);
+
+    \coordinate (pCp) at (7.696,-4.649);
+
+    \coordinate (pHp) at (7.696,-1.595);
+
+    \coordinate (pDp) at (7.696,-2.335);
+
+    \coordinate (pMp) at (7.696,-2.713);
+
+    \draw[mdb vach,fill=black!22] (1.542,-4.135)--(1.733,-4.135)--(1.733,-4.326)--(1.542,-4.326)--cycle;
+
+    \draw[mdb vach,fill=black!22] (7.886,-1.595)--(7.886,-1.786)--(7.696,-1.786)--(7.696,-1.595)--cycle;
+
+    \draw[mdb canh] (pA)--(pB);
+
+    \draw[mdb canh] (pB)--(pC);
+
+    \draw[mdb canh] (pC)--(pA);
+
+    \draw[mdb canh,phma] (pA)--(pH);
+
+    \draw[mdb canh,phmb] (pA)--(pD);
+
+    \draw[mdb canh,phmc] (pA)--(pM);
+
+    \draw[mdb canh] (pAp)--(pBp);
+
+    \draw[mdb canh] (pBp)--(pCp);
+
+    \draw[mdb canh] (pCp)--(pAp);
+
+    \draw[mdb canh,phma] (pAp)--(pHp);
+
+    \draw[mdb canh,phmb] (pAp)--(pDp);
+
+    \draw[mdb canh,phmc] (pAp)--(pMp);
+
+    \draw[mdb vach] (1.735,-4.408)--(1.799,-4.244);
+
+    \draw[mdb vach] (4.635,-4.408)--(4.699,-4.244);
+
+    \node at (1.463,-0.290) {$A$};
+
+    \node at (10.491,-1.639) {$A''$};
+
+    \node at (7.462,-2.200) {$D''$};
+
+    \node at (1.503,-4.547) {$H$};
+
+    \node at (7.450,-1.552) {$H''$};
+
+    \node at (7.462,-2.848) {$M''$};
+
+    \node at (2.530,-4.535) {$D$};
+
+    \node at (3.178,-4.547) {$M$};
+
+    \node at (0.196,-4.535) {$B$};
+
+    \node at (6.238,-4.535) {$C$};
+
+    \node at (7.462,-0.642) {$B''$};
+
+    \node at (7.454,-4.561) {$C''$};
+
+    \end{tikzpicture}%
+
+    '

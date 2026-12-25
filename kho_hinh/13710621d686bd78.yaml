@@ -1,0 +1,68 @@
+dhash: 4006d0066404600852324de6468e4b164b1646ce4d665232600c6804c106c006
+ti_le: 1.57
+muc:
+- de: n7ebbf8aa8798
+  nguon: C8B2a FIG003
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - A = tu_do 29 17
+    - B = tu_do 170 17
+    - D = tu_do 29 103
+    - C = hbh DAB
+    - O = giao AC BD
+    rang_buoc:
+    - AB vuong AD
+    net:
+    - A-B-C-D-A
+    - A-C
+    - B-D
+    kiem:
+    - OA = OB = OC = OD
+  tex: '% FIG003 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % C = hbh DAB
+
+    % O = giao AC BD
+
+    % đã kiểm: OA = OB = OC = OD
+
+    \definecolor{phma}{HTML}{CC6633}\definecolor{phmb}{HTML}{335577}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (0.754,-0.448);
+
+    \coordinate (pB) at (4.502,-0.448);
+
+    \coordinate (pD) at (0.754,-2.736);
+
+    \coordinate (pC) at (4.502,-2.736);
+
+    \coordinate (pO) at (2.628,-1.592);
+
+    \draw[mdb canh,phma] (pA)--(pB);
+
+    \draw[mdb canh,phma] (pB)--(pC);
+
+    \draw[mdb canh,phma] (pC)--(pD);
+
+    \draw[mdb canh,phma] (pD)--(pA);
+
+    \draw[mdb canh,phmb] (pA)--(pC);
+
+    \draw[mdb canh,phmb] (pB)--(pD);
+
+    \node at (2.628,-1.334) {$O$};
+
+    \node at (0.715,-0.226) {$A$};
+
+    \node at (4.541,-0.226) {$B$};
+
+    \node at (0.754,-2.959) {$D$};
+
+    \node at (4.694,-2.848) {$C$};
+
+    \end{tikzpicture}%
+
+    '

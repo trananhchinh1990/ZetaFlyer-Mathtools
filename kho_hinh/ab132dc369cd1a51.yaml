@@ -1,0 +1,88 @@
+dhash: 38c06070c00c8014a006a006a0069c0c607028d06e1860186218681023703800
+ti_le: 0.725
+muc:
+- de: fe8c6157aff7
+  nguon: C910 FIG108
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    det: 0.27
+    dung:
+    - C = tu_do 235 215
+    - P = tu_do 439 215
+    - T = quay P C -90 0.5
+    - O = quay P C -90 2.5
+    - _h = chia CP 0.8660254
+    - A = tinh_tien _h CT
+    - B = tinh_tien _h CO
+    - _a = doi_xung A T
+    - _b = doi_xung B O
+    rang_buoc:
+    - CP ngang
+    khoi:
+    - tru O T B
+    - cau C P tron
+    dut:
+    - _a-A
+    - _b-B
+    cham:
+    - _a
+    - A
+    - O
+    nhan: khong
+    kiem:
+    - C-A = C-P
+    - O-T = 2*C-P
+    goc_sai: gốc vẽ chén cao ≈ 1,17R, bán kính ≈ 0,67R; đề cho chén cao 2R, phần bóng ngoài chén cao 3/4 đường kính
+  tex: '% FIG108 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % T = quay P C -90 0.5
+
+    % O = quay P C -90 2.5
+
+    % _h = chia CP 0.8660254
+
+    % A = tinh_tien _h CT
+
+    % B = tinh_tien _h CO
+
+    % _a = doi_xung A T
+
+    % _b = doi_xung B O
+
+    % đã kiểm: C-A = C-P; O-T = 2*C-P
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (2.705,-8.414);
+
+    \coordinate (pA) at (4.748,-3.697);
+
+    \coordinate (pB) at (4.748,-8.414);
+
+    \coordinate (p_a) at (0.663,-3.697);
+
+    \coordinate (p_b) at (0.663,-8.414);
+
+    \draw[mdb phu] (p_a)--(pA);
+
+    \draw[mdb phu] (p_b)--(pB);
+
+    \draw[mdb canh] (0.663,-8.414)--(0.663,-3.697);
+
+    \draw[mdb canh] (4.748,-8.414)--(4.748,-3.697);
+
+    \draw[mdb canh] (2.705,-2.517) circle[radius=2.359];
+
+    \draw[mdb canh] (0.663,-8.414) arc[start angle=180.00,end angle=360.00,x radius=2.043,y radius=0.552];
+
+    \draw[mdb phu] (4.748,-8.414) arc[start angle=0.00,end angle=180.00,x radius=2.043,y radius=0.552];
+
+    \draw[mdb canh] (2.705,-3.697) ellipse[x radius=2.043,y radius=0.552];
+
+    \foreach \p in {p_a,pA,pO} \fill[black] (\p) circle[radius=1.15pt];
+
+    \end{tikzpicture}%
+
+    '

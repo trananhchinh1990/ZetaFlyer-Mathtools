@@ -1,0 +1,116 @@
+dhash: 1c40332060906c4041c043e4dc6140744464502041e470806c406c400c106e0d
+ti_le: 1.145
+muc:
+- de: 781935e4593d
+  nguon: C910 FIG077
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - _h1 = tu_do 0 0
+    - _h2 = tu_do 1000 0
+    - _w = quay _h2 _h1 -90
+    - _x1 = chia _h1-_h2 0.06700
+    - _y1 = chia _h1-_w 0.10800
+    - O = tinh_tien _x1 _h1-_y1
+    - _x2 = chia _h1-_h2 0.06700
+    - _y2 = chia _h1-_w 0.04500
+    - I = tinh_tien _x2 _h1-_y2
+    - _x3 = chia _h1-_h2 0.10900
+    - _y3 = chia _h1-_w 0.10800
+    - A = tinh_tien _x3 _h1-_y3
+    - _x4 = chia _h1-_h2 0.10900
+    - _y4 = chia _h1-_w 0.04500
+    - C = tinh_tien _x4 _h1-_y4
+    - _x5 = chia _h1-_h2 0.02500
+    - _y5 = chia _h1-_w 0.10800
+    - _L = tinh_tien _x5 _h1-_y5
+    khoi:
+    - tru O I A
+    - nua_cau I C tren
+    nhan:
+      O: ''
+      I: ''
+      A: ''
+      C: ''
+    cham: khong
+    kich_thuoc:
+    - - _L-A
+      - $8$ cm
+      - 67
+      - 131
+    - - A-C
+      - $6$ cm
+      - 121
+      - 75
+    kiem:
+    - AC = 1.5*OA
+    goc_sai: 'gốc vẽ cao trụ/đường kính ≈ 0,62, đề cho 6 cm : 8 cm = 0,75'
+  tex: '% FIG077 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % _w = quay _h2 _h1 -90
+
+    % _x1 = chia _h1-_h2 0.0006700
+
+    % _y1 = chia _h1-_w 0.0010800
+
+    % O = tinh_tien _x1 _h1-_y1
+
+    % _x2 = chia _h1-_h2 0.0006700
+
+    % _y2 = chia _h1-_w 0.0004500
+
+    % I = tinh_tien _x2 _h1-_y2
+
+    % _x3 = chia _h1-_h2 0.0010900
+
+    % _y3 = chia _h1-_w 0.0010800
+
+    % A = tinh_tien _x3 _h1-_y3
+
+    % _x4 = chia _h1-_h2 0.0010900
+
+    % _y4 = chia _h1-_w 0.0004500
+
+    % C = tinh_tien _x4 _h1-_y4
+
+    % _x5 = chia _h1-_h2 0.0002500
+
+    % _y5 = chia _h1-_w 0.0010800
+
+    % _L = tinh_tien _x5 _h1-_y5
+
+    % đã kiểm: AC = 1.5*OA
+
+    \definecolor{phma}{HTML}{3399AA}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \draw[mdb canh] (0.630,-2.876)--(0.630,-1.201);
+
+    \draw[mdb canh] (2.863,-2.875)--(2.863,-1.201);
+
+    \draw[mdb canh,phma] (2.863,-1.201) arc[start angle=0.00,end angle=180.00,radius=1.117];
+
+    \draw[mdb canh] (0.630,-2.876) arc[start angle=180.00,end angle=360.00,x radius=1.117,y radius=0.282];
+
+    \draw[mdb phu] (2.863,-2.875) arc[start angle=0.00,end angle=180.00,x radius=1.117,y radius=0.282];
+
+    \draw[mdb canh] (0.630,-1.201) arc[start angle=180.00,end angle=360.00,x radius=1.117,y radius=0.282];
+
+    \draw[mdb phu] (2.863,-1.201) arc[start angle=0.00,end angle=180.00,x radius=1.117,y radius=0.282];
+
+    \draw[mdb phu,black!60] (0.630,-2.876)--(0.630,-3.553) (2.863,-2.875)--(2.863,-3.553);
+
+    \draw[line width=0.45pt,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (0.630,-3.483)--(2.863,-3.483);
+
+    \draw[mdb phu,black!60] (2.863,-2.875)--(3.287,-2.875) (2.863,-1.201)--(3.287,-1.201);
+
+    \draw[line width=0.45pt,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (3.217,-2.875)--(3.217,-1.201);
+
+    \node at (1.746,-3.702) {$8$ cm};
+
+    \node at (3.659,-2.038) {$6$ cm};
+
+    \end{tikzpicture}%
+
+    '

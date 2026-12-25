@@ -1,0 +1,79 @@
+dhash: b00030003200b500b48063006320569054c0d960d230b058c00c9016340a1000
+ti_le: 1.142
+muc:
+- de: e70a50322f08
+  nguon: LT11 FIG017
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    to_goc_vuong: true
+    mau_hinh: phang
+    dung:
+    - A = tu_do 196 71
+    - B = tu_do 48 582
+    - C = tu_do 700 582
+    - D = hinh_chieu A BC
+    - E = hinh_chieu B AC
+    - H = truc_tam ABC
+    net:
+    - A-B-C-A
+    - A-D
+    - B-E
+    goc_vuong:
+    - ADB
+    - BEC
+    kiem:
+    - DH*DA = DB*DC
+  tex: '% FIG017 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % D = hinh_chieu A BC
+
+    % E = hinh_chieu B AC
+
+    % H = truc_tam ABC
+
+    % đã kiểm: DH*DA = DB*DC
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (1.663,-0.602);
+
+    \coordinate (pB) at (0.411,-4.971);
+
+    \coordinate (pC) at (5.944,-4.971);
+
+    \coordinate (pD) at (1.663,-4.971);
+
+    \coordinate (pE) at (3.233,-2.204);
+
+    \coordinate (pH) at (1.663,-3.743);
+
+    \draw[mdb vach,fill=black!22] (1.663,-4.780)--(1.472,-4.780)--(1.472,-4.971)--(1.663,-4.971)--cycle;
+
+    \draw[mdb vach,fill=black!22] (3.097,-2.338)--(3.230,-2.474)--(3.366,-2.341)--(3.233,-2.204)--cycle;
+
+    \draw[mdb canh] (pA)--(pB);
+
+    \draw[mdb canh] (pB)--(pC);
+
+    \draw[mdb canh] (pC)--(pA);
+
+    \draw[mdb canh] (pA)--(pD);
+
+    \draw[mdb canh] (pB)--(pE);
+
+    \node at (1.872,-3.919) {$H$};
+
+    \node at (1.624,-5.192) {$D$};
+
+    \node at (3.400,-2.005) {$E$};
+
+    \node at (1.624,-0.381) {$A$};
+
+    \node at (0.218,-5.082) {$B$};
+
+    \node at (6.144,-5.043) {$C$};
+
+    \end{tikzpicture}%
+
+    '

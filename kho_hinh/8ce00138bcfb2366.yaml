@@ -1,0 +1,117 @@
+dhash: 8a909588c364c6d29cc88cd98c588dccccc8ccd88dc88dd88ce98de904188320
+ti_le: 1.139
+muc:
+- de: 54ce8b43c545
+  nguon: C910 FIG069
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - O = tu_do 137 168
+    - A = tu_do 188 168
+    - d = vuong_goc O OA
+    - I = tren d 137 63
+    - S = tren d 137 6
+    - _B = doi_xung A O
+    - _C = tinh_tien A OI
+    - _D = doi_xung _C I
+    rang_buoc:
+    - OA = 6
+    - OI = 10
+    - IS = 6
+    khoi:
+    - tru O I A
+    - non I S _C
+    dut:
+    - O-S
+    - _B-A
+    - _D-_C
+    cham:
+    - O
+    - A
+    - I
+    nhan:
+      O: ''
+      A: ''
+      I: ''
+      S: ''
+    nhan_canh:
+      OA: $6$ m
+    kich_thuoc:
+    - - O-I
+      - $10$ m
+      - 25
+      - 100
+    - - I-S
+      - $6$ m
+      - 25
+      - 40
+    goc_sai: gốc vẽ bán kính 52px, cao 105 và 57px; đề cho r = 6, h = 10 và 6
+  tex: '% FIG069 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % d = vuong_goc O OA
+
+    % _B = doi_xung A O
+
+    % _C = tinh_tien A OI
+
+    % _D = doi_xung _C I
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (3.246,-3.876);
+
+    \coordinate (pA) at (4.630,-3.876);
+
+    \coordinate (pI) at (3.246,-1.570);
+
+    \coordinate (pS) at (3.246,-0.187);
+
+    \coordinate (p_B) at (1.863,-3.876);
+
+    \coordinate (p_C) at (4.630,-1.570);
+
+    \coordinate (p_D) at (1.863,-1.570);
+
+    \draw[mdb phu] (pO)--(pS);
+
+    \draw[mdb phu] (p_B)--(pA);
+
+    \draw[mdb phu] (p_D)--(p_C);
+
+    \draw[mdb canh] (1.863,-3.876)--(1.863,-1.570);
+
+    \draw[mdb canh] (4.630,-3.876)--(4.630,-1.570);
+
+    \draw[mdb canh] (4.409,-1.164)--(3.246,-0.187);
+
+    \draw[mdb canh] (2.083,-1.164)--(3.246,-0.187);
+
+    \draw[mdb canh] (1.863,-3.876) arc[start angle=180.00,end angle=360.00,x radius=1.384,y radius=0.749];
+
+    \draw[mdb phu] (4.630,-3.876) arc[start angle=0.00,end angle=180.00,x radius=1.384,y radius=0.749];
+
+    \draw[mdb canh] (2.083,-1.164) arc[start angle=147.21,end angle=392.79,x radius=1.384,y radius=0.749];
+
+    \draw[mdb phu] (4.409,-1.164) arc[start angle=32.79,end angle=147.21,x radius=1.384,y radius=0.749];
+
+    \draw[mdb phu,black!60] (3.246,-3.876)--(0.531,-3.876) (3.246,-1.570)--(0.531,-1.570);
+
+    \draw[line width=0.45pt,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (0.602,-3.876)--(0.602,-1.570);
+
+    \draw[mdb phu,black!60] (3.246,-1.570)--(0.531,-1.570) (3.246,-0.187)--(0.531,-0.187);
+
+    \draw[line width=0.45pt,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (0.601,-1.570)--(0.601,-0.187);
+
+    \foreach \p in {pO,pA,pI} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (0.160,-2.723) {$10$ m};
+
+    \node at (0.263,-0.879) {$6$ m};
+
+    \node at (3.938,-3.664) {$6$ m};
+
+    \end{tikzpicture}%
+
+    '

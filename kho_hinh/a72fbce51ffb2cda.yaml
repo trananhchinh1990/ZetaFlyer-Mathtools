@@ -1,0 +1,87 @@
+dhash: 9a095a16ba16cd0a4c0546804a008a408b004d2149b6ca96a0c84ac942c80030
+ti_le: 1.315
+muc:
+- de: n0b62312ada47
+  nguon: TU FIG013
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - _P = tu_do 17 63
+    - _Q = tu_do 410 63
+    - _R = tu_do 17 246
+    - _S = tu_do 410 246
+    - A = tren _P-_Q 147 63
+    - B = tren _R-_S 257 246
+    - _U = tren _P-_Q 66 63
+    - _V = hinh_chieu _U _R-_S
+    rang_buoc:
+    - _P-_Q // _R-_S
+    net:
+    - _P-_Q
+    - _R-_S
+    - A-B
+    - _U-_V
+    mui_ten:
+    - _U<->_V
+    cham: khong
+    chu:
+    - - $a$
+      - 376
+      - 40
+    - - $b$
+      - 378
+      - 219
+    - - $h$
+      - 43
+      - 160
+    kiem:
+    - _P-_Q // _R-_S
+  tex: '% FIG013 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % _V = hinh_chieu _U _R-_S
+
+    % đã kiểm: _P-_Q // _R-_S
+
+    \definecolor{phma}{HTML}{000088}\definecolor{phmb}{HTML}{FF0000}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (p_P) at (0.143,-0.531);
+
+    \coordinate (p_Q) at (3.478,-0.531);
+
+    \coordinate (p_R) at (0.140,-2.077);
+
+    \coordinate (p_S) at (3.481,-2.077);
+
+    \coordinate (pA) at (1.242,-0.531);
+
+    \coordinate (pB) at (2.179,-2.077);
+
+    \coordinate (p_U) at (0.552,-0.531);
+
+    \coordinate (p_V) at (0.552,-2.077);
+
+    \draw[mdb canh,phma] (p_P)--(p_Q);
+
+    \draw[mdb canh,phma] (p_R)--(p_S);
+
+    \draw[mdb canh,phma] (pA)--(pB);
+
+    \draw[mdb canh,phmb] (p_U)--(p_V);
+
+    \draw[line width=0.5pt,phmb,{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}] (0.552,-0.531)--(0.552,-2.077);
+
+    \node at (1.121,-0.322) {$A$};
+
+    \node at (2.218,-2.298) {$B$};
+
+    \node at (3.181,-0.332) {$a$};
+
+    \node at (3.204,-1.848) {$b$};
+
+    \node at (0.364,-1.360) {$h$};
+
+    \end{tikzpicture}%
+
+    '

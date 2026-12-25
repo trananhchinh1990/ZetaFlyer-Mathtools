@@ -1,0 +1,116 @@
+dhash: 0604190032cd32cd364c364e72c6d650e2cd32cd8e1842e43c8c061c26090000
+ti_le: 1.359
+muc:
+- de: 91a26a44ab83
+  nguon: C910 FIG035
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - O = tu_do 148 138
+    - A = tu_do 208 138
+    - d = vuong_goc O OA
+    - I = tren d 148 42
+    - B = doi_xung A O
+    - M = tren OA 283 138
+    - N = doi_xung M O
+    - C = tinh_tien A OI
+    - D = doi_xung C I
+    - _x = tinh_tien M OI
+    khoi:
+    - tru O I A
+    - vanh O M
+    net:
+    - D-C
+    dut:
+    - O-I
+    - B-A
+    nhan: khong
+    rang_buoc:
+    - MN = 35
+    - OI = 30
+    - BN = 10
+    kich_thuoc:
+    - - M-_x
+      - $30$ cm
+      - 283
+      - 90
+    - - N-B
+      - $10$ cm
+      - 50
+      - 138
+    - - N-M
+      - $35$ cm
+      - 150
+      - 223
+    goc_sai: gốc vẽ chiều cao 96px, bề rộng vành 272px; đề cho 30 cm và 35 cm
+  tex: '% FIG035 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % d = vuong_goc O OA
+
+    % B = doi_xung A O
+
+    % N = doi_xung M O
+
+    % C = tinh_tien A OI
+
+    % D = doi_xung C I
+
+    % _x = tinh_tien M OI
+
+    \definecolor{phma}{HTML}{333399}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (2.933,-2.567);
+
+    \coordinate (pA) at (3.435,-2.567);
+
+    \coordinate (pI) at (2.933,-0.557);
+
+    \coordinate (pB) at (2.430,-2.567);
+
+    \coordinate (pC) at (3.435,-0.557);
+
+    \coordinate (pD) at (2.430,-0.557);
+
+    \draw[mdb canh,phma] (pD)--(pC);
+
+    \draw[mdb phu,phma] (pO)--(pI);
+
+    \draw[mdb phu,phma] (pB)--(pA);
+
+    \draw[mdb canh,phma] (2.430,-2.567)--(2.430,-0.557);
+
+    \draw[mdb canh,phma] (3.435,-2.567)--(3.435,-0.557);
+
+    \draw[mdb canh,phma] (2.430,-2.567) arc[start angle=180.00,end angle=360.00,x radius=0.503,y radius=0.258];
+
+    \draw[mdb phu,phma] (3.435,-2.567) arc[start angle=0.00,end angle=180.00,x radius=0.503,y radius=0.258];
+
+    \draw[mdb canh,phma] (2.933,-0.557) ellipse[x radius=0.503,y radius=0.258];
+
+    \draw[mdb canh,phma] (2.430,-2.024) arc[start angle=115.38,end angle=424.62,x radius=1.173,y radius=0.601];
+
+    \draw[mdb phu,phma] (3.435,-2.024) arc[start angle=64.62,end angle=115.38,x radius=1.173,y radius=0.601];
+
+    \draw[mdb phu,black!60] (4.105,-2.567)--(4.763,-2.567) (4.105,-0.557)--(4.763,-0.557);
+
+    \draw[line width=0.45pt,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (4.692,-2.567)--(4.692,-0.557);
+
+    \draw[mdb phu,black!60] (1.760,-2.567)--(1.760,-2.217) (2.430,-2.567)--(2.430,-2.217);
+
+    \draw[line width=0.45pt,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (1.760,-2.288)--(2.430,-2.288);
+
+    \draw[mdb phu,black!60] (1.760,-2.567)--(1.760,-3.768) (4.105,-2.567)--(4.105,-3.768);
+
+    \draw[line width=0.45pt,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (1.760,-3.697)--(4.105,-3.697);
+
+    \node at (5.238,-1.562) {$30$ cm};
+
+    \node at (1.835,-1.837) {$10$ cm};
+
+    \node at (2.933,-3.917) {$35$ cm};
+
+    \end{tikzpicture}%
+
+    '

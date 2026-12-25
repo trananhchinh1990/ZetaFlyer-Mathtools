@@ -1,0 +1,78 @@
+dhash: a000a000d0004800a480520039001c8072407300198038c81a601b3019101008
+ti_le: 1.833
+muc:
+- de: e1f7eec8b1a2
+  nguon: C910 FIG061
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - A = tu_do 82.5 19.5
+    - D = tu_do 82.5 133.5
+    - B = tu_do 26 19.5
+    - C = tu_do 204 133.5
+    - _I = giao AD BC
+    net:
+    - B-A-D-C-B
+    goc_vuong:
+    - ADC
+    kiem:
+    - A-_I = 3
+    - _I-D = 6
+    rang_buoc:
+    - AB vuong AD
+    - AD vuong DC
+    - AB = 4
+    - AD = 9
+    - DC = 8
+    nhan_canh:
+      AB: $4$ cm
+      A-_I: $3$ cm
+      _I-D: $6$ cm
+      DC: $8$ cm
+  tex: '% FIG061 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % _I = giao AD BC
+
+    % đã kiểm: A-_I = 3; _I-D = 6
+
+    \definecolor{phma}{HTML}{336677}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (2.244,-0.359);
+
+    \coordinate (pD) at (2.244,-3.584);
+
+    \coordinate (pB) at (0.811,-0.359);
+
+    \coordinate (pC) at (5.111,-3.584);
+
+    \draw[mdb vach] (2.244,-3.394)--(2.435,-3.394)--(2.435,-3.584);
+
+    \draw[mdb canh,phma] (pB)--(pA);
+
+    \draw[mdb canh] (pA)--(pD);
+
+    \draw[mdb canh] (pD)--(pC);
+
+    \draw[mdb canh] (pC)--(pB);
+
+    \node at (2.052,-3.473) {$D$};
+
+    \node at (2.450,-0.359) {$A$};
+
+    \node at (0.618,-0.248) {$B$};
+
+    \node at (5.303,-3.695) {$C$};
+
+    \node at (1.527,-0.147) {$4$ cm};
+
+    \node at (2.679,-0.897) {$3$ cm};
+
+    \node at (1.810,-2.509) {$6$ cm};
+
+    \node at (3.678,-3.372) {$8$ cm};
+
+    \end{tikzpicture}%
+
+    '

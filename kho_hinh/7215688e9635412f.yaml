@@ -1,0 +1,57 @@
+dhash: 022002000e401a303518a48c6c946c4669a669a66b3430143208b1386c640700
+ti_le: 1.145
+muc:
+- de: nd361283d2bd7
+  nguon: C8B1 FIG001
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - A = tu_do 71 22
+    - B = tu_do 42 111
+    - C = tu_do 127 111
+    - (O) = ngoai_tiep ABC
+    net:
+    - A-B-C-A
+    cham:
+    - O
+    kiem:
+    - OA = OB = OC
+  tex: '% FIG001 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % (O) = ngoai_tiep ABC
+
+    % đã kiểm: OA = OB = OC
+
+    \definecolor{phma}{HTML}{335588}\definecolor{phmb}{HTML}{339977}\definecolor{phmc}{HTML}{DD2233}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (1.860,-0.553);
+
+    \coordinate (pB) at (1.107,-2.947);
+
+    \coordinate (pC) at (3.392,-2.947);
+
+    \coordinate (pO) at (2.249,-1.991);
+
+    \draw[mdb canh,phma] (pA)--(pB);
+
+    \draw[mdb canh,phma] (pB)--(pC);
+
+    \draw[mdb canh,phma] (pC)--(pA);
+
+    \draw[mdb canh,phmb] (2.249,-1.991) circle[radius=1.490];
+
+    \foreach \p in {pO} \fill[phmc] (\p) circle[radius=1.15pt];
+
+    \node at (1.860,-0.330) {$A$};
+
+    \node at (0.925,-3.099) {$B$};
+
+    \node at (3.574,-3.099) {$C$};
+
+    \node at (2.282,-2.178) {$O$};
+
+    \end{tikzpicture}%
+
+    '

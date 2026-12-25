@@ -1,0 +1,64 @@
+dhash: 0f0818e01a2419a41a241a2471a1da2c98e4a61490a48604c2783d8200000820
+ti_le: 0.665
+muc:
+- de: 46f81fb14237
+  nguon: C910 FIG036
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - _O = tu_do 64 100
+    - _I = tu_do 64 139
+    - _R_O = quay _I _O 90 1.2923
+    - _Q = chia _O-_I -2.038
+    - _S = quay _I _O 90 0.654
+    khoi:
+    - tru _O _I _R_O
+    - tru _O _Q _S
+    chu:
+    - - $H_2$
+      - 60
+      - 59
+    - - $H_1$
+      - 58
+      - 141
+  tex: '% FIG036 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % _R_O = quay _I _O 90 1.2923
+
+    % _Q = chia _O-_I -2.038
+
+    % _S = quay _I _O 90 0.654
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \draw[mdb canh] (0.346,-2.642)--(0.346,-3.676);
+
+    \draw[mdb canh] (3.019,-2.642)--(3.019,-3.676);
+
+    \draw[mdb canh] (1.006,-2.642)--(1.006,-0.535);
+
+    \draw[mdb canh] (2.359,-2.642)--(2.359,-0.535);
+
+    \draw[mdb canh] (1.006,-2.103) arc[start angle=120.40,end angle=419.60,x radius=1.336,y radius=0.625];
+
+    \draw[mdb canh] (0.346,-3.676) arc[start angle=180.00,end angle=360.00,x radius=1.336,y radius=0.625];
+
+    \draw[mdb phu] (3.019,-3.676) arc[start angle=0.00,end angle=180.00,x radius=1.336,y radius=0.625];
+
+    \draw[mdb canh] (1.006,-2.642) arc[start angle=180.00,end angle=360.00,x radius=0.676,y radius=0.316];
+
+    \draw[mdb phu] (2.359,-2.642) arc[start angle=0.00,end angle=180.00,x radius=0.676,y radius=0.316];
+
+    \draw[mdb canh] (1.683,-0.535) ellipse[x radius=0.676,y radius=0.316];
+
+    \draw[mdb phu] (2.359,-2.103) arc[start angle=59.60,end angle=120.40,x radius=1.336,y radius=0.625];
+
+    \node at (1.593,-1.566) {$H_2$};
+
+    \node at (1.540,-3.743) {$H_1$};
+
+    \end{tikzpicture}%
+
+    '

@@ -1,0 +1,103 @@
+dhash: 784080f82e0c00fc3a04000c60763d4639462036000c2aa402ae1754819478b0
+ti_le: 0.827
+muc:
+- de: 1ac0894c5a3a
+  nguon: C910 FIG101
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - O = tu_do 188 410
+    - A = tu_do 356 410
+    - I = quay A O 90 2
+    - B = doi_xung A O
+    - C = tinh_tien A OI
+    - D = doi_xung C I
+    - M = vanh O A 296 455
+    khoi:
+    - tru O I A
+    - nua_cau I C duoi trong
+    - nua_cau O A tren trong
+    net:
+    - D-C
+    dut:
+    - B-A
+    - O-M
+    cham:
+    - I
+    - O
+    - A
+    - B
+    - C
+    - D
+    - M
+    nhan: khong
+    chu:
+    - - $1$
+      - 226
+      - 446
+    - - $2$
+      - 376
+      - 259
+    kiem:
+    - O-I = 2*O-A
+  tex: '% FIG101 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % I = quay A O 90 2
+
+    % B = doi_xung A O
+
+    % C = tinh_tien A OI
+
+    % D = doi_xung C I
+
+    % M = vanh O A 296 455
+
+    % đã kiểm: O-I = 2*O-A
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (1.584,-3.487);
+
+    \coordinate (pA) at (3.020,-3.487);
+
+    \coordinate (pI) at (1.584,-0.615);
+
+    \coordinate (pB) at (0.148,-3.487);
+
+    \coordinate (pC) at (3.020,-0.615);
+
+    \coordinate (pD) at (0.148,-0.615);
+
+    \coordinate (pM) at (2.550,-3.856);
+
+    \draw[mdb canh] (pD)--(pC);
+
+    \draw[mdb phu] (pB)--(pA);
+
+    \draw[mdb phu] (pO)--(pM);
+
+    \draw[mdb canh] (0.148,-3.487)--(0.148,-0.615);
+
+    \draw[mdb canh] (3.020,-3.487)--(3.020,-0.615);
+
+    \draw[mdb phu] (0.148,-0.615) arc[start angle=180.00,end angle=360.00,radius=1.436];
+
+    \draw[mdb phu] (3.020,-3.487) arc[start angle=0.00,end angle=180.00,radius=1.436];
+
+    \draw[mdb canh] (0.148,-3.487) arc[start angle=180.00,end angle=360.00,x radius=1.436,y radius=0.499];
+
+    \draw[mdb phu] (3.020,-3.487) arc[start angle=0.00,end angle=180.00,x radius=1.436,y radius=0.499];
+
+    \draw[mdb canh] (1.584,-0.615) ellipse[x radius=1.436,y radius=0.499];
+
+    \foreach \p in {pI,pO,pA,pB,pC,pD,pM} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (1.913,-3.777) {$1$};
+
+    \node at (3.184,-2.194) {$2$};
+
+    \end{tikzpicture}%
+
+    '

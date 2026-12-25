@@ -1,0 +1,67 @@
+dhash: 110020241c2461c8c0649292a1b03b9a1aba3a48a0c8a8dad0304064b1c85e10
+ti_le: 1.045
+muc:
+- de: n24350869d8eb
+  nguon: TU FIG009
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - (O) = tu_do 128 158 114
+    - A = tren (O) 195 66
+    - B = tren (O) 242 155
+    net:
+    - O-A
+    - O-B
+    to:
+    - quat (O) A B
+    cham:
+    - O
+    - A
+    - B
+    chu:
+    - - $n^\circ$
+      - 172
+      - 137
+    - - $R$
+      - 188
+      - 182
+    kiem:
+    - OA = OB
+  tex: '% FIG009 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+
+    % đã kiểm: OA = OB
+
+    \definecolor{phma}{HTML}{0000FF}\definecolor{phmb}{HTML}{008800}\definecolor{phmc}{HTML}{FF0000}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (1.087,-1.342);
+
+    \coordinate (pA) at (1.653,-0.559);
+
+    \coordinate (pB) at (2.053,-1.317);
+
+    \fill[fill={rgb,255:red,255;green,191;blue,127}] (1.087,-1.342)--(1.653,-0.559) arc[start angle=54.10,end angle=1.51,radius=0.967]--cycle;
+
+    \draw[mdb canh,phma] (pO)--(pA);
+
+    \draw[mdb canh,phma] (pO)--(pB);
+
+    \draw[mdb canh,phmb] (1.087,-1.342) circle[radius=0.967];
+
+    \foreach \p in {pO,pA,pB} \fill[phmc] (\p) circle[radius=1.15pt];
+
+    \node at (2.258,-1.281) {$B$};
+
+    \node at (1.774,-0.350) {$A$};
+
+    \node at (0.882,-1.306) {$O$};
+
+    \node at (1.457,-1.161) {$n^\circ$};
+
+    \node at (1.593,-1.542) {$R$};
+
+    \end{tikzpicture}%
+
+    '

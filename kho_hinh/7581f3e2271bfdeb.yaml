@@ -1,0 +1,172 @@
+dhash: 44343030f0f08ccc8cd48cd484968c96c8cc4868496848482030a63406060102
+ti_le: 1.659
+muc:
+- de: 6f5fe5839ae2
+  nguon: C910 FIG012
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - A = tu_do 67 22
+    - _O = tu_do 67 65
+    - B C D E G H = deu A _O
+    - A2 = tu_do 201 22
+    - _O2 = tu_do 201 65
+    - B2 C2 D2 E2 G2 H2 = deu A2 _O2
+    - _s0 = tu_do 101 31
+    - _e0 = tu_do 74 18
+    - _s1 = tu_do 60 19
+    - _e1 = tu_do 33 31
+    - _s2 = tu_do 116 69
+    - _e2 = tu_do 110 40
+    - _s3 = tu_do 211 18
+    - _e3 = tu_do 239 30
+    - _s4 = tu_do 250 39
+    - _e4 = tu_do 256 68
+    - _s5 = tu_do 255 84
+    - _e5 = tu_do 237 106
+    net:
+    - A-B-C-D-E-G-H-A
+    - A2-B2-C2-D2-E2-G2-H2-A2
+    chu:
+    - - a)
+      - 65
+      - 140
+    - - b)
+      - 199
+      - 140
+    - - $B$
+      - 246
+      - 33
+    kiem:
+    - AB = BC
+    - _O-A = _O-D
+    mui_ten:
+    - _s0->_e0
+    - _s1->_e1
+    - _s2->_e2
+    - _s3->_e3
+    - _s4->_e4
+    - _s5->_e5
+    nhan:
+      A2: $A$
+      B2: ''
+      C2: $C$
+      D2: $D$
+      E2: $E$
+      G2: $G$
+      H2: $H$
+  tex: '% FIG012 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % B C D E G H = deu A _O
+
+    % B2 C2 D2 E2 G2 H2 = deu A2 _O2
+
+    % đã kiểm: AB = BC; _O-A = _O-D
+
+    \definecolor{phma}{HTML}{335588}\definecolor{phmb}{HTML}{CC4455}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (1.772,-0.562);
+
+    \coordinate (pB) at (2.655,-1.015);
+
+    \coordinate (pC) at (2.851,-1.988);
+
+    \coordinate (pD) at (2.213,-2.748);
+
+    \coordinate (pE) at (1.221,-2.723);
+
+    \coordinate (pG) at (0.621,-1.932);
+
+    \coordinate (pH) at (0.867,-0.970);
+
+    \coordinate (pA2) at (5.340,-0.581);
+
+    \coordinate (pB2) at (6.235,-1.012);
+
+    \coordinate (pC2) at (6.456,-1.980);
+
+    \coordinate (pD2) at (5.836,-2.757);
+
+    \coordinate (pE2) at (4.843,-2.757);
+
+    \coordinate (pG2) at (4.224,-1.980);
+
+    \coordinate (pH2) at (4.445,-1.012);
+
+    \draw[mdb canh,phma] (pA)--(pB);
+
+    \draw[mdb canh,phma] (pB)--(pC);
+
+    \draw[mdb canh,phma] (pC)--(pD);
+
+    \draw[mdb canh,phma] (pD)--(pE);
+
+    \draw[mdb canh,phma] (pE)--(pG);
+
+    \draw[mdb canh,phma] (pG)--(pH);
+
+    \draw[mdb canh,phma] (pH)--(pA);
+
+    \draw[mdb canh,phma] (pA2)--(pB2);
+
+    \draw[mdb canh,phma] (pB2)--(pC2);
+
+    \draw[mdb canh,phma] (pC2)--(pD2);
+
+    \draw[mdb canh,phma] (pD2)--(pE2);
+
+    \draw[mdb canh,phma] (pE2)--(pG2);
+
+    \draw[mdb canh,phma] (pG2)--(pH2);
+
+    \draw[mdb canh,phma] (pH2)--(pA2);
+
+    \draw[line width=0.5pt,phmb,-{Stealth[length=1.8mm]}] (2.683,-0.816)--(1.968,-0.468);
+
+    \draw[line width=0.5pt,phmb,-{Stealth[length=1.8mm]}] (1.597,-0.492)--(0.879,-0.807);
+
+    \draw[line width=0.5pt,phmb,-{Stealth[length=1.8mm]}] (3.075,-1.826)--(2.920,-1.056);
+
+    \draw[line width=0.5pt,phmb,-{Stealth[length=1.8mm]}] (5.603,-0.486)--(6.344,-0.809);
+
+    \draw[line width=0.5pt,phmb,-{Stealth[length=1.8mm]}] (6.634,-1.049)--(6.789,-1.819);
+
+    \draw[line width=0.5pt,phmb,-{Stealth[length=1.8mm]}] (6.761,-2.243)--(6.280,-2.824);
+
+    \node at (1.772,-0.303) {$A$};
+
+    \node at (2.891,-0.817) {$B$};
+
+    \node at (6.660,-2.016) {$C$};
+
+    \node at (2.972,-2.197) {$C$};
+
+    \node at (0.667,-0.897) {$H$};
+
+    \node at (5.379,-0.360) {$A$};
+
+    \node at (2.092,-2.958) {$D$};
+
+    \node at (1.221,-2.946) {$E$};
+
+    \node at (0.421,-2.004) {$G$};
+
+    \node at (5.957,-2.966) {$D$};
+
+    \node at (4.804,-2.978) {$E$};
+
+    \node at (4.020,-2.016) {$G$};
+
+    \node at (4.241,-0.976) {$H$};
+
+    \node at (1.713,-3.703) {a)};
+
+    \node at (5.268,-3.721) {b)};
+
+    \node at (6.529,-0.889) {$B$};
+
+    \end{tikzpicture}%
+
+    '

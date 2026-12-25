@@ -1,0 +1,42 @@
+dhash: 12002d002d002d002c805a601190a6c8696448b2d0499004c00aa00aa00a4001
+ti_le: 1.557
+muc:
+- de: n7a4891e7c857
+  nguon: TU FIG015
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - A = tu_do 39 232
+    - B = tu_do 166 72
+    - C = tu_do 442 232
+    net:
+    - A-B-C-A
+    cham: khong
+  tex: '% FIG015 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+
+    \definecolor{phma}{HTML}{000088}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (0.330,-1.966);
+
+    \coordinate (pB) at (1.407,-0.610);
+
+    \coordinate (pC) at (3.746,-1.966);
+
+    \draw[mdb canh,phma] (pA)--(pB);
+
+    \draw[mdb canh,phma] (pB)--(pC);
+
+    \draw[mdb canh,phma] (pC)--(pA);
+
+    \node at (0.252,-2.183) {$A$};
+
+    \node at (1.446,-0.389) {$B$};
+
+    \node at (3.785,-2.187) {$C$};
+
+    \end{tikzpicture}%
+
+    '

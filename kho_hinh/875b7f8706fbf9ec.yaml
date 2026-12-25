@@ -1,0 +1,696 @@
+dhash: 8202105ad25ada5a9a5a9a5a9a5a9a5a9a5a925a9a4992401010924a924a8a8a
+ti_le: 5.337
+muc:
+- de: 8353a9e5c680
+  nguon: C910 FIG005
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - _A = tu_do 16 18
+    - _B = tu_do 104 18
+    - _D = quay _B _A -90 0.614
+    - _C = hbh _D-_A-_B
+    - _P1 = tu_do 162 8
+    - _Op = tu_do 162 47
+    - _P2 _P3 _P4 _P5 = deu _P1 _Op
+    - _q0 = tu_do 233 15
+    - _q1 = tu_do 296 25
+    - _q2 = tu_do 281 75
+    - _q3 = tu_do 234 75
+    - _q4 = tu_do 213 48
+    - _K1 = tu_do 349 8
+    - _Ok = tu_do 349 42
+    - _K2 _K3 _K4 _K5 _K6 _K7 _K8 = deu _K1 _Ok
+    - _E = tu_do 407 12
+    - _F = tu_do 461 12
+    - _H = quay _F _E -90
+    - _G = hbh _H-_E-_F
+    - _L1 = tu_do 512 5
+    - _Ol = tu_do 512 35
+    - _L2 _L3 _L4 _L5 _L6 = deu _L1 _Ol
+    - _m0 = trung_diem _P1-_P2
+    - _u0 = quay _P2 _m0 90 0.174
+    - _w0 = quay _P2 _m0 -90 0.174
+    - _m1 = trung_diem _P2-_P3
+    - _u1 = quay _P3 _m1 90 0.174
+    - _w1 = quay _P3 _m1 -90 0.174
+    - _m2 = trung_diem _P3-_P4
+    - _u2 = quay _P4 _m2 90 0.174
+    - _w2 = quay _P4 _m2 -90 0.174
+    - _m3 = trung_diem _P4-_P5
+    - _u3 = quay _P5 _m3 90 0.174
+    - _w3 = quay _P5 _m3 -90 0.174
+    - _m4 = trung_diem _P5-_P1
+    - _u4 = quay _P1 _m4 90 0.174
+    - _w4 = quay _P1 _m4 -90 0.174
+    - _m5 = trung_diem _K1-_K2
+    - _u5 = quay _K2 _m5 90 0.308
+    - _w5 = quay _K2 _m5 -90 0.308
+    - _m6 = trung_diem _K2-_K3
+    - _u6 = quay _K3 _m6 90 0.308
+    - _w6 = quay _K3 _m6 -90 0.308
+    - _m7 = trung_diem _K3-_K4
+    - _u7 = quay _K4 _m7 90 0.308
+    - _w7 = quay _K4 _m7 -90 0.308
+    - _m8 = trung_diem _K4-_K5
+    - _u8 = quay _K5 _m8 90 0.308
+    - _w8 = quay _K5 _m8 -90 0.308
+    - _m9 = trung_diem _K5-_K6
+    - _u9 = quay _K6 _m9 90 0.308
+    - _w9 = quay _K6 _m9 -90 0.308
+    - _m10 = trung_diem _K6-_K7
+    - _u10 = quay _K7 _m10 90 0.308
+    - _w10 = quay _K7 _m10 -90 0.308
+    - _m11 = trung_diem _K7-_K8
+    - _u11 = quay _K8 _m11 90 0.308
+    - _w11 = quay _K8 _m11 -90 0.308
+    - _m12 = trung_diem _K8-_K1
+    - _u12 = quay _K1 _m12 90 0.308
+    - _w12 = quay _K1 _m12 -90 0.308
+    - _m13 = trung_diem _E-_F
+    - _u13 = quay _F _m13 90 0.148
+    - _w13 = quay _F _m13 -90 0.148
+    - _m14 = trung_diem _F-_G
+    - _u14 = quay _G _m14 90 0.148
+    - _w14 = quay _G _m14 -90 0.148
+    - _m15 = trung_diem _G-_H
+    - _u15 = quay _H _m15 90 0.148
+    - _w15 = quay _H _m15 -90 0.148
+    - _m16 = trung_diem _H-_E
+    - _u16 = quay _E _m16 90 0.148
+    - _w16 = quay _E _m16 -90 0.148
+    - _m17 = trung_diem _L1-_L2
+    - _u17 = quay _L2 _m17 90 0.267
+    - _w17 = quay _L2 _m17 -90 0.267
+    - _m18 = trung_diem _L2-_L3
+    - _u18 = quay _L3 _m18 90 0.267
+    - _w18 = quay _L3 _m18 -90 0.267
+    - _m19 = trung_diem _L3-_L4
+    - _u19 = quay _L4 _m19 90 0.267
+    - _w19 = quay _L4 _m19 -90 0.267
+    - _m20 = trung_diem _L4-_L5
+    - _u20 = quay _L5 _m20 90 0.267
+    - _w20 = quay _L5 _m20 -90 0.267
+    - _m21 = trung_diem _L5-_L6
+    - _u21 = quay _L6 _m21 90 0.267
+    - _w21 = quay _L6 _m21 -90 0.267
+    - _m22 = trung_diem _L6-_L1
+    - _u22 = quay _L1 _m22 90 0.267
+    - _w22 = quay _L1 _m22 -90 0.267
+    net:
+    - _A-_B-_C-_D-_A
+    - _P1-_P2-_P3-_P4-_P5-_P1
+    - _q0-_q1-_q2-_q3-_q4-_q0
+    - _K1-_K2-_K3-_K4-_K5-_K6-_K7-_K8-_K1
+    - _E-_F-_G-_H-_E
+    - _L1-_L2-_L3-_L4-_L5-_L6-_L1
+    - _u0-_w0
+    - _u1-_w1
+    - _u2-_w2
+    - _u3-_w3
+    - _u4-_w4
+    - _u5-_w5
+    - _u6-_w6
+    - _u7-_w7
+    - _u8-_w8
+    - _u9-_w9
+    - _u10-_w10
+    - _u11-_w11
+    - _u12-_w12
+    - _u13-_w13
+    - _u14-_w14
+    - _u15-_w15
+    - _u16-_w16
+    - _u17-_w17
+    - _u18-_w18
+    - _u19-_w19
+    - _u20-_w20
+    - _u21-_w21
+    - _u22-_w22
+    chu:
+    - - a)
+      - 60
+      - 90
+    - - b)
+      - 161
+      - 90
+    - - c)
+      - 255
+      - 90
+    - - d)
+      - 349
+      - 90
+    - - e)
+      - 434
+      - 90
+    - - g)
+      - 511
+      - 90
+    to:
+    - vung: _A-_B-_C-_D
+      mau: '#F5821F'
+    - vung: _P1-_P2-_P3-_P4-_P5
+      mau: '#F8BFA8'
+    - vung: _q0-_q1-_q2-_q3-_q4
+      mau: '#8CD8F8'
+    - vung: _K1-_K2-_K3-_K4-_K5-_K6-_K7-_K8
+      mau: '#D5E288'
+    - vung: _E-_F-_G-_H
+      mau: '#7079BA'
+    - vung: _L1-_L2-_L3-_L4-_L5-_L6
+      mau: '#99C93C'
+    goc_vuong:
+    - _D-_A-_B
+    - _A-_B-_C
+    - _B-_C-_D
+    - _C-_D-_A
+    - _H-_E-_F
+    - _E-_F-_G
+    - _F-_G-_H
+    - _G-_H-_E
+    goc:
+    - _P5-_P1-_P2
+    - _P1-_P2-_P3
+    - _P2-_P3-_P4
+    - _P3-_P4-_P5
+    - _P4-_P5-_P1
+    - _K8-_K1-_K2
+    - _K1-_K2-_K3
+    - _K2-_K3-_K4
+    - _K3-_K4-_K5
+    - _K4-_K5-_K6
+    - _K5-_K6-_K7
+    - _K6-_K7-_K8
+    - _K7-_K8-_K1
+    - _L6-_L1-_L2
+    - _L1-_L2-_L3
+    - _L2-_L3-_L4
+    - _L3-_L4-_L5
+    - _L4-_L5-_L6
+    - _L5-_L6-_L1
+    mau: den
+  tex: '% FIG005 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % _D = quay _B _A -90 0.614
+
+    % _C = hbh _D-_A-_B
+
+    % _P2 _P3 _P4 _P5 = deu _P1 _Op
+
+    % _K2 _K3 _K4 _K5 _K6 _K7 _K8 = deu _K1 _Ok
+
+    % _H = quay _F _E -90
+
+    % _G = hbh _H-_E-_F
+
+    % _L2 _L3 _L4 _L5 _L6 = deu _L1 _Ol
+
+    % _m0 = trung_diem _P1-_P2
+
+    % _u0 = quay _P2 _m0 90 0.174
+
+    % _w0 = quay _P2 _m0 -90 0.174
+
+    % _m1 = trung_diem _P2-_P3
+
+    % _u1 = quay _P3 _m1 90 0.174
+
+    % _w1 = quay _P3 _m1 -90 0.174
+
+    % _m2 = trung_diem _P3-_P4
+
+    % _u2 = quay _P4 _m2 90 0.174
+
+    % _w2 = quay _P4 _m2 -90 0.174
+
+    % _m3 = trung_diem _P4-_P5
+
+    % _u3 = quay _P5 _m3 90 0.174
+
+    % _w3 = quay _P5 _m3 -90 0.174
+
+    % _m4 = trung_diem _P5-_P1
+
+    % _u4 = quay _P1 _m4 90 0.174
+
+    % _w4 = quay _P1 _m4 -90 0.174
+
+    % _m5 = trung_diem _K1-_K2
+
+    % _u5 = quay _K2 _m5 90 0.308
+
+    % _w5 = quay _K2 _m5 -90 0.308
+
+    % _m6 = trung_diem _K2-_K3
+
+    % _u6 = quay _K3 _m6 90 0.308
+
+    % _w6 = quay _K3 _m6 -90 0.308
+
+    % _m7 = trung_diem _K3-_K4
+
+    % _u7 = quay _K4 _m7 90 0.308
+
+    % _w7 = quay _K4 _m7 -90 0.308
+
+    % _m8 = trung_diem _K4-_K5
+
+    % _u8 = quay _K5 _m8 90 0.308
+
+    % _w8 = quay _K5 _m8 -90 0.308
+
+    % _m9 = trung_diem _K5-_K6
+
+    % _u9 = quay _K6 _m9 90 0.308
+
+    % _w9 = quay _K6 _m9 -90 0.308
+
+    % _m10 = trung_diem _K6-_K7
+
+    % _u10 = quay _K7 _m10 90 0.308
+
+    % _w10 = quay _K7 _m10 -90 0.308
+
+    % _m11 = trung_diem _K7-_K8
+
+    % _u11 = quay _K8 _m11 90 0.308
+
+    % _w11 = quay _K8 _m11 -90 0.308
+
+    % _m12 = trung_diem _K8-_K1
+
+    % _u12 = quay _K1 _m12 90 0.308
+
+    % _w12 = quay _K1 _m12 -90 0.308
+
+    % _m13 = trung_diem _E-_F
+
+    % _u13 = quay _F _m13 90 0.148
+
+    % _w13 = quay _F _m13 -90 0.148
+
+    % _m14 = trung_diem _F-_G
+
+    % _u14 = quay _G _m14 90 0.148
+
+    % _w14 = quay _G _m14 -90 0.148
+
+    % _m15 = trung_diem _G-_H
+
+    % _u15 = quay _H _m15 90 0.148
+
+    % _w15 = quay _H _m15 -90 0.148
+
+    % _m16 = trung_diem _H-_E
+
+    % _u16 = quay _E _m16 90 0.148
+
+    % _w16 = quay _E _m16 -90 0.148
+
+    % _m17 = trung_diem _L1-_L2
+
+    % _u17 = quay _L2 _m17 90 0.267
+
+    % _w17 = quay _L2 _m17 -90 0.267
+
+    % _m18 = trung_diem _L2-_L3
+
+    % _u18 = quay _L3 _m18 90 0.267
+
+    % _w18 = quay _L3 _m18 -90 0.267
+
+    % _m19 = trung_diem _L3-_L4
+
+    % _u19 = quay _L4 _m19 90 0.267
+
+    % _w19 = quay _L4 _m19 -90 0.267
+
+    % _m20 = trung_diem _L4-_L5
+
+    % _u20 = quay _L5 _m20 90 0.267
+
+    % _w20 = quay _L5 _m20 -90 0.267
+
+    % _m21 = trung_diem _L5-_L6
+
+    % _u21 = quay _L6 _m21 90 0.267
+
+    % _w21 = quay _L6 _m21 -90 0.267
+
+    % _m22 = trung_diem _L6-_L1
+
+    % _u22 = quay _L1 _m22 90 0.267
+
+    % _w22 = quay _L1 _m22 -90 0.267
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (p_A) at (0.446,-0.510);
+
+    \coordinate (p_B) at (3.122,-0.510);
+
+    \coordinate (p_D) at (0.446,-2.152);
+
+    \coordinate (p_C) at (3.122,-2.152);
+
+    \coordinate (p_P1) at (4.802,-0.238);
+
+    \coordinate (p_P2) at (5.938,-1.049);
+
+    \coordinate (p_P3) at (5.518,-2.380);
+
+    \coordinate (p_P4) at (4.122,-2.392);
+
+    \coordinate (p_P5) at (3.680,-1.068);
+
+    \coordinate (p_q0) at (6.958,-0.426);
+
+    \coordinate (p_q1) at (8.814,-0.735);
+
+    \coordinate (p_q2) at (8.369,-2.231);
+
+    \coordinate (p_q3) at (6.968,-2.230);
+
+    \coordinate (p_q4) at (6.350,-1.426);
+
+    \coordinate (p_K1) at (10.400,-0.245);
+
+    \coordinate (p_K2) at (11.114,-0.532);
+
+    \coordinate (p_K3) at (11.415,-1.240);
+
+    \coordinate (p_K4) at (11.128,-1.955);
+
+    \coordinate (p_K5) at (10.420,-2.256);
+
+    \coordinate (p_K6) at (9.705,-1.969);
+
+    \coordinate (p_K7) at (9.404,-1.260);
+
+    \coordinate (p_K8) at (9.691,-0.546);
+
+    \coordinate (p_E) at (12.105,-0.361);
+
+    \coordinate (p_F) at (13.721,-0.355);
+
+    \coordinate (p_H) at (12.111,-1.977);
+
+    \coordinate (p_G) at (13.727,-1.972);
+
+    \coordinate (p_L1) at (15.209,-0.117);
+
+    \coordinate (p_L2) at (16.002,-0.561);
+
+    \coordinate (p_L3) at (16.013,-1.470);
+
+    \coordinate (p_L4) at (15.231,-1.935);
+
+    \coordinate (p_L5) at (14.438,-1.490);
+
+    \coordinate (p_L6) at (14.427,-0.581);
+
+    \coordinate (p_u0) at (5.440,-0.545);
+
+    \coordinate (p_w0) at (5.299,-0.742);
+
+    \coordinate (p_u1) at (5.844,-1.751);
+
+    \coordinate (p_w1) at (5.612,-1.678);
+
+    \coordinate (p_u2) at (4.821,-2.507);
+
+    \coordinate (p_w2) at (4.819,-2.264);
+
+    \coordinate (p_u3) at (3.786,-1.768);
+
+    \coordinate (p_w3) at (4.016,-1.691);
+
+    \coordinate (p_u4) at (4.169,-0.555);
+
+    \coordinate (p_w4) at (4.313,-0.751);
+
+    \coordinate (p_u5) at (10.801,-0.278);
+
+    \coordinate (p_w5) at (10.712,-0.498);
+
+    \coordinate (p_u6) at (11.374,-0.840);
+
+    \coordinate (p_w6) at (11.156,-0.933);
+
+    \coordinate (p_u7) at (11.382,-1.642);
+
+    \coordinate (p_w7) at (11.162,-1.553);
+
+    \coordinate (p_u8) at (10.820,-2.215);
+
+    \coordinate (p_w8) at (10.727,-1.996);
+
+    \coordinate (p_u9) at (10.018,-2.222);
+
+    \coordinate (p_w9) at (10.107,-2.002);
+
+    \coordinate (p_u10) at (9.445,-1.661);
+
+    \coordinate (p_w10) at (9.664,-1.568);
+
+    \coordinate (p_u11) at (9.438,-0.859);
+
+    \coordinate (p_w11) at (9.658,-0.947);
+
+    \coordinate (p_u12) at (9.999,-0.286);
+
+    \coordinate (p_w12) at (10.092,-0.504);
+
+    \coordinate (p_u13) at (12.913,-0.239);
+
+    \coordinate (p_w13) at (12.914,-0.478);
+
+    \coordinate (p_u14) at (13.844,-1.163);
+
+    \coordinate (p_w14) at (13.605,-1.164);
+
+    \coordinate (p_u15) at (12.919,-2.094);
+
+    \coordinate (p_w15) at (12.919,-1.855);
+
+    \coordinate (p_u16) at (11.988,-1.170);
+
+    \coordinate (p_w16) at (12.227,-1.169);
+
+    \coordinate (p_u17) at (15.665,-0.233);
+
+    \coordinate (p_w17) at (15.546,-0.445);
+
+    \coordinate (p_u18) at (16.128,-1.014);
+
+    \coordinate (p_w18) at (15.886,-1.017);
+
+    \coordinate (p_u19) at (15.684,-1.807);
+
+    \coordinate (p_w19) at (15.560,-1.598);
+
+    \coordinate (p_u20) at (14.775,-1.818);
+
+    \coordinate (p_w20) at (14.894,-1.606);
+
+    \coordinate (p_u21) at (14.311,-1.037);
+
+    \coordinate (p_w21) at (14.554,-1.034);
+
+    \coordinate (p_u22) at (14.756,-0.244);
+
+    \coordinate (p_w22) at (14.880,-0.453);
+
+    \fill[fill={rgb,255:red,245;green,130;blue,31}] (0.446,-0.510)--(3.122,-0.510)--(3.122,-2.152)--(0.446,-2.152)--cycle;
+
+    \fill[fill={rgb,255:red,248;green,191;blue,168}] (4.802,-0.238)--(5.938,-1.049)--(5.518,-2.380)--(4.122,-2.392)--(3.680,-1.068)--cycle;
+
+    \fill[fill={rgb,255:red,140;green,216;blue,248}] (6.958,-0.426)--(8.814,-0.735)--(8.369,-2.231)--(6.968,-2.230)--(6.350,-1.426)--cycle;
+
+    \fill[fill={rgb,255:red,213;green,226;blue,136}] (10.400,-0.245)--(11.114,-0.532)--(11.415,-1.240)--(11.128,-1.955)--(10.420,-2.256)--(9.705,-1.969)--(9.404,-1.260)--(9.691,-0.546)--cycle;
+
+    \fill[fill={rgb,255:red,112;green,121;blue,186}] (12.105,-0.361)--(13.721,-0.355)--(13.727,-1.972)--(12.111,-1.977)--cycle;
+
+    \fill[fill={rgb,255:red,153;green,201;blue,60}] (15.209,-0.117)--(16.002,-0.561)--(16.013,-1.470)--(15.231,-1.935)--(14.438,-1.490)--(14.427,-0.581)--cycle;
+
+    \draw[mdb vach] (0.446,-0.700)--(0.637,-0.700)--(0.637,-0.510);
+
+    \draw[mdb vach] (2.932,-0.510)--(2.932,-0.700)--(3.122,-0.700);
+
+    \draw[mdb vach] (3.122,-1.962)--(2.932,-1.962)--(2.932,-2.152);
+
+    \draw[mdb vach] (0.637,-2.152)--(0.637,-1.962)--(0.446,-1.962);
+
+    \draw[mdb vach] (12.106,-0.552)--(12.296,-0.551)--(12.296,-0.360);
+
+    \draw[mdb vach] (13.531,-0.356)--(13.532,-0.546)--(13.722,-0.546);
+
+    \draw[mdb vach] (13.726,-1.781)--(13.536,-1.782)--(13.537,-1.972);
+
+    \draw[mdb vach] (12.301,-1.977)--(12.301,-1.786)--(12.110,-1.787);
+
+    \draw[mdb vach] (4.547,-0.427) arc[start angle=-143.51,end angle=-35.51,radius=0.317];
+
+    \draw[mdb vach] (5.679,-0.864) arc[start angle=144.49,end angle=252.49,radius=0.317];
+
+    \draw[mdb vach] (5.613,-2.077) arc[start angle=72.49,end angle=180.49,radius=0.317];
+
+    \draw[mdb vach] (4.440,-2.389) arc[start angle=0.49,end angle=108.49,radius=0.317];
+
+    \draw[mdb vach] (3.780,-1.369) arc[start angle=-71.51,end angle=36.49,radius=0.317];
+
+    \draw[mdb vach] (10.152,-0.350) arc[start angle=-156.94,end angle=-21.94,radius=0.269];
+
+    \draw[mdb vach] (10.864,-0.431) arc[start angle=158.06,end angle=293.06,radius=0.269];
+
+    \draw[mdb vach] (11.310,-0.993) arc[start angle=113.06,end angle=248.06,radius=0.269];
+
+    \draw[mdb vach] (11.229,-1.705) arc[start angle=68.06,end angle=203.06,radius=0.269];
+
+    \draw[mdb vach] (10.667,-2.151) arc[start angle=23.06,end angle=158.06,radius=0.269];
+
+    \draw[mdb vach] (9.955,-2.069) arc[start angle=-21.94,end angle=113.06,radius=0.269];
+
+    \draw[mdb vach] (9.509,-1.508) arc[start angle=-66.94,end angle=68.06,radius=0.269];
+
+    \draw[mdb vach] (9.591,-0.796) arc[start angle=-111.94,end angle=23.06,radius=0.269];
+
+    \draw[mdb vach] (14.936,-0.279) arc[start angle=-149.30,end angle=-29.30,radius=0.317];
+
+    \draw[mdb vach] (15.725,-0.406) arc[start angle=150.70,end angle=270.70,radius=0.317];
+
+    \draw[mdb vach] (16.009,-1.153) arc[start angle=90.70,end angle=210.70,radius=0.317];
+
+    \draw[mdb vach] (15.504,-1.772) arc[start angle=30.70,end angle=150.70,radius=0.317];
+
+    \draw[mdb vach] (14.715,-1.645) arc[start angle=-29.30,end angle=90.70,radius=0.317];
+
+    \draw[mdb vach] (14.431,-0.898) arc[start angle=-89.30,end angle=30.70,radius=0.317];
+
+    \draw[mdb canh] (p_A)--(p_B);
+
+    \draw[mdb canh] (p_B)--(p_C);
+
+    \draw[mdb canh] (p_C)--(p_D);
+
+    \draw[mdb canh] (p_D)--(p_A);
+
+    \draw[mdb canh] (p_P1)--(p_P2);
+
+    \draw[mdb canh] (p_P2)--(p_P3);
+
+    \draw[mdb canh] (p_P3)--(p_P4);
+
+    \draw[mdb canh] (p_P4)--(p_P5);
+
+    \draw[mdb canh] (p_P5)--(p_P1);
+
+    \draw[mdb canh] (p_q0)--(p_q1);
+
+    \draw[mdb canh] (p_q1)--(p_q2);
+
+    \draw[mdb canh] (p_q2)--(p_q3);
+
+    \draw[mdb canh] (p_q3)--(p_q4);
+
+    \draw[mdb canh] (p_q4)--(p_q0);
+
+    \draw[mdb canh] (p_K1)--(p_K2);
+
+    \draw[mdb canh] (p_K2)--(p_K3);
+
+    \draw[mdb canh] (p_K3)--(p_K4);
+
+    \draw[mdb canh] (p_K4)--(p_K5);
+
+    \draw[mdb canh] (p_K5)--(p_K6);
+
+    \draw[mdb canh] (p_K6)--(p_K7);
+
+    \draw[mdb canh] (p_K7)--(p_K8);
+
+    \draw[mdb canh] (p_K8)--(p_K1);
+
+    \draw[mdb canh] (p_E)--(p_F);
+
+    \draw[mdb canh] (p_F)--(p_G);
+
+    \draw[mdb canh] (p_G)--(p_H);
+
+    \draw[mdb canh] (p_H)--(p_E);
+
+    \draw[mdb canh] (p_L1)--(p_L2);
+
+    \draw[mdb canh] (p_L2)--(p_L3);
+
+    \draw[mdb canh] (p_L3)--(p_L4);
+
+    \draw[mdb canh] (p_L4)--(p_L5);
+
+    \draw[mdb canh] (p_L5)--(p_L6);
+
+    \draw[mdb canh] (p_L6)--(p_L1);
+
+    \draw[mdb canh] (p_u0)--(p_w0);
+
+    \draw[mdb canh] (p_u1)--(p_w1);
+
+    \draw[mdb canh] (p_u2)--(p_w2);
+
+    \draw[mdb canh] (p_u3)--(p_w3);
+
+    \draw[mdb canh] (p_u4)--(p_w4);
+
+    \draw[mdb canh] (p_u5)--(p_w5);
+
+    \draw[mdb canh] (p_u6)--(p_w6);
+
+    \draw[mdb canh] (p_u7)--(p_w7);
+
+    \draw[mdb canh] (p_u8)--(p_w8);
+
+    \draw[mdb canh] (p_u9)--(p_w9);
+
+    \draw[mdb canh] (p_u10)--(p_w10);
+
+    \draw[mdb canh] (p_u11)--(p_w11);
+
+    \draw[mdb canh] (p_u12)--(p_w12);
+
+    \draw[mdb canh] (p_u13)--(p_w13);
+
+    \draw[mdb canh] (p_u14)--(p_w14);
+
+    \draw[mdb canh] (p_u15)--(p_w15);
+
+    \draw[mdb canh] (p_u16)--(p_w16);
+
+    \draw[mdb canh] (p_u17)--(p_w17);
+
+    \draw[mdb canh] (p_u18)--(p_w18);
+
+    \draw[mdb canh] (p_u19)--(p_w19);
+
+    \draw[mdb canh] (p_u20)--(p_w20);
+
+    \draw[mdb canh] (p_u21)--(p_w21);
+
+    \draw[mdb canh] (p_u22)--(p_w22);
+
+    \node at (1.785,-2.675) {a)};
+
+    \node at (4.790,-2.676) {b)};
+
+    \node at (7.587,-2.677) {c)};
+
+    \node at (10.384,-2.678) {d)};
+
+    \node at (12.913,-2.679) {e)};
+
+    \node at (15.204,-2.680) {g)};
+
+    \end{tikzpicture}%
+
+    '

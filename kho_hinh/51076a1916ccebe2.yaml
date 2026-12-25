@@ -1,0 +1,94 @@
+dhash: 4a003920e4088a38a5858584a3160a4a066b152e8d24cb1568f0b11230080890
+ti_le: 1.424
+muc:
+- de: 7dfcaf593bdb
+  nguon: C910 FIG007
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - A = tu_do 414 156
+    - D = tu_do 399 364
+    - _O = quay A D 60
+    - _D B _h3 _h2 _h1 = deu A _O
+    - _Q = quay A D -54 0.85065
+    - _D2 C _q _p = deu A _Q nguoc
+    net:
+    - A-D-B-_h3-_h2-_h1-A
+    - A-_p-_q-C-D
+    - A-B-C-A
+    kiem:
+    - goc ADB = 120
+    - goc ADC = 108
+    - DB = DA
+    - DC = DA
+  tex: '% FIG007 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % _O = quay A D 60
+
+    % _D B _h3 _h2 _h1 = deu A _O
+
+    % _Q = quay A D -54 0.85065
+
+    % _D2 C _q _p = deu A _Q nguoc
+
+    % đã kiểm: goc ADB = 120; goc ADC = 108; DB = DA; DC = DA
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (3.500,-1.317);
+
+    \coordinate (pD) at (3.374,-3.084);
+
+    \coordinate (pB) at (1.780,-3.859);
+
+    \coordinate (p_h3) at (0.312,-2.867);
+
+    \coordinate (p_h2) at (0.438,-1.099);
+
+    \coordinate (p_h1) at (2.032,-0.324);
+
+    \coordinate (pC) at (5.016,-3.750);
+
+    \coordinate (p_q) at (6.157,-2.394);
+
+    \coordinate (p_p) at (5.220,-0.890);
+
+    \draw[mdb canh] (pA)--(pD);
+
+    \draw[mdb canh] (pD)--(pB);
+
+    \draw[mdb canh] (pB)--(p_h3);
+
+    \draw[mdb canh] (p_h3)--(p_h2);
+
+    \draw[mdb canh] (p_h2)--(p_h1);
+
+    \draw[mdb canh] (p_h1)--(pA);
+
+    \draw[mdb canh] (pA)--(p_p);
+
+    \draw[mdb canh] (p_p)--(p_q);
+
+    \draw[mdb canh] (p_q)--(pC);
+
+    \draw[mdb canh] (pC)--(pD);
+
+    \draw[mdb canh] (pA)--(pB);
+
+    \draw[mdb canh] (pB)--(pC);
+
+    \draw[mdb canh] (pC)--(pA);
+
+    \node at (3.545,-1.060) {$A$};
+
+    \node at (1.613,-4.058) {$B$};
+
+    \node at (5.183,-3.949) {$C$};
+
+    \node at (3.425,-3.375) {$D$};
+
+    \end{tikzpicture}%
+
+    '

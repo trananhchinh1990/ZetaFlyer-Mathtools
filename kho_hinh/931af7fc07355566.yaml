@@ -1,0 +1,159 @@
+dhash: 188419bc7869a7116935cae5cce54d4d496dc96cd96c5178e17041e4d9e8c060
+ti_le: 1.067
+muc:
+- de: 1aa4425aa4e7
+  nguon: C910 FIG082
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - A' = tu_do 31 171
+    - B' = tu_do 136 171
+    - D' = tu_do 67 126
+    - C' = tinh_tien B' A'-D'
+    - A = tu_do 31 66
+    - B = tinh_tien B' A'-A
+    - C = tinh_tien C' A'-A
+    - D = tinh_tien D' A'-A
+    - O = giao AC BD
+    - _M = giao A'C' B'D'
+    - _P _Q = tiep_elip O A'B'C'D'
+    net:
+    - A-B-C-D-A
+    - A-A'-B'-B
+    - B'-C'-C
+    - A-C
+    - B-D
+    dut:
+    - D-D'-C'
+    - A'-D'
+    - O-_M
+    - O-_P
+    - O-_Q
+    elip:
+    - noi_tiep A'B'C'D' dut
+    kiem:
+    - OA = OC
+    - O-_M // AA'
+    rang_buoc:
+    - AA' doc
+    - A'B' ngang
+    cham: khong
+    chu:
+    - - $a$
+      - 44
+      - 36
+    - - $a$
+      - 115
+      - 13
+    - - $a$
+      - 24
+      - 118
+  tex: '% FIG082 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % C'' = tinh_tien B'' A''-D''
+
+    % B = tinh_tien B'' A''-A
+
+    % C = tinh_tien C'' A''-A
+
+    % D = tinh_tien D'' A''-A
+
+    % O = giao AC BD
+
+    % _M = giao A''C'' B''D''
+
+    % _P _Q = tiep_elip O A''B''C''D''
+
+    % đã kiểm: OA = OC; O-_M // AA''
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pAp) at (0.843,-4.549);
+
+    \coordinate (pBp) at (3.605,-4.549);
+
+    \coordinate (pDp) at (1.779,-3.336);
+
+    \coordinate (pCp) at (4.541,-3.336);
+
+    \coordinate (pA) at (0.843,-1.763);
+
+    \coordinate (pB) at (3.605,-1.763);
+
+    \coordinate (pC) at (4.541,-0.549);
+
+    \coordinate (pD) at (1.779,-0.549);
+
+    \coordinate (pO) at (2.692,-1.156);
+
+    \coordinate (p_M) at (2.692,-3.942);
+
+    \coordinate (p_P) at (1.265,-4.014);
+
+    \coordinate (p_Q) at (4.119,-3.633);
+
+    \draw[mdb canh] (pA)--(pB);
+
+    \draw[mdb canh] (pB)--(pC);
+
+    \draw[mdb canh] (pC)--(pD);
+
+    \draw[mdb canh] (pD)--(pA);
+
+    \draw[mdb canh] (pA)--(pAp);
+
+    \draw[mdb canh] (pAp)--(pBp);
+
+    \draw[mdb canh] (pBp)--(pB);
+
+    \draw[mdb canh] (pBp)--(pCp);
+
+    \draw[mdb canh] (pCp)--(pC);
+
+    \draw[mdb canh] (pA)--(pC);
+
+    \draw[mdb canh] (pB)--(pD);
+
+    \draw[mdb phu] (pD)--(pDp);
+
+    \draw[mdb phu] (pDp)--(pCp);
+
+    \draw[mdb phu] (pAp)--(pDp);
+
+    \draw[mdb phu] (pO)--(p_M);
+
+    \draw[mdb phu] (pO)--(p_P);
+
+    \draw[mdb phu] (pO)--(p_Q);
+
+    \draw[mdb phu] (2.692,-3.942) ellipse[x radius=1.473,y radius=0.569,rotate=8.95];
+
+    \node at (2.737,-0.900) {$O$};
+
+    \node at (2.028,-3.126) {$D''$};
+
+    \node at (3.684,-4.765) {$B''$};
+
+    \node at (0.637,-1.763) {$A$};
+
+    \node at (3.797,-1.874) {$B$};
+
+    \node at (4.741,-0.477) {$C$};
+
+    \node at (1.740,-0.328) {$D$};
+
+    \node at (0.676,-4.748) {$A''$};
+
+    \node at (4.782,-3.248) {$C''$};
+
+    \node at (1.168,-0.956) {$a$};
+
+    \node at (3.053,-0.345) {$a$};
+
+    \node at (0.637,-3.133) {$a$};
+
+    \end{tikzpicture}%
+
+    '

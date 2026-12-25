@@ -1,0 +1,152 @@
+dhash: 1c803070510d9626ba0a330366d15b494165585b6bc9a1b49b0e400db0701cc0
+ti_le: 0.998
+muc:
+- de: 700cd67e4ea7
+  nguon: LT11 FIG041
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    cham: tat_ca
+    dung:
+    - A = tu_do 146.0 40.4
+    - B = tu_do 48.0 393.9
+    - C = tu_do 473.2 389.6
+    - (O) = ngoai_tiep ABC
+    - D = hinh_chieu A BC
+    - E = hinh_chieu B AC
+    - F = hinh_chieu C AB
+    - H = truc_tam ABC
+    - A_1 = trung_diem AH
+    - B_1 = trung_diem BH
+    - C_1 = trung_diem CH
+    - T = trung_diem AB
+    - I = trung_diem BC
+    - J = trung_diem CA
+    - (_N) = ngoai_tiep DEF
+    net:
+    - A-B
+    - B-C
+    - C-A
+    - A-D
+    - C-F
+    - B-H
+    - E-F
+    kiem:
+    - A F H E cung_tron
+    - B F E C cung_tron
+    - A_1 thuoc (_N)
+    - B_1 thuoc (_N)
+    - T I J D cung_tron
+    cung: []
+    dut: []
+    goc_vuong: []
+  tex: '% FIG041 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % (O) = ngoai_tiep ABC
+
+    % D = hinh_chieu A BC
+
+    % E = hinh_chieu B AC
+
+    % F = hinh_chieu C AB
+
+    % H = truc_tam ABC
+
+    % A_1 = trung_diem AH
+
+    % B_1 = trung_diem BH
+
+    % C_1 = trung_diem CH
+
+    % T = trung_diem AB
+
+    % I = trung_diem BC
+
+    % J = trung_diem CA
+
+    % (_N) = ngoai_tiep DEF
+
+    % đã kiểm: A F H E cung_tron; B F E C cung_tron; A_1 thuoc (_N); B_1 thuoc (_N); T I J D cung_tron
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (2.458,-0.668);
+
+    \coordinate (pB) at (0.778,-6.520);
+
+    \coordinate (pC) at (7.855,-6.520);
+
+    \coordinate (pO) at (4.317,-4.369);
+
+    \coordinate (pD) at (2.458,-6.520);
+
+    \coordinate (pE) at (4.602,-2.993);
+
+    \coordinate (pF) at (1.317,-4.643);
+
+    \coordinate (pH) at (2.458,-4.971);
+
+    \coordinate (pA_1) at (2.458,-2.819);
+
+    \coordinate (pB_1) at (1.618,-5.745);
+
+    \coordinate (pC_1) at (5.157,-5.745);
+
+    \coordinate (pT) at (1.618,-3.594);
+
+    \coordinate (pI) at (4.317,-6.520);
+
+    \coordinate (pJ) at (5.157,-3.594);
+
+    \draw[mdb canh] (pA)--(pB);
+
+    \draw[mdb canh] (pB)--(pC);
+
+    \draw[mdb canh] (pC)--(pA);
+
+    \draw[mdb canh] (pA)--(pD);
+
+    \draw[mdb canh] (pC)--(pF);
+
+    \draw[mdb canh] (pB)--(pH);
+
+    \draw[mdb canh] (pE)--(pF);
+
+    \draw[mdb canh] (4.317,-4.369) circle[radius=4.141];
+
+    \draw[mdb canh] (3.387,-4.670) circle[radius=2.071];
+
+    \foreach \p in {pA,pB,pC,pO,pD,pE,pF,pH,pA_1,pB_1,pC_1,pT,pI,pJ} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (1.124,-4.532) {$F$};
+
+    \node at (2.337,-0.459) {$A$};
+
+    \node at (0.596,-6.673) {$B$};
+
+    \node at (8.022,-6.719) {$C$};
+
+    \node at (2.337,-6.729) {$D$};
+
+    \node at (4.769,-2.794) {$E$};
+
+    \node at (2.667,-4.795) {$H$};
+
+    \node at (2.754,-2.990) {$A_{1}$};
+
+    \node at (4.438,-6.729) {$I$};
+
+    \node at (5.593,-5.586) {$C_{1}$};
+
+    \node at (5.324,-3.395) {$J$};
+
+    \node at (2.100,-5.830) {$B_{1}$};
+
+    \node at (1.436,-3.441) {$T$};
+
+    \node at (4.172,-4.197) {$O$};
+
+    \end{tikzpicture}%
+
+    '

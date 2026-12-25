@@ -1,0 +1,80 @@
+dhash: 4e84b0f26019c86c90169e0a34e38366817e30a380029016c40c603818e20e84
+ti_le: 0.991
+muc:
+- de: ab2fe5bf099a
+  nguon: C910 FIG076
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - _h1 = tu_do 0 0
+    - _h2 = tu_do 1000 0
+    - _w = quay _h2 _h1 -90
+    - _x1 = chia _h1-_h2 0.05700
+    - _y1 = chia _h1-_w 0.05550
+    - O = tinh_tien _x1 _h1-_y1
+    - _x2 = chia _h1-_h2 0.10830
+    - _y2 = chia _h1-_w 0.05550
+    - A = tinh_tien _x2 _h1-_y2
+    - _x3 = chia _h1-_h2 0.00570
+    - _y3 = chia _h1-_w 0.05550
+    - _L = tinh_tien _x3 _h1-_y3
+    khoi:
+    - cau O A
+    dut:
+    - _L-A
+    nhan:
+      O: ''
+      A: ''
+    cham:
+    - O
+    chu:
+    - - $R$
+      - 79
+      - 50
+  tex: '% FIG076 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % _w = quay _h2 _h1 -90
+
+    % _x1 = chia _h1-_h2 0.0005700
+
+    % _y1 = chia _h1-_w 0.0005550
+
+    % O = tinh_tien _x1 _h1-_y1
+
+    % _x2 = chia _h1-_h2 0.0010830
+
+    % _y2 = chia _h1-_w 0.0005550
+
+    % A = tinh_tien _x2 _h1-_y2
+
+    % _x3 = chia _h1-_h2 0.0000570
+
+    % _y3 = chia _h1-_w 0.0005550
+
+    % _L = tinh_tien _x3 _h1-_y3
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (1.494,-1.467);
+
+    \coordinate (pA) at (2.859,-1.467);
+
+    \coordinate (p_L) at (0.129,-1.467);
+
+    \draw[mdb phu] (p_L)--(pA);
+
+    \draw[mdb canh] (1.494,-1.467) circle[radius=1.365];
+
+    \draw[mdb canh] (0.129,-1.467) arc[start angle=180.00,end angle=360.00,x radius=1.365,y radius=0.293];
+
+    \draw[mdb phu] (2.859,-1.467) arc[start angle=0.00,end angle=180.00,x radius=1.365,y radius=0.293];
+
+    \foreach \p in {pO} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (2.102,-1.331) {$R$};
+
+    \end{tikzpicture}%
+
+    '

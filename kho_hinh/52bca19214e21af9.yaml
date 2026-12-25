@@ -1,0 +1,491 @@
+dhash: 220e68face46af0da2a9a5132d5b296b233323532b7a61184354801821f83892
+ti_le: 0.954
+muc:
+- de: 8603f143c97f
+  nguon: C910 FIG066
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - A = tu_do 15 311
+    - B = tu_do 242 311
+    - D = tu_do 67 211
+    - C = tinh_tien D AB
+    - E = quay B A 90
+    - F = tinh_tien E AB
+    - G = tinh_tien E AD
+    - H = tinh_tien F AD
+    - K1 = trung_diem AB
+    - K2 = trung_diem DC
+    - K3 = trung_diem AD
+    - K4 = trung_diem BC
+    - M = trung_diem AC
+    - S = trung_diem EH
+    - _qe0 = chia M-K4 1.0000
+    - _ve0 = chia M-K2 0.0000
+    - _e0 = tinh_tien _qe0 M-_ve0
+    - _qe1 = chia M-K4 0.9659
+    - _ve1 = chia M-K2 0.2588
+    - _e1 = tinh_tien _qe1 M-_ve1
+    - _qe2 = chia M-K4 0.8660
+    - _ve2 = chia M-K2 0.5000
+    - _e2 = tinh_tien _qe2 M-_ve2
+    - _qe3 = chia M-K4 0.7071
+    - _ve3 = chia M-K2 0.7071
+    - _e3 = tinh_tien _qe3 M-_ve3
+    - _qe4 = chia M-K4 0.5000
+    - _ve4 = chia M-K2 0.8660
+    - _e4 = tinh_tien _qe4 M-_ve4
+    - _qe5 = chia M-K4 0.2588
+    - _ve5 = chia M-K2 0.9659
+    - _e5 = tinh_tien _qe5 M-_ve5
+    - _qe6 = chia M-K4 0.0000
+    - _ve6 = chia M-K2 1.0000
+    - _e6 = tinh_tien _qe6 M-_ve6
+    - _qe7 = chia M-K4 -0.2588
+    - _ve7 = chia M-K2 0.9659
+    - _e7 = tinh_tien _qe7 M-_ve7
+    - _qe8 = chia M-K4 -0.5000
+    - _ve8 = chia M-K2 0.8660
+    - _e8 = tinh_tien _qe8 M-_ve8
+    - _qe9 = chia M-K4 -0.7071
+    - _ve9 = chia M-K2 0.7071
+    - _e9 = tinh_tien _qe9 M-_ve9
+    - _qe10 = chia M-K4 -0.8660
+    - _ve10 = chia M-K2 0.5000
+    - _e10 = tinh_tien _qe10 M-_ve10
+    - _qe11 = chia M-K4 -0.9659
+    - _ve11 = chia M-K2 0.2588
+    - _e11 = tinh_tien _qe11 M-_ve11
+    - _qe12 = chia M-K4 -1.0000
+    - _ve12 = chia M-K2 0.0000
+    - _e12 = tinh_tien _qe12 M-_ve12
+    - _qe13 = chia M-K4 -0.9659
+    - _ve13 = chia M-K2 -0.2588
+    - _e13 = tinh_tien _qe13 M-_ve13
+    - _qe14 = chia M-K4 -0.8660
+    - _ve14 = chia M-K2 -0.5000
+    - _e14 = tinh_tien _qe14 M-_ve14
+    - _qe15 = chia M-K4 -0.7071
+    - _ve15 = chia M-K2 -0.7071
+    - _e15 = tinh_tien _qe15 M-_ve15
+    - _qe16 = chia M-K4 -0.5000
+    - _ve16 = chia M-K2 -0.8660
+    - _e16 = tinh_tien _qe16 M-_ve16
+    - _qe17 = chia M-K4 -0.2588
+    - _ve17 = chia M-K2 -0.9659
+    - _e17 = tinh_tien _qe17 M-_ve17
+    - _qe18 = chia M-K4 -0.0000
+    - _ve18 = chia M-K2 -1.0000
+    - _e18 = tinh_tien _qe18 M-_ve18
+    - _qe19 = chia M-K4 0.2588
+    - _ve19 = chia M-K2 -0.9659
+    - _e19 = tinh_tien _qe19 M-_ve19
+    - _qe20 = chia M-K4 0.5000
+    - _ve20 = chia M-K2 -0.8660
+    - _e20 = tinh_tien _qe20 M-_ve20
+    - _qe21 = chia M-K4 0.7071
+    - _ve21 = chia M-K2 -0.7071
+    - _e21 = tinh_tien _qe21 M-_ve21
+    - _qe22 = chia M-K4 0.8660
+    - _ve22 = chia M-K2 -0.5000
+    - _e22 = tinh_tien _qe22 M-_ve22
+    - _qe23 = chia M-K4 0.9659
+    - _ve23 = chia M-K2 -0.2588
+    - _e23 = tinh_tien _qe23 M-_ve23
+    - _qe24 = chia M-K4 1.0000
+    - _ve24 = chia M-K2 -0.0000
+    - _e24 = tinh_tien _qe24 M-_ve24
+    - P = tinh_tien _e3 M-M
+    - Q = tinh_tien _e9 M-M
+    net:
+    - E-F-H-G-E
+    - E-H
+    - F-G
+    - A-B-F
+    - A-E
+    - B-C-H
+    dut:
+    - D-G
+    - D-C
+    - A-D
+    - S-A
+    - S-K4
+    - S-M
+    - _e0-_e1-_e2-_e3-_e4-_e5-_e6-_e7-_e8-_e9-_e10-_e11-_e12-_e13-_e14-_e15-_e16-_e17-_e18-_e19-_e20-_e21-_e22-_e23-_e24
+    nhan: khong
+    cham:
+    - A
+    - B
+    - C
+    - D
+    - E
+    - F
+    - G
+    - H
+    - S
+    - M
+    - K1
+    - K2
+    - K3
+    - K4
+    - P
+    - Q
+    kiem:
+    - AB = AE
+    - AB vuong AE
+    rang_buoc:
+    - AB = AE
+    goc_sai: gốc vẽ mặt trước 227x198 px (không vuông), đề cho khối lập phương
+  tex: '% FIG066 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % C = tinh_tien D AB
+
+    % E = quay B A 90
+
+    % F = tinh_tien E AB
+
+    % G = tinh_tien E AD
+
+    % H = tinh_tien F AD
+
+    % K1 = trung_diem AB
+
+    % K2 = trung_diem DC
+
+    % K3 = trung_diem AD
+
+    % K4 = trung_diem BC
+
+    % M = trung_diem AC
+
+    % S = trung_diem EH
+
+    % _qe0 = chia M-K4 1.0000
+
+    % _ve0 = chia M-K2 0.0000
+
+    % _e0 = tinh_tien _qe0 M-_ve0
+
+    % _qe1 = chia M-K4 0.9659
+
+    % _ve1 = chia M-K2 0.2588
+
+    % _e1 = tinh_tien _qe1 M-_ve1
+
+    % _qe2 = chia M-K4 0.8660
+
+    % _ve2 = chia M-K2 0.5000
+
+    % _e2 = tinh_tien _qe2 M-_ve2
+
+    % _qe3 = chia M-K4 0.7071
+
+    % _ve3 = chia M-K2 0.7071
+
+    % _e3 = tinh_tien _qe3 M-_ve3
+
+    % _qe4 = chia M-K4 0.5000
+
+    % _ve4 = chia M-K2 0.8660
+
+    % _e4 = tinh_tien _qe4 M-_ve4
+
+    % _qe5 = chia M-K4 0.2588
+
+    % _ve5 = chia M-K2 0.9659
+
+    % _e5 = tinh_tien _qe5 M-_ve5
+
+    % _qe6 = chia M-K4 0.0000
+
+    % _ve6 = chia M-K2 1.0000
+
+    % _e6 = tinh_tien _qe6 M-_ve6
+
+    % _qe7 = chia M-K4 -0.2588
+
+    % _ve7 = chia M-K2 0.9659
+
+    % _e7 = tinh_tien _qe7 M-_ve7
+
+    % _qe8 = chia M-K4 -0.5000
+
+    % _ve8 = chia M-K2 0.8660
+
+    % _e8 = tinh_tien _qe8 M-_ve8
+
+    % _qe9 = chia M-K4 -0.7071
+
+    % _ve9 = chia M-K2 0.7071
+
+    % _e9 = tinh_tien _qe9 M-_ve9
+
+    % _qe10 = chia M-K4 -0.8660
+
+    % _ve10 = chia M-K2 0.5000
+
+    % _e10 = tinh_tien _qe10 M-_ve10
+
+    % _qe11 = chia M-K4 -0.9659
+
+    % _ve11 = chia M-K2 0.2588
+
+    % _e11 = tinh_tien _qe11 M-_ve11
+
+    % _qe12 = chia M-K4 -1.0000
+
+    % _ve12 = chia M-K2 0.0000
+
+    % _e12 = tinh_tien _qe12 M-_ve12
+
+    % _qe13 = chia M-K4 -0.9659
+
+    % _ve13 = chia M-K2 -0.2588
+
+    % _e13 = tinh_tien _qe13 M-_ve13
+
+    % _qe14 = chia M-K4 -0.8660
+
+    % _ve14 = chia M-K2 -0.5000
+
+    % _e14 = tinh_tien _qe14 M-_ve14
+
+    % _qe15 = chia M-K4 -0.7071
+
+    % _ve15 = chia M-K2 -0.7071
+
+    % _e15 = tinh_tien _qe15 M-_ve15
+
+    % _qe16 = chia M-K4 -0.5000
+
+    % _ve16 = chia M-K2 -0.8660
+
+    % _e16 = tinh_tien _qe16 M-_ve16
+
+    % _qe17 = chia M-K4 -0.2588
+
+    % _ve17 = chia M-K2 -0.9659
+
+    % _e17 = tinh_tien _qe17 M-_ve17
+
+    % _qe18 = chia M-K4 -0.0000
+
+    % _ve18 = chia M-K2 -1.0000
+
+    % _e18 = tinh_tien _qe18 M-_ve18
+
+    % _qe19 = chia M-K4 0.2588
+
+    % _ve19 = chia M-K2 -0.9659
+
+    % _e19 = tinh_tien _qe19 M-_ve19
+
+    % _qe20 = chia M-K4 0.5000
+
+    % _ve20 = chia M-K2 -0.8660
+
+    % _e20 = tinh_tien _qe20 M-_ve20
+
+    % _qe21 = chia M-K4 0.7071
+
+    % _ve21 = chia M-K2 -0.7071
+
+    % _e21 = tinh_tien _qe21 M-_ve21
+
+    % _qe22 = chia M-K4 0.8660
+
+    % _ve22 = chia M-K2 -0.5000
+
+    % _e22 = tinh_tien _qe22 M-_ve22
+
+    % _qe23 = chia M-K4 0.9659
+
+    % _ve23 = chia M-K2 -0.2588
+
+    % _e23 = tinh_tien _qe23 M-_ve23
+
+    % _qe24 = chia M-K4 1.0000
+
+    % _ve24 = chia M-K2 -0.0000
+
+    % _e24 = tinh_tien _qe24 M-_ve24
+
+    % P = tinh_tien _e3 M-M
+
+    % Q = tinh_tien _e9 M-M
+
+    % đã kiểm: AB = AE; AB vuong AE
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (0.168,-4.409);
+
+    \coordinate (pB) at (2.982,-4.409);
+
+    \coordinate (pD) at (1.352,-2.987);
+
+    \coordinate (pC) at (4.165,-2.987);
+
+    \coordinate (pE) at (0.168,-1.596);
+
+    \coordinate (pF) at (2.982,-1.596);
+
+    \coordinate (pG) at (1.352,-0.173);
+
+    \coordinate (pH) at (4.165,-0.173);
+
+    \coordinate (pK1) at (1.575,-4.409);
+
+    \coordinate (pK2) at (2.759,-2.987);
+
+    \coordinate (pK3) at (0.760,-3.698);
+
+    \coordinate (pK4) at (3.574,-3.698);
+
+    \coordinate (pM) at (2.167,-3.698);
+
+    \coordinate (pS) at (2.167,-0.884);
+
+    \coordinate (p_e0) at (3.574,-3.698);
+
+    \coordinate (p_e1) at (3.679,-3.514);
+
+    \coordinate (p_e2) at (3.681,-3.342);
+
+    \coordinate (p_e3) at (3.580,-3.195);
+
+    \coordinate (p_e4) at (3.383,-3.082);
+
+    \coordinate (p_e5) at (3.102,-3.011);
+
+    \coordinate (p_e6) at (2.759,-2.987);
+
+    \coordinate (p_e7) at (2.374,-3.011);
+
+    \coordinate (p_e8) at (1.976,-3.082);
+
+    \coordinate (p_e9) at (1.591,-3.195);
+
+    \coordinate (p_e10) at (1.244,-3.342);
+
+    \coordinate (p_e11) at (0.961,-3.514);
+
+    \coordinate (p_e12) at (0.760,-3.698);
+
+    \coordinate (p_e13) at (0.655,-3.882);
+
+    \coordinate (p_e14) at (0.653,-4.053);
+
+    \coordinate (p_e15) at (0.754,-4.201);
+
+    \coordinate (p_e16) at (0.951,-4.314);
+
+    \coordinate (p_e17) at (1.231,-4.385);
+
+    \coordinate (p_e18) at (1.575,-4.409);
+
+    \coordinate (p_e19) at (1.959,-4.385);
+
+    \coordinate (p_e20) at (2.358,-4.314);
+
+    \coordinate (p_e21) at (2.743,-4.201);
+
+    \coordinate (p_e22) at (3.089,-4.053);
+
+    \coordinate (p_e23) at (3.372,-3.882);
+
+    \coordinate (p_e24) at (3.574,-3.698);
+
+    \coordinate (pP) at (3.580,-3.195);
+
+    \coordinate (pQ) at (1.591,-3.195);
+
+    \draw[mdb canh] (pE)--(pF);
+
+    \draw[mdb canh] (pF)--(pH);
+
+    \draw[mdb canh] (pH)--(pG);
+
+    \draw[mdb canh] (pG)--(pE);
+
+    \draw[mdb canh] (pE)--(pH);
+
+    \draw[mdb canh] (pF)--(pG);
+
+    \draw[mdb canh] (pA)--(pB);
+
+    \draw[mdb canh] (pB)--(pF);
+
+    \draw[mdb canh] (pA)--(pE);
+
+    \draw[mdb canh] (pB)--(pC);
+
+    \draw[mdb canh] (pC)--(pH);
+
+    \draw[mdb phu] (pD)--(pG);
+
+    \draw[mdb phu] (pD)--(pC);
+
+    \draw[mdb phu] (pA)--(pD);
+
+    \draw[mdb phu] (pS)--(pA);
+
+    \draw[mdb phu] (pS)--(pK4);
+
+    \draw[mdb phu] (pS)--(pM);
+
+    \draw[mdb phu] (p_e0)--(p_e1);
+
+    \draw[mdb phu] (p_e1)--(p_e2);
+
+    \draw[mdb phu] (p_e2)--(p_e3);
+
+    \draw[mdb phu] (p_e3)--(p_e4);
+
+    \draw[mdb phu] (p_e4)--(p_e5);
+
+    \draw[mdb phu] (p_e5)--(p_e6);
+
+    \draw[mdb phu] (p_e6)--(p_e7);
+
+    \draw[mdb phu] (p_e7)--(p_e8);
+
+    \draw[mdb phu] (p_e8)--(p_e9);
+
+    \draw[mdb phu] (p_e9)--(p_e10);
+
+    \draw[mdb phu] (p_e10)--(p_e11);
+
+    \draw[mdb phu] (p_e11)--(p_e12);
+
+    \draw[mdb phu] (p_e12)--(p_e13);
+
+    \draw[mdb phu] (p_e13)--(p_e14);
+
+    \draw[mdb phu] (p_e14)--(p_e15);
+
+    \draw[mdb phu] (p_e15)--(p_e16);
+
+    \draw[mdb phu] (p_e16)--(p_e17);
+
+    \draw[mdb phu] (p_e17)--(p_e18);
+
+    \draw[mdb phu] (p_e18)--(p_e19);
+
+    \draw[mdb phu] (p_e19)--(p_e20);
+
+    \draw[mdb phu] (p_e20)--(p_e21);
+
+    \draw[mdb phu] (p_e21)--(p_e22);
+
+    \draw[mdb phu] (p_e22)--(p_e23);
+
+    \draw[mdb phu] (p_e23)--(p_e24);
+
+    \foreach \p in {pA,pB,pC,pD,pE,pF,pG,pH,pS,pM,pK1,pK2,pK3,pK4,pP,pQ} \fill[black] (\p) circle[radius=1.15pt];
+
+    \end{tikzpicture}%
+
+    '

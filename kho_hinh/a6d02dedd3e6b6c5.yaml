@@ -1,0 +1,87 @@
+dhash: 06001680068016400d0029a05ad091446020e430a1c24f08580cc1860caa0001
+ti_le: 1.557
+muc:
+- de: c766aeddea92
+  nguon: TU FIG034
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - A = tu_do 278 70
+    - B = tu_do 62 365
+    - C = tu_do 594 366
+    - D = tren AB 139 261
+    - d = song_song D BC
+    - E = giao d AC
+    - _P = chia DE -0.36
+    - _Q = chia DE 1.39
+    net:
+    - A-B-C-A
+    - _P-_Q
+    - B-E
+    to:
+    - B-D-E
+    cham:
+    - A
+    - B
+    - C
+    - D
+    - E
+    kiem:
+    - DE // BC
+  tex: '% FIG034 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % d = song_song D BC
+
+    % E = giao d AC
+
+    % _P = chia DE -0.36
+
+    % _Q = chia DE 1.39
+
+    % đã kiểm: DE // BC
+
+    \definecolor{phma}{HTML}{0000FF}\definecolor{phmb}{HTML}{FF0000}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (2.352,-0.595);
+
+    \coordinate (pB) at (0.528,-3.097);
+
+    \coordinate (pC) at (5.030,-3.097);
+
+    \coordinate (pD) at (1.176,-2.207);
+
+    \coordinate (pE) at (4.078,-2.207);
+
+    \coordinate (p_P) at (0.132,-2.207);
+
+    \coordinate (p_Q) at (5.209,-2.207);
+
+    \fill[fill={rgb,255:red,255;green,255;blue,127}] (0.528,-3.097)--(1.176,-2.207)--(4.078,-2.207)--cycle;
+
+    \draw[mdb canh,phma] (pA)--(pB);
+
+    \draw[mdb canh,phma] (pB)--(pC);
+
+    \draw[mdb canh,phma] (pC)--(pA);
+
+    \draw[mdb canh,phma] (p_P)--(p_Q);
+
+    \draw[mdb canh,phma] (pB)--(pE);
+
+    \foreach \p in {pA,pB,pC,pD,pE} \fill[phmb] (\p) circle[radius=1.15pt];
+
+    \node at (4.216,-1.968) {$E$};
+
+    \node at (0.987,-1.981) {$D$};
+
+    \node at (0.328,-3.170) {$B$};
+
+    \node at (2.313,-0.374) {$A$};
+
+    \node at (5.230,-3.170) {$C$};
+
+    \end{tikzpicture}%
+
+    '

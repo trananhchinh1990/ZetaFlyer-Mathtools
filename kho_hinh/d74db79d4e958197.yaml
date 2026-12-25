@@ -1,0 +1,111 @@
+dhash: 0800290018405300518035406e606630c264c2469d0681264804601830700f00
+ti_le: 0.765
+muc:
+- de: 19b30355202d
+  nguon: C8B1 FIG021
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - A = tu_do 248 103
+    - B = tu_do 145 420
+    - C = tu_do 447 313
+    - (I) = bang_tiep A BC
+    - D = hinh_chieu I BC
+    - E = hinh_chieu I AB
+    - F = hinh_chieu I AC
+    - _x = tren AB 34 755
+    - _y = tren AC 696 574
+    net:
+    - A-_x
+    - A-_y
+    - B-C
+    dut:
+    - I-D
+    - I-E
+    - I-F
+    goc_vuong:
+    - IDC
+    - IEA
+    - IFA
+    bang:
+    - - D-C
+      - C-F
+    kiem:
+    - BC tiep_xuc (I)
+    - AE = AF
+    - BD = BE
+  tex: '% FIG021 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % (I) = bang_tiep A BC
+
+    % D = hinh_chieu I BC
+
+    % E = hinh_chieu I AB
+
+    % F = hinh_chieu I AC
+
+    % đã kiểm: BC tiep_xuc (I); AE = AF; BD = BE
+
+    \definecolor{phma}{HTML}{000088}\definecolor{phmb}{HTML}{008800}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (2.101,-0.882);
+
+    \coordinate (pB) at (1.220,-3.551);
+
+    \coordinate (pC) at (3.779,-2.639);
+
+    \coordinate (pI) at (3.122,-5.409);
+
+    \coordinate (pD) at (2.321,-3.159);
+
+    \coordinate (pE) at (0.854,-4.661);
+
+    \coordinate (pF) at (4.849,-3.759);
+
+    \coordinate (p_x) at (0.294,-6.358);
+
+    \coordinate (p_y) at (5.876,-4.834);
+
+    \draw[mdb vach,fill=black!22] (2.384,-3.339)--(2.564,-3.275)--(2.500,-3.095)--(2.321,-3.159)--cycle;
+
+    \draw[mdb vach,fill=black!22] (1.035,-4.720)--(1.095,-4.539)--(0.914,-4.480)--(0.854,-4.661)--cycle;
+
+    \draw[mdb vach,fill=black!22] (4.711,-3.891)--(4.580,-3.753)--(4.717,-3.621)--(4.849,-3.759)--cycle;
+
+    \draw[mdb canh,phma] (pA)--(p_x);
+
+    \draw[mdb canh,phma] (pA)--(p_y);
+
+    \draw[mdb canh,phma] (pB)--(pC);
+
+    \draw[mdb phu,phma] (pI)--(pD);
+
+    \draw[mdb phu,phma] (pI)--(pE);
+
+    \draw[mdb phu,phma] (pI)--(pF);
+
+    \draw[mdb canh,phmb] (3.122,-5.409) circle[radius=2.388];
+
+    \draw[mdb vach] (3.047,-2.987)--(3.052,-2.811);
+
+    \draw[mdb vach] (4.233,-3.233)--(4.396,-3.166);
+
+    \node at (2.242,-2.942) {$D$};
+
+    \node at (0.662,-4.550) {$E$};
+
+    \node at (5.016,-3.560) {$F$};
+
+    \node at (1.028,-3.440) {$B$};
+
+    \node at (3.243,-5.618) {$I$};
+
+    \node at (3.946,-2.440) {$C$};
+
+    \node at (2.140,-0.661) {$A$};
+
+    \end{tikzpicture}%
+
+    '

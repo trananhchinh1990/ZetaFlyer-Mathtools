@@ -1,0 +1,431 @@
+dhash: 420038006468c260ce4452d446d06490a59ab1a83188318959891bc000001080
+ti_le: 1.482
+muc:
+- de: 12c81d6f5d45
+  nguon: C910 FIG068
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - O = tu_do 100 51
+    - A = tu_do 157 51
+    - d = vuong_goc O OA
+    - S = tren d 100 190
+    - I = trung_diem OS
+    - e = vuong_goc I OS
+    - B = giao e SA
+    - O = tu_do 100 51
+    - A = tu_do 157 51
+    - d = vuong_goc O OA
+    - S = tren d 100 190
+    - I = trung_diem OS
+    - e = vuong_goc I OS
+    - B = giao e SA
+    - B9 = quay B I 90 0.35
+    - _qw0 = chia I-B 1.0000
+    - _vw0 = chia I-B9 0.0000
+    - _w0 = tinh_tien _qw0 I-_vw0
+    - _qw1 = chia I-B 0.9659
+    - _vw1 = chia I-B9 0.2588
+    - _w1 = tinh_tien _qw1 I-_vw1
+    - _qw2 = chia I-B 0.8660
+    - _vw2 = chia I-B9 0.5000
+    - _w2 = tinh_tien _qw2 I-_vw2
+    - _qw3 = chia I-B 0.7071
+    - _vw3 = chia I-B9 0.7071
+    - _w3 = tinh_tien _qw3 I-_vw3
+    - _qw4 = chia I-B 0.5000
+    - _vw4 = chia I-B9 0.8660
+    - _w4 = tinh_tien _qw4 I-_vw4
+    - _qw5 = chia I-B 0.2588
+    - _vw5 = chia I-B9 0.9659
+    - _w5 = tinh_tien _qw5 I-_vw5
+    - _qw6 = chia I-B 0.0000
+    - _vw6 = chia I-B9 1.0000
+    - _w6 = tinh_tien _qw6 I-_vw6
+    - _qw7 = chia I-B -0.2588
+    - _vw7 = chia I-B9 0.9659
+    - _w7 = tinh_tien _qw7 I-_vw7
+    - _qw8 = chia I-B -0.5000
+    - _vw8 = chia I-B9 0.8660
+    - _w8 = tinh_tien _qw8 I-_vw8
+    - _qw9 = chia I-B -0.7071
+    - _vw9 = chia I-B9 0.7071
+    - _w9 = tinh_tien _qw9 I-_vw9
+    - _qw10 = chia I-B -0.8660
+    - _vw10 = chia I-B9 0.5000
+    - _w10 = tinh_tien _qw10 I-_vw10
+    - _qw11 = chia I-B -0.9659
+    - _vw11 = chia I-B9 0.2588
+    - _w11 = tinh_tien _qw11 I-_vw11
+    - _qw12 = chia I-B -1.0000
+    - _vw12 = chia I-B9 0.0000
+    - _w12 = tinh_tien _qw12 I-_vw12
+    - _qw13 = chia I-B -0.9659
+    - _vw13 = chia I-B9 -0.2588
+    - _w13 = tinh_tien _qw13 I-_vw13
+    - _qw14 = chia I-B -0.8660
+    - _vw14 = chia I-B9 -0.5000
+    - _w14 = tinh_tien _qw14 I-_vw14
+    - _qw15 = chia I-B -0.7071
+    - _vw15 = chia I-B9 -0.7071
+    - _w15 = tinh_tien _qw15 I-_vw15
+    - _qw16 = chia I-B -0.5000
+    - _vw16 = chia I-B9 -0.8660
+    - _w16 = tinh_tien _qw16 I-_vw16
+    - _qw17 = chia I-B -0.2588
+    - _vw17 = chia I-B9 -0.9659
+    - _w17 = tinh_tien _qw17 I-_vw17
+    - _qw18 = chia I-B -0.0000
+    - _vw18 = chia I-B9 -1.0000
+    - _w18 = tinh_tien _qw18 I-_vw18
+    - _qw19 = chia I-B 0.2588
+    - _vw19 = chia I-B9 -0.9659
+    - _w19 = tinh_tien _qw19 I-_vw19
+    - _qw20 = chia I-B 0.5000
+    - _vw20 = chia I-B9 -0.8660
+    - _w20 = tinh_tien _qw20 I-_vw20
+    - _qw21 = chia I-B 0.7071
+    - _vw21 = chia I-B9 -0.7071
+    - _w21 = tinh_tien _qw21 I-_vw21
+    - _qw22 = chia I-B 0.8660
+    - _vw22 = chia I-B9 -0.5000
+    - _w22 = tinh_tien _qw22 I-_vw22
+    - _qw23 = chia I-B 0.9659
+    - _vw23 = chia I-B9 -0.2588
+    - _w23 = tinh_tien _qw23 I-_vw23
+    - _qw24 = chia I-B 1.0000
+    - _vw24 = chia I-B9 -0.0000
+    - _w24 = tinh_tien _qw24 I-_vw24
+    - O2 = tu_do 224 169
+    - A2 = tu_do 281 169
+    - f = vuong_goc O2 O2A2
+    - S2 = tren f 224 32
+    - I2 = tren f 224 151
+    - g = vuong_goc I2 O2S2
+    - B2 = giao g S2A2
+    rang_buoc:
+    - OS = 2*IS
+    khoi:
+    - non O S A
+    - non O2 S2 A2
+    - non I2 S2 B2
+    net:
+    - _w12-_w13-_w14-_w15-_w16-_w17-_w18-_w19-_w20-_w21-_w22-_w23-_w24
+    dut:
+    - _w0-_w1-_w2-_w3-_w4-_w5-_w6-_w7-_w8-_w9-_w10-_w11-_w12
+    nhan: khong
+    cham: khong
+    to:
+    - non I S B
+    - non_cut O2 I2 A2 B2
+    kiem:
+    - OS = 2*IS
+  tex: '% FIG068 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % d = vuong_goc O OA
+
+    % I = trung_diem OS
+
+    % e = vuong_goc I OS
+
+    % B = giao e SA
+
+    % d = vuong_goc O OA
+
+    % I = trung_diem OS
+
+    % e = vuong_goc I OS
+
+    % B = giao e SA
+
+    % B9 = quay B I 90 0.35
+
+    % _qw0 = chia I-B 1.0000
+
+    % _vw0 = chia I-B9 0.0000
+
+    % _w0 = tinh_tien _qw0 I-_vw0
+
+    % _qw1 = chia I-B 0.9659
+
+    % _vw1 = chia I-B9 0.2588
+
+    % _w1 = tinh_tien _qw1 I-_vw1
+
+    % _qw2 = chia I-B 0.8660
+
+    % _vw2 = chia I-B9 0.5000
+
+    % _w2 = tinh_tien _qw2 I-_vw2
+
+    % _qw3 = chia I-B 0.7071
+
+    % _vw3 = chia I-B9 0.7071
+
+    % _w3 = tinh_tien _qw3 I-_vw3
+
+    % _qw4 = chia I-B 0.5000
+
+    % _vw4 = chia I-B9 0.8660
+
+    % _w4 = tinh_tien _qw4 I-_vw4
+
+    % _qw5 = chia I-B 0.2588
+
+    % _vw5 = chia I-B9 0.9659
+
+    % _w5 = tinh_tien _qw5 I-_vw5
+
+    % _qw6 = chia I-B 0.0000
+
+    % _vw6 = chia I-B9 1.0000
+
+    % _w6 = tinh_tien _qw6 I-_vw6
+
+    % _qw7 = chia I-B -0.2588
+
+    % _vw7 = chia I-B9 0.9659
+
+    % _w7 = tinh_tien _qw7 I-_vw7
+
+    % _qw8 = chia I-B -0.5000
+
+    % _vw8 = chia I-B9 0.8660
+
+    % _w8 = tinh_tien _qw8 I-_vw8
+
+    % _qw9 = chia I-B -0.7071
+
+    % _vw9 = chia I-B9 0.7071
+
+    % _w9 = tinh_tien _qw9 I-_vw9
+
+    % _qw10 = chia I-B -0.8660
+
+    % _vw10 = chia I-B9 0.5000
+
+    % _w10 = tinh_tien _qw10 I-_vw10
+
+    % _qw11 = chia I-B -0.9659
+
+    % _vw11 = chia I-B9 0.2588
+
+    % _w11 = tinh_tien _qw11 I-_vw11
+
+    % _qw12 = chia I-B -1.0000
+
+    % _vw12 = chia I-B9 0.0000
+
+    % _w12 = tinh_tien _qw12 I-_vw12
+
+    % _qw13 = chia I-B -0.9659
+
+    % _vw13 = chia I-B9 -0.2588
+
+    % _w13 = tinh_tien _qw13 I-_vw13
+
+    % _qw14 = chia I-B -0.8660
+
+    % _vw14 = chia I-B9 -0.5000
+
+    % _w14 = tinh_tien _qw14 I-_vw14
+
+    % _qw15 = chia I-B -0.7071
+
+    % _vw15 = chia I-B9 -0.7071
+
+    % _w15 = tinh_tien _qw15 I-_vw15
+
+    % _qw16 = chia I-B -0.5000
+
+    % _vw16 = chia I-B9 -0.8660
+
+    % _w16 = tinh_tien _qw16 I-_vw16
+
+    % _qw17 = chia I-B -0.2588
+
+    % _vw17 = chia I-B9 -0.9659
+
+    % _w17 = tinh_tien _qw17 I-_vw17
+
+    % _qw18 = chia I-B -0.0000
+
+    % _vw18 = chia I-B9 -1.0000
+
+    % _w18 = tinh_tien _qw18 I-_vw18
+
+    % _qw19 = chia I-B 0.2588
+
+    % _vw19 = chia I-B9 -0.9659
+
+    % _w19 = tinh_tien _qw19 I-_vw19
+
+    % _qw20 = chia I-B 0.5000
+
+    % _vw20 = chia I-B9 -0.8660
+
+    % _w20 = tinh_tien _qw20 I-_vw20
+
+    % _qw21 = chia I-B 0.7071
+
+    % _vw21 = chia I-B9 -0.7071
+
+    % _w21 = tinh_tien _qw21 I-_vw21
+
+    % _qw22 = chia I-B 0.8660
+
+    % _vw22 = chia I-B9 -0.5000
+
+    % _w22 = tinh_tien _qw22 I-_vw22
+
+    % _qw23 = chia I-B 0.9659
+
+    % _vw23 = chia I-B9 -0.2588
+
+    % _w23 = tinh_tien _qw23 I-_vw23
+
+    % _qw24 = chia I-B 1.0000
+
+    % _vw24 = chia I-B9 -0.0000
+
+    % _w24 = tinh_tien _qw24 I-_vw24
+
+    % f = vuong_goc O2 O2A2
+
+    % g = vuong_goc I2 O2S2
+
+    % B2 = giao g S2A2
+
+    % đã kiểm: OS = 2*IS
+
+    \definecolor{phma}{HTML}{000099}\definecolor{phmb}{HTML}{33FFFF}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (p_w0) at (2.480,-2.331);
+
+    \coordinate (p_w1) at (2.461,-2.280);
+
+    \coordinate (p_w2) at (2.404,-2.232);
+
+    \coordinate (p_w3) at (2.314,-2.191);
+
+    \coordinate (p_w4) at (2.196,-2.159);
+
+    \coordinate (p_w5) at (2.060,-2.139);
+
+    \coordinate (p_w6) at (1.913,-2.133);
+
+    \coordinate (p_w7) at (1.766,-2.139);
+
+    \coordinate (p_w8) at (1.629,-2.159);
+
+    \coordinate (p_w9) at (1.512,-2.191);
+
+    \coordinate (p_w10) at (1.422,-2.232);
+
+    \coordinate (p_w11) at (1.365,-2.280);
+
+    \coordinate (p_w12) at (1.346,-2.331);
+
+    \coordinate (p_w13) at (1.365,-2.382);
+
+    \coordinate (p_w14) at (1.422,-2.430);
+
+    \coordinate (p_w15) at (1.512,-2.471);
+
+    \coordinate (p_w16) at (1.629,-2.503);
+
+    \coordinate (p_w17) at (1.766,-2.523);
+
+    \coordinate (p_w18) at (1.913,-2.530);
+
+    \coordinate (p_w19) at (2.060,-2.523);
+
+    \coordinate (p_w20) at (2.196,-2.503);
+
+    \coordinate (p_w21) at (2.314,-2.471);
+
+    \coordinate (p_w22) at (2.404,-2.430);
+
+    \coordinate (p_w23) at (2.461,-2.382);
+
+    \coordinate (p_w24) at (2.480,-2.331);
+
+    \fill[fill={rgb,255:red,180;green,255;blue,255}] (1.913,-3.666)--(1.351,-2.356)--(1.346,-2.335)--(1.348,-2.313)--(1.359,-2.292)--(1.377,-2.271)--(1.403,-2.251)--(1.435,-2.233)--(1.474,-2.215)--(1.520,-2.200)--(1.571,-2.186)--(1.626,-2.174)--(1.686,-2.164)--(1.748,-2.157)--(1.813,-2.152)--(1.879,-2.149)--(1.946,-2.149)--(2.012,-2.152)--(2.077,-2.157)--(2.140,-2.164)--(2.200,-2.174)--(2.255,-2.186)--(2.306,-2.200)--(2.351,-2.215)--(2.390,-2.233)--(2.423,-2.251)--(2.449,-2.271)--(2.467,-2.292)--(2.477,-2.313)--(2.480,-2.335)--(2.475,-2.356)--cycle;
+
+    \fill[fill={rgb,255:red,196;green,255;blue,255}] (5.447,-3.288)--(5.437,-3.337)--(5.406,-3.385)--(5.355,-3.431)--(5.285,-3.474)--(5.198,-3.514)--(5.094,-3.550)--(4.976,-3.580)--(4.846,-3.606)--(4.707,-3.625)--(4.561,-3.638)--(4.410,-3.645)--(4.259,-3.645)--(4.108,-3.638)--(3.962,-3.625)--(3.823,-3.606)--(3.693,-3.580)--(3.575,-3.549)--(3.471,-3.514)--(3.384,-3.474)--(3.314,-3.430)--(3.263,-3.384)--(3.232,-3.337)--(3.222,-3.288)--(3.376,-2.921)--(3.385,-2.879)--(3.412,-2.838)--(3.456,-2.798)--(3.516,-2.761)--(3.591,-2.726)--(3.681,-2.696)--(3.782,-2.669)--(3.894,-2.647)--(4.014,-2.631)--(4.140,-2.619)--(4.269,-2.614)--(4.400,-2.614)--(4.530,-2.619)--(4.655,-2.631)--(4.775,-2.647)--(4.887,-2.669)--(4.989,-2.696)--(5.078,-2.727)--(5.153,-2.761)--(5.213,-2.798)--(5.257,-2.838)--(5.284,-2.879)--(5.293,-2.921)--cycle;
+
+    \draw[mdb canh,phma] (p_w12)--(p_w13);
+
+    \draw[mdb canh,phma] (p_w13)--(p_w14);
+
+    \draw[mdb canh,phma] (p_w14)--(p_w15);
+
+    \draw[mdb canh,phmb] (p_w15)--(p_w16);
+
+    \draw[mdb canh,phmb] (p_w16)--(p_w17);
+
+    \draw[mdb canh,phmb] (p_w17)--(p_w18);
+
+    \draw[mdb canh,phmb] (p_w18)--(p_w19);
+
+    \draw[mdb canh,phmb] (p_w19)--(p_w20);
+
+    \draw[mdb canh,phma] (p_w20)--(p_w21);
+
+    \draw[mdb canh,phma] (p_w21)--(p_w22);
+
+    \draw[mdb canh,phma] (p_w22)--(p_w23);
+
+    \draw[mdb canh,phma] (p_w23)--(p_w24);
+
+    \draw[mdb phu,phma] (p_w0)--(p_w1);
+
+    \draw[mdb phu,phma] (p_w1)--(p_w2);
+
+    \draw[mdb phu,phma] (p_w2)--(p_w3);
+
+    \draw[mdb phu,phmb] (p_w3)--(p_w4);
+
+    \draw[mdb phu,phmb] (p_w4)--(p_w5);
+
+    \draw[mdb phu,phmb] (p_w5)--(p_w6);
+
+    \draw[mdb phu,phmb] (p_w6)--(p_w7);
+
+    \draw[mdb phu,phmb] (p_w7)--(p_w8);
+
+    \draw[mdb phu,phmb] (p_w8)--(p_w9);
+
+    \draw[mdb phu,phmb] (p_w9)--(p_w10);
+
+    \draw[mdb phu,phma] (p_w10)--(p_w11);
+
+    \draw[mdb phu,phma] (p_w11)--(p_w12);
+
+    \draw[mdb canh,phma] (3.036,-1.046)--(1.913,-3.666);
+
+    \draw[mdb canh,phma] (0.789,-1.046)--(1.913,-3.666);
+
+    \draw[mdb canh,phma] (5.437,-3.240)--(4.335,-0.645);
+
+    \draw[mdb canh,phma] (3.232,-3.240)--(4.335,-0.645);
+
+    \draw[mdb canh,phma] (5.284,-2.879)--(4.335,-0.645);
+
+    \draw[mdb canh,phma] (3.385,-2.879)--(4.335,-0.645);
+
+    \draw[mdb canh,phma] (1.913,-0.996) ellipse[x radius=1.134,y radius=0.365];
+
+    \draw[mdb canh,phma] (3.232,-3.240) arc[start angle=172.22,end angle=367.78,x radius=1.113,y radius=0.358];
+
+    \draw[mdb phu,phmb] (5.437,-3.240) arc[start angle=7.78,end angle=172.22,x radius=1.113,y radius=0.358];
+
+    \draw[mdb canh,phma] (3.385,-2.879) arc[start angle=172.22,end angle=367.78,x radius=0.958,y radius=0.308];
+
+    \draw[mdb phu,phma] (5.284,-2.879) arc[start angle=7.78,end angle=172.22,x radius=0.958,y radius=0.308];
+
+    \end{tikzpicture}%
+
+    '

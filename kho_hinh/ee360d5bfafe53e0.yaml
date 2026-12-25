@@ -1,0 +1,86 @@
+dhash: 020018601d601964505076d22298e12cee2c2688729a52d018642d2009300c50
+ti_le: 1.197
+muc:
+- de: c17ec94ec9f5
+  nguon: C910 FIG010
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - A1 = tu_do 66 26
+    - O = tu_do 97 80
+    - A2 A3 A4 A5 A6 = deu A1 O
+    net:
+    - A1-A2-A3-A4-A5-A6-A1
+    dut:
+    - A1-A4
+    - A2-A5
+    - A3-A6
+    kiem:
+    - A1A2 = OA1
+    - goc A1OA2 = 60
+    nhan:
+      A1: $A_1$
+      A2: $A_2$
+      A3: $A_3$
+      A4: $A_4$
+      A5: $A_5$
+      A6: $A_6$
+  tex: '% FIG010 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % A2 A3 A4 A5 A6 = deu A1 O
+
+    % đã kiểm: A1A2 = OA1; goc A1OA2 = 60
+
+    \definecolor{phma}{HTML}{335588}\definecolor{phmb}{HTML}{AA4433}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA1) at (1.731,-0.689);
+
+    \coordinate (pO) at (2.543,-2.097);
+
+    \coordinate (pA2) at (3.356,-0.689);
+
+    \coordinate (pA3) at (4.169,-2.097);
+
+    \coordinate (pA4) at (3.356,-3.505);
+
+    \coordinate (pA5) at (1.731,-3.505);
+
+    \coordinate (pA6) at (0.918,-2.097);
+
+    \draw[mdb canh,phma] (pA1)--(pA2);
+
+    \draw[mdb canh,phma] (pA2)--(pA3);
+
+    \draw[mdb canh,phma] (pA3)--(pA4);
+
+    \draw[mdb canh,phma] (pA4)--(pA5);
+
+    \draw[mdb canh,phma] (pA5)--(pA6);
+
+    \draw[mdb canh,phma] (pA6)--(pA1);
+
+    \draw[mdb phu,phmb] (pA1)--(pA4);
+
+    \draw[mdb phu,phmb] (pA2)--(pA5);
+
+    \draw[mdb phu,phmb] (pA3)--(pA6);
+
+    \node at (2.137,-2.332) {$O$};
+
+    \node at (1.770,-0.468) {$A_1$};
+
+    \node at (3.653,-0.518) {$A_2$};
+
+    \node at (4.473,-1.987) {$A_3$};
+
+    \node at (3.477,-3.714) {$A_4$};
+
+    \node at (1.731,-3.728) {$A_5$};
+
+    \node at (0.608,-2.097) {$A_6$};
+
+    \end{tikzpicture}%
+
+    '

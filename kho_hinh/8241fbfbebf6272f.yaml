@@ -1,0 +1,128 @@
+dhash: 13005a8058e03230639a506c5018d369d329d329630864d86410403018c06700
+ti_le: 1.254
+muc:
+- de: n954ed1362740
+  nguon: C8B2a FIG001
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - (O) = tu_do 79 68 56
+    - A = tren (O) 51 20
+    - B = tren (O) 132 52
+    - C = tren (O) 125 101
+    - D = tren (O) 34 101
+    net:
+    - A-B-C-D-A
+    cham:
+    - O
+    kiem:
+    - A B C D cung_tron
+  tex: '% FIG001 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+
+    % đã kiểm: A B C D cung_tron
+
+    \definecolor{phma}{HTML}{335588}\definecolor{phmb}{HTML}{339977}\definecolor{phmc}{HTML}{EE1133}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (2.104,-1.787);
+
+    \coordinate (pA) at (1.351,-0.498);
+
+    \coordinate (pB) at (3.541,-1.385);
+
+    \coordinate (pC) at (3.313,-2.661);
+
+    \coordinate (pD) at (0.894,-2.661);
+
+    \draw[mdb canh,phma] (pA)--(pB);
+
+    \draw[mdb canh,phma] (pB)--(pC);
+
+    \draw[mdb canh,phma] (pC)--(pD);
+
+    \draw[mdb canh,phma] (pD)--(pA);
+
+    \draw[mdb canh,phmb] (2.104,-1.787) circle[radius=1.493];
+
+    \foreach \p in {pO} \fill[phmc] (\p) circle[radius=1.15pt];
+
+    \node at (3.734,-1.274) {$B$};
+
+    \node at (1.230,-0.288) {$A$};
+
+    \node at (3.480,-2.860) {$C$};
+
+    \node at (0.712,-2.814) {$D$};
+
+    \node at (2.137,-1.973) {$O$};
+
+    \end{tikzpicture}%
+
+    '
+- de: d28062163d47
+  nguon: C8B2a FIG020
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - (O) = tu_do 79 68 56
+    - A = tren (O) 51 20
+    - B = tren (O) 132 52
+    - C = tren (O) 125 101
+    - D = tren (O) 34 101
+    net:
+    - A-B
+    - B-C
+    - C-D
+    - D-A
+    cham:
+    - O
+    kiem:
+    - A B C D cung_tron
+    dut: []
+    goc_vuong: []
+  tex: '% FIG020 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+
+    % đã kiểm: A B C D cung_tron
+
+    \definecolor{phma}{HTML}{335588}\definecolor{phmb}{HTML}{339977}\definecolor{phmc}{HTML}{EE1133}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (2.104,-1.787);
+
+    \coordinate (pA) at (1.351,-0.498);
+
+    \coordinate (pB) at (3.541,-1.385);
+
+    \coordinate (pC) at (3.313,-2.661);
+
+    \coordinate (pD) at (0.894,-2.661);
+
+    \draw[mdb canh,phma] (pA)--(pB);
+
+    \draw[mdb canh,phma] (pB)--(pC);
+
+    \draw[mdb canh,phma] (pC)--(pD);
+
+    \draw[mdb canh,phma] (pD)--(pA);
+
+    \draw[mdb canh,phmb] (2.104,-1.787) circle[radius=1.493];
+
+    \foreach \p in {pO} \fill[phmc] (\p) circle[radius=1.15pt];
+
+    \node at (3.734,-1.274) {$B$};
+
+    \node at (1.230,-0.288) {$A$};
+
+    \node at (3.480,-2.860) {$C$};
+
+    \node at (0.712,-2.814) {$D$};
+
+    \node at (2.137,-1.973) {$O$};
+
+    \end{tikzpicture}%
+
+    '

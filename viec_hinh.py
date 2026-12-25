@@ -354,6 +354,7 @@ def ket(pkg, cfg, kq):
 def lam(pkg, cfg, F=None):
     """một lệnh cho cả vòng: nhap (hình chưa đọc) -> nap CFG/TRA_LOI.txt -> ve hình đã chắc"""
     import cfg_yaml, dung as DG
+    import kho_hinh; kho_hinh.tra(pkg, cfg)                              # [25c] hình đã duyệt trước đây: lắp lại, khỏi đọc ảnh
     d = pkg / 'QA' / 'nhap'; tl = cfg / 'TRA_LOI.txt'; me = str(H_ / 'viec_hinh.py'); chay = lambda *x: subprocess.run([sys.executable, me, *map(str, x)]).returncode; so = len(list(d.glob('FIG???.json')))
     if chay('nhap', pkg, '--cfg', cfg, *([','.join(F)] if F else []), '--im'): return 1
     if tl.exists():

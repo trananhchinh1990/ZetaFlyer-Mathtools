@@ -1,0 +1,135 @@
+dhash: 170058c032306398507cd21dd32dc309e1086c98c17018c04700002002000000
+ti_le: 0.952
+muc:
+- de: 227b08bd2d83
+  nguon: C8B2a FIG010
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - (O) = tu_do 76.0 68.0 56.0
+    - A = tren (O) 48.0 20.0
+    - B = tren (O) 129.0 52.0
+    - C = tren (O) 122.0 101.0
+    - D = tren (O) 31.0 101.0
+    net:
+    - A-B
+    - B-C
+    - C-D
+    - D-A
+    cham:
+    - O
+    kiem:
+    - A B C D cung_tron
+    cung: []
+    dut: []
+    goc_vuong: []
+  tex: '% FIG010 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+
+    % đã kiểm: A B C D cung_tron
+
+    \definecolor{phma}{HTML}{335588}\definecolor{phmb}{HTML}{339977}\definecolor{phmc}{HTML}{EE1133}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (2.023,-1.786);
+
+    \coordinate (pA) at (1.271,-0.497);
+
+    \coordinate (pB) at (3.460,-1.384);
+
+    \coordinate (pC) at (3.232,-2.660);
+
+    \coordinate (pD) at (0.814,-2.660);
+
+    \draw[mdb canh,phma] (pA)--(pB);
+
+    \draw[mdb canh,phma] (pB)--(pC);
+
+    \draw[mdb canh,phma] (pC)--(pD);
+
+    \draw[mdb canh,phma] (pD)--(pA);
+
+    \draw[mdb canh,phmb] (2.023,-1.786) circle[radius=1.492];
+
+    \foreach \p in {pO} \fill[phmc] (\p) circle[radius=1.15pt];
+
+    \node at (3.653,-1.273) {$B$};
+
+    \node at (1.150,-0.288) {$A$};
+
+    \node at (3.399,-2.859) {$C$};
+
+    \node at (0.632,-2.813) {$D$};
+
+    \node at (2.056,-1.972) {$O$};
+
+    \end{tikzpicture}%
+
+    '
+- de: eeb3d0f49dd2
+  nguon: C8B2a FIG013
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - (O) = tu_do 76.0 68.0 56.0
+    - A = tren (O) 48.0 20.0
+    - B = tren (O) 129.0 52.0
+    - C = tren (O) 122.0 101.0
+    - D = tren (O) 31.0 101.0
+    net:
+    - A-B
+    - B-C
+    - C-D
+    - D-A
+    cham:
+    - O
+    kiem:
+    - A B C D cung_tron
+    cung: []
+    dut: []
+    goc_vuong: []
+  tex: '% FIG013 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+
+    % đã kiểm: A B C D cung_tron
+
+    \definecolor{phma}{HTML}{335588}\definecolor{phmb}{HTML}{339977}\definecolor{phmc}{HTML}{EE1133}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (2.023,-1.786);
+
+    \coordinate (pA) at (1.271,-0.497);
+
+    \coordinate (pB) at (3.460,-1.384);
+
+    \coordinate (pC) at (3.232,-2.660);
+
+    \coordinate (pD) at (0.814,-2.660);
+
+    \draw[mdb canh,phma] (pA)--(pB);
+
+    \draw[mdb canh,phma] (pB)--(pC);
+
+    \draw[mdb canh,phma] (pC)--(pD);
+
+    \draw[mdb canh,phma] (pD)--(pA);
+
+    \draw[mdb canh,phmb] (2.023,-1.786) circle[radius=1.492];
+
+    \foreach \p in {pO} \fill[phmc] (\p) circle[radius=1.15pt];
+
+    \node at (3.653,-1.273) {$B$};
+
+    \node at (1.150,-0.288) {$A$};
+
+    \node at (3.399,-2.859) {$C$};
+
+    \node at (0.632,-2.813) {$D$};
+
+    \node at (2.056,-1.972) {$O$};
+
+    \end{tikzpicture}%
+
+    '

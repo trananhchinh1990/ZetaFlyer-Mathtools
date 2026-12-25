@@ -1,0 +1,89 @@
+dhash: 080029003d806470c418968886240b042640197eb106c5988092b0c04e480040
+ti_le: 0.952
+muc:
+- de: d28062163d47
+  nguon: C8B2a FIG022
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - (O) = tu_do 226 262 202
+    - A = tren (O) 179 75
+    - B = tren (O) 423 307
+    - C = tren (O) 304 440
+    - D = tren (O) 70 385
+    net:
+    - O-A
+    - O-B
+    - O-C
+    - O-D
+    dut_tron:
+    - (O)
+    bang:
+    - - OA
+      - OB
+      - OC
+      - OD
+    cham:
+    - O
+    - A
+    - B
+    - C
+    - D
+    kiem:
+    - OA = OB = OC = OD
+    huong_nhan:
+      A: tren_trai
+      D: duoi_trai
+      C: duoi
+  tex: '% FIG022 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+
+    % đã kiểm: OA = OB = OC = OD
+
+    \definecolor{phma}{HTML}{000088}\definecolor{phmb}{HTML}{007700}\definecolor{phmc}{HTML}{FF0000}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (1.822,-2.216);
+
+    \coordinate (pA) at (1.453,-0.628);
+
+    \coordinate (pB) at (3.412,-2.577);
+
+    \coordinate (pC) at (2.465,-3.714);
+
+    \coordinate (pD) at (0.563,-3.251);
+
+    \draw[mdb canh,phma] (pO)--(pA);
+
+    \draw[mdb canh,phma] (pO)--(pB);
+
+    \draw[mdb canh,phma] (pO)--(pC);
+
+    \draw[mdb canh,phma] (pO)--(pD);
+
+    \draw[mdb phu,phmb] (1.822,-2.216) circle[radius=1.630];
+
+    \draw[mdb vach] (1.725,-1.435)--(1.550,-1.410);
+
+    \draw[mdb vach] (2.568,-2.470)--(2.666,-2.324);
+
+    \draw[mdb vach] (2.055,-2.968)--(2.232,-2.962);
+
+    \draw[mdb vach] (1.165,-2.650)--(1.220,-2.817);
+
+    \foreach \p in {pO,pA,pB,pC,pD} \fill[phmc] (\p) circle[radius=1.15pt];
+
+    \node at (2.012,-1.990) {$O$};
+
+    \node at (3.612,-2.650) {$B$};
+
+    \node at (1.286,-0.429) {$A$};
+
+    \node at (2.585,-3.923) {$C$};
+
+    \node at (0.381,-3.404) {$D$};
+
+    \end{tikzpicture}%
+
+    '

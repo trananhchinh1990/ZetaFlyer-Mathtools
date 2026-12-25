@@ -1,0 +1,84 @@
+dhash: 7cc0c33c8cceb960d714e7116719b712b33058e42cc82d40169016800b200300
+ti_le: 1.03
+muc:
+- de: 8b927e96a2fb
+  nguon: C910 FIG099
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - I = tu_do 101 78
+    - T = tu_do 154 78
+    - S = quay T I -90 1.6667
+    - O = chia SI 1.45
+    - (_w) = tam I T
+    - _T1 _T2 = tiep_diem S (_w)
+    - _m = vuong_goc O OS
+    - A = giao S_T1 _m
+    - B = giao S_T2 _m
+    rang_buoc:
+    - IT ngang
+    phong: 1.7
+    an_tron:
+    - (_w)
+    khoi:
+    - vanh O A
+    - cau I T tron
+    net:
+    - A-S-B
+    to:
+    - vung: ASB
+      mau: '#C0C0C0'
+    - vung: mat O A
+      mau: '#B0B0B0'
+    - vung: cau I T
+      mau: '#DDDDDD'
+    cham: khong
+    nhan: khong
+    kiem:
+    - IT = 0.6*IS
+    goc_sai: 'gốc vẽ IT : IS ≈ 0,48, đề cho 3 : 5'
+  tex: '% FIG099 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % S = quay T I -90 1.6667
+
+    % O = chia SI 1.45
+
+    % (_w) = tam I T
+
+    % _T1 _T2 = tiep_diem S (_w)
+
+    % _m = vuong_goc O OS
+
+    % A = giao S_T1 _m
+
+    % B = giao S_T2 _m
+
+    % đã kiểm: IT = 0.6*IS
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pS) at (2.972,-4.798);
+
+    \coordinate (pA) at (0.236,-1.150);
+
+    \coordinate (pB) at (5.708,-1.150);
+
+    \fill[fill={rgb,255:red,192;green,192;blue,192}] (0.236,-1.150)--(2.972,-4.798)--(5.708,-1.150)--cycle;
+
+    \fill[fill={rgb,255:red,176;green,176;blue,176}] (2.972,-1.150) ellipse[x radius=2.736,y radius=0.219];
+
+    \fill[fill={rgb,255:red,221;green,221;blue,221}] (2.972,-2.282) circle[radius=1.510];
+
+    \draw[mdb canh] (pA)--(pS);
+
+    \draw[mdb canh] (pS)--(pB);
+
+    \draw[mdb canh] (2.972,-2.282) circle[radius=1.510];
+
+    \draw[mdb canh] (2.972,-1.150) ellipse[x radius=2.736,y radius=0.219];
+
+    \end{tikzpicture}%
+
+    '

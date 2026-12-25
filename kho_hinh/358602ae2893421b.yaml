@@ -1,0 +1,190 @@
+dhash: 068406060d0629a61a86bd06fd4e4e26da92aa9a0a0c0a3c43a41f0c80f17e00
+ti_le: 1.466
+muc:
+- de: 0a7a83ceae6f
+  nguon: C910 FIG106
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - O = tu_do 215 281
+    - A = tu_do 421 281
+    - d = vuong_goc O OA
+    - S = tren d 215 25
+    - I = chia OS 1/5
+    - J = chia OS 3/5
+    - _A1 = tinh_tien A OI
+    - _h = chia OA 1/2
+    - _B = tinh_tien _h OJ
+    - _Bt = doi_xung _B J
+    - _D = chia OA 1/4
+    - _D1 = tinh_tien _D OI
+    - _C = tinh_tien _D OJ
+    - _e = chia OA 1.12
+    - _f = tinh_tien _e OI
+    - _g = tinh_tien _e OJ
+    - _k = tinh_tien _e OS
+    khoi:
+    - tru O I A
+    - non_cut I J _A1 _B
+    - tru O I _D trong
+    - tru I J _D1 trong
+    - vanh J _C
+    net:
+    - S-_B
+    - S-_Bt
+    dut:
+    - S-O
+    - S-_k
+    - _B-_g
+    - _A1-_f
+    - O-_e
+    mui_ten:
+    - _k<->_g
+    - _g<->_f
+    - _f<->_e
+    to:
+    - vung: mat J _B
+      mau: '#E6E6E6'
+    - vung: mat J _C
+      mau: '#FFFFFF'
+    cham: khong
+    nhan:
+      S: $S$
+      O: ''
+      I: ''
+      J: ''
+      A: ''
+    chu:
+    - - $2h/3$
+      - 472
+      - 76
+    - - $2h/3$
+      - 472
+      - 178
+    - - $h/3$
+      - 468
+      - 256
+    - - $R$
+      - 318
+      - 296
+  tex: '% FIG106 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % d = vuong_goc O OA
+
+    % I = chia OS 1/5
+
+    % J = chia OS 3/5
+
+    % _A1 = tinh_tien A OI
+
+    % _h = chia OA 1/2
+
+    % _B = tinh_tien _h OJ
+
+    % _Bt = doi_xung _B J
+
+    % _D = chia OA 1/4
+
+    % _D1 = tinh_tien _D OI
+
+    % _C = tinh_tien _D OJ
+
+    % _e = chia OA 1.12
+
+    % _f = tinh_tien _e OI
+
+    % _g = tinh_tien _e OJ
+
+    % _k = tinh_tien _e OS
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (4.682,-6.225);
+
+    \coordinate (pS) at (4.682,-0.550);
+
+    \coordinate (p_A1) at (9.214,-5.090);
+
+    \coordinate (p_B) at (6.948,-2.820);
+
+    \coordinate (p_Bt) at (2.416,-2.820);
+
+    \coordinate (p_e) at (9.758,-6.225);
+
+    \coordinate (p_f) at (9.758,-5.090);
+
+    \coordinate (p_g) at (9.758,-2.820);
+
+    \coordinate (p_k) at (9.758,-0.550);
+
+    \fill[fill={rgb,255:red,230;green,230;blue,230}] (4.682,-2.820) ellipse[x radius=2.266,y radius=0.456];
+
+    \fill[fill={rgb,255:red,221;green,221;blue,221}] (4.682,-2.820) ellipse[x radius=1.133,y radius=0.228];
+
+    \draw[mdb canh] (pS)--(p_B);
+
+    \draw[mdb canh] (pS)--(p_Bt);
+
+    \draw[mdb phu] (pS)--(pO);
+
+    \draw[mdb phu] (pS)--(p_k);
+
+    \draw[mdb phu] (p_B)--(p_g);
+
+    \draw[mdb phu] (p_A1)--(p_f);
+
+    \draw[mdb phu] (pO)--(p_e);
+
+    \draw[line width=0.5pt,{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}] (9.758,-0.550)--(9.758,-2.820);
+
+    \draw[line width=0.5pt,{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}] (9.758,-2.820)--(9.758,-5.090);
+
+    \draw[line width=0.5pt,{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}] (9.758,-5.090)--(9.758,-6.225);
+
+    \draw[mdb canh] (0.149,-6.225)--(0.149,-5.090);
+
+    \draw[mdb canh] (9.214,-6.225)--(9.214,-5.090);
+
+    \draw[mdb canh] (0.149,-5.090)--(2.416,-2.820);
+
+    \draw[mdb canh] (9.214,-5.090)--(6.948,-2.820);
+
+    \draw[mdb phu] (3.549,-6.225)--(3.549,-5.090);
+
+    \draw[mdb phu] (5.815,-6.225)--(5.815,-5.090);
+
+    \draw[mdb phu] (3.549,-5.090)--(3.549,-2.820);
+
+    \draw[mdb phu] (5.815,-5.090)--(5.815,-2.820);
+
+    \draw[mdb canh] (0.149,-6.225) arc[start angle=180.00,end angle=360.00,x radius=4.533,y radius=0.911];
+
+    \draw[mdb phu] (9.214,-6.225) arc[start angle=0.00,end angle=180.00,x radius=4.533,y radius=0.911];
+
+    \draw[mdb canh] (0.149,-5.090) arc[start angle=180.00,end angle=360.00,x radius=4.533,y radius=0.911];
+
+    \draw[mdb phu] (9.214,-5.090) arc[start angle=0.00,end angle=180.00,x radius=4.533,y radius=0.911];
+
+    \draw[mdb canh] (4.682,-2.820) ellipse[x radius=2.266,y radius=0.456];
+
+    \draw[mdb phu] (4.682,-6.225) ellipse[x radius=1.133,y radius=0.228];
+
+    \draw[mdb phu] (4.682,-5.090) ellipse[x radius=1.133,y radius=0.228];
+
+    \draw[mdb canh] (4.682,-2.820) ellipse[x radius=1.133,y radius=0.228];
+
+    \node at (4.682,-0.327) {$S$};
+
+    \node at (10.389,-1.672) {$2h/3$};
+
+    \node at (10.389,-3.917) {$2h/3$};
+
+    \node at (10.302,-5.634) {$h/3$};
+
+    \node at (7.000,-6.515) {$R$};
+
+    \end{tikzpicture}%
+
+    '

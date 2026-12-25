@@ -1,0 +1,89 @@
+dhash: 0a0026405e00b3406720c72497508cd08c608a209ad0d9d0522873c879c46e44
+ti_le: 1.201
+muc:
+- de: f82847661748
+  nguon: C8B2a FIG009
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - (O) = tu_do 77 81 59
+    - D = tren (O) 82 23
+    - A = tren (O) 46 131
+    - B = tren (O) 109 129
+    - C = tren (O) 131 102
+    - X = giao AB DC
+    rang_buoc:
+    - goc ADC = 40
+    - goc BCD = 100
+    - AX ngang
+    net:
+    - A-X
+    - X-D
+    - D-A
+    - B-C
+    cham:
+    - O
+    goc:
+    - goc: ADC
+      so: 0
+      nhan: $40^\circ$
+    - goc: BCD
+      so: 0
+      nhan: $100^\circ$
+    goc_sai: gốc vẽ góc ADC khoảng 50 độ và BCD khoảng 109 độ, đề cho 40 và 100 độ
+    kiem:
+    - A B C D cung_tron
+    - goc ABC = 140
+  tex: '% FIG009 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % X = giao AB DC
+
+    % đã kiểm: A B C D cung_tron; goc ABC = 140
+
+    \definecolor{phma}{HTML}{1188BB}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (2.035,-2.141);
+
+    \coordinate (pD) at (1.792,-0.607);
+
+    \coordinate (pA) at (1.281,-3.501);
+
+    \coordinate (pB) at (2.789,-3.501);
+
+    \coordinate (pC) at (3.243,-3.120);
+
+    \coordinate (pX) at (3.463,-3.501);
+
+    \draw[mdb canh] (pA)--(pX);
+
+    \draw[mdb canh] (pX)--(pD);
+
+    \draw[mdb canh] (pD)--(pA);
+
+    \draw[mdb canh] (pB)--(pC);
+
+    \draw[mdb canh] (2.035,-2.141) circle[radius=1.554];
+
+    \foreach \p in {pO} \fill[phma] (\p) circle[radius=1.15pt];
+
+    \node at (2.934,-3.065) {$C$};
+
+    \node at (2.910,-3.710) {$B$};
+
+    \node at (1.831,-0.385) {$D$};
+
+    \node at (1.114,-3.700) {$A$};
+
+    \node at (3.630,-3.302) {$X$};
+
+    \node at (2.068,-2.328) {$O$};
+
+    \node at (1.994,-1.753) {$40^\circ$};
+
+    \node at (2.437,-2.761) {$100^\circ$};
+
+    \end{tikzpicture}%
+
+    '

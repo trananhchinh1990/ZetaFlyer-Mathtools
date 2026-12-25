@@ -1,0 +1,186 @@
+dhash: 50a872a8d86c8cc62c96acd6acd6ac9698ccd06850a848283010301007200310
+ti_le: 1.657
+muc:
+- de: b50e0fa3d121
+  nguon: C910 FIG013
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - A = tu_do 43 20
+    - _O = tu_do 60 60
+    - B C D E G H K = deu A _O
+    - A2 = tu_do 187 20
+    - _O2 = tu_do 204 60
+    - B2 C2 D2 E2 G2 H2 K2 = deu A2 _O2
+    - _s0 = tu_do 49 13
+    - _e0 = tu_do 73 13
+    - _s1 = tu_do 84 16
+    - _e1 = tu_do 101 33
+    - _s2 = tu_do 109 46
+    - _e2 = tu_do 109 70
+    - _s3 = tu_do 216 12
+    - _e3 = tu_do 192 12
+    - _s4 = tu_do 179 17
+    - _e4 = tu_do 163 33
+    - _s5 = tu_do 245 33
+    - _e5 = tu_do 229 17
+    net:
+    - A-B-C-D-E-G-H-K-A
+    - A2-B2-C2-D2-E2-G2-H2-K2-A2
+    chu:
+    - - a)
+      - 70
+      - 135
+    - - b)
+      - 204
+      - 135
+    - - $A$
+      - 183
+      - 11
+    kiem:
+    - AB = BC
+    mui_ten:
+    - _s0->_e0
+    - _s1->_e1
+    - _s2->_e2
+    - _s3->_e3
+    - _s4->_e4
+    - _s5->_e5
+    nhan:
+      A2: ''
+      B2: $B$
+      C2: $C$
+      D2: $D$
+      E2: $E$
+      G2: $G$
+      H2: $H$
+      K2: $K$
+    bo_qua:
+      _s2-_e2: đã vẽ bằng mui_ten
+  tex: '% FIG013 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % B C D E G H K = deu A _O
+
+    % B2 C2 D2 E2 G2 H2 K2 = deu A2 _O2
+
+    % đã kiểm: AB = BC
+
+    \definecolor{phma}{HTML}{335588}\definecolor{phmb}{HTML}{BB3344}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (1.126,-0.529);
+
+    \coordinate (pB) at (2.006,-0.530);
+
+    \coordinate (pC) at (2.627,-1.153);
+
+    \coordinate (pD) at (2.625,-2.032);
+
+    \coordinate (pE) at (2.003,-2.653);
+
+    \coordinate (pG) at (1.123,-2.652);
+
+    \coordinate (pH) at (0.502,-2.030);
+
+    \coordinate (pK) at (0.504,-1.150);
+
+    \coordinate (pA2) at (4.977,-0.532);
+
+    \coordinate (pB2) at (5.856,-0.532);
+
+    \coordinate (pC2) at (6.478,-1.154);
+
+    \coordinate (pD2) at (6.478,-2.033);
+
+    \coordinate (pE2) at (5.856,-2.655);
+
+    \coordinate (pG2) at (4.977,-2.655);
+
+    \coordinate (pH2) at (4.355,-2.033);
+
+    \coordinate (pK2) at (4.355,-1.154);
+
+    \draw[mdb canh,phma] (pA)--(pB);
+
+    \draw[mdb canh,phma] (pB)--(pC);
+
+    \draw[mdb canh,phma] (pC)--(pD);
+
+    \draw[mdb canh,phma] (pD)--(pE);
+
+    \draw[mdb canh,phma] (pE)--(pG);
+
+    \draw[mdb canh,phma] (pG)--(pH);
+
+    \draw[mdb canh,phma] (pH)--(pK);
+
+    \draw[mdb canh,phma] (pK)--(pA);
+
+    \draw[mdb canh,phma] (pA2)--(pB2);
+
+    \draw[mdb canh,phma] (pB2)--(pC2);
+
+    \draw[mdb canh,phma] (pC2)--(pD2);
+
+    \draw[mdb canh,phma] (pD2)--(pE2);
+
+    \draw[mdb canh,phma] (pE2)--(pG2);
+
+    \draw[mdb canh,phma] (pG2)--(pH2);
+
+    \draw[mdb canh,phma] (pH2)--(pK2);
+
+    \draw[mdb canh,phma] (pK2)--(pA2);
+
+    \draw[line width=0.5pt,phmb,-{Stealth[length=1.8mm]}] (1.301,-0.344)--(1.938,-0.344);
+
+    \draw[line width=0.5pt,phmb,-{Stealth[length=1.8mm]}] (2.230,-0.424)--(2.681,-0.875);
+
+    \draw[line width=0.5pt,phmb,-{Stealth[length=1.8mm]}] (2.893,-1.220)--(2.893,-1.857);
+
+    \draw[line width=0.5pt,phmb,-{Stealth[length=1.8mm]}] (5.733,-0.320)--(5.096,-0.319);
+
+    \draw[line width=0.5pt,phmb,-{Stealth[length=1.8mm]}] (4.751,-0.452)--(4.326,-0.876);
+
+    \draw[line width=0.5pt,phmb,-{Stealth[length=1.8mm]}] (6.503,-0.878)--(6.078,-0.453);
+
+    \node at (2.133,-0.181) {$B$};
+
+    \node at (5.959,-0.249) {$B$};
+
+    \node at (2.880,-1.006) {$C$};
+
+    \node at (1.087,-0.308) {$A$};
+
+    \node at (6.678,-1.081) {$C$};
+
+    \node at (4.149,-1.154) {$K$};
+
+    \node at (2.825,-2.105) {$D$};
+
+    \node at (2.042,-2.875) {$E$};
+
+    \node at (1.162,-2.874) {$G$};
+
+    \node at (0.302,-2.102) {$H$};
+
+    \node at (0.297,-1.150) {$K$};
+
+    \node at (6.683,-2.069) {$D$};
+
+    \node at (5.935,-2.872) {$E$};
+
+    \node at (5.016,-2.876) {$G$};
+
+    \node at (4.155,-2.106) {$H$};
+
+    \node at (1.857,-3.582) {a)};
+
+    \node at (5.413,-3.584) {b)};
+
+    \node at (4.858,-0.293) {$A$};
+
+    \end{tikzpicture}%
+
+    '

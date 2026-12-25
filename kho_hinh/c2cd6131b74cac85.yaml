@@ -1,0 +1,104 @@
+dhash: 01a4018c032c0ec21cc3344160a184a114a544a1348118830e82030c01b801a0
+ti_le: 1.458
+muc:
+- de: 700cd67e4ea7
+  nguon: LT11 FIG059
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - (O) = tu_do 736.9 365.8 320.0
+    - M = tu_do 0.6 368.0
+    - A B = tiep_diem M (O)
+    - C = tren (O) 441 246
+    - D = giao MC (O) khac C
+    - H = giao AB MO
+    - I = trung_diem CD
+    net:
+    - M-A
+    - M-B
+    - M-O
+    - O-A
+    - O-B
+    - A-B
+    - M-D
+    - O-I
+    kiem:
+    - MA*MA = MC*MD
+    - MO vuong AB
+    - MA = MB
+    - MC*MD = MH*MO
+    - M A I O cung_tron
+    cung: []
+    dut: []
+    goc_vuong: []
+  tex: '% FIG059 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % A B = tiep_diem M (O)
+
+    % D = giao MC (O) khac C
+
+    % H = giao AB MO
+
+    % I = trung_diem CD
+
+    % đã kiểm: MA*MA = MC*MD; MO vuong AB; MA = MB; MC*MD = MH*MO; M A I O cung_tron
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (6.239,-3.114);
+
+    \coordinate (pM) at (0.353,-3.114);
+
+    \coordinate (pA) at (4.996,-0.711);
+
+    \coordinate (pB) at (4.996,-5.517);
+
+    \coordinate (pC) at (3.735,-2.090);
+
+    \coordinate (pD) at (7.754,-0.872);
+
+    \coordinate (pH) at (4.996,-3.114);
+
+    \coordinate (pI) at (5.745,-1.481);
+
+    \draw[mdb canh] (pM)--(pA);
+
+    \draw[mdb canh] (pM)--(pB);
+
+    \draw[mdb canh] (pM)--(pO);
+
+    \draw[mdb canh] (pO)--(pA);
+
+    \draw[mdb canh] (pO)--(pB);
+
+    \draw[mdb canh] (pA)--(pB);
+
+    \draw[mdb canh] (pM)--(pD);
+
+    \draw[mdb canh] (pO)--(pI);
+
+    \draw[mdb canh] (6.239,-3.114) circle[radius=2.706];
+
+    \foreach \p in {pO,pM,pA,pB,pC,pD,pH,pI} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (4.875,-0.502) {$A$};
+
+    \node at (4.875,-5.726) {$B$};
+
+    \node at (5.666,-1.264) {$I$};
+
+    \node at (6.406,-3.313) {$O$};
+
+    \node at (0.232,-3.323) {$M$};
+
+    \node at (3.568,-1.890) {$C$};
+
+    \node at (5.185,-3.340) {$H$};
+
+    \node at (7.875,-0.663) {$D$};
+
+    \end{tikzpicture}%
+
+    '

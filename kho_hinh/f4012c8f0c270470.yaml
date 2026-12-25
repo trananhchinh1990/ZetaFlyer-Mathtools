@@ -1,0 +1,91 @@
+dhash: 0e0818f8a03a61c9db0cd824b006c8069b2a9302c446d114682da01818700e00
+ti_le: 1.158
+muc:
+- de: 838e6e83e2c7
+  nguon: C8B2a FIG030
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - (O) = tu_do 453 385 364
+    - A = tren (O) 88 375
+    - B = doi_xung A O
+    - C = tren (O) 694 108
+    - D = trung_diem OA
+    - d = vuong_goc D AB
+    - E = giao d AC
+    net:
+    - A-B-C-A
+    - D-E
+    goc_vuong:
+    - ACB
+    - EDB
+    cham:
+    - O
+    - A
+    - B
+    - C
+    - D
+    - E
+    kiem:
+    - DE vuong AB
+    - B C E D cung_tron
+    - AC*AE = AB*AB/4
+  tex: '% FIG030 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % B = doi_xung A O
+
+    % D = trung_diem OA
+
+    % d = vuong_goc D AB
+
+    % E = giao d AC
+
+    % đã kiểm: DE vuong AB; B C E D cung_tron; AC*AE = AB*AB/4
+
+    \definecolor{phma}{HTML}{000088}\definecolor{phmb}{HTML}{008800}\definecolor{phmc}{HTML}{FF0000}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (3.844,-3.257);
+
+    \coordinate (pA) at (0.769,-3.138);
+
+    \coordinate (pB) at (6.919,-3.376);
+
+    \coordinate (pC) at (5.880,-0.950);
+
+    \coordinate (pD) at (2.306,-3.198);
+
+    \coordinate (pE) at (2.334,-2.468);
+
+    \draw[mdb vach,fill=black!22] (5.705,-1.025)--(5.780,-1.200)--(5.955,-1.125)--(5.880,-0.950)--cycle;
+
+    \draw[mdb vach,fill=black!22] (2.314,-3.007)--(2.504,-3.015)--(2.497,-3.205)--(2.306,-3.198)--cycle;
+
+    \draw[mdb canh,phma] (pA)--(pB);
+
+    \draw[mdb canh,phma] (pB)--(pC);
+
+    \draw[mdb canh,phma] (pC)--(pA);
+
+    \draw[mdb canh,phma] (pD)--(pE);
+
+    \draw[mdb canh,phmb] (3.844,-3.257) circle[radius=3.077];
+
+    \foreach \p in {pO,pA,pB,pC,pD,pE} \fill[phmc] (\p) circle[radius=1.15pt];
+
+    \node at (6.047,-0.751) {$C$};
+
+    \node at (7.111,-3.264) {$B$};
+
+    \node at (0.981,-3.392) {$A$};
+
+    \node at (2.267,-3.419) {$D$};
+
+    \node at (2.214,-2.259) {$E$};
+
+    \node at (3.805,-3.478) {$O$};
+
+    \end{tikzpicture}%
+
+    '

@@ -1,0 +1,133 @@
+dhash: 28000800290018805a005d10118075907640ace06e1472d276b96a1cd644c604
+ti_le: 1.355
+muc:
+- de: nd0b48b2f4765
+  nguon: C8B1 FIG007
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - A = tu_do 68 20
+    - B = tu_do 31 132
+    - C = tu_do 180 132
+    - (I) = noi_tiep ABC
+    - M = hinh_chieu I BC
+    - N = hinh_chieu I CA
+    - P = hinh_chieu I AB
+    cham:
+    - I
+    net:
+    - A-B-C-A
+    - I-M
+    - I-N
+    - I-P
+    - A-I
+    - B-I
+    - C-I
+    goc_vuong:
+    - IMC
+    - INA
+    - IPA
+    goc:
+    - BAI
+    - IAC
+    - goc: ABI
+      so: 1
+    - goc: IBC
+      so: 1
+    - BCI 2
+    - ICA 2
+    kiem:
+    - BC tiep_xuc (I)
+    - goc BAI = goc IAC
+  tex: '% FIG007 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % (I) = noi_tiep ABC
+
+    % M = hinh_chieu I BC
+
+    % N = hinh_chieu I CA
+
+    % P = hinh_chieu I AB
+
+    % đã kiểm: BC tiep_xuc (I); goc BAI = goc IAC
+
+    \definecolor{phma}{HTML}{338877}\definecolor{phmb}{HTML}{33BB66}\definecolor{phmc}{HTML}{339966}\definecolor{phmd}{HTML}{335588}\definecolor{phme}{HTML}{CC3333}\definecolor{phmf}{HTML}{EE2233}\begin{tikzpicture}[line
+    cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (1.782,-0.503);
+
+    \coordinate (pB) at (0.798,-3.507);
+
+    \coordinate (pC) at (4.801,-3.507);
+
+    \coordinate (pI) at (2.251,-2.454);
+
+    \coordinate (pM) at (2.251,-3.507);
+
+    \coordinate (pN) at (2.993,-1.708);
+
+    \coordinate (pP) at (1.250,-2.126);
+
+    \draw[mdb vach] (2.251,-3.316)--(2.441,-3.316)--(2.441,-3.507);
+
+    \draw[mdb vach] (2.859,-1.843)--(2.724,-1.708)--(2.858,-1.573);
+
+    \draw[mdb vach] (1.431,-2.186)--(1.491,-2.005)--(1.310,-1.945);
+
+    \draw[mdb vach,phma] (1.683,-0.805) arc[start angle=-108.13,end angle=-76.49,radius=0.317];
+
+    \draw[mdb vach,phmb] (1.876,-0.894) arc[start angle=-76.49,end angle=-44.85,radius=0.402];
+
+    \draw[mdb vach,phmc] (0.897,-3.205) arc[start angle=71.87,end angle=35.93,radius=0.317];
+
+    \draw[mdb vach,phmc] (1.124,-3.271) arc[start angle=35.93,end angle=0.00,radius=0.402];
+
+    \draw[mdb vach,phmd] (4.484,-3.507) arc[start angle=180.00,end angle=157.58,radius=0.317];
+
+    \draw[mdb vach,phmd] (4.424,-3.507) arc[start angle=180.00,end angle=157.58,radius=0.377];
+
+    \draw[mdb vach,phmd] (4.430,-3.353) arc[start angle=157.58,end angle=135.15,radius=0.402];
+
+    \draw[mdb vach,phmd] (4.374,-3.330) arc[start angle=157.58,end angle=135.15,radius=0.462];
+
+    \draw[mdb canh,phmd] (pA)--(pB);
+
+    \draw[mdb canh,phmd] (pB)--(pC);
+
+    \draw[mdb canh,phmd] (pC)--(pA);
+
+    \draw[mdb canh,phme] (pI)--(pM);
+
+    \draw[mdb canh,phme] (pI)--(pN);
+
+    \draw[mdb canh,phme] (pI)--(pP);
+
+    \draw[mdb canh,phmd] (pA)--(pI);
+
+    \draw[mdb canh,phmd] (pB)--(pI);
+
+    \draw[mdb canh,phmd] (pC)--(pI);
+
+    \draw[mdb canh,phmd] (2.251,-2.454) circle[radius=1.053];
+
+    \foreach \p in {pI} \fill[phmf] (\p) circle[radius=1.15pt];
+
+    \node at (4.762,-3.728) {$C$};
+
+    \node at (1.821,-0.282) {$A$};
+
+    \node at (0.720,-3.723) {$B$};
+
+    \node at (3.160,-1.509) {$N$};
+
+    \node at (2.442,-2.785) {$I$};
+
+    \node at (2.251,-3.729) {$M$};
+
+    \node at (1.068,-1.973) {$P$};
+
+    \end{tikzpicture}%
+
+    '

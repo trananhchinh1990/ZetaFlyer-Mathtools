@@ -1,0 +1,253 @@
+dhash: 3600690069047b0c6918b65cf694c99cd09cc0acd09cd29ccc988cd929092888
+ti_le: 2.349
+muc:
+- de: b440212a83f3
+  nguon: C910 FIG021
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - _O1 = tu_do 132 45
+    - (C1) = tu_do 132 45 40
+    - _r10 = tu_do 132 44.3
+    - _r11 = tu_do 172 44.3
+    - _r12 = tu_do 172 45.7
+    - _r13 = tu_do 132 45.7
+    - _O2 = tu_do 222.7 45
+    - (C2) = tu_do 222.7 45 40
+    - _r20 = tu_do 222.7 44.3
+    - _r21 = tu_do 262.7 44.3
+    - _r22 = tu_do 262.7 45.7
+    - _r23 = tu_do 222.7 45.7
+    - A = tu_do 49.6 90
+    - D = tu_do 301 90
+    - B = quay D A -90 0.318
+    - C = hbh D-A-B
+    - _P = tu_do 411 81
+    - _Q = tu_do 411 163
+    - _R_P = quay _Q _P 90 0.4878
+    - _A2 = vanh _P _R_P 298
+    - _B2 = tinh_tien _A2 _P-_Q
+    - _RQ = tinh_tien _R_P _P-_Q
+    - _ms0 = tu_do 320 129
+    - _me0 = tu_do 352 129
+    - _k1 = tu_do 411 55
+    - _k2 = tu_do 451 55
+    - _k3 = tu_do 464 81
+    - _k4 = tu_do 464 163
+    - _aa = tu_do 411 55
+    - _ab = tu_do 411 79
+    - _ba = tu_do 451 55
+    - _bb = tu_do 451 79
+    - _ca = tu_do 453 81
+    - _cb = tu_do 475 81
+    - _ea = tu_do 453 163
+    - _eb = tu_do 475 163
+    khoi:
+    - tru _P _Q _R_P
+    net:
+    - A-B-C-D-A
+    - _P-_R_P
+    - _A2-_B2
+    dut:
+    - _aa-_ab
+    - _ba-_bb
+    - _ca-_cb
+    - _ea-_eb
+    chu:
+    - - $r$
+      - 150
+      - 36
+    - - $r$
+      - 241
+      - 36
+    - - $r$
+      - 431
+      - 43
+    - - $h$
+      - 478
+      - 123
+    - - $A$
+      - 419
+      - 99
+    - - $B$
+      - 427
+      - 192
+    to:
+    - vung: tron (C1)
+      mau: '#FEFCCB'
+    - vung: _r10-_r11-_r12-_r13
+      mau: '#4A6E90'
+    - vung: tron (C2)
+      mau: '#FEFCCB'
+    - vung: _r20-_r21-_r22-_r23
+      mau: '#4A6E90'
+    - vung: A-B-C-D
+      mau: '#CDEEFB'
+    - vung: tru _P _Q _R_P
+      mau: '#ADE4F8'
+    - vung: mat _P _R_P
+      mau: '#FEFCCB'
+    - vung: mat _Q _RQ
+      mau: '#D8EC9C'
+    mui_ten:
+    - _ms0->_me0
+    - _k1<->_k2
+    - _k3<->_k4
+    cham:
+    - _O1
+    - _O2
+    - _P
+    nhan:
+      C1: ''
+      C2: ''
+    nhan_canh:
+      AB: $h$
+      BC: $2.\pi.r$
+    bo_qua:
+      _ms0-_me0: mũi tên, đã vẽ bằng mui_ten
+      _ms1-_me1: mũi tên, đã vẽ bằng mui_ten
+      _ms2-_me2: mũi tên, đã vẽ bằng mui_ten
+      _k1-_k2: mũi tên kích thước
+      _k3-_k4: mũi tên kích thước
+      mực: chú thích Hình 3, Hình 4 (bỏ theo yêu cầu)
+      A2-O: gốc vẽ đứt
+  tex: '% FIG021 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % B = quay D A -90 0.318
+
+    % C = hbh D-A-B
+
+    % _R_P = quay _Q _P 90 0.4878
+
+    % _A2 = vanh _P _R_P 298
+
+    % _B2 = tinh_tien _A2 _P-_Q
+
+    % _RQ = tinh_tien _R_P _P-_Q
+
+    \definecolor{phma}{HTML}{2255AA}\definecolor{phmb}{HTML}{337744}\definecolor{phmc}{HTML}{886633}\definecolor{phmd}{HTML}{339955}\definecolor{phme}{HTML}{CC3344}\definecolor{phmf}{HTML}{CC2222}\begin{tikzpicture}[line
+    cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (p_O1) at (3.498,-1.192);
+
+    \coordinate (p_O2) at (5.901,-1.192);
+
+    \coordinate (pA) at (1.303,-2.381);
+
+    \coordinate (pD) at (7.998,-2.380);
+
+    \coordinate (pB) at (1.303,-4.509);
+
+    \coordinate (pC) at (7.998,-4.509);
+
+    \coordinate (p_P) at (10.893,-2.149);
+
+    \coordinate (p_R_P) at (11.948,-2.150);
+
+    \coordinate (p_A2) at (11.388,-2.602);
+
+    \coordinate (p_B2) at (11.388,-4.766);
+
+    \coordinate (p_aa) at (10.918,-1.454);
+
+    \coordinate (p_ab) at (10.917,-2.088);
+
+    \coordinate (p_ba) at (11.753,-1.394);
+
+    \coordinate (p_bb) at (11.936,-2.189);
+
+    \coordinate (p_ca) at (12.008,-2.146);
+
+    \coordinate (p_cb) at (12.593,-2.146);
+
+    \coordinate (p_ea) at (11.934,-4.146);
+
+    \coordinate (p_eb) at (12.435,-4.106);
+
+    \fill[fill={rgb,255:red,254;green,252;blue,203}] (3.496,-1.202) circle[radius=1.062];
+
+    \fill[fill={rgb,255:red,74;green,110;blue,144}] (3.498,-1.174)--(4.558,-1.174)--(4.558,-1.211)--(3.498,-1.211)--cycle;
+
+    \fill[fill={rgb,255:red,254;green,252;blue,203}] (5.901,-1.202) circle[radius=1.061];
+
+    \fill[fill={rgb,255:red,74;green,110;blue,144}] (5.901,-1.174)--(6.961,-1.174)--(6.961,-1.211)--(5.901,-1.211)--cycle;
+
+    \fill[fill={rgb,255:red,205;green,238;blue,251}] (1.303,-2.381)--(1.303,-4.509)--(7.998,-4.509)--(7.998,-2.380)--cycle;
+
+    \fill[fill={rgb,255:red,173;green,228;blue,248}] (11.948,-2.150)--(11.939,-2.080)--(11.909,-2.011)--(11.861,-1.945)--(11.795,-1.883)--(11.712,-1.826)--(11.613,-1.775)--(11.502,-1.731)--(11.378,-1.695)--(11.246,-1.667)--(11.108,-1.648)--(10.965,-1.638)--(10.821,-1.638)--(10.678,-1.648)--(10.539,-1.666)--(10.407,-1.694)--(10.284,-1.731)--(10.172,-1.775)--(10.074,-1.826)--(9.991,-1.883)--(9.924,-1.945)--(9.876,-2.011)--(9.847,-2.079)--(9.837,-2.149)--(9.837,-4.313)--(9.846,-4.383)--(9.876,-4.451)--(9.924,-4.517)--(9.990,-4.579)--(10.073,-4.637)--(10.172,-4.688)--(10.283,-4.732)--(10.406,-4.768)--(10.539,-4.796)--(10.677,-4.815)--(10.820,-4.825)--(10.964,-4.825)--(11.107,-4.815)--(11.246,-4.796)--(11.378,-4.768)--(11.501,-4.732)--(11.613,-4.688)--(11.711,-4.637)--(11.794,-4.580)--(11.860,-4.518)--(11.909,-4.452)--(11.938,-4.383)--(11.948,-4.314)--cycle;
+
+    \fill[fill={rgb,255:red,254;green,252;blue,203}] (10.893,-2.149) ellipse[x radius=1.056,y radius=0.512];
+
+    \fill[fill={rgb,255:red,216;green,236;blue,156}] (10.892,-4.313) ellipse[x radius=1.056,y radius=0.512];
+
+    \draw[mdb canh,phma] (pA)--(pB);
+
+    \draw[mdb canh,phma] (pB)--(pC);
+
+    \draw[mdb canh,phma] (pC)--(pD);
+
+    \draw[mdb canh,phma] (pD)--(pA);
+
+    \draw[mdb canh,phma] (p_P)--(p_R_P);
+
+    \draw[mdb canh,phmb] (p_A2)--(p_B2);
+
+    \draw[mdb phu,phmc] (p_aa)--(p_ab);
+
+    \draw[mdb phu,phmd] (p_ba)--(p_bb);
+
+    \draw[mdb phu] (p_ca)--(p_cb);
+
+    \draw[mdb phu,phme] (p_ea)--(p_eb);
+
+    \draw[mdb canh,phmd] (3.496,-1.202) circle[radius=1.062];
+
+    \draw[mdb canh,phmd] (5.901,-1.202) circle[radius=1.061];
+
+    \draw[line width=0.5pt,phme,-{Stealth[length=1.8mm]}] (8.480,-3.418)--(9.328,-3.418);
+
+    \draw[line width=0.5pt,phme,{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}] (10.891,-1.457)--(11.951,-1.457);
+
+    \draw[line width=0.5pt,phme,{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}] (12.296,-2.146)--(12.296,-4.319);
+
+    \draw[mdb canh,phma] (9.837,-2.149)--(9.837,-4.313);
+
+    \draw[mdb canh,phma] (11.948,-2.150)--(11.948,-4.314);
+
+    \draw[mdb canh,phmd] (10.893,-2.149) ellipse[x radius=1.056,y radius=0.512];
+
+    \draw[mdb canh,phmd] (9.837,-4.313) arc[start angle=180.00,end angle=360.00,x radius=1.056,y radius=0.512];
+
+    \draw[mdb phu,phmd] (11.948,-4.314) arc[start angle=0.00,end angle=180.00,x radius=1.056,y radius=0.512];
+
+    \foreach \p in {p_O1,p_O2,p_P} \fill[phmf] (\p) circle[radius=1.15pt];
+
+    \node at (1.382,-2.164) {$A$};
+
+    \node at (7.998,-2.158) {$D$};
+
+    \node at (1.382,-4.726) {$B$};
+
+    \node at (8.037,-4.731) {$C$};
+
+    \node at (1.108,-3.445) {$h$};
+
+    \node at (4.651,-4.722) {$2.\pi.r$};
+
+    \node at (3.975,-0.954) {$r$};
+
+    \node at (6.386,-0.954) {$r$};
+
+    \node at (11.421,-1.139) {$r$};
+
+    \node at (12.667,-3.259) {$h$};
+
+    \node at (11.103,-2.623) {$A$};
+
+    \node at (11.315,-5.088) {$B$};
+
+    \end{tikzpicture}%
+
+    '

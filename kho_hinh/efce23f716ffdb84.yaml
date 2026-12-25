@@ -1,0 +1,111 @@
+dhash: 0201000151744325203130255265594948c54cd54c85568542054d010d4140b5
+ti_le: 2.714
+muc:
+- de: nec4fa5b08298
+  nguon: LT11 FIG007
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - _1 = dat 5 5
+    - _2 = dat 1172 5
+    - _3 = dat 1172 430
+    - _4 = dat 5 430
+    - _a = tu_do 510 62
+    - _b = tu_do 680 64
+    - _c = tu_do 680 86
+    - _d = tu_do 508 83
+    - _e = tu_do 490 330
+    - _f = tu_do 243 108
+    - _g = tu_do 273 105
+    - _h = tu_do 522 328
+    - _i = tu_do 838 111
+    - _j = tu_do 603 326
+    - _k = tu_do 633 330
+    - _l = tu_do 867 113
+    rang_buoc: []
+    net:
+    - _1-_2-_3-_4-_1
+    mui_ten:
+    - _a->_b
+    - _c->_d
+    - _e->_f
+    - _g->_h
+    - _i->_j
+    - _k->_l
+    mau_net:
+      _a->_b: '#FF0000'
+      _e->_f: '#FF0000'
+      _i->_j: '#FF0000'
+      _c->_d: '#0020FF'
+      _g->_h: '#0020FF'
+      _k->_l: '#0020FF'
+    cham: khong
+    nhan: khong
+    kiem:
+    - _1-_2 = _4-_3
+    chu:
+    - - $MA\cdot MB=MC\cdot MD$
+      - 245
+      - 72
+    - - $NA\cdot NC=NB\cdot ND$
+      - 935
+      - 72
+    - - Tứ giác $ABCD$ nội tiếp
+      - 595
+      - 375
+    bo_qua:
+      mực: chữ trong sơ đồ
+      _1-_2: mép trên của khung nằm sát mép ảnh gốc, máy không đọc
+  tex: '% FIG007 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % _1 = dat 5 5
+
+    % _2 = dat 1172 5
+
+    % _3 = dat 1172 430
+
+    % _4 = dat 5 430
+
+    % đã kiểm: _1-_2 = _4-_3
+
+    \definecolor{phma}{HTML}{FF0000}\definecolor{phmb}{HTML}{0020FF}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (p_1) at (0.043,-0.043);
+
+    \coordinate (p_2) at (10.105,-0.043);
+
+    \coordinate (p_3) at (10.105,-3.707);
+
+    \coordinate (p_4) at (0.043,-3.707);
+
+    \draw[mdb canh] (p_1)--(p_2);
+
+    \draw[mdb canh] (p_2)--(p_3);
+
+    \draw[mdb canh] (p_3)--(p_4);
+
+    \draw[mdb canh] (p_4)--(p_1);
+
+    \draw[line width=0.5pt,phma,-{Stealth[length=1.8mm]}] (4.397,-0.535)--(5.863,-0.552);
+
+    \draw[line width=0.5pt,phmb,-{Stealth[length=1.8mm]}] (5.863,-0.741)--(4.380,-0.716);
+
+    \draw[line width=0.5pt,phma,-{Stealth[length=1.8mm]}] (4.225,-2.845)--(2.095,-0.931);
+
+    \draw[line width=0.5pt,phmb,-{Stealth[length=1.8mm]}] (2.354,-0.905)--(4.501,-2.828);
+
+    \draw[line width=0.5pt,phma,-{Stealth[length=1.8mm]}] (7.225,-0.957)--(5.199,-2.811);
+
+    \draw[line width=0.5pt,phmb,-{Stealth[length=1.8mm]}] (5.458,-2.845)--(7.475,-0.974);
+
+    \node at (2.112,-0.621) {$MA\cdot MB=MC\cdot MD$};
+
+    \node at (8.061,-0.621) {$NA\cdot NC=NB\cdot ND$};
+
+    \node at (5.130,-3.233) {Tứ giác $ABCD$ nội tiếp};
+
+    \end{tikzpicture}%
+
+    '

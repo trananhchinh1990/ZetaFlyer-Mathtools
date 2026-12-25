@@ -1,0 +1,99 @@
+dhash: 02e1019c034e2e645ac9b669606186659e6546613249584b2e4a0306059d02f0
+ti_le: 1.63
+muc:
+- de: 700cd67e4ea7
+  nguon: LT11 FIG075
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - (O) = tu_do 745.6 321.5 298.4
+    - M = tu_do 59.1 323.5
+    - A B = tiep_diem M (O)
+    - C = tren (O) 463 222
+    - D = giao MC (O) khac C
+    - I = trung_diem CD
+    net:
+    - M-A
+    - M-B
+    - M-O
+    - O-A
+    - O-B
+    - M-D
+    - O-D
+    - A-I
+    - B-I
+    kiem:
+    - MA*MA = MC*MD
+    - MO vuong AB
+    - MA = MB
+    - goc AIM = goc MIB
+    cung: []
+    dut: []
+    goc_vuong: []
+  tex: '% FIG075 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % A B = tiep_diem M (O)
+
+    % D = giao MC (O) khac C
+
+    % I = trung_diem CD
+
+    % đã kiểm: MA*MA = MC*MD; MO vuong AB; MA = MB; goc AIM = goc MIB
+
+    \begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pO) at (6.308,-2.734);
+
+    \coordinate (pM) at (0.486,-2.734);
+
+    \coordinate (pA) at (5.207,-0.455);
+
+    \coordinate (pB) at (5.207,-5.014);
+
+    \coordinate (pC) at (3.926,-1.877);
+
+    \coordinate (pD) at (8.009,-0.859);
+
+    \coordinate (pI) at (5.967,-1.368);
+
+    \draw[mdb canh] (pM)--(pA);
+
+    \draw[mdb canh] (pM)--(pB);
+
+    \draw[mdb canh] (pM)--(pO);
+
+    \draw[mdb canh] (pO)--(pA);
+
+    \draw[mdb canh] (pO)--(pB);
+
+    \draw[mdb canh] (pM)--(pD);
+
+    \draw[mdb canh] (pO)--(pD);
+
+    \draw[mdb canh] (pA)--(pI);
+
+    \draw[mdb canh] (pB)--(pI);
+
+    \draw[mdb canh] (6.308,-2.734) circle[radius=2.532];
+
+    \foreach \p in {pO,pM,pA,pB,pC,pD,pI} \fill[black] (\p) circle[radius=1.15pt];
+
+    \node at (6.123,-1.098) {$I$};
+
+    \node at (5.086,-0.245) {$A$};
+
+    \node at (5.086,-5.223) {$B$};
+
+    \node at (6.475,-2.933) {$O$};
+
+    \node at (0.280,-2.734) {$M$};
+
+    \node at (8.176,-0.660) {$D$};
+
+    \node at (3.759,-1.678) {$C$};
+
+    \end{tikzpicture}%
+
+    '

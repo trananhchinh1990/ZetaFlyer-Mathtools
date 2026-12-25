@@ -1,0 +1,194 @@
+dhash: 0060002088e091a4c1b4c1f8c130c130c6b0c330c130c1b8d1b89be880650080
+ti_le: 1.564
+muc:
+- de: b440212a83f3
+  nguon: C910 FIG017
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: khoi_tron
+    dung:
+    - D = tu_do 180 42
+    - C = tu_do 180 127.5
+    - _RD = quay C D 90 0.5579
+    - A = vanh D _RD 314
+    - B = tinh_tien A D-C
+    - _D = tu_do 27.5 43
+    - _C = tu_do 27 127
+    - _A = tu_do 71 43
+    - _B = tinh_tien _A _D-_C
+    - _ua = chia CD 1.42
+    - _va = chia DC 1.14
+    - _vb = chia DC 1.32
+    - _wa = chia _C-_D 1.16
+    - _wb = chia _D-_C 1.18
+    - _ms0 = tu_do 90 86
+    - _me0 = tu_do 122 86
+    khoi:
+    - tru D C _RD
+    net:
+    - _wa-_wb
+    - _D-_A-_B-_C
+    - _ua-D
+    - D-A
+    - A-B
+    - _va-_vb
+    dut:
+    - D-_va
+    - C-B
+    chu:
+    - - $\color{red}\circlearrowleft$
+      - 27
+      - 86
+    - - $D$
+      - 19
+      - 35
+    - - $C$
+      - 17
+      - 135
+    - - $A$
+      - 77
+      - 35
+    - - $B$
+      - 77
+      - 135
+    to:
+    - vung: tru D C _RD
+      mau: '#FCFA8C'
+    - vung: mat D _RD
+      mau: '#FCFA8C'
+    - vung: D-A-B-C
+      mau: '#B4DC19'
+    - vung: _D-_A-_B-_C
+      mau: '#B4DC19'
+    mui_ten:
+    - _ms0->_me0
+    nhan:
+      _D: ''
+      _A: ''
+    bo_qua:
+      _ms0-_me0: mũi tên, đã vẽ bằng mui_ten
+    rang_buoc:
+    - _D-_A ngang
+    - _D-_C doc
+    - DC doc
+    mau_net:
+      _wa-_wb: '#1F5FA8'
+      _D-_A: '#1F5FA8'
+      _A-_B: '#1F5FA8'
+      _B-_C: '#1F5FA8'
+      _ua-D: '#1F5FA8'
+      D-A: '#1F5FA8'
+      A-B: '#1F5FA8'
+      _va-_vb: '#1F5FA8'
+      D-_va: '#1F5FA8'
+      C-B: '#1F5FA8'
+  tex: '% FIG017 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % _RD = quay C D 90 0.5579
+
+    % A = vanh D _RD 314
+
+    % B = tinh_tien A D-C
+
+    % _B = tinh_tien _A _D-_C
+
+    % _ua = chia CD 1.42
+
+    % _va = chia DC 1.14
+
+    % _vb = chia DC 1.32
+
+    % _wa = chia _C-_D 1.16
+
+    % _wb = chia _D-_C 1.18
+
+    \definecolor{phma}{HTML}{1F5FA8}\definecolor{phmb}{HTML}{FF1122}\definecolor{phmc}{HTML}{667733}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pD) at (4.697,-1.120);
+
+    \coordinate (pC) at (4.697,-3.380);
+
+    \coordinate (pA) at (5.573,-1.348);
+
+    \coordinate (pB) at (5.573,-3.607);
+
+    \coordinate (p_D) at (0.665,-1.114);
+
+    \coordinate (p_C) at (0.665,-3.424);
+
+    \coordinate (p_A) at (1.965,-1.114);
+
+    \coordinate (p_B) at (1.965,-3.424);
+
+    \coordinate (p_ua) at (4.697,-0.171);
+
+    \coordinate (p_va) at (4.697,-3.697);
+
+    \coordinate (p_vb) at (4.697,-4.104);
+
+    \coordinate (p_wa) at (0.665,-0.744);
+
+    \coordinate (p_wb) at (0.665,-3.840);
+
+    \fill[fill={rgb,255:red,252;green,250;blue,140}] (5.958,-1.120)--(5.946,-1.077)--(5.911,-1.035)--(5.854,-0.995)--(5.774,-0.956)--(5.675,-0.921)--(5.558,-0.890)--(5.424,-0.863)--(5.277,-0.840)--(5.119,-0.823)--(4.954,-0.811)--(4.783,-0.806)--(4.611,-0.806)--(4.441,-0.811)--(4.275,-0.823)--(4.117,-0.840)--(3.970,-0.863)--(3.837,-0.890)--(3.719,-0.921)--(3.620,-0.956)--(3.541,-0.995)--(3.483,-1.035)--(3.448,-1.077)--(3.436,-1.120)--(3.436,-3.380)--(3.448,-3.423)--(3.483,-3.466)--(3.541,-3.506)--(3.620,-3.544)--(3.719,-3.580)--(3.837,-3.611)--(3.970,-3.638)--(4.117,-3.661)--(4.275,-3.678)--(4.441,-3.689)--(4.611,-3.695)--(4.783,-3.695)--(4.954,-3.689)--(5.119,-3.678)--(5.277,-3.661)--(5.424,-3.638)--(5.558,-3.611)--(5.675,-3.580)--(5.774,-3.544)--(5.854,-3.506)--(5.911,-3.466)--(5.946,-3.423)--(5.958,-3.380)--cycle;
+
+    \fill[fill={rgb,255:red,252;green,250;blue,140}] (4.697,-1.120) ellipse[x radius=1.261,y radius=0.316];
+
+    \fill[fill={rgb,255:red,180;green,220;blue,25}] (4.697,-1.120)--(5.573,-1.348)--(5.573,-3.607)--(4.697,-3.380)--cycle;
+
+    \fill[fill={rgb,255:red,180;green,220;blue,25}] (0.665,-1.114)--(1.965,-1.114)--(1.965,-3.424)--(0.665,-3.424)--cycle;
+
+    \draw[mdb canh,phma] (p_wa)--(p_wb);
+
+    \draw[mdb canh,phma] (p_D)--(p_A);
+
+    \draw[mdb canh,phma] (p_A)--(p_B);
+
+    \draw[mdb canh,phma] (p_B)--(p_C);
+
+    \draw[mdb canh,phma] (p_ua)--(pD);
+
+    \draw[mdb canh,phma] (pD)--(pA);
+
+    \draw[mdb canh,phma] (pA)--(pB);
+
+    \draw[mdb canh,phma] (p_va)--(p_vb);
+
+    \draw[mdb phu,phma] (pD)--(p_va);
+
+    \draw[mdb phu,phma] (pC)--(pB);
+
+    \draw[line width=0.5pt,phmb,-{Stealth[length=1.8mm]}] (2.389,-2.283)--(3.239,-2.283);
+
+    \draw[mdb canh,phma] (3.436,-1.120)--(3.436,-3.380);
+
+    \draw[mdb canh,phma] (5.958,-1.120)--(5.958,-3.380);
+
+    \draw[mdb canh,phma] (4.697,-1.120) ellipse[x radius=1.261,y radius=0.316];
+
+    \draw[mdb canh,phma] (3.436,-3.380) arc[start angle=180.00,end angle=360.00,x radius=1.261,y radius=0.316];
+
+    \draw[mdb phu,phmc] (5.958,-3.380) arc[start angle=0.00,end angle=180.00,x radius=1.261,y radius=0.316];
+
+    \node at (4.492,-3.416) {$C$};
+
+    \node at (5.763,-1.574) {$A$};
+
+    \node at (4.491,-1.120) {$D$};
+
+    \node at (5.652,-3.824) {$B$};
+
+    \node at (0.717,-2.283) {$\color{red}\circlearrowleft$};
+
+    \node at (0.504,-0.929) {$D$};
+
+    \node at (0.451,-3.584) {$C$};
+
+    \node at (2.044,-0.929) {$A$};
+
+    \node at (2.044,-3.584) {$B$};
+
+    \end{tikzpicture}%
+
+    '

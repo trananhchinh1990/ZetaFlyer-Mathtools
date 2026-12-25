@@ -1,0 +1,87 @@
+dhash: 03000b0017000dc81960e332c31cd9286f08631aa612a5503070522432a43030
+ti_le: 1.139
+muc:
+- de: f5f75d3e6140
+  nguon: C910 FIG009
+  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  loai: ve
+  khai:
+    mau_hinh: phang
+    dung:
+    - A = tu_do 52 144
+    - O = tu_do 92 90
+    - E D C B = deu A O
+    net:
+    - A-B-C-D-E-A
+    - O-A
+    - O-B
+    - O-C
+    - O-D
+    - O-E
+    chu:
+    - - $72^\circ$
+      - 92
+      - 114
+    kiem:
+    - goc AOB = 72
+    goc:
+    - AOB
+  tex: '% FIG009 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
+
+    % E D C B = deu A O
+
+    % đã kiểm: goc AOB = 72
+
+    \definecolor{phma}{HTML}{BB3344}\definecolor{phmb}{HTML}{335588}\definecolor{phmc}{HTML}{CC6633}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+
+    \coordinate (pA) at (1.365,-3.821);
+
+    \coordinate (pO) at (2.430,-2.355);
+
+    \coordinate (pE) at (0.707,-1.795);
+
+    \coordinate (pD) at (2.430,-0.543);
+
+    \coordinate (pC) at (4.153,-1.795);
+
+    \coordinate (pB) at (3.495,-3.821);
+
+    \draw[mdb vach,phma] (2.243,-2.612) arc[start angle=-126.00,end angle=-54.00,radius=0.317];
+
+    \draw[mdb canh,phmb] (pA)--(pB);
+
+    \draw[mdb canh,phmb] (pB)--(pC);
+
+    \draw[mdb canh,phmb] (pC)--(pD);
+
+    \draw[mdb canh,phmb] (pD)--(pE);
+
+    \draw[mdb canh,phmb] (pE)--(pA);
+
+    \draw[mdb canh,phmc] (pO)--(pA);
+
+    \draw[mdb canh,phmc] (pO)--(pB);
+
+    \draw[mdb canh,phmc] (pO)--(pC);
+
+    \draw[mdb canh,phmc] (pO)--(pD);
+
+    \draw[mdb canh,phmc] (pO)--(pE);
+
+    \node at (2.621,-2.024) {$O$};
+
+    \node at (1.326,-4.043) {$A$};
+
+    \node at (0.502,-1.759) {$E$};
+
+    \node at (2.469,-0.322) {$D$};
+
+    \node at (4.358,-1.831) {$C$};
+
+    \node at (3.534,-4.043) {$B$};
+
+    \node at (2.443,-3.027) {$72^\circ$};
+
+    \end{tikzpicture}%
+
+    '
