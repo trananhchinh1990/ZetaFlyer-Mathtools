@@ -3,7 +3,7 @@
 
   python3 sync_check.py [--prev COMMIT|BO_CU.zip|THU_MUC] [--commit MA] [--state SYNC_STATE.md]
 
-In bảng mã băm tài liệu có bản sao trên project (chỉ SKILL, [14b]) + phiên bản bộ công cụ, kiểm:
+In bảng mã băm tài liệu có bản sao trên project (chỉ file trỏ về repo, [25e]) + phiên bản bộ công cụ, kiểm:
   - tiêu đề SKILL/RUNBOOK ghi đúng phiên bản (vd. 31f) — [14a] lấy từ tên thư mục `mathdb_tools_<ngày><chữ>`, thư mục repo thì từ dòng đầu MANIFEST;
   - [24b] dữ liệu kiểm thử đủ: mọi khung tầng 1 và file dùng chung tầng 2 có trong zip;
   - --prev: tài liệu nào ĐỔI so với bộ trước (commit/nhánh git, zip hoặc thư mục) -> chỉ những file đó cần project_write;
@@ -13,8 +13,8 @@ Ghi SYNC_STATE.md (cạnh script) để project_write lên `claude/SYNC_STATE.md
 import argparse, hashlib, pathlib, re, sys, zipfile
 
 H = pathlib.Path(__file__).resolve().parent
-# [14b] tài liệu có bản sao trên project: chỉ SKILL (RUNBOOK, QUY_TAC_*, CACHE chỉ ở repo — người dùng bỏ bản sao trùng)
-DOCS = [('SKILL_LATEX_MATH_DATABASE_WORD_MATHTYPE_V3_2.md', 'claude/SKILL_LATEX_MATH_DATABASE_WORD_MATHTYPE_V3_2.md')]
+# [14b] tài liệu có bản sao trên project: [25e] chỉ file trỏ về repo, đặt ở tên SKILL cũ (mọi tài liệu quy tắc chỉ ở repo)
+DOCS = [('PROJECT_TRO_VE_REPO.md', 'claude/SKILL_LATEX_MATH_DATABASE_WORD_MATHTYPE_V3_2.md')]
 
 
 def sha(b): return hashlib.sha256(b.replace(b'\r\n', b'\n').rstrip(b'\n')).hexdigest()[:12]

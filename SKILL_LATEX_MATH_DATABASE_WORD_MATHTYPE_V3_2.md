@@ -14,7 +14,7 @@ File quy tắc DUY NHẤT (riêng quy tắc vẽ lại hình: `QUY_TAC_VE_HINH.m
 - **Tự đồng bộ quy định lên project — không chờ người dùng nhắc**. Ngay trong lượt có đổi quy tắc hoặc vá công cụ, trước khi trả lời:
   1. sửa tài liệu trong bộ công cụ (tăng chữ phiên bản, dòng nhật ký MANIFEST);
   2. commit + push (mục 11) → `python3 sync_check.py --prev <commit lúc clone> --commit <mã commit vừa push> --state <SYNC_STATE trên project>`;
-     `project_write` đúng các tài liệu báo ĐỔI/CÒN CŨ và `SYNC_STATE.md` → `claude/SYNC_STATE.md` (dùng `local_path`, không dán nội dung — tiết kiệm token); chạy lại đến khi "project trùng repo 1/1";
+     `project_write` `SYNC_STATE.md` → `claude/SYNC_STATE.md` (sửa bằng `edits`); file trỏ đường chỉ ghi khi máy báo ĐỔI/CÒN CŨ; chạy lại đến khi "project trùng repo 1/1";
   3. ghi quyết định mới + phiên bản công cụ vào bộ nhớ dự án;
   4. cuối câu trả lời một dòng: `Đồng bộ: commit <mã 7 ký tự> (<phiên bản>) = project 1/1, bộ nhớ đã cập nhật`.
 - **Nâng cấp chỉ CỘNG THÊM, không làm hỏng mẫu cũ**. Gặp mẫu file mới (nhóm B: giao diện, nhãn, khung trang trí… khác) → mở rộng công cụ nhận thêm mẫu đó, giữ nguyên cách xử lý mọi mẫu đã chạy tốt (nhóm A).
@@ -189,7 +189,7 @@ Không đổi nội dung ô.
 - Converter không giải lại bài, không đổi đáp án/ký hiệu, không thêm/bớt dữ liệu, không tự sửa nhóm 2.
 
 ## 11. Trong chat
-- **Repo GitHub là bản chuẩn DUY NHẤT của công cụ**: project chỉ giữ bản sao SKILL (đồng bộ theo mục 0), `SYNC_STATE.md`, `REVIEW_*`; RUNBOOK, QUY_TAC_VE_HINH, QUY_TAC_G0, CACHE_CONVERTER_MTEF và code/mẫu cfg chỉ có trong repo (không chép lên project — trùng lặp).
+- **Repo GitHub là bản chuẩn DUY NHẤT của công cụ**: project chỉ giữ file trỏ về repo (`PROJECT_TRO_VE_REPO.md`, nằm ở tên SKILL cũ), `SYNC_STATE.md`, `REVIEW_*`; SKILL, RUNBOOK, QUY_TAC_VE_HINH, QUY_TAC_G0, CACHE_CONVERTER_MTEF và code/mẫu cfg chỉ có trong repo (không chép lên project — trùng lặp).
 - **`REVIEW_*` chỉ giữ trên project tới khi hết mục nhóm 2 chờ quyết** (kho project được nạp vào mọi chat, càng gọn càng đỡ token): người dùng chọn xong hết (hoặc đề không có nhóm 2) và gói đã giao → `project_delete` file REVIEW đó ngay trong lượt (xóa hẳn, không ghi thêm mục "Đã sửa" vào REVIEW); các sửa vẫn còn ở dòng `%[change A#]` của gói.
   - Không lưu tài liệu bàn giao/kế hoạch lên project quá thời gian thực hiện.
   - **Câu chốt của người dùng: "công việc phiên này đã xong"** = mọi mục chờ quyết của các tài liệu làm TRONG PHIÊN ĐÓ đã được người dùng xử lý: không hỏi lại từng mục, `project_delete` các file REVIEW của chúng, chạy `sync_check` (1/1), cuối trả lời một dòng liệt kê file đã xóa. File REVIEW của phiên khác không xóa theo câu này — hỏi riêng.
