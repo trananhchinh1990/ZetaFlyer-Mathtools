@@ -1,4 +1,4 @@
-# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-25 (25e)
+# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-26 (26a)
 
 File quy tắc DUY NHẤT (riêng quy tắc vẽ lại hình: `QUY_TAC_VE_HINH.md`; hình minh họa toán 2D/3D: `QUY_TAC_G0.md`). Đổi quy tắc → sửa thẳng file đó, xóa dòng cũ; không thêm lớp "ưu tiên hơn". Lệnh: `RUNBOOK.md`;
 - **Đọc ít nhất có thể:** chuyển đề → mọi model đọc `VIEC_MODEL.md` trước (~1/3 độ dài file này), chỉ mở mục được trỏ tới; sửa công cụ, đổi quy tắc → mục 0 và 11.

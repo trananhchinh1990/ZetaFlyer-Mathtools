@@ -370,7 +370,8 @@ def header_footer(docx):
 def text_diff(docx, tex):
     x = etree.fromstring(zipfile.ZipFile(docx).read('word/document.xml'))
     FIGTAGS = (MC + 'Fallback', WPG, '{%s}wpc' % NS['wpc'], '{urn:schemas-microsoft-com:vml}group')
-    bad = lambda e: any(a.tag in FIGTAGS for a in e.iterancestors())   # chu trong hinh (cat tu ban in) khong tinh
+    bia = lambda a: a.tag == W + 'sdt' and any(g.get(W + 'val') == 'Cover Pages' for g in a.findall(W + 'sdtPr/' + W + 'docPartObj/' + W + 'docPartGallery'))   # [26a] trang bìa bỏ có chủ ý
+    bad = lambda e: any(a.tag in FIGTAGS or bia(a) for a in e.iterancestors())   # chu trong hinh (cat tu ban in) khong tinh
     paras = []
     for p in x.iter(W + 'p'):
         if bad(p): continue

@@ -326,7 +326,26 @@ def _kho_hinh(v):   # [25d] kho hình đã duyệt trên gói giả: lưu -> g�
         shutil.rmtree(td, ignore_errors=True)
 
 
-HAM = {'kho_hinh': _kho_hinh, 'phang': _phang, 'tach_node': _tach_node, 'eqbien': _eqbien, 'dau_phay': _dau_phay, 'logcheck': _logcheck, 'review_chan': _review_chan, 've_so_lieu': _ve_so_lieu, 'hienthi': _hienthi, 'walk_giua': _walk_giua, 'quan_he': _quan_he, 'bao_loi': _bao_loi, 'gon_tailieu': _gon_tl, 'khoi_de': _khoi_de, 'ma_thoat': _ma_thoat, 'dung_lai': _dung_lai, 'da_thu': _da_thu, 'cfg_yaml': _cfg_yaml, 'duyet_khoa': _duyet_khoa, 'mau_vat': _mau_vat, 'gocsai': _gocsai, 'goc_sai': _goc_sai, 'hinhdang': _hinhdang, 'tabnorm': _tabnorm, 'taylint': _taylint, 'oxyz': _oxyz, 'loai_cu': _loai_cu, 'sgk': _sgk, 'tln_answer': _tln, 'sol_line': _sol, 'dot_mul': _dot, 'compact': _compact, 'lint_math': _lint, 'muot': _muot, 'eqcheck': _eq, 'pacheck': _pacheck, 'mkfix_gon': _mkfix_gon, 'lint_ngat': _lint_ngat, 'pdf_nguon': _pdf_nguon, 'unicode_math': _uni, 'pdf_anh': _pdf_anh, 'sosanh': _sosanh, 'de_hs': _de_hs, 'kiem_de': _kiem_de, 'kiem_menh_de': _kiem_menh_de, 'de_hs_lo': _de_hs_lo}   # [23c] mkfix_gon, lint_ngat   # [22d] pacheck   # [06k] muot, eqcheck   # [06j] dot_mul, compact, lint_math
+def _do_phay(v):   # [26a]
+    import mtef_conv; return mtef_conv.do_phay(v)
+def _dong_anh(v):   # [26a]
+    import re, tab_tex; return len(re.findall(tab_tex.dong_anh('FIG001'), v, re.M))
+def _bia_sdt(v):   # [26a] content control cấp thân: bìa bị bỏ, khối khác được đọc
+    import zipfile, walk
+    W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
+    p = lambda t: f'<w:p><w:r><w:t>{t}</w:t></w:r></w:p>'
+    sdt = lambda g, t: '<w:sdt><w:sdtPr>' + (f'<w:docPartObj><w:docPartGallery w:val="{g}"/></w:docPartObj>' if g else '') + f'</w:sdtPr><w:sdtContent>{p(t)}</w:sdtContent></w:sdt>'
+    td = pathlib.Path(tempfile.mkdtemp(prefix='kt_bia_'))
+    try:
+        with zipfile.ZipFile(td / 'a.docx', 'w') as z:
+            z.writestr('word/document.xml', f'<w:document xmlns:w="{W}"><w:body>' + ''.join(sdt(g, t) if g is not None else p(t) for g, t in v) + '</w:body></w:document>')
+            z.writestr('word/styles.xml', f'<w:styles xmlns:w="{W}"/>')
+            z.writestr('word/_rels/document.xml.rels', '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"/>')
+        c = walk.Conv(str(td / 'a.docx'), td / 'o'); b = c.body()
+        return json.dumps([b, c.unknown], ensure_ascii=False)
+    finally:
+        shutil.rmtree(td, ignore_errors=True)
+HAM = {'do_phay': _do_phay, 'dong_anh': _dong_anh, 'bia_sdt': _bia_sdt, 'kho_hinh': _kho_hinh, 'phang': _phang, 'tach_node': _tach_node, 'eqbien': _eqbien, 'dau_phay': _dau_phay, 'logcheck': _logcheck, 'review_chan': _review_chan, 've_so_lieu': _ve_so_lieu, 'hienthi': _hienthi, 'walk_giua': _walk_giua, 'quan_he': _quan_he, 'bao_loi': _bao_loi, 'gon_tailieu': _gon_tl, 'khoi_de': _khoi_de, 'ma_thoat': _ma_thoat, 'dung_lai': _dung_lai, 'da_thu': _da_thu, 'cfg_yaml': _cfg_yaml, 'duyet_khoa': _duyet_khoa, 'mau_vat': _mau_vat, 'gocsai': _gocsai, 'goc_sai': _goc_sai, 'hinhdang': _hinhdang, 'tabnorm': _tabnorm, 'taylint': _taylint, 'oxyz': _oxyz, 'loai_cu': _loai_cu, 'sgk': _sgk, 'tln_answer': _tln, 'sol_line': _sol, 'dot_mul': _dot, 'compact': _compact, 'lint_math': _lint, 'muot': _muot, 'eqcheck': _eq, 'pacheck': _pacheck, 'mkfix_gon': _mkfix_gon, 'lint_ngat': _lint_ngat, 'pdf_nguon': _pdf_nguon, 'unicode_math': _uni, 'pdf_anh': _pdf_anh, 'sosanh': _sosanh, 'de_hs': _de_hs, 'kiem_de': _kiem_de, 'kiem_menh_de': _kiem_menh_de, 'de_hs_lo': _de_hs_lo}   # [23c] mkfix_gon, lint_ngat   # [22d] pacheck   # [06k] muot, eqcheck   # [06j] dot_mul, compact, lint_math
 
 
 def build_fig(d, f):

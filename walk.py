@@ -676,7 +676,16 @@ class Conv:
     def body(self):
         b = self.doc.find(W + 'body')
         blocks = []
-        for el in b:
+        def khoi(cha):   # [26a] content control cấp thân: bỏ khối Trang bìa của Word, khối khác đọc phần trong
+            for el in cha:
+                if el.tag == W + 'sdt':
+                    g = el.find(W + 'sdtPr/' + W + 'docPartObj/' + W + 'docPartGallery')
+                    ct = el.find(W + 'sdtContent')
+                    if (g is None or g.get(W + 'val') != 'Cover Pages') and ct is not None:
+                        yield from khoi(ct)
+                else:
+                    yield el
+        for el in khoi(b):
             tag = etree.QName(el).localname
             if tag == 'p':
                 line, sub = self.paragraph(el)

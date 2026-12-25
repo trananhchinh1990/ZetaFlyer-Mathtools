@@ -201,6 +201,10 @@ def standalone(tables, out_tex, img_dir=None, use_ocr=False):
         print('ghi', cp)
 
 
+def dong_anh(fig):   # [26a] thêm dạng `\noindent\hspace*{..}\includegraphics` (ảnh thụt lề)
+    return r'^(?:\{\\centering (?:~| )*|\\hfill\s*|\\noindent\\hspace\*\{[^}]*\})?\\includegraphics\[[^\]]*\]\{media/fig/%s\.png\}(?:\\par\})?$' % fig
+
+
 def main():
     av = sys.argv[1:]
     use_ocr = '--ocr' in av
@@ -218,7 +222,7 @@ def main():
     log = ['# TABLES_CHECK', '']; fixes = []; bad = 0
     for t in tables:
         fig = t['fig']
-        m = re.findall(r'^(?:\{\\centering (?:~| )*|\\hfill\s*)?\\includegraphics\[[^\]]*\]\{media/fig/%s\.png\}(?:\\par\})?$' % fig, src, re.M)   # [4B] ảnh trần (không bọc centering) cũng được; [14h] `\hfill ` đứng trước ảnh (Word căn phải) cũng được
+        m = re.findall(dong_anh(fig), src, re.M)   # [4B] ảnh trần (không bọc centering) cũng được; [14h] `\hfill ` đứng trước ảnh (Word căn phải) cũng được
         if len(m) != 1:
             log.append('LỖI %s: tìm thấy %d dòng includegraphics' % (fig, len(m))); bad += 1; continue
         for kind, fn in t.get('checks', []):

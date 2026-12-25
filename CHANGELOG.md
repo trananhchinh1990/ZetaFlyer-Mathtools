@@ -1,5 +1,8 @@
 # CHANGELOG — mathdb_tools
 
+## 26a (2026-12-26)
+- content control cấp thân: bỏ Trang bìa Word, khối khác đọc phần trong; MathType gõ ° / ′ trên dòng được đưa lên đúng vị trí; `tab_tex` nhận ảnh bảng có `\noindent\hspace*`; kiemthu +5 ca `26a_*`.
+
 ## 25e (2026-12-25)
 - bỏ quy định nhờ agent mới rà trước khi push: không tự mở agent thứ hai, chỉ khi người dùng yêu cầu; chuyển đề thì mọi model đọc `VIEC_MODEL.md` trước; gỡ mâu thuẫn "đồng bộ ngay trong lượt" ↔ "một lần cuối phiên" và "mỗi đề chạy taomau" ↔ VIEC_MODEL mục 5; chỉ sửa tài liệu thì không chạy kiemthu.
 - project không giữ bản sao SKILL nữa (người dùng chọn A): chỉ giữ file trỏ về repo (`PROJECT_TRO_VE_REPO.md`); `sync_check.py` so file đó thay cho SKILL.

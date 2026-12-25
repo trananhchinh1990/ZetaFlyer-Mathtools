@@ -189,6 +189,12 @@ MAP={'∞':r'\infty ','−':'-','≤':r'\le ','≥':r'\ge ','≠':r'\ne ','∈':
 ESC={'#':r'\#','$':r'\$','%':r'\%','&':r'\&','_':r'\_','{':r'\{','}':r'\}','\\':r'\backslash '}
 FUNCS={'sin','cos','tan','cot','ln','log','lim','max','min','sup','inf','exp'}
 
+def do_phay(s):
+    """[26a] MathType gõ ° và ′ thành chữ thường trên dòng: đưa lên đúng vị trí. f∘g (sau ∘ là chữ hoặc ngoặc) giữ nguyên."""
+    s=re.sub(r'(?<=[0-9A-Za-z}])\s?(?:\{\\circ\s?\}|\\circ(?![A-Za-z}]))(?!\s*(?:[A-Za-z(]|\\left))',lambda m:r'^{\circ}',s)
+    s=re.sub(r"(?<!\^)(?<!\^\{.\})\{\\prime\s?\}|(?<![\^{])(?<!\\prime)(?<!\^\{.\})\\prime(?![A-Za-z])","'",s)
+    return s
+
 def ctex(n):
     cp=n.value.get('mtcode');
     if cp is None:return ''
@@ -322,7 +328,7 @@ def clean(s):
     s=re.sub(r'\\mathop\{\s*(\\(?:lim|max|min|sup|inf))\s*\}\\limits',r'\1\\limits',s)   # [3.2B] LIM thuong
     s=re.sub(r'\\mathop\{\\text\{([,;])\s*lim\s*\}\}\\limits',r'\1\\lim\\limits',s)    # [3.2B] ',lim' go trong o LIM
     s=s.replace(r"\text{'}","'")
-    s=s.replace("^{'}",r"^{\prime}")
+    s=do_phay(s.replace("^{'}",r"^{\prime}"))
     # [2B] s' roi mu: s^{\prime}^{2} -> {s^{\prime}}^{2} (tranh "Double superscript")
     s=re.sub(r'(\\[A-Za-z]+|[A-Za-z0-9])\^\{\\prime\}\^\{',lambda m:'{'+m.group(1)+r'^{\prime}}^{',s)
     s=re.sub(r'\\not\s*=',r'\\ne ',s)
