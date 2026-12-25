@@ -629,7 +629,7 @@ KHUNG = {'phang': None, 'oxyz': """mau_hinh: oxyz          # hình trong hệ Ox
 LOAI_RIENG = [('4', 'BBT / bảng xét dấu: bbt_tikz qua fix_source (skill mathdb-bang-bien-thien)', r'bảng\s+biến\s+thiên|bảng\s+xét\s+dấu|\bBBT\b'),
               ('3', 'biểu đồ: hist_tikz (skill mathdb-ve-bang-bieu-do-cot)', r'biểu\s+đồ'),
               ('2', 'bảng số liệu: tab_tex -> tabular (skill mathdb-ve-bang-bieu-do-cot)', r'bảng\s+(số\s+liệu|tần\s+số|thống\s+kê|phân\s+bố|ghép\s+nhóm|sau)|cho\s+bảng|theo\s+bảng')]
-CAT_KHAC = {'1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', 'sgk', 'co_san', 'tay', 'bo'}
+CAT_KHAC = {'1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', 'sgk', 'co_san', 'tay', 'bo', 'kho'}
 
 
 def ngu_canh(pkg):
@@ -738,6 +738,7 @@ def cmd_goi_y(pkg, cfg, docx):
             if g_ and not la_anh_chup(anh(p)): ghi(f, None, f'[dung.py] việc 1 — hình lý thuyết: `cat: dung` + khối `mau_hinh: {g_}` trong dung.yaml (đề: python3 tools/phang.py viec GOI {f})')
             continue
         cat = (plan.get(f) or {}).get('cat'); im = anh(p)
+        if cat == 'kho': continue
         r = de_xuat(f, im, nc.get(f, ''), de[f][2], cat, f in co)
         if r['kieu'] == 'loai': bo.append(f"{f}: loại {r['k']} — {r['ly']}"); ghi(f, None, f"[dung.py] việc 2 — loại {r['k']}: {r['ly']}"); continue
         if r['kieu'] == 'co': ghi(f, 'dung'); continue

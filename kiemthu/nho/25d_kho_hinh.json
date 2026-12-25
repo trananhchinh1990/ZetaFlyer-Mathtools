@@ -1,7 +1,7 @@
 {
  "kieu": "ham",
  "ham": "kho_hinh",
- "mo_ta": "[25d] kho hình đã duyệt: lưu, gặp lại, đổi đề, hai hình giống nhau",
+ "mo_ta": "[25d] kho hình đã duyệt: lưu, gặp lại, đổi đề, hai hình giống nhau, hình vẽ đường khác (tay, bảng thay trong main.tex)",
  "vao": {
   "de": "Cho tam giác ABC vuông tại A, AB = 6 cm, AC = 8 cm.",
   "de_doi": "Cho tam giác ABC vuông tại A, AB = 9 cm, AC = 12 cm.",
@@ -18,11 +18,15 @@
    "goc_vuong": [
     "BAC"
    ]
+  },
+  "khac": {
+   "de": "Cho hình vuông ABCD cạnh 5 cm.",
+   "tikz": "\\begin{tikzpicture}\\draw (0,0) rectangle (2,2);\\end{tikzpicture}\n",
+   "bang": "\\begin{tabular}{|c|c|}\\hline 1 & 2\\\\ \\hline\\end{tabular}"
   }
  },
  "ra": {
   "khong_loi_duyet_thi_khong_luu": true,
-  "tikz_bi_sua_thi_khong_luu": true,
   "luu": {
    "so_muc": 1,
    "co_nguyen_van_de": false
@@ -42,6 +46,30 @@
   "hai_hinh_giong_nhau": {
    "so_muc": 1,
    "bao_gop": true
+  },
+  "tikz_sua_sau_dung_luu_ban_sua": [
+   [
+    "tex",
+    true,
+    false
+   ]
+  ],
+  "duong_khac": {
+   "loai": [
+    "tex"
+   ],
+   "con_chu_thich": false,
+   "bao_thieu": true
+  },
+  "duong_khac_gap_lai": {
+   "cat": "kho",
+   "dung_ban_da_duyet": true
+  },
+  "duong_khac_doi_de_khong_lap": true,
+  "bang_trong_main": {
+   "tex": [
+    true
+   ]
   }
  }
 }

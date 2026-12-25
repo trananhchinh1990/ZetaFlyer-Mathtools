@@ -97,11 +97,12 @@ Máy tự đọc ảnh gốc + đề, viết khai báo, sửa, kiểm, dựng. *
 ## 4c. Nạp kho hình — LUÔN làm, chỉ SAU KHI người dùng duyệt hình
 ```bash
 git -C tools pull --ff-only
-python3 tools/kho_hinh.py them OUT/<tên>_V1 --cfg CFG --nguon <mã> --duyet "<lời người dùng, chép nguyên>"
+python3 tools/kho_hinh.py them OUT/<tên>_V1 --cfg CFG --nguon <mã> --duyet "<lời người dùng, chép nguyên>" [--bo FIG002,FIG005]
 git -C tools add kho_hinh && git -C tools commit -m "kho hình: nạp <mã>" -m "Người dùng duyệt: <lời>" && git -C tools push origin main
 ```
 - GOI là thư mục LÀM VIỆC `_V1` (có `QA/dung/ket_qua.yaml`), không phải zip giao.
-- Chưa được duyệt, hoặc hình người dùng bác → không nạp hình đó (bác một phần: nạp xong xóa tệp `kho_hinh/` của hình bị bác trước khi commit).
+- Hình người dùng ĐÃ DUYỆT RÕ thì vẽ bằng đường nào cũng nạp (dung, g0, sgk, tay, bảng/BBT, ảnh giữ gốc/làm sạch).
+- Chưa được duyệt, hoặc hình người dùng bác → liệt kê vào `--bo`.
 - Dòng `bỏ qua N (…)` máy in: hình đó CHƯA vào kho → ghi vào báo cáo.
 - Không push được → giữ nguyên gói + CFG, báo người dùng "hình chưa vào kho".
 

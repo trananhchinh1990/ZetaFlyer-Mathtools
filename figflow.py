@@ -35,6 +35,7 @@ Loại (cat) và bước cố định trong `run`:
   bo              [02e] ảnh không còn trong main.tex (phần bị bỏ đã duyệt): khai `ly_do`; không vẽ/so sánh, ảnh gốc giữ ở media/fig/
   tay             [14c] TikZ vẽ tay (QUY_TAC G21) lưu ở CFG: `file: tay/F.tex` (+ `kem: [tay/F_anh.jpg]` file đi kèm)
                   -> máy chép vào fig/ MỖI lượt (chạy lại đầy đủ không mất hình), nhancheck (CHẶN; `nhan_cho_phep`), cài \input
+  kho             bản người dùng đã duyệt, lấy từ kho_hinh/ (`file: kho/F.tex`, máy ghi) -> chép vào fig/ -> cài \input; gate vẫn đòi so sánh
   co_san          hình đã vẽ ở lượt trước (fig/F.tex có sẵn): KHÔNG chạy lại; gate vẫn đòi so sánh + checklist,
                   report ghi "chưa qua figflow". `loai_goc:` ghi loại thật (1–11).
   1–5             bảng/BBT/đồ thị/công thức: làm bằng tab_tex/bbt_tikz/graph_tikz qua fix_source; figflow chỉ kiểm
@@ -57,7 +58,7 @@ import yaml
 
 T = pathlib.Path(__file__).resolve().parent
 PY = sys.executable
-CATS = {'6', '7', '8', '9', '10', '11', 'sgk', 'dung', 'co_san', 'tay', 'bo', '1', '2', '3', '4', '5'}
+CATS = {'6', '7', '8', '9', '10', '11', 'sgk', 'dung', 'co_san', 'tay', 'bo', 'kho', '1', '2', '3', '4', '5'}
 CHECK_ITEMS = ['du_noi_dung', 'khong_thua', 'truc_nhan_dung', 'vecto_chieu_dung', 'dau_chi_so', 'quan_he_toan',
                'nhan_khong_de', 'so_hieu']
 ICON_SPEC_GLOBS = ('scene_icons*.yaml',)
@@ -909,6 +910,11 @@ def run_fig(pkg, cfg, f, v, st):
         step(st, f, 'tay', True, f'{v["file"]} (loai_goc={v.get("loai_goc", "11")})')
         nhan_tex(pkg, f, v, st)
         set_main_ref(pkg, f, 'tex'); step(st, f, 'install')
+    elif cat == 'kho':   # [25d] bản đã được người dùng duyệt, lấy từ kho_hinh/: chép nguyên, không kiểm lại kiểu vẽ
+        need(v, 'file', f, 'kho')
+        if not (cfg / v['file']).exists(): die(f'{f}: kho — không có {cfg / v["file"]}')
+        shutil.copy(cfg / v['file'], pkg / 'fig' / f'{f}.tex'); step(st, f, 'kho', True, str(v.get('nguon', '')))
+        set_main_ref(pkg, f, 'tex'); step(st, f, 'install')
     elif cat in ('co_san', '1', '2', '3', '4', '5'):
         if not fig_outputs(pkg, f) and cat != '1': die(f'{f}: loại {cat} nhưng không có fig/{f}.tex|png')
         step(st, f, 'co_san', True, f'loai_goc={v.get("loai_goc", cat)}')
@@ -1065,7 +1071,7 @@ def gate_errors(pkg, cfg):
     _dg = cfg / 'CHECKLIST_duyet.yaml'; da_giao = set((yaml.safe_load(_dg.read_text(encoding='utf-8')) or {}).keys()) if _dg.exists() else set()   # [10a] hình đã duyệt ở gói giao
     req = {'6': ['regularize_audit', 'regularize_apply', 'toa_do', 'geo_check', 'install'], '7': ['scene_icons', 'install'],
            '8': ['scene_tikz', 'install'], '9': ['imgprint_photo', 'crop_photo', 'script', 'install'], '10': ['imgprint', 'install'],
-           '11': ['install'], 'sgk': ['script', 'nhan', 'install'], 'dung': ['dung', 'nhan', 'install'], 'co_san': ['co_san'], 'tay': ['tay', 'nhan', 'install'], 'bo': ['bo']}
+           '11': ['install'], 'sgk': ['script', 'nhan', 'install'], 'dung': ['dung', 'nhan', 'install'], 'co_san': ['co_san'], 'tay': ['tay', 'nhan', 'install'], 'bo': ['bo'], 'kho': ['kho', 'install']}
     for o in originals(pkg):
         f = o.stem; v = plan.get(f) or {}; cat = str(v.get('cat'))
         if f'{f}.' not in main and f'{f}}}' not in main and f not in plan: continue   # [11e] ảnh mồ côi: phần chứa nó đã bị bỏ (regex fix_source) -> không đòi phân loại
@@ -1118,7 +1124,7 @@ def cmd_gate(a):
 
 # ------------------------------------------------------------------ 6. report
 TOOL = {'dung': 'dựng theo ĐỀ (dung.py, G20) · tự kiểm + so đề–gốc', 'sgk': 'kiểu SGK (sgk_tikz) · cautruc + nhancheck ĐẠT', '6': 'geo_tikz + geo_regularize', '7': 'scene_icons', '8': 'scene_tikz', '9': 'ảnh chụp (imgprint) + sơ đồ TikZ (script)',
-        '10': 'imgprint (ảnh chụp thuần)', '11': 'TikZ tay (script)', 'co_san': 'có sẵn từ lượt trước (chưa qua figflow)', 'tay': 'TikZ vẽ tay (G21) · nhancheck ĐẠT', 'bo': 'không vẽ: ảnh thuộc phần ĐỀ đã bỏ (D1)'}
+        '10': 'imgprint (ảnh chụp thuần)', '11': 'TikZ tay (script)', 'co_san': 'có sẵn từ lượt trước (chưa qua figflow)', 'kho': 'bản đã duyệt lấy từ kho hình', 'tay': 'TikZ vẽ tay (G21) · nhancheck ĐẠT', 'bo': 'không vẽ: ảnh thuộc phần ĐỀ đã bỏ (D1)'}
 
 
 def cmd_report(a):

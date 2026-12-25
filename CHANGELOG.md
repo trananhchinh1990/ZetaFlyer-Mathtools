@@ -1,6 +1,7 @@
 # CHANGELOG — mathdb_tools
 
 ## 25d (2026-12-25)
+- kho hình nhận MỌI đường vẽ khi người dùng đã duyệt rõ: hình ngoài `dung.py` (g0, sgk, tay, bảng/BBT thay trong main.tex) và TikZ sửa sau khi dựng lưu nguyên bản, gặp lại đúng ảnh + đề thì lắp bằng figplan `cat: kho` (mới); ảnh làm sạch chỉ lưu quyết định; `kho_hinh.py them --bo` loại hình chưa duyệt. TikZ kèm tệp ảnh chưa lưu được (repo công khai). Chưa rà bằng agent mới.
 - VIEC_MODEL mục 4c: model làm việc tự nạp kho hình và push sau khi người dùng duyệt (người dùng đồng ý 2026-12-25).
 - kho hình: thêm ca kiểm thử lưu / gặp lại / đổi đề (`25d_kho_hinh`); `kho_hinh.py them` báo số hình gộp; sửa câu mô tả nội dung kho (không lưu nguyên văn đề, nhưng khai báo và ghi chú có nhắc giả thiết) và số mục đã nạp.
 

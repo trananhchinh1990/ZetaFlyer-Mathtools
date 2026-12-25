@@ -69,7 +69,7 @@ python3 tools/dung.py goi_y GOI --cfg CFG --docx SRC.docx   # (onepass --scan t�
 python3 tools/figflow.py run GOI --cfg CFG                  # hoặc: dung.py ve GOI --cfg CFG FIG003  (sửa một hình)
 #   xem QA/dung/SO_SANH_F.png (cỡ in thật) -> figflow.py compare -> (người dùng) duyet --nguoi-dung -> gate
 ```
-Hình gặp lại: `dung.py goi_y`/`lam` tự lắp từ `kho_hinh/`. Người dùng duyệt hình xong: `python3 tools/kho_hinh.py them GOI --cfg CFG --nguon <mã> --duyet "<lời duyệt>"` rồi commit.
+Hình gặp lại: `dung.py goi_y`/`lam` tự lắp từ `kho_hinh/`. Người dùng duyệt hình xong (mọi đường vẽ; `--bo` hình chưa duyệt; bản lắp lại không qua `dung.py` mang figplan `cat: kho`): `python3 tools/kho_hinh.py them GOI --cfg CFG --nguon <mã> --duyet "<lời duyệt>"` rồi commit.
 Hình học phẳng → `dung.py lam GOI --cfg CFG`, chạy lại tới khi in `XONG`: máy đọc ảnh + đề, tự khai, tự sửa; model chỉ trả lời `QA/nhap/VIEC_nn` vào `CFG/TRA_LOI.txt` (dùng được cả ChatGPT/DeepSeek trên web: gửi cặp tệp VIEC, chép lại câu trả lời) — VIEC_MODEL mục 4b.
 Hình máy không đọc nổi, trụ/nón/cầu THCS (`khoi_tron`): khai tay — `phang.py viec` (đề + ảnh lưới) → bước dựng (`phang.py tra <từ khóa>`) → `dung.py ve` → `phang.py to` — QUY_TAC G20 5d.
 Đề Oxyz có tọa độ điểm → mẫu `oxyz` (goi_y tự chọn khi đề có "Oxyz" + ≥ 2 điểm có tọa độ): `khoi_de.py` ĐIỀN SẴN tọa độ của đề, đỉnh suy được (hình hộp, lăng trụ), cạnh + `khoi` theo tên khối của đề (hộp, lập phương, lăng trụ, chóp, tứ diện);

@@ -292,7 +292,8 @@ def _kho_hinh(v):   # [25d] kho hình đã duyệt trên gói giả: lưu -> g�
         (c / 'dung.yaml').write_text(yaml.safe_dump({'FIG001': v['khai']}, allow_unicode=True), encoding='utf-8'); chay(dung.cmd_ve, g, c, ['FIG001'])
         tex = (g / 'fig' / 'FIG001.tex').read_text(encoding='utf-8')
         chay(KH.them, g, c, 'thu', ''); ra['khong_loi_duyet_thi_khong_luu'] = not muc()
-        (g / 'fig' / 'FIG001.tex').write_text(tex + '% sửa sau khi dựng\n', encoding='utf-8'); chay(KH.them, g, c, 'thu', 'duyệt'); ra['tikz_bi_sua_thi_khong_luu'] = not muc()
+        (g / 'fig' / 'FIG001.tex').write_text(tex + '\\relax\n', encoding='utf-8'); chay(KH.them, g, c, 'thu', 'duyệt'); ra['tikz_sua_sau_dung_luu_ban_sua'] = [(m['loai'], m['tex'].endswith('\\relax\n'), 'khai' in m) for m in muc()]
+        ra['tikz_sua_sau_dung_luu_ban_sua'] = [list(x) for x in ra['tikz_sua_sau_dung_luu_ban_sua']]; shutil.rmtree(KH.KHO)
         (g / 'fig' / 'FIG001.tex').write_text(tex, encoding='utf-8'); chay(KH.them, g, c, 'thu', 'duyệt')
         t = ''.join(p.read_text(encoding='utf-8') for p in KH.KHO.glob('*.yaml'))
         ra['luu'] = dict(so_muc=len(muc()), co_nguyen_van_de=v['de'] in t)
@@ -307,6 +308,16 @@ def _kho_hinh(v):   # [25d] kho hình đã duyệt trên gói giả: lưu -> g�
         g, c = goi('g4', v['de'], ('FIG001', 'FIG002')); c.mkdir()
         (c / 'dung.yaml').write_text(yaml.safe_dump({x: v['khai'] for x in ('FIG001', 'FIG002')}, allow_unicode=True), encoding='utf-8'); chay(dung.cmd_ve, g, c, ['FIG001', 'FIG002'])
         KH.KHO = td / 'kho2'; o = chay(KH.them, g, c, 'thu', 'duyệt'); ra['hai_hinh_giong_nhau'] = dict(so_muc=len(muc()), bao_gop='gộp vào mục đã có' in o)
+        KH.KHO = td / 'kho3'; k = dict(v['khac']); g, c = goi('g5', k['de'], ('FIG001', 'FIG002', 'FIG003')); c.mkdir(); (g / 'fig').mkdir()
+        (g / 'fig' / 'FIG001.tex').write_text('% chú thích chép đề\n' + k['tikz'], encoding='utf-8')
+        (c / 'figplan.yaml').write_text(yaml.safe_dump({'FIG001': {'cat': 'tay'}, 'FIG002': {'cat': 2}, 'FIG003': {'cat': 'tay'}}), encoding='utf-8')
+        (c / 'fixes.yaml').write_text(yaml.safe_dump({'fixes': [{'old': '\\includegraphics{media/fig/FIG002.png}', 'new': k['bang']}]}), encoding='utf-8')
+        chay(KH.them, g, c, 'thu', 'duyệt', ['FIG001']); ra['bang_trong_main'] = dict(tex=[m['tex'].strip() == k['bang'] for m in muc()]); shutil.rmtree(KH.KHO)
+        o = chay(KH.them, g, c, 'thu', 'duyệt', ['FIG002']); t = ''.join(p.read_text(encoding='utf-8') for p in KH.KHO.glob('*.yaml'))
+        ra['duong_khac'] = dict(loai=sorted(m['loai'] for m in muc()), con_chu_thich='chép đề' in t, bao_thieu='FIG003 (chưa có bản vẽ)' in o)
+        g, c = goi('g6', k['de']); o = chay(KH.tra, g, c); p = doc(c / 'figplan.yaml').get('FIG001') or {}
+        ra['duong_khac_gap_lai'] = dict(cat=p.get('cat'), dung_ban_da_duyet=(c / 'kho' / 'FIG001.tex').exists() and (c / 'kho' / 'FIG001.tex').read_text(encoding='utf-8') == k['tikz'])
+        g, c = goi('g7', v['de_doi']); chay(KH.tra, g, c); ra['duong_khac_doi_de_khong_lap'] = not doc(c / 'figplan.yaml')
         return ra
     finally:
         KH.KHO = cu

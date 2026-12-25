@@ -43,6 +43,7 @@ BANG = {
     'co_san':            ('chinh', None, 'hình từ lượt trước, không chạy lại'),
     'tay':               ('ngoai_mau', None, '[14c] TikZ vẽ tay lưu ở CFG (G21), máy chép + nhancheck mỗi lượt'),
     'bo':                ('chinh', None, 'ảnh thuộc phần đã bỏ'),
+    'kho':               ('chinh', None, 'bản đã duyệt lắp lại từ kho_hinh/'),
 }
 # đường `ngoai_mau` bị coi là CŨ cho một hình khi máy (dung.de_xuat) tìm được mẫu bằng TỪ KHÓA của đề.
 # Loại 6 không nằm đây: hình học theo điểm/Oxyz dung chưa dựng được, từ khóa ("diện tích", "thiết diện") dễ báo nhầm.
