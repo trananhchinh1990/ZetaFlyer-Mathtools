@@ -94,8 +94,19 @@ Máy tự đọc ảnh gốc + đề, viết khai báo, sửa, kiểm, dựng. *
 - `QA/nhap/DE_LECH.txt`: câu của đề không đúng trên hình hoặc máy không kiểm được, chỗ lệch gốc đã cho qua → chép vào báo cáo, không tự sửa đề. Đề cho rõ mà gốc vẽ lệch → `ep AB vuong CD`.
 - `HÌNH CHƯA ĐÚNG TOÁN` khi khai tay: bước dựng đúng đề mà vẫn sai → để nguyên, báo "nghi đề sai" (không xóa `kiem`).
 
+## 4c. Nạp kho hình — LUÔN làm, chỉ SAU KHI người dùng duyệt hình
+```bash
+git -C tools pull --ff-only
+python3 tools/kho_hinh.py them OUT/<tên>_V1 --cfg CFG --nguon <mã> --duyet "<lời người dùng, chép nguyên>"
+git -C tools add kho_hinh && git -C tools commit -m "kho hình: nạp <mã>" -m "Người dùng duyệt: <lời>" && git -C tools push origin main
+```
+- GOI là thư mục LÀM VIỆC `_V1` (có `QA/dung/ket_qua.yaml`), không phải zip giao.
+- Chưa được duyệt, hoặc hình người dùng bác → không nạp hình đó (bác một phần: nạp xong xóa tệp `kho_hinh/` của hình bị bác trước khi commit).
+- Dòng `bỏ qua N (…)` máy in: hình đó CHƯA vào kho → ghi vào báo cáo.
+- Không push được → giữ nguyên gói + CFG, báo người dùng "hình chưa vào kho".
+
 ## 5. Không làm
-Không sửa `tools/`; không duyệt hình thay người dùng; không chạy kiemthu/taomau/hoiquy (việc của phiên bảo trì công cụ);
+Không sửa `tools/` (ngoại lệ DUY NHẤT: nạp `kho_hinh/` theo mục 4c); không duyệt hình thay người dùng; không chạy kiemthu/taomau/hoiquy (việc của phiên bảo trì công cụ);
 không tự đổi đáp án nhóm 2; không chép tay `old` vào fixes.yaml (dùng mkfix). REVIEW_* trên project: xóa khi hết mục nhóm 2.
 
 ## 6. Báo cáo cuối

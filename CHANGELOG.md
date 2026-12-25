@@ -1,6 +1,7 @@
 # CHANGELOG — mathdb_tools
 
 ## 25d (2026-12-25)
+- VIEC_MODEL mục 4c: model làm việc tự nạp kho hình và push sau khi người dùng duyệt (người dùng đồng ý 2026-12-25).
 - kho hình: thêm ca kiểm thử lưu / gặp lại / đổi đề (`25d_kho_hinh`); `kho_hinh.py them` báo số hình gộp; sửa câu mô tả nội dung kho (không lưu nguyên văn đề, nhưng khai báo và ghi chú có nhắc giả thiết) và số mục đã nạp.
 
 ## 25c (2026-12-25)
