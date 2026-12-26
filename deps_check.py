@@ -18,6 +18,7 @@ def main():
     if bn: print('THIẾU chương trình: ' + '; '.join(bn))
     tuy = [pip for mod, pip in TUY.items() if importlib.util.find_spec(mod) is None]
     if tuy: print('deps_check: chưa có (chỉ cần cho imgprint vector): ' + ' '.join(tuy))
+    if not shutil.which('tesseract'): print('deps_check: chưa có tesseract (chỉ cần cho so_chep.py): apt install tesseract-ocr tesseract-ocr-vie')   # [26b]
     if not py and not bn: print('deps_check: đủ')
     return 1 if py or bn else 0
 

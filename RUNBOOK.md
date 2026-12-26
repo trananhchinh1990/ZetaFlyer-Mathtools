@@ -41,7 +41,12 @@ Sau khi chạy: xem PDF (bảng không tràn lề) và `QA/figflow/SO_SANH_*.png
 3. Chạy lại → `pdf_nguon.py v1` dựng `V1` (định dạng walk.py, `media/fig/FIGnnn.png` 300 dpi — ảnh nhúng ở dpi gốc, `QA/fig_crops.json`), biên dịch, chạy `kiem` → `V1/QA/PDF_KIEM.md`.
   - CHẶN: còn dòng `%%`, thiếu phương án/ans, DS kết luận ≠ ans, lỗi biên dịch, câu lệch PDF_KIEM chưa khai.
   - Lệch do sửa nguồn (A#/B#) hoặc máy đọc lệch → `CFG/bo_qua.yaml` `"KIEM TN03": "lý do"`.
-- **Đề ảnh quét** (không tách được câu nào): bước 1 xuất `OUT/_pdf_<tên>/anh/Pnn.png` + `khai_anh.mau.yaml` rồi dừng. Model viết `khai_anh.yaml` (vị trí câu, khung hình), chạy `python3 tools/pdf_nguon.py khai SRC.pdf OUT/_pdf_<tên>`, chạy lại onepass. Chữ đề chỉ kiểm bằng mắt: khai từng câu `"KIEM <loại><nn>"` trong `bo_qua.yaml` và báo người dùng.
+- **Đề ảnh quét** (không tách được câu nào): bước 1 xuất `OUT/_pdf_<tên>/anh/Pnn.png` + `khai_anh.mau.yaml` rồi dừng. Model viết `khai_anh.yaml` (vị trí câu, khung hình), chạy `python3 tools/pdf_nguon.py khai SRC.pdf OUT/_pdf_<tên>`, chạy lại onepass. `kiem` tự so bằng OCR (`so_chep.py`) → `QA/SOI.png`; khai TỪNG chỗ máy đọc nhầm `"CHEP <dòng LỆCH>": "lý do"`, không khai cả câu.
+- **Tái tạo đề (gõ lại PDF/ảnh thành LaTeX)** — bốn bước, ít token nhất:
+  1. Chép ĐÚNG NHƯ GỐC: số, chữ, tên điểm, ký hiệu, thứ tự ý, điểm số; không thêm ý, không sửa toán. Lỗi chính tả rõ ràng thì sửa và báo.
+  2. `python3 tools/so_chep.py GOC.pdf BANGO.pdf [--trang 1-2] --out QA_CHEP` (chạy trên PDF bản gõ; lời giải tự bỏ). Mở MỘT ảnh `QA_CHEP/SOI.png` (gốc | bản gõ: chỗ lệch, số mũ, mọi hình). Chép sai → sửa; máy đọc nhầm → khai đúng dòng đó vào `chep.yaml`, chạy lại `--khai chep.yaml` tới khi 0 LỆCH.
+  3. `kiem_de.py` giải lại đề. Đề có LỖI TOÁN → GIỮ NGUYÊN chữ của gốc, báo người dùng: câu nào, sai gì, đề xuất sửa; chỉ sửa khi được duyệt.
+  4. Báo cáo ngắn: số chỗ lệch đã xem, lỗi toán của đề (hoặc "không thấy"), phần máy không kết luận (số mũ, hình: nhìn bằng mắt).
 - **Đề đúng toán** (đề mới/đề đã sửa, tiết kiệm token): viết `CFG/kiem_de.yaml` (cú pháp: đầu `kiem_de.py`), chạy `python3 tools/kiem_de.py CFG/kiem_de.yaml --goi OUT/<gói>`; chỉ đọc lại câu báo LỖI. Máy không so với bản gốc.
 - **Mệnh đề lý thuyết** (tài liệu lý thuyết, sổ tay): chép đúng câu "khi và chỉ khi", điều kiện, công thức vào `CFG/menh_de.yaml` (cú pháp: đầu `kiem_menh_de.py`, mẫu `mau/menh_de_example.yaml`), chạy `python3 tools/kiem_menh_de.py CFG/menh_de.yaml`. SAI, THIẾU ĐIỀU KIỆN → tính tay lại phản ví dụ rồi mới báo; ĐẠT chỉ là không gặp phản ví dụ; CHƯA ĐỦ → tham số hóa hoặc tính tay.
 - **Bản đề cho học sinh** (khi người dùng yêu cầu): `python3 tools/de_hoc_sinh.py OUT/<gói> [--ma-de 3112] [-o DE.pdf]`.

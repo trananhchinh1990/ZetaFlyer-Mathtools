@@ -11,6 +11,7 @@ Mỗi câu (khóa TN01, DS01, TLN01, TL01...):
   trắc nghiệm:  tim: "bieu thuc"  pa: [p.án A, B, C, D]   hoặc   dung: / sai: [mệnh đề A..D]  (đề hỏi câu đúng / câu sai)
   đúng/sai:     y: [mệnh đề a, b, c, d]          da: "ĐSSĐ"
   trả lời ngắn / tự luận:  tim: "bt"  (hoặc [bt, ...])   da: giá trị
+  phương trình:  an: [x]  pt: [...]  tap: [0, 5]     # [26b] TẬP nghiệm (đủ và đúng; vô nghiệm: [])
   bo: "lý do"                                # câu máy không tính được -> model xem một lần
 Hàm: vec(A,B) vh(u,v) dai(u) kc(A,B) goc(u,v) [độ] goc3(A,B,C) td(A,B) dt(A,B,C) tg(a,b,c) sin cos tan (độ)
      ds(..) tb(L) tv(L) mot(L) ps(L) tu_vi(L)  sqrt Rational.
@@ -98,6 +99,10 @@ def nghiem(c):
 def cham(c, da):
     """-> '' nếu ĐẠT, không thì mô tả lỗi"""
     envs = nghiem(c)
+    if 'tap' in c:                                     # [26b] tập nghiệm của MỘT ẩn
+        co = [e[c['an'][0]] for e in envs]; de = [tinh(x, {}) for x in c['tap']]
+        ok = all(any(bang(x, y) for y in de) for x in co) and all(any(bang(x, y) for x in co) for y in de)
+        return '' if ok else 'máy giải tập nghiệm {%s}, đề ghi {%s}' % ('; '.join(map(str, co)), '; '.join(map(str, de)))
     if not envs: return 'dữ kiện mâu thuẫn: không có giá trị nào thỏa đề'
     for e in envs:
         sai = [k for k in c.get('kiem') or [] if not tinh(k, e)]
@@ -138,7 +143,7 @@ def chay(spec, dap=None):
         if 'bo' in c: bo.append(q); continue
         try:
             da = dap.get(q) if dap and dap.get(q) else c.get('da')
-            r = cham(c, da) if da not in (None, '') else 'thiếu đáp án (khai `da`)'
+            r = cham(c, da) if da not in (None, '') or 'tap' in c else 'thiếu đáp án (khai `da`)'
         except Exception as e:
             r = 'khai sai, không tính được: %s: %s' % (type(e).__name__, str(e)[:120])
         if r: loi += 1; out.append('LỖI %s: %s' % (q, r))

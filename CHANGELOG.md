@@ -1,5 +1,8 @@
 # CHANGELOG — mathdb_tools
 
+## 26b (2026-12-26)
+- tái tạo đề chính xác — `so_chep.py` (mới): so bản gõ ↔ bản gốc theo thứ tự (chữ, số, tên điểm, dấu, ngoặc), bản quét đọc OCR 3 lượt, một ảnh `SOI.png` gom chỗ lệch, số mũ, hình; `pdf_nguon kiem` dùng nó cho trang quét (trước so với chuỗi rỗng), nhận nhãn "Bài N"; `kiem_de` thêm `tap` (tập nghiệm); `eqcheck` đọc `$…$` và `\begin{ex}[…]{…}`; quy tắc: đề có lỗi toán thì giữ nguyên và báo. kiemthu +3 ca `26b_*`.
+
 ## 26a (2026-12-26)
 - content control cấp thân: bỏ Trang bìa Word, khối khác đọc phần trong; MathType gõ ° / ′ trên dòng được đưa lên đúng vị trí; `tab_tex` nhận ảnh bảng có `\noindent\hspace*`; kiemthu +5 ca `26a_*`.
 

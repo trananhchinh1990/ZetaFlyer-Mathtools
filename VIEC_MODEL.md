@@ -29,6 +29,9 @@ python3 tools/onepass.py SRC.docx PRINT.pdf OUT --code <mã> --dir CFG --prefix 
 - VIẾT TỪ ẢNH `OUT/_pdf_<tên>/cau/<câu>.png`, không chép dòng `%%` (chữ thô rơi chỉ số, mũi tên, căn). Xoá hết dòng `%%`.
 - `QA/PDF_KIEM.md` dòng LỆCH: mở ảnh câu đó, sửa `nguon.txt`; chỉ khai `bo_qua.yaml` `"KIEM TN03": "lý do"` khi lệch là sửa nguồn A#/B# hoặc máy đọc lệch (ghi rõ lý do).
 
+- Đề ẢNH QUÉT: dòng `CHEP …` = chỗ OCR khác bản gõ. Mở MỘT ảnh `QA/SOI.png`, xem mọi dòng (cả `mu` = số mũ, `H` = hình); chép sai → sửa; máy đọc nhầm → `bo_qua.yaml` `"CHEP <nguyên dòng>": "lý do"`. Không có cách khai cả câu.
+- Chỉ gõ lại đề (không qua onepass): `so_chep.py` + `kiem_de.py`, bốn bước ở RUNBOOK 0b "Tái tạo đề". Đề có lỗi toán → giữ nguyên, BÁO người dùng, không tự sửa.
+
 ## 2. db.py — đáp án
 - `GRADE`, `CHAPTER`: số (12, 5). `ID_SCHEME = 'by_kind'` giữ nguyên.
 - `ANSWERS = {…}` chỉ cho câu SCAN.md liệt kê "chưa đọc được". Dạng giá trị:

@@ -1,4 +1,4 @@
-# mathdb_tools_2026-12-26a
+# mathdb_tools_2026-12-26b
 
 > **Bản chuẩn: repo GitHub `trananhchinh1990/ZetaFlyer-Mathtools`, nhánh `main`. Khi gửi zip: luôn CẢ BỘ, không bao giờ zip chỉ gồm file cập nhật** (SKILL mục 0).
 
@@ -16,6 +16,7 @@ Zip (chỉ khi người dùng yêu cầu hoặc không push được): `git arch
 
 ## Nhật ký (chi tiết: `CHANGELOG.md`)
 
+26b (2026-12-26): tái tạo đề chính xác — `so_chep.py` (mới): so bản gõ ↔ bản gốc theo thứ tự (chữ, số, tên điểm, dấu, ngoặc), bản quét đọc OCR 3 lượt, một ảnh `SOI.png` gom chỗ lệch, số mũ, hình; `pdf_nguon kiem` dùng nó cho trang quét (trước so với chuỗi rỗng), nhận nhãn "Bài N"; `kiem_de` thêm `tap` (tập nghiệm); `eqcheck` đọc `$…$` và `\begin{ex}[…]{…}`; quy tắc: đề có lỗi toán thì giữ nguyên và báo.
 26a (2026-12-26): content control cấp thân: bỏ Trang bìa Word, khối khác đọc phần trong; MathType gõ ° / ′ trên dòng được đưa lên đúng vị trí; `tab_tex` nhận ảnh bảng có `\noindent\hspace*`; kiemthu +5 ca `26a_*`.
 25e (2026-12-25): bỏ quy định nhờ agent mới rà trước khi push: không tự mở agent thứ hai, chỉ khi người dùng yêu cầu; chuyển đề thì mọi model đọc `VIEC_MODEL.md` trước; gỡ mâu thuẫn "đồng bộ ngay trong lượt" ↔ "một lần cuối phiên" và "mỗi đề chạy taomau" ↔ VIEC_MODEL mục 5; chỉ sửa tài liệu thì không chạy kiemthu; project không giữ bản sao SKILL nữa, chỉ giữ file trỏ về repo (`PROJECT_TRO_VE_REPO.md`), `sync_check.py` so file đó.
 25d (2026-12-25): kho hình: thêm ca kiểm thử lưu / gặp lại / đổi đề (`25d_kho_hinh`); `kho_hinh.py them` báo số hình gộp; sửa câu mô tả nội dung kho (không lưu nguyên văn đề, nhưng khai báo và ghi chú có nhắc giả thiết) và số mục đã nạp.

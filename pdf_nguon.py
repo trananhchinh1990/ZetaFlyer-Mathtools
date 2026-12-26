@@ -33,6 +33,7 @@ SYM = '≤≥<>=≠∈∉⊂⊆∪∩∅∞π%−'
 RX_KHOI = re.compile(r'(?:ĐỀ|Đề)\s+(?:SỐ|số)\s*(\d+)')
 RX_PHAN = re.compile(r'^(?:PHẦN|Phần)\s+(IV|III|II|I)\b')
 RX_CAU = re.compile(r'^[(\[{|]?\s*Câu\s*(\d+)\s*[.:]')
+RX_BAI = re.compile(r'^\s*Bài\s*(\d+)\s*[.:]')     # [26b] đề THCS: "Bài 1." (chỉ dùng khi file không có nhãn "Câu")
 RX_LG = re.compile(r'^(?:Lời\s+giải|LỜI\s+GIẢI|Hướng\s+dẫn\s+giải)\b')
 RX_BANG = re.compile(r'BẢNG\s+ĐÁP\s+ÁN')
 PRE = r'''\documentclass[12pt,a4paper]{article}
@@ -165,9 +166,13 @@ def scan(pdf_path):
                 if m: ev.append((pi, top, 'phan', m.group(1), s)); continue
                 m = RX_CAU.match(s)
                 if m and x0 <= left + 25: ev.append((pi, top, 'cau', int(m.group(1)), s)); continue
+                m = RX_BAI.match(s)
+                if m and x0 <= left + 25: ev.append((pi, top, 'bai', int(m.group(1)), s)); continue
                 if RX_LG.match(s.strip()): ev.append((pi, top, 'lg', None, s)); continue
                 if RX_BANG.search(s): ev.append((pi, top, 'bang', None, s))
             for b in fig_boxes(pg, L): figs.append(dict(b, trang=pi))
+    co_cau = any(e[2] == 'cau' for e in ev)
+    ev = [e for e in ev if e[2] != 'bai' or not co_cau]
     return ev, figs, pages
 
 
@@ -188,6 +193,7 @@ def structure(ev):
         if sau_bang: continue                       # nhãn "Câu 1." trong bảng đáp án không phải câu hỏi
         if typ == 'phan': close(at); kind = PART_KIND[val]; continue
         if typ == 'bang': close(at); cur['bang'] = at; sau_bang = True; continue
+        if typ == 'bai': kind = 'TL'; typ = 'cau'
         if typ == 'cau':
             close(at); q = {'kind': kind, 'n': val, 'start': at, 'lg': None, 'end': None}; cur['cau'].append(q); continue
         if typ == 'lg' and q and not q['lg']: q['lg'] = at
@@ -590,8 +596,18 @@ def kiem(src_pdf, goi, khoi, work, bo_qua_path):
         for c in o['cau']: qb[(c['kind'], c['n'])] = c
     figb = {}                                       # bản dựng: hình là ảnh nhúng (q_words tự loại pg.images)
     rows, n = [], collections.Counter()
+    quet_ = set(trang_anh(src_pdf)); anh_ = sorted({t for q in allq.values() if q['khoi'] == khoi for t in q['trang'] if t in quet_})
+    if anh_:                                        # [26b] trang quét: OCR + so theo thứ tự; khai TỪNG chỗ lệch ("CHEP <khóa>"), không khai cả câu
+        import so_chep
+        r = so_chep.chay(src_pdf, goi / 'main.pdf', anh_, {str(k)[5:]: v for k, v in bq.items() if str(k).startswith('CHEP ')}, goi / 'QA')
+        if 'loi' in r: n['chan'] += 1; rows.append(('TRANG QUÉT', 'KHÔNG SO ĐƯỢC: ' + r['loi'], ''))
+        else:
+            for x in r['lech']: rows.append(('CHEP ' + x, 'xem QA/SOI.png', '')); n['chan'] += 1
+            if 'nhan' in r: rows.append(('NHÃN CÂU', 'gốc %s / bản dựng %s' % tuple(' '.join(x) for x in r['nhan']), '')); n['chan'] += 1
+            rows.append(('TRANG QUÉT %s' % anh_, '%d chỗ số mũ/chỉ số, hình %d|%d: NHÌN QA/SOI.png' % ((r['mu'],) + r['hinh']), 'đã đọc OCR')); n['khai'] += r['khai']
     for qid, q in allq.items():
         if q['khoi'] != khoi: continue
+        if anh_ and set(q['trang']) <= set(anh_): n['tong'] += 1; n['khop'] += not any(x[0].startswith('CHEP ') and re.match(r'CHEP (?:Câu|Bài) %d \|' % q['n'], x[0]) for x in rows); continue
         k = (q['kind'], q['n']); n['tong'] += 1; key = 'KIEM %s%02d' % k
         if k not in qb: rows.append((qid, 'THIẾU trong bản dựng', '')); n['chan'] += 1; continue
         A = collections.Counter(toks(q_words(src_pdf, tuple(q['start']), tuple(q['end']), tuple(q['lg']) if q['lg'] else None, excl)))

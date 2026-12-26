@@ -1,0 +1,8 @@
+{
+ "ham": "kiem_de",
+ "vao": "A: {an: [x], pt: [\"x**2-5*x == 0\"], tap: [0,5]}\nB: {an: [x], pt: [\"x**2-5*x == 0\"], tap: [5]}\nC: {an: [x], pt: [\"x**2+1 == 0\"], tap: []}\n",
+ "ra": [
+  "LỖI B: máy giải tập nghiệm {0; 5}, đề ghi {5}",
+  "kiem_de: 2 ĐẠT, 1 LỖI, 0 xem tay, 0 chưa khai"
+ ]
+}

@@ -1,4 +1,4 @@
-# SYNC_STATE — mathdb_tools_2026-12-26a
+# SYNC_STATE — mathdb_tools_2026-12-26b
 
 Mã băm 1 tài liệu quy tắc trong bộ công cụ. Project phải trùng bảng này (SKILL mục 0). Sinh bằng `sync_check.py`.
 

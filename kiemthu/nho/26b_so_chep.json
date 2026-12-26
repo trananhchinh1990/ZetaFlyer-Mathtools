@@ -1,0 +1,5 @@
+{
+ "ham": "so_chep",
+ "vao": "[[\"lớn nhất\", \"nhỏ nhất\"], [\"60 mét\", \"50 mét\"], [\"nhọn \", \"\"], [\"AB<AC\", \"AB>AC\"], [\"$AB$ tại $E$\", \"$AB$ tại $F$\"], [\"2{,}4$ m và $MC = 2{,}9$\", \"2{,}9$ m và $MC = 2{,}4$\"], [\"không \", \"\"]]",
+ "ra": "nền sạch | lớn nhất -> nhỏ nhất: Câu 1 | 60 mét -> 50 mét: Câu 1 | nhọn  -> ∅: Câu 2 | AB<AC -> AB>AC: Câu 2 | $AB$ tại $E$ -> $AB$ tại $F$: Câu 2 | 2{,}4$ m và $MC = 2{,}9$ -> 2{,}9$ m và $MC = 2{,}4$: Câu 3 | không  -> ∅: Câu 3"
+}

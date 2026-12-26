@@ -1,0 +1,5 @@
+{
+ "ham": "eq_do_la",
+ "vao": "\\begin{ex}[Bài 1. \\textnormal{(1,0 điểm)}]{X.1}\\par\nTính $2+3$.\n$2\\cdot 3 = 6 = 7$ và \\$5\n\\end{ex}",
+ "ra": "[[\"X.1\", [[true, \"2\\\\cdot 3\", \"6\"], [false, \"6\", \"7\"]]]]"
+}

@@ -372,10 +372,15 @@ def fmt(e):
 LABEL = re.compile(r'^(?:\\textit\{)?\\textbf\{((?:Câu|Bài[~ ]tập|Bài|Ví[~ ]dụ|Vận[~ ]dụng|Luyện[~ ]tập)[~ ]?[0-9.]*[a-z]?)')
 
 
+def do_la(src):
+    """[26b] $…$ -> \\(…\\) (cùng dòng, bỏ $$ và \\$), để đọc được tài liệu soạn tay"""
+    return re.sub(r'(?<![\\$])\$(?!\$)((?:[^$\\\n]|\\.)+)\$(?!\$)', lambda m: '\\(' + m.group(1) + '\\)', src)
+
+
 def blocks(src):
     """-> [(id, nhãn, dòng đầu (1-based), nội dung)]: record \\begin{ex} của gói V2; V1 (chưa bọc record) -> cắt theo nhãn Câu/Bài/Ví dụ"""
     bl = []
-    for m in re.finditer(r'\\begin\{(ex|lythuyet)\}\{([^}]*)\}\n(.*?)\\end\{\1\}', src, re.S):
+    for m in re.finditer(r'\\begin\{(ex|lythuyet)\}(?:\[[^\n]*?\])?\{([^}\n]*)\}[^\n]*\n(.*?)\\end\{\1\}', src, re.S):
         lab = re.search(r'%\[source_label: ([^\]]*)\]', m.group(3))
         bl.append((m.group(2), lab.group(1) if lab else m.group(2), src.count('\n', 0, m.start(3)) + 1, m.group(3)))
     if bl: return bl
@@ -394,7 +399,7 @@ def blocks(src):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('tex'); ap.add_argument('--out'); ap.add_argument('--json'); ap.add_argument('--bo-qua')
     a = ap.parse_args()
-    import hienthi; _dg = []; src = hienthi.ve_dong(pathlib.Path(a.tex).read_text(encoding='utf-8'), _dg)   # [18a] gói đã giao: \\[…\\]/align* -> \\(…\\)
+    import hienthi; _dg = []; src = hienthi.ve_dong(do_la(pathlib.Path(a.tex).read_text(encoding='utf-8')), _dg)   # [18a] gói đã giao: \\[…\\]/align* -> \\(…\\)
     bq = {}
     if a.bo_qua and pathlib.Path(a.bo_qua).exists():
         import cfg_yaml; bq = cfg_yaml.doc(a.bo_qua)
