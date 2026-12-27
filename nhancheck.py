@@ -98,9 +98,10 @@ def preamble(pkg):
 
 def render(pkg, f, td, mode, W, H, color=False):
     style = {'net': r'\tikzset{every node/.append style={text opacity=0}}',
-             'chu': r'\tikzset{every path/.append style={draw opacity=0,fill opacity=0},every node/.append style={text opacity=1}}'}[mode]
+             'chu': ''}[mode]   # [28a] bản chữ dựng ĐỦ hình; mặt nạ chữ = chỗ khác nhau với bản ẩn chữ
+    ten = f + ('_mau' if color else '_an' if (td / 'fig' / f'{f}_an.tex').exists() else '')
     (td / f'{mode}.tex').write_text('\\documentclass[border=0pt]{standalone}\n' + preamble(pkg) +
-                                    '\n\\begin{document}' + style + '\\input{fig/%s}\\end{document}\n' % (f + ('_mau' if color else '')), encoding='utf-8')
+                                    '\n\\begin{document}' + style + '\\input{fig/%s}\\end{document}\n' % ten, encoding='utf-8')
     rc, o = sh(['xelatex', '-interaction=nonstopmode', f'{mode}.tex'], td)
     if not (td / f'{mode}.pdf').exists(): raise RuntimeError('biên dịch lỗi: ' + o[-300:])
     sh(['pdftoppm', '-r', '900', '-scale-to-x', str(W * K), '-scale-to-y', str(H * K), '-png', '-singlefile', f'{mode}.pdf', mode], td)
@@ -126,6 +127,10 @@ def check(pkg, f, out=None, cho_phep=None):
         if (pkg / d).exists(): shutil.copytree(pkg / d, td / d)
     for p in pkg.glob('*.sty'): shutil.copy(p, td)            # [23a] gói lệnh riêng của tài liệu (trước chỉ chép mathdb.sty -> hình không biên dịch được)
     shutil.copy(pkg / 'mathdb.sty' if (pkg / 'mathdb.sty').exists() else pathlib.Path(__file__).with_name('mathdb.sty'), td)
+    for p in td.glob('*.sty'):   # [28a] gói đặt lề trang (geometry) đẩy hình ra khỏi khung khi dựng riêng -> nhãn rơi ngoài ảnh
+        s = p.read_text(encoding='utf-8')
+        s2 = re.sub(r'\\(?:RequirePackage|usepackage)\s*(?:\[[^\]]*\])?\s*\{geometry\}', '', s)
+        if s2 != s: p.write_text(s2, encoding='utf-8')
     nodes, spans = [], []
     ds, hong = tach_node(tex)
     if hong: raise RuntimeError(f'{hong} node không đọc được cú pháp -> chưa kiểm hết nhãn')   # [23a] không đọc được thì không được báo ĐẠT
@@ -148,6 +153,10 @@ def check(pkg, f, out=None, cho_phep=None):
     for i in sorted(range(N), key=lambda k: -spans[k]):
         t2 = t2[:spans[i]] + '\\color[HTML]{%s}' % col[i] + t2[spans[i]:]
     (td / 'fig' / f'{f}_mau.tex').write_text(t2, encoding='utf-8')
+    an = tex   # [28a] ẩn chữ NGAY TRONG node: `every node/.style` của hình ghi đè được kiểu thêm từ ngoài
+    for s_ in sorted(spans, reverse=True):
+        an = an[:s_] + '\\pgfsetfillopacity{0}\\pgfsetstrokeopacity{0}' + an[s_:]
+    (td / 'fig' / f'{f}_an.tex').write_text(an, encoding='utf-8')
     if 'KHUNG = ảnh gốc' not in tex:   # [06l] hình kiểu SGK (sgk_tikz): khung là chính hình, không theo cỡ ảnh gốc -> 1 "px" = 1,25 pt
         render(pkg, f, td, 'net', 10, 10)
         o_ = sh(['pdfinfo', 'net.pdf'], td)[1]; m_ = re.search(r'Page size:\s*([\d.]+) x ([\d.]+)', o_)
@@ -161,14 +170,15 @@ def check(pkg, f, out=None, cho_phep=None):
     nodes = [(x * sx, -y * sy, t) for x, y, t in nodes]
     f32 = rgb.astype(np.float32) / 255
     mx, mn = f32.max(2), f32.min(2); sat = (mx - mn) / np.maximum(mx, 1e-6)
-    chu = (sat > 0.35) & (mx < 0.97)
+    an_im = np.array(Image.open(td / 'net.png').convert('RGB').resize((W * K, H * K))).astype(np.int16)
+    chu = np.abs(rgb.astype(np.int16) - an_im).max(2) > 60
     hue = np.zeros(chu.shape, np.float32)
     hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV_FULL); hue = hsv[..., 0].astype(np.float32) / 256
     hv = np.array([hues[i] for i in range(N)])
     dist = np.abs(hue[..., None] - hv[None, None, :]); dist = np.minimum(dist, 1 - dist)
     idx = dist.argmin(2)
-    masks = [chu & (idx == i) for i in range(N)]
-    if not chu.any(): return []
+    masks = [chu & (sat > 0.6) & (idx == i) for i in range(N)]   # [28a] chữ không nhận màu đánh dấu không gán cho nhãn nào
+    if not chu.any(): raise RuntimeError('bản chữ trắng dù hình có nhãn -> chưa kiểm được nhãn')   # [28a] không được báo ĐẠT
     ker = np.ones((3, 3), np.uint8)
     errs = []
     vis = np.full(chu.shape + (3,), 255, np.uint8); vis[net] = (170, 170, 170); vis[chu] = (60, 110, 230)
@@ -183,6 +193,13 @@ def check(pkg, f, out=None, cho_phep=None):
         r_ = max(1, int(round(LAP * min(h, 2.5 * hmed) / 2)))
         return cv2.morphologyEx(mk.astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r_ + 1, 2 * r_ + 1))) > 0
     khoi = [_khoi(mk, hs[i]) if mk.any() else mk for i, mk in enumerate(masks)]
+    du = chu & ~((sat > 0.35) & (mx < 0.97))                     # [28a] chữ đen/xám (không nhận màu): vẫn xét đè nét
+    for m_ in masks: du &= ~grow(m_, 2)
+    du = cv2.erode(du.astype(np.uint8), ker) > 0
+    if du.any():
+        h_ = grow(du, rn) & net & ~chu
+        if int(h_.sum()) > 12:
+            errs.append({'nhan': '(chữ không tô màu được)', 'loai': 'NHÃN ĐÈ NÉT', 'px': int(h_.sum()), '_i': 0}); vis[grow(h_, 1)] = (230, 0, 0)
     for i, (a, b, txt) in enumerate(nodes):
         mk = masks[i]
         if not mk.any(): continue
@@ -289,6 +306,12 @@ def ghi_doi(cfg, f, errs, doi=None):
     return n, tay_
 
 
+def co_nhan(tex):
+    """[28a] hình có nhãn chữ mà máy đọc được (node không rỗng) không"""
+    ds, hong = tach_node(tex)
+    return bool(hong) or any(t.strip('{} ') for _, _, t, _ in ds)
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('pkg'); ap.add_argument('figs'); ap.add_argument('--out')
     ap.add_argument('--ghi', metavar='CFG', help='ghi gợi ý dời vào CFG/nhan_doi.yaml (tay.Hinh tự áp dụng khi chạy lại script)')
@@ -301,14 +324,16 @@ def main():
     doi = {}
     if a.ghi and (pathlib.Path(a.ghi) / 'nhan_doi.yaml').exists():
         doi = yaml.safe_load((pathlib.Path(a.ghi) / 'nhan_doi.yaml').read_text(encoding='utf-8')) or {}
-    tot = 0; chua = []
+    tot = 0; chua = []; khong_nhan = []
     for f in a.figs.split(','):
         try:
             e = check(a.pkg, f, a.out and pathlib.Path(a.out) / f, ((plan.get(f) or {}).get('nhan_cho_phep') or {}))
         except Exception as ex:
             print(f'{f}: KHÔNG KIỂM ĐƯỢC ({ex})'); chua.append(f); continue
         tot += len(e)
-        print(f'{f}: ' + ('ĐẠT' if not e else f'{len(e)} LỖI'))
+        trong = not e and not co_nhan((pathlib.Path(a.pkg) / 'fig' / f'{f}.tex').read_text(encoding='utf-8'))
+        if trong: khong_nhan.append(f)   # [28a] chữ vẽ bằng nét / hình không nhãn: máy không kiểm được chữ
+        print(f'{f}: ' + ('KHÔNG CÓ NHÃN MÁY ĐỌC ĐƯỢC — xem bằng mắt' if trong else 'ĐẠT' if not e else f'{len(e)} LỖI'))
         for x in e:
             g = x.get('doi')
             print(f"   LỖI {x['loai']}: {x['nhan']} ({x['px']} px)" + (f" -> gợi ý dời {g} px ảnh gốc (nhãn tại {x.get('tai')})" if g else ' -> không tìm được chỗ trống gần: dời tay / đổi cỡ chữ'))
@@ -319,6 +344,7 @@ def main():
         tex = (pathlib.Path(a.pkg) / 'fig' / f'{f}.tex').read_text(encoding='utf-8')
         for k, n, g in muot(tex, _U(pathlib.Path(a.pkg), f)):
             tot += 1; print(f'   LỖI MẤP MÔ: nét \\draw thứ {k + 1} ' + (f'gãy {n} chỗ (tới {g}°)' if g != 'lượn' else f'lượn sóng ({n} cặp điểm uốn sát nhau)') + ' -> tay.tron(..., lech=2–3) cho điểm bám, hoặc vẽ từ hàm')
+    if khong_nhan: print(f'nhancheck: {len(khong_nhan)} hình không có nhãn máy đọc được ({", ".join(khong_nhan)}) -> xem bằng mắt')
     print(f'nhancheck: {tot} lỗi' + (f', {len(chua)} hình KHÔNG KIỂM ĐƯỢC ({", ".join(chua)}) — chưa được coi là đạt' if chua else ''))
     if chua: sys.exit(1)
 

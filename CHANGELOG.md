@@ -1,5 +1,8 @@
 # CHANGELOG — mathdb_tools
 
+## 28a (2026-12-28)
+- `nhancheck.py`: trước đây nhiều hình báo ĐẠT dù máy không thấy chữ — `every node/.style` của hình ghi đè lệnh ẩn/hiện chữ, gói .sty đặt lề trang đẩy hình ra khỏi khung. Nay ẩn chữ ngay trong node, mặt nạ chữ = chỗ khác nhau giữa bản đủ và bản ẩn chữ, bỏ geometry khi dựng riêng; bản chữ trắng dù có nhãn thì báo lỗi chưa kiểm được; dòng lệnh không còn báo ĐẠT cho hình không có nhãn máy đọc được.
+
 ## 26b (2026-12-26)
 - tái tạo đề chính xác — `so_chep.py` (mới): so bản gõ ↔ bản gốc theo thứ tự (chữ, số, tên điểm, dấu, ngoặc), bản quét đọc OCR 3 lượt, một ảnh `SOI.png` gom chỗ lệch, số mũ, hình; `pdf_nguon kiem` dùng nó cho trang quét (trước so với chuỗi rỗng), nhận nhãn "Bài N"; `kiem_de` thêm `tap` (tập nghiệm); `eqcheck` đọc `$…$` và `\begin{ex}[…]{…}`; quy tắc: đề có lỗi toán thì giữ nguyên và báo. kiemthu +3 ca `26b_*`.
 
