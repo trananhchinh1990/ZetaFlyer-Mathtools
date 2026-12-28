@@ -1,0 +1,59 @@
+dhash: 5141426246664601460146114c4514e99469880545010c029b44b59d40d14045
+ti_le: 4.441
+muc:
+- de: ''
+  nguon: L12_C3_3B FIG001
+  duyet: 'Hình đã duyệt trong gói đã giao (CHECKLIST); 29/12/2026: "lay hinh ra su dung"'
+  loai: tex
+  duong: '4'
+  tex: '\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+
+    \draw (0,0) rectangle (12.70,-3.80);
+
+    \draw (1.50,0)--(1.50,-3.80);
+
+    \node at (0.75,-0.45) {$x$};
+
+    \node at (2.10,-0.45) {$-\infty$};
+
+    \node at (5.43,-0.45) {$-\dfrac{1}{2}$};
+
+    \node at (8.77,-0.45) {$2$};
+
+    \node at (12.10,-0.45) {$+\infty$};
+
+    \draw (0,-0.90)--(12.70,-0.90);
+
+    \node at (0.75,-1.35) {$F''(x)$};
+
+    \node at (3.77,-1.35) {$+$};
+
+    \node at (5.43,-1.35) {$0$};
+
+    \node at (7.10,-1.35) {$-$};
+
+    \node at (8.77,-1.35) {$0$};
+
+    \node at (10.43,-1.35) {$+$};
+
+    \draw (0,-1.80)--(12.70,-1.80);
+
+    \node at (0.75,-2.80) {$F(x)$};
+
+    \node[inner sep=2pt] (r1p0) at (2.10,-3.45) {$-\infty$};
+
+    \node[inner sep=2pt] (r1p1) at (5.43,-2.80) {\phantom{0}};
+
+    \node[inner sep=2pt] (r1p2) at (8.77,-3.45) {\phantom{0}};
+
+    \node[inner sep=2pt] (r1p3) at (12.10,-2.15) {$+\infty$};
+
+    \draw[->,shorten <=3pt,shorten >=3pt] (r1p0) -- (r1p1);
+
+    \draw[->,shorten <=3pt,shorten >=3pt] (r1p1) -- (r1p2);
+
+    \draw[->,shorten <=3pt,shorten >=3pt] (r1p2) -- (r1p3);
+
+    \end{tikzpicture}%
+
+    '

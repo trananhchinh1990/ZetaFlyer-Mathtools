@@ -1,0 +1,66 @@
+FIG001:
+  mau_hinh: oxy
+  diem:
+    I:
+    - 1
+    - 2
+    A:
+    - 4
+    - 6
+  tron:
+  - ten: $(C)$
+    tam: I
+    r: 5
+  doan:
+  - I-A
+  thuoc:
+    A: $(C)$
+  duong:
+  - ten: $d$
+    pt: 3x+4y-36=0
+  so_x:
+  - 1
+  so_y:
+  - 2
+FIG002:
+  mau_hinh: oxy
+  elip:
+  - ten: $(E)$
+    a: 5
+    b: 3
+  diem:
+    F_1:
+    - -4
+    - 0
+    F_2:
+    - 4
+    - 0
+    M:
+    - 3
+    - 12/5
+  dut:
+  - F_1-M
+  - F_2-M
+  so_x:
+  - -5
+  - 5
+  so_y:
+  - 3
+  - -3
+FIG003:
+  mau_hinh: oxy
+  hypebol:
+  - ten: $(H)$
+    a: 4
+    b: 3
+    tiem_can: true
+  diem:
+    F_1:
+    - -5
+    - 0
+    F_2:
+    - 5
+    - 0
+  so_x:
+  - -4
+  - 4

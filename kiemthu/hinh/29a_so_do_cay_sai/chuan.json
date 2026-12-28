@@ -1,0 +1,7 @@
+{
+ "ma_thoat": 1,
+ "in": [
+  "FIG001 [so_do_cay]",
+  "dung: FIG001: tổng xác suất các nhánh từ gốc bằng 0.9, phải bằng 1 (đọc lại đề; đề chỉ vẽ một phần nhánh -> `khong_du: true`)"
+ ]
+}

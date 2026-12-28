@@ -538,11 +538,11 @@ def install_tex(pkg, f, src, note):
     set_main_ref(pkg, f, 'tex')
 
 
-def nhan_tex(pkg, f, v, st):
+def nhan_tex(pkg, f, v, st, he=1.0):
     """[14c] nhancheck cho hình TikZ không qua script figflow (vẽ tay `tay`, BBT/bảng loại 2–4): nhãn đè nét / dính nhau -> CHẶN."""
     import nhancheck as NC
     wd = pkg / 'QA' / 'figflow' / 'work' / f
-    try: errs = NC.check(pkg, f, wd, v.get('nhan_cho_phep') or {})
+    try: errs = NC.check(pkg, f, wd, v.get('nhan_cho_phep') or {}, he)
     except Exception as e: step(st, f, 'nhan', False, f'nhancheck lỗi: {e}'); die(f'{f}: nhancheck không chạy được: {e}')
     if errs:
         msg = '; '.join(f"{e['loai']} {e['nhan']}" + (f" (gợi ý dời {e['doi']} px)" if e.get('doi') else '') for e in errs)
@@ -888,7 +888,7 @@ def run_fig(pkg, cfg, f, v, st):
             step(st, f, 'dung', False, 'CHỜ VẼ ' + ly); die(f'{f}: CHỜ VẼ — ngoài mẫu dung.py {ly}; đổi figplan `cat` theo VIEC_MODEL mục 4: hình khối/vectơ -> việc 3 `python3 tools/g0_dan.py GOI {f} --cfg CFG`; hình khác -> việc 5 `cat: tay`')
         st[f]['qa'] += [f'{f} QA G20 ' + l.strip()[3:].strip() for l in o.split('\n') if l.strip().startswith('QA:')]
         step(st, f, 'dung', True, '; '.join(l.strip() for l in o.split('\n') if 'khớp ĐỀ–GỐC' in l or 'KHỚP đáp án' in l or 'so nét' in l)[:300])
-        nhan_tex(pkg, f, v, st)   # [24e] hình dựng theo đề cũng qua nhancheck (L12_C5_2_4 FIG024: nhãn A(0;0;0) bị nét đè mà máy không chặn)
+        nhan_tex(pkg, f, v, st, 0.4 if 'ĐẠT (kho, đã duyệt)' in o else 1.0)   # [29a] hình lắp lại từ kho: người dùng đã duyệt, chỉ chặn nhãn đè thật · [24e] hình dựng theo đề cũng qua nhancheck (L12_C5_2_4 FIG024: nhãn A(0;0;0) bị nét đè mà máy không chặn)
         set_main_ref(pkg, f, 'tex'); step(st, f, 'install')
     elif cat == 'bo':   # [02e] ảnh không còn trong main.tex (phần bị bỏ theo D1 đã duyệt): không vẽ, không so sánh; ảnh gốc vẫn ở media/fig/
         need(v, 'ly_do', f, 'bo')

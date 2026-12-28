@@ -1,0 +1,59 @@
+FIG001:
+  mau_hinh: ven
+  tap:
+  - A
+  - B
+  vu_tru: $\Omega$
+  to:
+  - AB
+  so:
+    A: 5
+    B: 7
+    AB: 3
+    ngoai: 2
+  tong:
+    A: 8
+    tat_ca: 17
+FIG002:
+  mau_hinh: ven
+  tap:
+  - A
+  - B
+  to:
+  - A
+FIG003:
+  mau_hinh: ven
+  tap:
+  - A
+  - B
+  - C
+  to:
+  - ABC
+  - AB
+  kieu: xam
+  vu_tru: $U$
+  so:
+    A: 1
+    B: 2
+    C: 3
+    AB: 4
+    BC: 5
+    AC: 6
+    ABC: 7
+FIG004:
+  mau_hinh: ven
+  tap:
+  - A
+  - B
+  quan_he: con
+  to:
+  - B
+FIG005:
+  mau_hinh: ven
+  tap:
+  - A
+  - B
+  quan_he: roi
+  vu_tru: E
+  to:
+  - ngoai

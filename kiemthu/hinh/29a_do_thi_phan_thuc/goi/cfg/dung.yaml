@@ -1,0 +1,24 @@
+FIG001:
+  doan:
+  - den:
+    - 1
+    - 8
+    kieu: phu
+    tu:
+    - 1
+    - -5
+  - den:
+    - 6
+    - 2
+    kieu: phu
+    tu:
+    - -5
+    - 2
+  ham:
+    f: (2*x+1)/(x-1)
+  mau_hinh: do_thi
+  so_x:
+  - 1
+  so_y:
+  - 2
+  - -1

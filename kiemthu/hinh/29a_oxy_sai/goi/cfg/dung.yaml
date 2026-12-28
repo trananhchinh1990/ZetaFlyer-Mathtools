@@ -1,0 +1,11 @@
+FIG001:
+  mau_hinh: oxy
+  diem:
+    A:
+    - 4
+    - 5
+  tron:
+  - tam:
+    - 0
+    - 0
+    r: 2

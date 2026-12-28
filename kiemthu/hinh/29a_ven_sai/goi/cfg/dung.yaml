@@ -1,0 +1,11 @@
+FIG001:
+  mau_hinh: ven
+  tap:
+  - A
+  - B
+  so:
+    A: 5
+    B: 7
+    AB: 3
+  tong:
+    A: 9

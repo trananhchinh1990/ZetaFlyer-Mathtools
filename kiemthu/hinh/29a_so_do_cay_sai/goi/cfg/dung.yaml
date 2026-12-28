@@ -1,0 +1,7 @@
+FIG001:
+  mau_hinh: so_do_cay
+  nhanh:
+  - ten: A
+    p: 0,3
+  - ten: B
+    p: 0,6

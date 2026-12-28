@@ -65,6 +65,7 @@ Mỗi hình chỉ có MỘT trong 5 việc. Xét từ trên xuống, dòng đầ
 |---|---|---|---|
 | 1 | `cat: dung` | điền chỗ còn `…`/`TÍNH TỪ LỜI GIẢI` trong `CFG/dung.yaml` bằng số liệu ĐỀ (oxyz: máy đã điền tọa độ + đỉnh + cạnh, chỉ xem lại) | máy dựng theo đề |
 | 1b | `cat: dung`, khung `mau_hinh: phang` / `khoi_tron` | `phang`: chạy `dung.py lam`, chỉ trả lời câu máy hỏi (mục 4b); `khoi_tron`: chép ĐỀ thành các bước dựng | máy đọc ảnh, dựng, kiểm tính chất của đề |
+| 1c | `cat: dung`, khung `mau_hinh: truc_so` / `so_do_cay` / `ven` / `oxy` | điền số liệu ĐỀ vào khung (cú pháp đủ: đầu `mau_don.py`); chữ của đề (a, b, m) khai kèm chỗ đặt | máy bố trí, kiểm tổng xác suất, số phần tử, tọa độ so đề; xem `QA/dung/SO_SANH_F.png` vì máy không so nét với gốc |
 | 2 | `cat: null`, goi_y "loại 2/4" (bảng, biểu đồ, BBT) | bảng: `CFG/tables.py` (`tab_tex`); BBT/biểu đồ: `redraw.py` + `spec.yaml` (RUNBOOK mục 2) | công cụ riêng, máy kiểm tổng/dấu |
 | 3 | `cat: null` + dòng `lenh:` | chạy đúng lệnh đó (`g0_dan.py`: máy tự ghi figplan, điền khung + điểm + nhãn từ đề; model đặt tên điểm đo, kiểm phần máy điền) | hình khối/vectơ ngoài mẫu |
 | 4 | `cat: null`, goi_y "ảnh chụp/tranh màu" | ảnh chụp: `{cat: 10, khong_yeu_to_toan: true}`; tranh màu phức tạp, lớp toán đọc rõ: `{cat: 10, giu_goc: "lý do"}` (loại 7/8/9 chỉ khi người dùng yêu cầu) | ảnh giữ màu + bản in xám |

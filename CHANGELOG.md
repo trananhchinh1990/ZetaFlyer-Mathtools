@@ -1,5 +1,8 @@
 # CHANGELOG — mathdb_tools
 
+## 29a (2026-12-29)
+- (1) `dung.py` mẫu `do_thi`: hàm phân thức không còn làm máy dừng; `so_x`/`so_y`/`diem`/`giong`/`doan` nhận "pi/2", "sqrt(2)", chữ `{tai, nhan}`, không in 3,14159; (2) `mau_don.py` (mới): mẫu `truc_so`, `so_do_cay`, `ven`, `oxy` (đường tròn, elip, hypebol, đường thẳng), máy kiểm tổng xác suất, số phần tử, tọa độ so với đề; (3) gợi ý loại hình: Ven không vào biểu đồ cột, thiết diện hình chóp không vào `khoi_td`, đồ thị đỉnh–cạnh không vào `do_thi`; (4) `nhancheck`: miền tô không tính là nét, mảnh chữ gán đúng nhãn; hình lắp lại từ kho chỉ chặn nhãn đè thật; (5) kho hình: nạp 3 hình đã duyệt của 4.4 và 3B (tứ diện, hình hộp, BBT; BBT chỉ để tham khảo vì không khóa được đề); (6) kiemthu +11 ca `29a_*` (thêm ca hàm `nhancheck`).
+
 ## 28a (2026-12-28)
 - `nhancheck.py`: trước đây nhiều hình báo ĐẠT dù máy không thấy chữ — `every node/.style` của hình ghi đè lệnh ẩn/hiện chữ, gói .sty đặt lề trang đẩy hình ra khỏi khung. Nay ẩn chữ ngay trong node, mặt nạ chữ = chỗ khác nhau giữa bản đủ và bản ẩn chữ, bỏ geometry khi dựng riêng; bản chữ trắng dù có nhãn thì báo lỗi chưa kiểm được; dòng lệnh không còn báo ĐẠT cho hình không có nhãn máy đọc được.
 

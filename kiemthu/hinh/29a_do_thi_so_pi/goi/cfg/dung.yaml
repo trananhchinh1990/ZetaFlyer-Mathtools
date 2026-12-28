@@ -1,0 +1,22 @@
+FIG001:
+  ham:
+    f: sin(x)
+  mau_hinh: do_thi
+  so_x:
+  - pi
+  - -pi/2
+  - 3pi/2
+  so_y:
+  - 1
+  - -1
+FIG002:
+  ham:
+    f: x**3-3*x**2+2
+  mau_hinh: do_thi
+  so_x:
+  - nhan: $a$
+    tai: -1
+  - nhan: $b$
+    tai: 3
+  - 1+sqrt(3)
+  so_y: []

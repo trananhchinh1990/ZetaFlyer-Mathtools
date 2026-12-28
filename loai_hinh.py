@@ -21,7 +21,7 @@ T = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(T))
 
 # đường -> (trạng thái, thay bằng, ghi chú)
 BANG = {
-    'dung':              ('chinh', None, 'dựng theo đề (G20): do_thi, khoi_td, tron_xoay, quay_ox, khoi_dd (+ nêm), oxyz (13f)'),
+    'dung':              ('chinh', None, 'dựng theo đề (G20): do_thi, khoi_td, tron_xoay, quay_ox, khoi_dd (+ nêm), oxyz (13f), truc_so, so_do_cay, ven, oxy (29a)'),
     '1':                 ('chinh', None, 'công thức là ảnh -> giải MTEF'),
     '2':                 ('chinh', None, 'bảng số liệu -> tab_tex'),
     '3':                 ('chinh', None, 'biểu đồ -> hist_tikz'),

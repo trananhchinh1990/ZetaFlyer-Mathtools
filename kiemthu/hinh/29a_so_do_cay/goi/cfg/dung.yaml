@@ -1,0 +1,55 @@
+FIG001:
+  mau_hinh: so_do_cay
+  nhanh:
+  - ten: $B$
+    p: 0{,}3
+    nhanh:
+    - ten: $A$
+      p: 0{,}8
+      ket: $AB$
+    - ten: $\overline{A}$
+      p: 0{,}2
+      ket: $\overline{A}B$
+  - ten: $\overline{B}$
+    p: 0{,}7
+    nhanh:
+    - ten: $A$
+      p: 0{,}4
+      ket: $A\overline{B}$
+    - ten: $\overline{A}$
+      p: 0{,}6
+      ket: $\overline{A}\,\overline{B}$
+FIG002:
+  mau_hinh: so_do_cay
+  goc: Hộp
+  nhanh:
+  - ten: Đỏ
+    p: \frac{3}{10}
+    nhanh:
+    - ten: Đỏ
+      p: \frac{2}{9}
+    - ten: Xanh
+      p: \frac{7}{9}
+  - ten: Xanh
+    p: \frac{7}{10}
+    nhanh:
+    - ten: Đỏ
+      p: \frac{3}{9}
+    - ten: Xanh
+      p: \frac{6}{9}
+FIG003:
+  mau_hinh: so_do_cay
+  huong: xuong
+  nhanh:
+  - ten: S
+    nhanh:
+    - ten: S
+      ket: SS
+    - ten: N
+      ket: SN
+  - ten: N
+    nhanh:
+    - ten: S
+      ket: NS
+    - ten: N
+      ket: NN

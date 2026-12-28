@@ -24,9 +24,41 @@ def qa(f, s): QA.append(f'{f} QA {s}'); print(f'  QA: {s}')
 def ham(expr, fns):
     c = BT.bien_dich(str(expr).replace('^', '**'), '<dung>')
     def f(x):
-        try: return float(BT.chay(c, dict(NS, x=x, **fns)))
-        except (ValueError, ZeroDivisionError, OverflowError): return float('nan')
+        try: return float(BT.chay(c, dict(NS, x=float(x), **fns)))   # [29a] float(x): số numpy chia cho 0 chỉ cảnh báo (KeyError '__import__'), hàm phân thức làm máy dừng
+        except (ValueError, ZeroDivisionError, OverflowError, TypeError): return float('nan')
     return f
+def nhan_so(f, x):
+    """[29a] số trên trục -> chữ LaTeX: 1,5 · 2π/3 · 1/3 · √2 (không in 3,14159)"""
+    from fractions import Fraction
+    tp = lambda t: ('$%g$' % t).replace('.', '{,}')
+    if abs(x - round(x, 3)) < 1e-9: return tp(round(x, 3))
+    am = '-' if x < 0 else ''; a = abs(x)
+    def ps(q, chu): t = chu if q.numerator == 1 and chu else f'{q.numerator}{chu}'; return f'${am}{t}$' if q.denominator == 1 else f'${am}\\frac{{{t}}}{{{q.denominator}}}$'
+    for he, chu, ms in ((math.pi, '\\pi', (1, 2, 3, 4, 6, 12)), (1.0, '', range(1, 13))):
+        for m in ms:
+            k = round(a / he * m)
+            if 0 < k <= 48 and abs(a - k * he / m) < 5e-5: return ps(Fraction(k, m), chu)
+    for m in range(1, 7):
+        n = round((a * m) ** 2)
+        if n <= 200 and abs(a - math.sqrt(n) / m) < 5e-5:
+            k = max(i for i in range(1, 15) if n % (i * i) == 0); q = Fraction(k, m); return ps(q, f'\\sqrt{{{n // k ** 2}}}')
+    qa(f, f'số {x:g} trên trục không rõ dạng viết -> in số thập phân; đề ghi dạng khác thì khai {{tai: {x:g}, nhan: "$…$"}}'); return tp(x)
+
+
+def muc_so(f, s, cho=None):
+    """[29a] một mục so_x/so_y/diem -> (giá trị, chữ): số | biểu thức "pi/2", "$\\pi$" | {tai: 1.5, nhan: "$a$"}"""
+    def gt(t):
+        if isinstance(t, (int, float)): return float(t)
+        u = re.sub(r'\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}', r'((\1)/(\2))', str(t).strip().strip('$').replace('{,}', '.')); u = re.sub(r'\\sqrt\{([^{}]*)\}', r'sqrt(\1)', u)
+        u = re.sub(r'(?<=[\d)])\s*(?=pi|sqrt|\()', '*', u.replace('\\pi', 'pi').replace('^', '**'))
+        try: return float(BT.tinh(u, dict(NS, **(cho or {}))))
+        except Exception: die(f'{f}: `{t}` không phải số — chữ của đề (a, b, m…) thì khai {{tai: <chỗ đặt>, nhan: "${str(t).strip("$ ")}$"}}')
+    if isinstance(s, dict):
+        if 'tai' not in s or 'nhan' not in s: die(f'{f}: mục số trên trục dạng {{tai: 1.5, nhan: "$a$"}}')
+        return gt(s['tai']), str(s['nhan'])
+    x = gt(s); return x, nhan_so(f, x)
+
+
 def anh(png):
     from PIL import Image
     im = Image.open(png).convert('RGBA'); w = Image.new('RGBA', im.size, 'white'); w.alpha_composite(im); return np.array(w.convert('RGB'))
@@ -149,9 +181,9 @@ class Ve:
         return kh
     def thu(s, q, txt, uu, co, xa):
         """thử lần lượt hướng × khoảng cách quanh điểm neo q -> (độ hở cm, tâm, hộp) của chỗ đầu tiên không đè nét/nhãn, hoặc chỗ thoáng nhất"""
-        t = re.sub(r'\\[a-zA-Z]+|[${}^_\\!,\s]', '', txt); n = (len(t) + 1.6 * len(re.findall(r'[=+\-<>]', t)) if len(t) > 3 else len(t)) or 1
+        t = re.sub(r'\\[a-zA-Z]+|[${}^_\\!,\s]', '', txt.replace('\\pi', 'n')); n = (len(t) + 1.6 * len(re.findall(r'[=+\-<>]', t)) if len(t) > 3 else len(t)) or 1
         if s.chat: n += 0.4 * len(re.findall(r'[MWNQOGDHUVmw]', t))       # [25b] chữ rộng (M, W, N…): ước lượng hẹp làm nhãn chạm nét bên cạnh
-        w, h = (0.52 * n + 0.25) * co / PT, 0.95 * co / PT
+        w, h = (0.52 * n + 0.25) * co / PT, (1.9 if '\\frac' in txt else 0.95) * co / PT
         D = {'below': (0, -1), 'above': (0, 1), 'left': (-1, 0), 'right': (1, 0), 'below left': (-1, -1), 'below right': (1, -1), 'above left': (-1, 1), 'above right': (1, 1)}
         for g in range(0, 360, 15):                                     # [25b] 24 hướng lệch: khe giữa các nét hội tụ (chỗ 4 nét gặp nhau) thường không nằm đúng 8 hướng chuẩn
             if g % 45 and s.chat: D[f'_g{g}'] = (math.cos(math.radians(g)) * 1.15, math.sin(math.radians(g)) * 1.15)
@@ -268,7 +300,9 @@ def mau_do_thi(pkg, f, v, kt, de):
     for k, e in (v.get('ham') or {}).items(): fns[k] = ham(e, fns)
     if not fns: die(f'{f}: do_thi cần `ham: {{f: "biểu thức theo x"}}`')
     kh = khop_truc(a, list(fns.values()), v); U = khung_in(kt, f, W, H) / PT          # cm / px
-    diem = [tuple(map(float, d)) for d in v.get('diem', [])]
+    toa = lambda d: tuple(muc_so(f, {'tai': t, 'nhan': ''})[0] for t in d)      # [29a] tọa độ nhận cả "pi/2"
+    diem = [toa(d) for d in v.get('diem', [])]; v = dict(v, giong=[dict(g, tai=toa(g['tai'])) for g in v.get('giong') or []], doan=[dict(s, tu=toa(s['tu']), den=toa(s['den'])) for s in v.get('doan') or []])
+    sx, sy = ([muc_so(f, s) for s in v.get(k) or []] for k in ('so_x', 'so_y'))
     mien = v.get('mien') or []; mien = [mien] if isinstance(mien, dict) else mien
     if kh:
         (ox, oy), (ux, uy) = kh['O'], kh['u']; (xa, xb), (ya, yb) = kh['truc']; print(f'  máy đo gốc: O = ({ox:.0f}; {oy:.0f}) px, đơn vị = ({ux:.1f}; {uy:.1f}) px')
@@ -383,11 +417,10 @@ def mau_do_thi(pkg, f, v, kt, de):
     if tr[0]: V.nhan(P(x1, 0), tr[0], ('below left', 'above left'), xa=(3.5, 6))
     if tr[1]: V.nhan(P(0, y1), tr[1], ('below left', 'below right'), xa=(3.5, 6))
     if v.get('goc', '$O$'): V.nhan(P(0, 0), v.get('goc', '$O$'), ('below left', 'below right', 'above left'))
-    so = lambda t: ('$%g$' % t).replace('.', '{,}')
     BX = ('below', 'below right', 'below left'); AX = ('above', 'above right', 'above left')
-    for x in v.get('so_x', []): V.nhan(P(x, 0), so(x), ('above right', 'above left', 'above') + BX if x in duoi else BX + AX)
+    for x, t_ in sx: V.nhan(P(x, 0), t_, ('above right', 'above left', 'above') + BX if x in duoi else BX + AX)
     LY = ('left', 'above left', 'below left'); RY = ('right', 'above right', 'below right')
-    for y in v.get('so_y', []): V.nhan(P(0, y), so(y), RY + LY if y in trai else LY + RY)
+    for y, t_ in sy: V.nhan(P(0, y), t_, RY + LY if y in trai else LY + RY)
     for k, txt in (v.get('nhan_ham') or {}).items():                    # nhãn công thức: máy chọn chỗ thoáng nhất dọc đường
         pts = [q for run in duong(fns[k], x0, x1, 60) for q in run]; best = None
         for q in pts[2:-2:2]:
@@ -551,8 +584,12 @@ def mau_phang(pkg, f, v, kt, de):   # [24c] hình học phẳng theo các bướ
     import phang; return phang.ve(sys.modules[__name__], pkg, f, v, kt, de)
 
 
-MAU = {'phang': mau_phang, 'khoi_tron': mau_phang, 'oxyz': mau_oxyz, 'khoi_dd': mau_khoi_dd, 'do_thi': mau_do_thi, 'khoi_td': mau_khoi_td, 'tron_xoay': mau_tron_xoay, 'quay_ox': mau_quay_ox}
-TU_KHOA = [('oxyz', r'(?s)(?=.*Oxyz)(?=(?:.*?[A-Z]\'?\s*\\?(?:left)?\(\s*-?[^;()]+;[^;()]+;[^;()]+\)){2})'), ('quay_ox', r'(?s)quay.{0,220}?(quanh|quang)\W+(trục\W*)?(\\\(\s*)?(Ox|hoành)'), ('khoi_dd', r'(?s)^(?!.*(trung\s+điểm|hình\s+chiếu|khoảng\s+cách|góc\s+giữa))(?=.*thể\s*tích).*(lăng\s*trụ|khối\s+hộp|chóp\s+cụt|khối\s+chóp|\blều\b)'), ('khoi_dd', r'(?s)(?=.*thể\s*tích)(?=.*(hình\s+trụ|khối\s+trụ|cốc|khối\s+gỗ)).*(đường\s+kính\s+(của\s+)?(một\s+)?đáy|\bnêm\b)'), ('tron_xoay', r'(?s)(?=.*(thể\s*tích|dung\s*tích|tròn\s*xoay|chứa\s+được)).*(tròn xoay|bình hoa|thùng|chum|lọ)'), ('khoi_td', r'thiết diện'), ('do_thi', r'diện tích|hình phẳng|đồ thị|parabol|tiếp tuyến')]
+def mau_don_(pkg, f, v, kt, de):   # [29a]
+    import mau_don; return mau_don.ve(sys.modules[__name__], pkg, f, v, kt, de)
+
+
+MAU = {**dict.fromkeys(('truc_so', 'so_do_cay', 'ven', 'oxy'), mau_don_), 'phang': mau_phang, 'khoi_tron': mau_phang, 'oxyz': mau_oxyz, 'khoi_dd': mau_khoi_dd, 'do_thi': mau_do_thi, 'khoi_td': mau_khoi_td, 'tron_xoay': mau_tron_xoay, 'quay_ox': mau_quay_ox}
+TU_KHOA = [('oxyz', r'(?s)(?=.*Oxyz)(?=(?:.*?[A-Z]\'?\s*\\?(?:left)?\(\s*-?[^;()]+;[^;()]+;[^;()]+\)){2})'), ('quay_ox', r'(?s)quay.{0,220}?(quanh|quang)\W+(trục\W*)?(\\\(\s*)?(Ox|hoành)'), ('khoi_dd', r'(?s)^(?!.*(trung\s+điểm|hình\s+chiếu|khoảng\s+cách|góc\s+giữa))(?=.*thể\s*tích).*(lăng\s*trụ|khối\s+hộp|chóp\s+cụt|khối\s+chóp|\blều\b)'), ('khoi_dd', r'(?s)(?=.*thể\s*tích)(?=.*(hình\s+trụ|khối\s+trụ|cốc|khối\s+gỗ)).*(đường\s+kính\s+(của\s+)?(một\s+)?đáy|\bnêm\b)'), ('tron_xoay', r'(?s)(?=.*(thể\s*tích|dung\s*tích|tròn\s*xoay|chứa\s+được)).*(tròn xoay|bình hoa|thùng|chum|lọ)'), ('khoi_td', r'(?is)^(?!.*(hình\s+chóp|khối\s+chóp|lăng\s*trụ|tứ\s*diện|hình\s+hộp|lập\s+phương)).*thiết\s+diện'), ('do_thi', r'diện tích|hình phẳng|đồ thị|parabol|tiếp tuyến')]
 KHOI = r'tứ\s*diện|hình\s+hộp|hình\s+chóp|khối\s+chóp|lăng\s+trụ|lập\s+phương|hình\s+nón|hình\s+trụ|mặt\s+cầu|khối\s+cầu|Oxyz|\\vec|\\overrightarrow|vect(ơ|or)|\blực\b|t[oọ][aạ]\s*độ|hệ\s+trục|điện\s+trường'   # [12i] + \overrightarrow, vector, lực, tọa/toạ độ (bài vectơ/Oxyz/vật lý)   # [12c] hình khối/vectơ: chưa có mẫu
 KHUNG_KHOI_DD = """mau_hinh: khoi_dd        # khối của bài THỂ TÍCH bằng tích phân. CHÉP CHỮ/SỐ CỦA ĐỀ (a, h, 2*a, a*sqrt(2)…): chữ đề không cho số -> cứ để chữ, máy tự lấy để vẽ
   kieu: lang_tru           # lang_tru (cả hình hộp) | chop (chóp đỉnh O, trục Ox qua tâm đáy; chóp cụt = chóp + thiết diện) | vom (lều parabol) | nem (nêm cắt từ trụ qua ĐƯỜNG KÍNH đáy)
@@ -627,7 +664,7 @@ KHUNG = {'phang': None, 'oxyz': """mau_hinh: oxyz          # hình trong hệ Ox
 
 # [12c] hình KHÔNG thuộc dung.py: công thức/bảng/biểu đồ/BBT có công cụ riêng (QUY_TAC mục 3, loại 1–4) -> goi_y bỏ qua, ghi gợi ý vào figplan
 LOAI_RIENG = [('4', 'BBT / bảng xét dấu: bbt_tikz qua fix_source (skill mathdb-bang-bien-thien)', r'bảng\s+biến\s+thiên|bảng\s+xét\s+dấu|\bBBT\b'),
-              ('3', 'biểu đồ: hist_tikz (skill mathdb-ve-bang-bieu-do-cot)', r'biểu\s+đồ'),
+              ('3', 'biểu đồ: hist_tikz (skill mathdb-ve-bang-bieu-do-cot)', r'biểu\s+đồ(?!\s+Ven)'),
               ('2', 'bảng số liệu: tab_tex -> tabular (skill mathdb-ve-bang-bieu-do-cot)', r'bảng\s+(số\s+liệu|tần\s+số|thống\s+kê|phân\s+bố|ghép\s+nhóm|sau)|cho\s+bảng|theo\s+bảng')]
 CAT_KHAC = {'1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', 'sgk', 'co_san', 'tay', 'bo', 'kho'}
 
@@ -668,7 +705,7 @@ def phan_loai(f, im, ctx, cat):
     return None, None
 
 
-import phang as _PH; KHUNG['phang'] = _PH.KHUNG; KHUNG['khoi_tron'] = _PH.KHUNG_KT   # noqa: E402
+import phang as _PH; KHUNG['phang'] = _PH.KHUNG; KHUNG['khoi_tron'] = _PH.KHUNG_KT; import mau_don as _MD; KHUNG.update(_MD.KHUNG)   # noqa: E402
 PHANG_CO = r'tam\s*giác|\\Delta|\\triangle|tứ\s*giác|đường\s+tròn|đường\s+kính|hình\s+(vuông|chữ\s+nhật|thoi|thang|bình\s+hành)|(ngũ|lục|bát|đa)\s*giác'
 PHANG_KHONG = KHOI + r'|đồ\s+thị|hàm\s+số|parabol|\belip|\\int|quay\s+quanh|quay\s+.{0,40}trục|thể\s*tích|khối|thiết\s+diện|hình\s+phẳng|hoành|tung\s+độ|không\s+gian|(?<!nửa )mặt\s+phẳng'
 
@@ -695,6 +732,9 @@ def de_xuat(f, im, ctx, d, cat=None, da_khai=False):
     k_, ly = phan_loai(f, im, ctx, cat)
     if k_: return {'kieu': 'loai', 'k': k_, 'ly': ly}
     if da_khai: return {'kieu': 'co'}
+    import mau_don as MD                                             # [29a] trục số, sơ đồ cây, Ven, đường tròn/elip/hypebol trong Oxy: chỉ gợi ý (tu_khoa False -> không chặn hình đã vẽ đường khác)
+    if MD.nhan_mau(d) and not la_anh_chup(im): return {'kieu': 'dung', 'mau': MD.nhan_mau(d), 'tu_khoa': False}
+    if MD.la_do_thi_dinh_canh(d): return {'kieu': 'ngoai', 'them': ', đồ thị đỉnh–cạnh', 'note': '[dung.py] việc 5 — đồ thị gồm đỉnh và cạnh (không phải đồ thị hàm số): `cat: tay`'}
     mn_ = im.min(axis=2).astype(int); mx_ = im.max(axis=2).astype(int)
     tr_ = (((mx_ - mn_ < 45) & (mx_ < 150)) | ((mn_ < 170) & (mx_ - mn_ >= 45))).astype(np.uint8)
     co_truc = _chay_dai(tr_)[0] >= 0.4 * im.shape[1] and _chay_dai(tr_.T)[0] >= 0.3 * im.shape[0] and (im.min(axis=2) < 235).mean() < 0.3

@@ -112,8 +112,9 @@ def render(pkg, f, td, mode, W, H, color=False):
     return np.array(im.convert('L')) < 160
 
 
-def check(pkg, f, out=None, cho_phep=None):
-    """-> list[dict(nhan, loai, px)] ; ghi ảnh out/F_nhan.png"""
+def check(pkg, f, out=None, cho_phep=None, he=1.0):
+    """he < 1: nới khoảng hở (hình lấy từ kho đã duyệt, [29a] he = 0,4: chạm nhẹ không báo, đè thật vẫn báo).
+    -> list[dict(nhan, loai, px)] ; ghi ảnh out/F_nhan.png"""
     import numpy as np, cv2
     from PIL import Image
     pkg = pathlib.Path(pkg); cho_phep = cho_phep or {}
@@ -131,7 +132,7 @@ def check(pkg, f, out=None, cho_phep=None):
         s = p.read_text(encoding='utf-8')
         s2 = re.sub(r'\\(?:RequirePackage|usepackage)\s*(?:\[[^\]]*\])?\s*\{geometry\}', '', s)
         if s2 != s: p.write_text(s2, encoding='utf-8')
-    nodes, spans = [], []
+    nodes, spans, dai = [], [], []
     ds, hong = tach_node(tex)
     if hong: raise RuntimeError(f'{hong} node không đọc được cú pháp -> chưa kiểm hết nhãn')   # [23a] không đọc được thì không được báo ĐẠT
     vt = []
@@ -142,16 +143,17 @@ def check(pkg, f, out=None, cho_phep=None):
             if v is None: return 0.0
             try: return float(re.sub(r'pt$', '', v.strip()))
             except ValueError: return 0.0   # [14c] tọa độ biến (\\foreach): vẫn tô màu để thấy chữ; chỉ gợi ý dời là không chính xác
-        nodes.append((_f(x), _f(y), txt)); spans.append(bd); vt.append(x is not None)
+        nodes.append((_f(x), _f(y), txt)); spans.append(bd); dai.append(len(t)); vt.append(x is not None)
     if not nodes: return []
     # mỗi node một màu (sắc độ khác nhau, xen kẽ để hai node liền nhau khác xa màu) -> biết chắc mảnh chữ thuộc node nào
     import colorsys
     N = len(nodes); order = [(i * 7) % max(N, 1) for i in range(N)] if N % 7 else list(range(N))
     hues = {i: (order[i] / N) * 0.9 for i in range(N)}
-    col = {i: '%02X%02X%02X' % tuple(int(255 * c) for c in colorsys.hsv_to_rgb(hues[i], 1, 0.85)) for i in range(N)}
+    col = {i: '%02X%02X%02X' % tuple(int(255 * c) for c in colorsys.hsv_to_rgb(hues[i], 1, (0.85, 0.5)[order[i] % 2])) for i in range(N)}
     t2 = tex
     for i in sorted(range(N), key=lambda k: -spans[k]):
-        t2 = t2[:spans[i]] + '\\color[HTML]{%s}' % col[i] + t2[spans[i]:]
+        ruot = re.sub(r'\\color(?:\[[^\]]*\])?\{[^{}]*\}', '', t2[spans[i]:spans[i] + dai[i]])   # [29a] màu riêng trong nhãn che màu đánh dấu -> gán nhầm nhãn
+        t2 = t2[:spans[i]] + '\\color[HTML]{%s}' % col[i] + ruot + t2[spans[i] + dai[i]:]
     (td / 'fig' / f'{f}_mau.tex').write_text(t2, encoding='utf-8')
     an = tex   # [28a] ẩn chữ NGAY TRONG node: `every node/.style` của hình ghi đè được kiểu thêm từ ngoài
     for s_ in sorted(spans, reverse=True):
@@ -171,13 +173,33 @@ def check(pkg, f, out=None, cho_phep=None):
     f32 = rgb.astype(np.float32) / 255
     mx, mn = f32.max(2), f32.min(2); sat = (mx - mn) / np.maximum(mx, 1e-6)
     an_im = np.array(Image.open(td / 'net.png').convert('RGB').resize((W * K, H * K))).astype(np.int16)
+    # [29a] NỀN TÔ không phải nét: chữ nằm trên miền tô đọc được. Nét = mực mảnh hơn ~7 pt (chênh với nền quanh nó); vùng rất đậm vẫn tính (chữ đen không đọc được)
+    xam = an_im.astype(np.float32) @ np.array([.299, .587, .114], np.float32); xam = xam.astype(np.uint8); kn = max(9, int(round(7 * sx))) | 1
+    manh = cv2.morphologyEx(xam, cv2.MORPH_BLACKHAT, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (kn, kn))) > 30
+    net = net & (manh | (xam < 60))
     chu = np.abs(rgb.astype(np.int16) - an_im).max(2) > 60
-    hue = np.zeros(chu.shape, np.float32)
-    hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV_FULL); hue = hsv[..., 0].astype(np.float32) / 256
-    hv = np.array([hues[i] for i in range(N)])
-    dist = np.abs(hue[..., None] - hv[None, None, :]); dist = np.minimum(dist, 1 - dist)
-    idx = dist.argmin(2)
-    masks = [chu & (sat > 0.6) & (idx == i) for i in range(N)]   # [28a] chữ không nhận màu đánh dấu không gán cho nhãn nào
+    # [29a] mảnh chữ thuộc nhãn nào: lõi = điểm ảnh đúng màu đánh dấu; điểm viền (pha màu với nền tô) theo lõi GẦN NHẤT — xét sắc độ từng điểm thì viền chữ trên nền màu bị gán cho nhãn khác
+    mdd = np.array([[int(col[i][k:k + 2], 16) for k in (0, 2, 4)] for i in range(N)], np.int16); idx = np.full(chu.shape, -1, np.int32); gan = np.full(chu.shape, 45, np.int16)
+    for i in range(N):
+        d_ = np.abs(rgb.astype(np.int16) - mdd[i]).max(2); m_ = chu & (d_ < gan); idx[m_] = i; gan[m_] = d_[m_]
+    loi_ = idx >= 0
+    if loi_.any():
+        dt_, lb_ = cv2.distanceTransformWithLabels((~loi_).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+        bang = np.full(int(lb_.max()) + 1, -1, np.int32); bang[lb_[loi_]] = idx[loi_]; m_ = chu & ~loi_ & (dt_ <= 4); idx[m_] = bang[lb_[m_]]
+    k_, cc = cv2.connectedComponents(chu.astype(np.uint8), connectivity=8)   # một mảnh chữ liền (một chữ cái) thuộc MỘT nhãn, trừ khi hai nhãn dính vào nhau thật (nhãn thứ hai ≥ 25% mảnh)
+    dem = np.bincount(cc[idx >= 0] * N + idx[idx >= 0], minlength=k_ * N).reshape(k_, N); tong = dem.sum(1); nhat = dem.argmax(1)
+    chac = (tong > 0) & (dem[np.arange(k_), nhat] > 0.75 * tong); chac[0] = False; m_ = chac[cc] & (idx >= 0); idx[m_] = nhat[cc[m_]]
+    if N > 1:                                                     # mảnh nhỏ nằm RỜI XA phần chính của nhãn i = gán nhầm màu -> thuộc nhãn gần nó nhất
+        kc_, goc_ = 1.2 * max(8.0, float(np.median([h for h in (np.ptp(np.nonzero(cc == q)[0]) + 1 for q in np.unique(cc[idx >= 0])) if h] or [8.0]))), idx.copy()
+        for i in range(N):
+            m_ = goc_ == i
+            if not m_.any(): continue
+            gop, nc = cv2.connectedComponents((cv2.distanceTransform((~m_).astype(np.uint8), cv2.DIST_L2, 5) <= kc_ / 2).astype(np.uint8)); dem_ = np.bincount(nc[m_], minlength=gop)
+            for q in range(1, gop):
+                if 0 < dem_[q] < 0.35 * dem_.max():
+                    xa_ = m_ & (nc == q); kh = goc_.copy(); kh[m_] = -1; ys_, xs_ = np.nonzero(xa_); yk, xk = np.nonzero(kh >= 0)
+                    if len(yk): j_ = int(np.argmin((yk - ys_.mean()) ** 2 + (xk - xs_.mean()) ** 2)); idx[xa_] = kh[yk[j_], xk[j_]]
+    masks = [chu & (idx == i) for i in range(N)]   # [28a] chữ không nhận màu đánh dấu không gán cho nhãn nào
     if not chu.any(): raise RuntimeError('bản chữ trắng dù hình có nhãn -> chưa kiểm được nhãn')   # [28a] không được báo ĐẠT
     ker = np.ones((3, 3), np.uint8)
     errs = []
@@ -187,13 +209,13 @@ def check(pkg, f, out=None, cho_phep=None):
         ys = np.nonzero(mk.any(1))[0]; hs.append((ys.max() - ys.min() + 1) if len(ys) else 0)
     hmed = float(np.median([h for h in hs if h])) if any(hs) else 10.0   # cỡ chữ điển hình (chiều cao chữ số) của hình
     def grow(mk, r): return cv2.dilate(mk.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))) > 0
-    rn = max(1, int(round(CACH_NET * hmed))); rl = max(1, int(round(CACH_NHAN * hmed / 2)))
+    rn = max(1, int(round(he * CACH_NET * hmed))); rl = max(1, int(round(he * CACH_NHAN * hmed / 2)))
     grown = [grow(mk, rl) if mk.any() else mk for mk in masks]
     def _khoi(mk, h):   # cả cụm chữ của nhãn thành một khối; khe lấp theo cỡ chữ CỦA NHÃN ĐÓ (nhãn to có khe to)
         r_ = max(1, int(round(LAP * min(h, 2.5 * hmed) / 2)))
         return cv2.morphologyEx(mk.astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r_ + 1, 2 * r_ + 1))) > 0
     khoi = [_khoi(mk, hs[i]) if mk.any() else mk for i, mk in enumerate(masks)]
-    du = chu & ~((sat > 0.35) & (mx < 0.97))                     # [28a] chữ đen/xám (không nhận màu): vẫn xét đè nét
+    du = chu & (idx < 0)                     # [28a] chữ đen/xám (không nhận màu): vẫn xét đè nét
     for m_ in masks: du &= ~grow(m_, 2)
     du = cv2.erode(du.astype(np.uint8), ker) > 0
     if du.any():
