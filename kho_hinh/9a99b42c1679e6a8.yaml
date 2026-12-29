@@ -3,7 +3,7 @@ ti_le: 1.004
 muc:
 - de: ndadff1afd498
   nguon: TU FIG011
-  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  duyet: '"cac hinh khac deu dat" (2026-12-29, PDF 31 hình chờ duyệt)'
   loai: ve
   khai:
     mau_hinh: phang
@@ -70,7 +70,7 @@ muc:
 
     \node at (0.794,-1.297) {$O$};
 
-    \node at (1.490,-1.160) {$n^\circ$};
+    \node at (1.500,-1.190) {\fontsize{7}{8}\selectfont$n^\circ$};
 
     \node at (1.439,-1.557) {$R$};
 

@@ -1,0 +1,57 @@
+dhash: 010003400b2016802c503a6852a0a6b46698c42994c4151ecc717180bc092840
+ti_le: 1.076
+muc:
+- de: e2fa90a8e73a
+  nguon: L12_C2_4_4 FIG002
+  duyet: '"cac hinh khac deu dat" (2026-12-29, PDF 31 hình chờ duyệt)'
+  loai: tex
+  duong: '6'
+  tex: '\definecolor{mn}{HTML}{000080}\definecolor{mc}{HTML}{FF0000}\definecolor{md}{HTML}{A8562C}\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PA) at (2.1065,3.7579);
+
+    \coordinate (PB) at (0,0.9492);
+
+    \coordinate (PC) at (1.4303,0);
+
+    \coordinate (PD) at (4.2,0.9102);
+
+    \coordinate (PM) at ($(PA)!0.74!(PD)$); %
+
+    \coordinate (PN) at ($(PB)!0.7!(PC)$); %
+
+    \draw[mn,semithick,dashed] (PB)--(PD);
+
+    \draw[mn,semithick] (PA)--(PM);
+
+    \draw[mn,semithick] (PM)--(PD);
+
+    \draw[mn,semithick] (PA)--(PB);
+
+    \draw[mn,semithick] (PA)--(PC);
+
+    \draw[mn,semithick] (PB)--(PN);
+
+    \draw[mn,semithick] (PN)--(PC);
+
+    \draw[mn,semithick] (PC)--(PD);
+
+    \draw[->,mn,semithick,dash pattern=on 2.2pt off 1.6pt] (PM)--(PN);
+
+    \foreach \p in {PA,PB,PC,PD,PM,PN} \filldraw[fill=mc,draw=black,line width=0.3pt] (\p) circle (1.4pt);
+
+    \node at (2.1442,3.9854) {$A$};
+
+    \node at (-0.195,0.9154) {$B$};
+
+    \node at (1.3588,-0.2354) {$C$};
+
+    \node at (4.4028,0.8374) {$D$};
+
+    \node at (3.8489,1.7944) {$M$};
+
+    \node at (0.8608,0.0975) {$N$};
+
+    \end{tikzpicture}%
+
+    '

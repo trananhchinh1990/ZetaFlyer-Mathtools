@@ -1,4 +1,4 @@
-# MathDB tools — 2026-12-29 (29a)
+# MathDB tools — 2026-12-29 (29b)
 
 **Chuyển đề, mọi model: đọc `VIEC_MODEL.md` (2 trang) trước, chỉ mở SKILL/RUNBOOK/QUY_TAC khi thẻ trỏ tới.**
 

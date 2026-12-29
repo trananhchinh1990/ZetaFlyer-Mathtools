@@ -3,7 +3,7 @@ ti_le: 1.504
 muc:
 - de: 132bea9c5c49
   nguon: TU FIG032
-  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  duyet: '"cac hinh khac deu dat" (2026-12-29, PDF 31 hình chờ duyệt)'
   loai: ve
   khai:
     mau_hinh: phang
@@ -87,7 +87,7 @@ muc:
 
     \node at (3.554,-0.332) {$N$};
 
-    \node at (0.384,-1.854) {$M$};
+    \node at (0.330,-1.790) {$M$};
 
     \node at (0.463,-0.340) {$A$};
 

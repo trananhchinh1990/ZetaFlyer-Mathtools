@@ -3,7 +3,7 @@ ti_le: 1.31
 muc:
 - de: 43da1ef536d7
   nguon: B2 FIG014
-  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  duyet: '"cac hinh khac deu dat" (2026-12-29, PDF 31 hình chờ duyệt)'
   loai: ve
   khai:
     mau_hinh: phang
@@ -121,7 +121,7 @@ muc:
 
     \node at (6.882,-1.819) {$H$};
 
-    \node at (6.251,-0.482) {$d$};
+    \node at (6.315,-0.482) {$d$};
 
     \end{tikzpicture}%
 

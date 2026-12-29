@@ -3,7 +3,7 @@ ti_le: 2.298
 muc:
 - de: 82563868745e
   nguon: C910 FIG049
-  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  duyet: '"cac hinh khac deu dat" (2026-12-29, PDF 31 hình chờ duyệt)'
   loai: ve
   khai:
     mau_hinh: khoi_tron
@@ -129,13 +129,13 @@ muc:
 
     \foreach \p in {p_A,p_B,p_C,p_E,p_RA,p_T} \fill[phmc] (\p) circle[radius=1.15pt];
 
-    \node at (0.733,-1.027) {$r_1$};
+    \node at (0.635,-1.061) {$r_1$};
 
     \node at (1.760,-1.467) {$h_1$};
 
     \node at (4.254,-1.467) {$h_2$};
 
-    \node at (5.512,-1.467) {$r_2$};
+    \node at (5.724,-1.039) {$r_2$};
 
     \node at (4.212,-2.368) {$(T_2)$};
 

@@ -1,0 +1,8 @@
+{
+ "ma_thoat": 1,
+ "in": [
+  "FIG025 [phang]",
+  "  CHƯA ĐẠT — FIG025: phang — NHÃN SAI NGỮ CẢNH: số đo góc $47^\\circ$ không nằm giữa hai cạnh của góc nào (hoặc dính lệch hẳn về một cạnh). Đọc lại ĐỀ xem số đo đó của góc nào, bán kính nào, rồi bỏ dòng `chu` và khai goc: [{goc: ABC, so: 0, nhan: \"$30^\\circ$\"}] / nhan_canh: {OA: \"$R$\"} (máy tự đặt đúng chỗ). Chữ ấy không phải số đo góc/bán kính -> bo_qua: {\"ngữ cảnh\": \"lý do\"}",
+  "dung: 1/1 hình CHƯA ĐẠT: FIG025 — sửa dung.yaml theo dòng CHƯA ĐẠT của từng hình rồi chạy lại đúng các hình đó"
+ ]
+}

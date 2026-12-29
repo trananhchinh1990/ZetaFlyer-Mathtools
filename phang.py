@@ -48,7 +48,7 @@ KHÁC (đều tùy chọn): an_tron: ["(O)"] (không vẽ cả đường tròn; 
   goc: ["BAC", "ABC 2", {goc: AOB, mui: true (cung có mũi tên), mau: "#0000FF", so: 1, nhan: "$60^\\circ$", to: true}] (cung góc, số cung, so: 0 = chỉ ghi chữ trong góc; to: true = tô màu như gốc; thêm `vach: 1` = vạch gạch ngang cung) · to_goc_vuong: true|false (mặc định máy nhìn gốc) · bang: [["AM", "MB"], ["CN", "ND"]] (mỗi nhóm một kiểu vạch bằng nhau; chọn số vạch: {doan: ["AB", "AC"], so: 2})
   to: ["ABC", "quat (O) A B", "vien (O) A B", "tron (O)", "vanh (O) (I)", {vung: "ABC", mau: "#FFC000"}, {vung: "ABC", kieu: gach}] · nhan: {A': "$A'$", O: ""} (hoặc nhan: khong = gốc không ghi chữ nào) · nhan_canh: {AB: "$6$ cm"}
   huong_nhan: {A: tren, AB: duoi_phai} (chữ đặt sai phía: tren | duoi | trai | phai | tren_trai | tren_phai | duoi_trai | duoi_phai | số độ)
-  cham: tat_ca | khong | [O, A] (mặc định máy nhìn gốc) · cham_them: [K] (cộng vào chấm máy nhận/hình cha) · cham_rong: true (chấm rỗng) · mui_ten: ["A->B", "A<->B"] · chu: [["a)", x, y]] (chữ rời, px ảnh gốc) · mau: goc | den · mau_net: {"A-E": "#D06030", dut: "#D06030"} (máy đo màu sai: khai màu từng đoạn / mọi nét đứt)
+  cham: tat_ca | khong | [O, A] (mặc định máy nhìn gốc) · cham_them: [K] (cộng vào chấm máy nhận/hình cha) · cham_rong: true (chấm rỗng) · mui_ten: ["A->B", "A<->B"] · chu: [["a)", x, y]] (chữ rời, px ảnh gốc; KHÔNG dùng cho số đo góc, bán kính: khai `goc … nhan`, `nhan_canh` theo đề) · mau: goc | den · mau_net: {"A-E": "#D06030", dut: "#D06030"} (máy đo màu sai: khai màu từng đoạn / mọi nét đứt)
   ke_thua: FIG025 (lấy khai báo hình khác rồi CỘNG THÊM; dòng dung trùng tên thì thay; `chu`, `cham` khai lại thì THAY) + bo_net: [A-D], bo_diem: [K] · bo_qua: {"B-E": "lý do"} (nét máy báo thiếu nhưng không phải nét)
   parabol: ["V A B", "V A B dut"] (cung parabol đỉnh V, hai mút A B đối xứng qua trục) + lệnh `C = tren_parabol V A B 0.5` (k = -1 tại A, 0 tại V, 1 tại B) · elip thêm chữ `khuat` = nửa sau nét đứt · to: ["parabol V A B", "elip O A 0.3"]
   vat: [["cay", A, 190], ["nha_may", 966, 132, 110]] (biểu tượng phẳng: cay | nha_may | cang | kho; chân giữa đặt tại điểm hoặc x y, chiều cao px ảnh gốc) · mau_net nhận cả tên mũi tên "A->B", "elip …", "parabol …"
@@ -1220,8 +1220,12 @@ def _ve(DG, pkg, f, v, kt, de, plan):
     gc = '\n'.join('% ' + str(d) for d in v['dung'] if not re.search(r'tu_do|tren', str(d)))
     bo_goc = f'% {f} — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:\n{gc}\n'
     if v.get('kiem'): bo_goc += '% đã kiểm: ' + '; '.join(map(str, v['kiem'])) + '\n'
+    tex_ = bo_goc + ph + f'\\begin{{tikzpicture}}[line cap=round,line join=round,every node/.style={{inner sep=0pt,font=\\fontsize{{{co:g}}}{{{co * 1.2:g}}}\\selectfont}}]\n' + '\n'.join(B) + '\n\\end{tikzpicture}%\n'
+    import ngu_canh                                                     # [29b] số đo góc phải nằm giữa hai cạnh, chữ bán kính phải sát bán kính
+    sai_ = [] if 'ngữ cảnh' in (v.get('bo_qua') or {}) else ngu_canh.xet(tex_)
+    if sai_: raise Loi('NHÃN SAI NGỮ CẢNH: ' + '; '.join(sai_) + '. Đọc lại ĐỀ xem số đo đó của góc nào, bán kính nào, rồi bỏ dòng `chu` và khai goc: [{goc: ABC, so: 0, nhan: "$30^\\circ$"}] / nhan_canh: {OA: "$R$"} (máy tự đặt đúng chỗ). Chữ ấy không phải số đo góc/bán kính -> bo_qua: {"ngữ cảnh": "lý do"}')
     print(f'  toán: {len(v.get("kiem") or [])} tính chất + {len(v.get("goc_vuong") or [])} góc vuông ĐÚNG · nét trên mực gốc {np.mean([M.phu(vg(mau_net(n))).mean() for n in N if not n[3]] or [1]):.0%}' + (f' · phóng {v["phong"]:.2f}' if v.get('phong') else ''))
-    return bo_goc + ph + f'\\begin{{tikzpicture}}[line cap=round,line join=round,every node/.style={{inner sep=0pt,font=\\fontsize{{{co:g}}}{{{co * 1.2:g}}}\\selectfont}}]\n' + '\n'.join(B) + '\n\\end{tikzpicture}%\n'
+    return tex_
 
 
 def _phong(DG, pkg, f, v, kt, de, ch, chat):

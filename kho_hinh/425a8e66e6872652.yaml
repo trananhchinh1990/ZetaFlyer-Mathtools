@@ -3,7 +3,7 @@ ti_le: 1.815
 muc:
 - de: e5a043a61db6
   nguon: C8B2b FIG006
-  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  duyet: '"cac hinh khac deu dat" (2026-12-29, PDF 31 hình chờ duyệt)'
   loai: ve
   khai:
     cham: tat_ca
@@ -257,11 +257,11 @@ muc:
 
     \node at (8.783,-1.373) {$1$};
 
-    \node at (8.385,-1.689) {$2$};
+    \node at (8.400,-2.097) {$2$};
 
-    \node at (7.840,-1.760) {$3$};
+    \node at (7.924,-1.922) {$3$};
 
-    \node at (7.492,-1.263) {$4$};
+    \node at (7.477,-1.179) {$4$};
 
     \end{tikzpicture}%
 

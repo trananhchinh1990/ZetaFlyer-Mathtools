@@ -1,5 +1,8 @@
 # CHANGELOG — mathdb_tools
 
+## 29b (2026-12-29)
+- (1) `ngu_canh.py` (mới): số đo góc phải nằm giữa hai cạnh tạo góc, chữ bán kính phải sát bán kính; mẫu `phang` CHẶN khi sai, bắt model đọc lại đề và khai `goc … nhan` / `nhan_canh` thay cho `chu`; (2) kho hình: nạp 11 hình (4.4: 3, C3 2B: 4, C4 LT02: 2, C5 3.3: 2), sửa chỗ đặt nhãn của 17 hình; (3) kiemthu +2 ca `29b_*`.
+
 ## 29a (2026-12-29)
 - (1) `dung.py` mẫu `do_thi`: hàm phân thức không còn làm máy dừng; `so_x`/`so_y`/`diem`/`giong`/`doan` nhận "pi/2", "sqrt(2)", chữ `{tai, nhan}`, không in 3,14159; (2) `mau_don.py` (mới): mẫu `truc_so`, `so_do_cay`, `ven`, `oxy` (đường tròn, elip, hypebol, đường thẳng), máy kiểm tổng xác suất, số phần tử, tọa độ so với đề; (3) gợi ý loại hình: Ven không vào biểu đồ cột, thiết diện hình chóp không vào `khoi_td`, đồ thị đỉnh–cạnh không vào `do_thi`; (4) `nhancheck`: miền tô không tính là nét, mảnh chữ gán đúng nhãn; hình lắp lại từ kho chỉ chặn nhãn đè thật; (5) kho hình: nạp 3 hình đã duyệt của 4.4 và 3B (tứ diện, hình hộp, BBT; BBT chỉ để tham khảo vì không khóa được đề); (6) kiemthu +11 ca `29a_*` (thêm ca hàm `nhancheck`).
 

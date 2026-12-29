@@ -1,4 +1,4 @@
-# QUY TẮC VẼ LẠI HÌNH — MathDB · V5.6 · 2026-12-29 (tools 29a; lịch sử thay đổi: `CHANGELOG.md`)
+# QUY TẮC VẼ LẠI HÌNH — MathDB · V5.6 · 2026-12-29 (tools 29b; lịch sử thay đổi: `CHANGELOG.md`)
 
 Bộ quy tắc DUY NHẤT cho mọi hình, bảng, ảnh trong gói MathDB, và cho hình phẳng của tài liệu học / sổ tay (G22). SKILL mục 4.2 trỏ về đây;
 - `SCENE_ICON_RULES.md` cũ đã gộp vào mục 4.6. Loại 6–11 **bắt buộc chạy qua `figflow.py`** (mục 3.1): máy quy định thứ tự bước, đầu vào bắt buộc và cửa chặn — không làm tay theo trí nhớ. Công cụ con: RUNBOOK mục 2–2b. Đổi quy tắc → sửa thẳng file này, xóa dòng cũ.
@@ -188,6 +188,8 @@ Ngoại lệ: số/nhãn ghi trên hình sai so với đề → G4 (báo, ngư�
     Gốc trái đề → vẽ theo đề + `goc_sai: "gốc vẽ …, đề cho …"` (bắt buộc nêu chỗ sai; các chỗ lệch gộp thành một QA). Báo nhầm → `bo_qua: {"B-E": "lý do"}`.
   - Nhiều hình cùng cấu hình: khai một hình đầy đủ, hình sau `ke_thua: FIGnnn` + phần thêm (`bo_net`, `bo_diem` để bớt); máy tự đổi tọa độ sang ảnh mới.
   - Hình lý thuyết ngoài câu: `goi_y` chỉ ghi gợi ý vào figplan, model tự thêm khối khai. Mẫu: `mau/dung_phang_example.yaml`.
+  5f. **Nhãn đúng ngữ cảnh** (mọi đường vẽ): đọc ĐỀ trước khi đặt hoặc dời nhãn. Số đo góc nằm GIỮA hai cạnh tạo góc, gần đỉnh; chữ bán kính, độ dài nằm SÁT đúng đoạn nó chỉ. Chật thì giảm cỡ chữ, không đẩy nhãn ra xa.
+  - Mẫu `phang`: `goc: [{goc: ABC, so: 0, nhan: "$30^\\circ$"}]`, `nhan_canh: {OA: "$R$"}`; không dùng `chu`. Máy kiểm bằng `ngu_canh.py` (CHẶN); hình vẽ tay: `python3 tools/ngu_canh.py fig/F.tex`.
   5e. **`truc_so` · `so_do_cay` · `ven` · `oxy`** (`mau_don.py`, cú pháp đủ ở đầu file): model khai tập hợp / nhánh + xác suất / số từng miền rời / tọa độ + phương trình của đề, không đo ảnh.
   - CHẶN: tổng xác suất các nhánh cùng gốc khác 1, tổng số phần tử khác đề, tọa độ khai khác tọa độ trong đề, điểm không thuộc đường đã khai (`thuoc`).
   - Máy KHÔNG so nét với gốc: xem ảnh so sánh; `oxy` vẽ hai trục cùng đơn vị (đường tròn phải tròn).

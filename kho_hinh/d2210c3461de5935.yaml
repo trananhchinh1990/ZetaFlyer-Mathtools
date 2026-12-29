@@ -3,7 +3,7 @@ ti_le: 1.0
 muc:
 - de: e44e7ccb52c5
   nguon: C910 FIG087
-  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  duyet: '"cac hinh khac deu dat" (2026-12-29, PDF 31 hình chờ duyệt)'
   loai: ve
   khai:
     mau_hinh: khoi_tron
@@ -74,7 +74,7 @@ muc:
 
     \node at (3.242,-1.632) {$5$ cm};
 
-    \node at (3.861,-2.843) {$6$ cm};
+    \node at (3.763,-2.877) {$6$ cm};
 
     \end{tikzpicture}%
 
