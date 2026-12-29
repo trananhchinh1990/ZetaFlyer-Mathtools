@@ -3,7 +3,7 @@ ti_le: 0.965
 muc:
 - de: ace31b247f35
   nguon: C910 FIG105
-  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  duyet: '"ok, duyet ba hinh" (2026-12-29)'
   loai: ve
   khai:
     mau_hinh: khoi_tron
@@ -76,16 +76,17 @@ muc:
       A: ''
     chu:
     - - $r'$
-      - 540
-      - 614
+      - 546
+      - 601
     - - $h'$
-      - 603
-      - 690
+      - 595
+      - 656
     bo_qua:
       M-_Am: vạch gạch mặt nước
       N-_l: vạch gạch mặt nước
       _q-N: bán kính r' vẽ đứt
       mực: vạch gạch xanh của mặt nước, thay bằng tô phẳng
+    phong: 1.5
   tex: '% FIG105 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
 
     % d = vuong_goc O OA
@@ -118,49 +119,50 @@ muc:
 
     % _c = doi_xung _C U
 
-    \definecolor{phma}{HTML}{000088}\definecolor{phmb}{HTML}{00FF00}\definecolor{phmc}{HTML}{770000}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
+    \definecolor{phma}{HTML}{000088}\definecolor{phmb}{HTML}{00FF00}\definecolor{phmd}{HTML}{006400}\definecolor{phmc}{HTML}{770000}\begin{tikzpicture}[line cap=round,line join=round,every node/.style={inner
+    sep=0pt,font=\fontsize{9.5}{11.4}\selectfont}]
 
-    \coordinate (pO) at (1.696,-4.278);
+    \coordinate (pO) at (2.544,-6.417);
 
-    \coordinate (pA) at (3.186,-4.278);
+    \coordinate (pA) at (4.779,-6.417);
 
-    \coordinate (pK) at (1.696,-2.504);
+    \coordinate (pK) at (2.544,-3.756);
 
-    \coordinate (pS) at (1.696,-0.730);
+    \coordinate (pS) at (2.544,-1.095);
 
-    \coordinate (pM) at (1.696,-3.710);
+    \coordinate (pM) at (2.544,-5.565);
 
-    \coordinate (p_B) at (3.186,-2.504);
+    \coordinate (p_B) at (4.779,-3.756);
 
-    \coordinate (p_a) at (0.205,-4.278);
+    \coordinate (p_a) at (0.307,-6.417);
 
-    \coordinate (p_b) at (0.205,-2.504);
+    \coordinate (p_b) at (0.307,-3.756);
 
-    \coordinate (pV) at (4.913,-4.285);
+    \coordinate (pV) at (7.370,-6.428);
 
-    \coordinate (p_E) at (6.403,-4.285);
+    \coordinate (p_E) at (9.604,-6.428);
 
-    \coordinate (pU) at (4.913,-2.511);
+    \coordinate (pU) at (7.370,-3.767);
 
-    \coordinate (pT) at (4.913,-6.059);
+    \coordinate (pT) at (7.370,-9.088);
 
-    \coordinate (pN) at (4.913,-5.172);
+    \coordinate (pN) at (7.370,-7.758);
 
-    \coordinate (p_C) at (6.403,-2.511);
+    \coordinate (p_C) at (9.604,-3.767);
 
-    \coordinate (p_q) at (4.167,-5.172);
+    \coordinate (p_q) at (6.250,-7.758);
 
-    \coordinate (p_e) at (3.422,-4.285);
+    \coordinate (p_e) at (5.133,-6.428);
 
-    \coordinate (p_c) at (3.422,-2.511);
+    \coordinate (p_c) at (5.133,-3.767);
 
-    \fill[fill={rgb,255:red,192;green,132;blue,76}] (3.186,-4.278)--(3.172,-4.334)--(3.131,-4.389)--(3.063,-4.442)--(2.969,-4.491)--(2.852,-4.537)--(2.713,-4.578)--(2.555,-4.613)--(2.381,-4.642)--(2.195,-4.665)--(1.999,-4.680)--(1.797,-4.687)--(1.594,-4.687)--(1.392,-4.680)--(1.196,-4.665)--(1.010,-4.642)--(0.836,-4.613)--(0.678,-4.578)--(0.539,-4.537)--(0.422,-4.491)--(0.328,-4.442)--(0.260,-4.389)--(0.219,-4.334)--(0.205,-4.278)--(0.205,-3.710)--(0.219,-3.655)--(0.260,-3.600)--(0.328,-3.547)--(0.422,-3.497)--(0.539,-3.452)--(0.678,-3.411)--(0.836,-3.375)--(1.010,-3.346)--(1.196,-3.324)--(1.392,-3.309)--(1.594,-3.301)--(1.797,-3.301)--(1.999,-3.309)--(2.195,-3.324)--(2.381,-3.346)--(2.555,-3.375)--(2.713,-3.411)--(2.852,-3.452)--(2.969,-3.497)--(3.063,-3.547)--(3.131,-3.600)--(3.172,-3.655)--(3.186,-3.710)--cycle;
+    \fill[fill={rgb,255:red,192;green,132;blue,76}] (4.779,-6.417)--(4.758,-6.501)--(4.696,-6.584)--(4.595,-6.663)--(4.454,-6.736)--(4.278,-6.806)--(4.069,-6.867)--(3.833,-6.920)--(3.571,-6.963)--(3.292,-6.998)--(2.998,-7.020)--(2.696,-7.030)--(2.391,-7.030)--(2.088,-7.020)--(1.794,-6.998)--(1.515,-6.963)--(1.254,-6.920)--(1.017,-6.867)--(0.808,-6.806)--(0.633,-6.736)--(0.492,-6.663)--(0.390,-6.584)--(0.329,-6.501)--(0.307,-6.417)--(0.307,-5.565)--(0.329,-5.482)--(0.390,-5.400)--(0.492,-5.321)--(0.633,-5.245)--(0.808,-5.178)--(1.017,-5.117)--(1.254,-5.062)--(1.515,-5.019)--(1.794,-4.986)--(2.088,-4.963)--(2.391,-4.952)--(2.696,-4.952)--(2.998,-4.963)--(3.292,-4.986)--(3.571,-5.019)--(3.833,-5.062)--(4.069,-5.117)--(4.278,-5.178)--(4.454,-5.245)--(4.595,-5.321)--(4.696,-5.400)--(4.758,-5.482)--(4.779,-5.565)--cycle;
 
-    \fill[fill={rgb,255:red,144;green,240;blue,144}] (1.696,-3.710) ellipse[x radius=1.491,y radius=0.410];
+    \fill[fill={rgb,255:red,144;green,240;blue,144}] (2.544,-5.565) ellipse[x radius=2.237,y radius=0.615];
 
-    \fill[fill={rgb,255:red,192;green,132;blue,76}] (4.913,-6.059)--(4.188,-5.219)--(4.172,-5.194)--(4.167,-5.169)--(4.175,-5.143)--(4.193,-5.118)--(4.223,-5.094)--(4.263,-5.071)--(4.314,-5.050)--(4.374,-5.030)--(4.442,-5.013)--(4.517,-4.998)--(4.598,-4.986)--(4.685,-4.977)--(4.774,-4.970)--(4.866,-4.967)--(4.959,-4.967)--(5.051,-4.970)--(5.141,-4.977)--(5.227,-4.986)--(5.308,-4.998)--(5.384,-5.013)--(5.452,-5.030)--(5.511,-5.050)--(5.562,-5.071)--(5.602,-5.094)--(5.632,-5.118)--(5.651,-5.143)--(5.658,-5.169)--(5.653,-5.194)--(5.638,-5.219)--cycle;
+    \fill[fill={rgb,255:red,192;green,132;blue,76}] (7.370,-9.088)--(6.282,-7.829)--(6.258,-7.791)--(6.250,-7.753)--(6.262,-7.714)--(6.289,-7.677)--(6.335,-7.641)--(6.394,-7.606)--(6.471,-7.575)--(6.561,-7.545)--(6.663,-7.519)--(6.776,-7.497)--(6.897,-7.479)--(7.027,-7.466)--(7.161,-7.455)--(7.299,-7.450)--(7.438,-7.450)--(7.577,-7.455)--(7.712,-7.466)--(7.841,-7.479)--(7.962,-7.497)--(8.076,-7.519)--(8.178,-7.545)--(8.267,-7.575)--(8.343,-7.606)--(8.403,-7.641)--(8.448,-7.677)--(8.476,-7.714)--(8.487,-7.753)--(8.479,-7.791)--(8.457,-7.829)--cycle;
 
-    \fill[fill={rgb,255:red,144;green,240;blue,144}] (4.913,-5.172) ellipse[x radius=0.745,y radius=0.205];
+    \fill[fill={rgb,255:red,144;green,240;blue,144}] (7.370,-7.758) ellipse[x radius=1.117,y radius=0.307];
 
     \draw[mdb canh] (p_c)--(p_C);
 
@@ -174,63 +176,63 @@ muc:
 
     \draw[mdb phu,phma] (pU)--(pT);
 
-    \draw[mdb phu,phmb] (p_q)--(pN);
+    \draw[mdb phu,phmd] (p_q)--(pN);
 
-    \draw[mdb canh,phma] (0.205,-4.278)--(0.205,-2.504);
+    \draw[mdb canh,phma] (0.307,-6.417)--(0.307,-3.756);
 
-    \draw[mdb canh,phma] (3.186,-4.278)--(3.186,-2.504);
+    \draw[mdb canh,phma] (4.779,-6.417)--(4.779,-3.756);
 
-    \draw[mdb canh,phma] (3.146,-2.409)--(1.696,-0.730);
+    \draw[mdb canh,phma] (4.719,-3.613)--(2.544,-1.095);
 
-    \draw[mdb canh,phma] (0.245,-2.409)--(1.696,-0.730);
+    \draw[mdb canh,phma] (0.367,-3.613)--(2.544,-1.095);
 
-    \draw[mdb canh,phma] (3.422,-4.285)--(3.422,-2.511);
+    \draw[mdb canh,phma] (5.133,-6.428)--(5.133,-3.767);
 
-    \draw[mdb canh,phma] (6.403,-4.285)--(6.403,-2.511);
+    \draw[mdb canh,phma] (9.604,-6.428)--(9.604,-3.767);
 
-    \draw[mdb canh,phma] (6.363,-4.380)--(4.913,-6.059);
+    \draw[mdb canh,phma] (9.545,-6.570)--(7.370,-9.088);
 
-    \draw[mdb canh,phma] (3.462,-4.380)--(4.913,-6.059);
+    \draw[mdb canh,phma] (5.193,-6.570)--(7.370,-9.088);
 
-    \draw[mdb canh] (0.205,-4.278) arc[start angle=180.00,end angle=360.00,x radius=1.491,y radius=0.410];
+    \draw[mdb canh] (0.307,-6.417) arc[start angle=180.00,end angle=360.00,x radius=2.237,y radius=0.615];
 
-    \draw[mdb phu,phmb] (3.186,-4.278) arc[start angle=0.00,end angle=180.00,x radius=1.491,y radius=0.410];
+    \draw[mdb phu,phmb] (4.779,-6.417) arc[start angle=0.00,end angle=180.00,x radius=2.237,y radius=0.615];
 
-    \draw[mdb canh] (0.245,-2.409) arc[start angle=166.64,end angle=373.36,x radius=1.491,y radius=0.410];
+    \draw[mdb canh] (0.367,-3.613) arc[start angle=166.64,end angle=373.36,x radius=2.237,y radius=0.615];
 
-    \draw[mdb phu] (3.146,-2.409) arc[start angle=13.36,end angle=166.64,x radius=1.491,y radius=0.410];
+    \draw[mdb phu] (4.719,-3.613) arc[start angle=13.36,end angle=166.64,x radius=2.237,y radius=0.615];
 
-    \draw[mdb canh] (3.422,-4.285) arc[start angle=180.00,end angle=360.00,x radius=1.491,y radius=0.410];
+    \draw[mdb canh] (5.133,-6.428) arc[start angle=180.00,end angle=360.00,x radius=2.237,y radius=0.615];
 
-    \draw[mdb phu] (6.403,-4.285) arc[start angle=0.00,end angle=180.00,x radius=1.491,y radius=0.410];
+    \draw[mdb phu] (9.604,-6.428) arc[start angle=0.00,end angle=180.00,x radius=2.237,y radius=0.615];
 
-    \draw[mdb canh] (4.913,-2.511) ellipse[x radius=1.491,y radius=0.410];
+    \draw[mdb canh] (7.370,-3.767) ellipse[x radius=2.237,y radius=0.615];
 
-    \draw[mdb canh,phmb] (1.696,-3.710) ellipse[x radius=1.491,y radius=0.410];
+    \draw[mdb canh,phmb] (2.544,-5.565) ellipse[x radius=2.237,y radius=0.615];
 
-    \draw[mdb canh] (4.913,-5.172) ellipse[x radius=0.745,y radius=0.205];
+    \draw[mdb canh] (7.370,-7.758) ellipse[x radius=1.117,y radius=0.307];
 
     \foreach \p in {pS,pK,pM,pO,pU,pV,pN,pT} \fill[phmc] (\p) circle[radius=1.15pt];
 
-    \node at (5.084,-5.172) {$N$};
+    \node at (7.540,-7.758) {$N$};
 
-    \node at (1.529,-4.477) {$O$};
+    \node at (2.377,-6.616) {$O$};
 
-    \node at (1.918,-2.318) {$O''$};
+    \node at (2.766,-3.570) {$O''$};
 
-    \node at (5.135,-4.471) {$O''$};
+    \node at (7.591,-6.614) {$O''$};
 
-    \node at (1.896,-3.638) {$M$};
+    \node at (2.828,-5.493) {$M$};
 
-    \node at (5.080,-2.312) {$O$};
+    \node at (7.537,-3.567) {$O$};
 
-    \node at (1.696,-0.507) {$S$};
+    \node at (2.544,-0.872) {$S$};
 
-    \node at (4.913,-6.282) {$S$};
+    \node at (7.370,-9.311) {$S$};
 
-    \node at (4.574,-5.201) {$r''$};
+    \node at (6.950,-7.606) {\fontsize{7.5}{9}\selectfont$r''$};
 
-    \node at (5.107,-5.844) {$h''$};
+    \node at (7.580,-8.318) {$h''$};
 
     \end{tikzpicture}%
 

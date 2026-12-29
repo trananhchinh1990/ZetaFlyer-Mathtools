@@ -1,4 +1,4 @@
-# mathdb_tools_2026-12-29b
+# mathdb_tools_2026-12-29c
 
 > **Bản chuẩn: repo GitHub `trananhchinh1990/ZetaFlyer-Mathtools`, nhánh `main`. Khi gửi zip: luôn CẢ BỘ, không bao giờ zip chỉ gồm file cập nhật** (SKILL mục 0).
 
@@ -15,6 +15,8 @@ Mỗi lần sửa: tăng chữ cuối (…25e → …25f) ở dòng đầu file 
 Zip (chỉ khi người dùng yêu cầu hoặc không push được): `git archive --prefix=mathdb_tools_<ngày><chữ>/ -o mathdb_tools_<ngày><chữ>.zip HEAD` — luôn cả bộ.
 
 ## Nhật ký (chi tiết: `CHANGELOG.md`)
+
+29c (2026-12-29): kho hình: thay 3 hình đã sửa nhãn (C8B2a FIG015, C910 FIG076, FIG105); QUY_TAC_VE_HINH mục 5f: số đo góc sát đỉnh, bán kính trong khối nét đứt/mảnh, chật thì phóng to hình.
 
 29b (2026-12-29): (1) `ngu_canh.py` (mới): số đo góc phải nằm giữa hai cạnh tạo góc, chữ bán kính phải sát bán kính; mẫu `phang` CHẶN khi sai, bắt model đọc lại đề và khai `goc … nhan` / `nhan_canh` thay cho `chu`; (2) kho hình: nạp 11 hình (4.4: 3, C3 2B: 4, C4 LT02: 2, C5 3.3: 2), sửa chỗ đặt nhãn của 17 hình; (3) kiemthu +2 ca `29b_*`.
 

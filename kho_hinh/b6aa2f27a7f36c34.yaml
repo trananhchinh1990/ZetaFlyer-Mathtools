@@ -3,7 +3,7 @@ ti_le: 2.506
 muc:
 - de: 788fa4193ab6
   nguon: C8B2a FIG015
-  duyet: A (2026-12-25, duyệt 8 PDF so sánh)
+  duyet: '"ok, duyet ba hinh" (2026-12-29)'
   loai: ve
   khai:
     mau_hinh: phang
@@ -25,20 +25,20 @@ muc:
     - B
     - C
     - D
-    chu:
-    - - $7x$
-      - 342
-      - 74
-    - - $4x$
-      - 270
-      - 158
-    - - $3x$
-      - 437
-      - 224
     goc_sai: gốc vẽ góc ABC khoảng 115 độ, đề cho 7x = 126 độ
     kiem:
     - A B C D cung_tron
     - goc BAD = 108
+    goc:
+    - goc: ABC
+      so: 0
+      nhan: $7x$
+    - goc: BCD
+      so: 0
+      nhan: $4x$
+    - goc: ADC
+      so: 0
+      nhan: $3x$
   tex: '% FIG015 — hình phẳng dựng theo đề (dung.py mẫu phang). Các bước dựng:
 
 
@@ -70,7 +70,7 @@ muc:
 
     \node at (8.163,-0.811) {$A$};
 
-    \node at (6.008,-1.247) {$B$};
+    \node at (5.640,-0.860) {$B$};
 
     \node at (4.254,-2.929) {$C$};
 
@@ -78,11 +78,11 @@ muc:
 
     \node at (7.075,-3.430) {$O$};
 
-    \node at (6.587,-1.235) {$7x$};
+    \node at (5.985,-1.250) {$7x$};
 
-    \node at (5.144,-2.650) {$4x$};
+    \node at (4.885,-2.789) {$4x$};
 
-    \node at (8.078,-4.116) {$3x$};
+    \node at (8.719,-4.035) {$3x$};
 
     \end{tikzpicture}%
 
