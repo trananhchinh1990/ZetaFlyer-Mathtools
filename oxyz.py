@@ -40,6 +40,9 @@ Model khai (CFG/dung.yaml) — chỉ dữ kiện của ĐỀ:
                                      # [24e] thêm `nen: true` = nền trắng (chỗ chật, nét buộc đi qua sát chữ — như gốc)
   goc_vuong: [[B, C, D]]             # [24c] ký hiệu góc vuông tại đỉnh GIỮA (góc BCD) — chép từ hình gốc
   nhan_canh: {O-A: "$a$"}            # [24c] nhãn độ dài đặt giữa đoạn (đoạn không cần có trong `canh`)
+[30a] PHÉP CHIẾU THEO GỐC (tự động, không khai gì thêm): hình có hệ trục, không mặt cầu -> máy khớp tọa độ của đề lên ảnh gốc rồi dựng bằng chính
+  phép chiếu đó: bố cục, hướng trục, độ co giống gốc. `huong_truc` nên khai (nhìn gốc) để khớp nhanh; tắt: `giu_chieu: true`.
+  Hình khối KHÔNG vẽ hệ trục: khai `goc_px` 4 đỉnh không đồng phẳng + `khuat` các cạnh gốc vẽ đứt -> đúng hướng nhìn của gốc.
 Máy: chiếu song song, nét khuất (tia nhìn cắt mặt khối), nhãn không đè nét, co theo cỡ in Word.
 [24e/24f] so_net: khớp phép chiếu lên ảnh gốc, đo từng đoạn LIỀN/ĐỨT trên gốc, đối chiếu với nét khuất THEO ĐỀ ở hướng nhìn của gốc:
   gốc sai đề -> QA (giữ đúng đề); gốc đúng đề mà bản dựng khác (cùng hướng nhìn) -> CHẶN.
@@ -185,7 +188,7 @@ def chieu_vg(v, X=None):
     return _vg(U, F, float(c.get('phuong_vi', 25)), float(c.get('do_cao', 18)), float(c.get('xoay', 0)))
 
 
-KHOP, FRONT = [], []
+KHOP, FRONT, TH0, LECH = [], [], [], []
 
 
 def mat_truoc(A, d):
@@ -218,6 +221,75 @@ def chieu(v, X=None):
     A = np.column_stack(E)                                             # 2×3: (x, y, z) -> mặt phẳng hình (y lên)
     d = np.linalg.svd(A)[2][-1]; d = d if d[2] > 1e-9 or (abs(d[2]) < 1e-9 and d[0] > 0) else -d   # hướng về phía người nhìn (nhìn từ trên xuống)
     return A, d
+
+
+def nan_thang(M, X, canh):
+    """[30a] phép chiếu đo từ ảnh lệch vài phần nghìn: cạnh gần ngang/đứng (≤ 2°) -> đúng ngang/đứng (sửa ma trận chiếu, không sửa tọa độ)"""
+    M = M.copy(); L = []
+    for e in canh:
+        a, b = e.split('-')[:2]
+        if a not in X or b not in X: continue
+        u = X[b] - X[a]; q = M @ u; n = np.linalg.norm(q)
+        if n < 1e-9: continue
+        for r in (0, 1):                                               # r = 1: ngang (tung độ ảnh = 0), r = 0: đứng
+            if abs(q[r]) / n < math.sin(math.radians(2.0)): L.append((abs(q[r]) / n, r, u / np.linalg.norm(u)))
+    for r in (0, 1):
+        Q = []
+        for _, r_, u in sorted(L, key=lambda z: z[0]):
+            if r_ != r: continue
+            w = u - sum(((u @ q_) * q_ for q_ in Q), np.zeros(3)); n = np.linalg.norm(w)
+            if n > 1e-3 and len(Q) < 2: Q.append(w / n)
+        for q_ in Q: M[r] = M[r] - (M[r] @ q_) * q_
+    return M
+
+
+def chieu_theo_goc(D, pkg, f, v, X):
+    """[30a] PHÉP CHIẾU CỦA ẢNH GỐC: khớp tọa độ của đề lên mực gốc (phần khớp của so_net) rồi DÙNG LUÔN phép chiếu đó để dựng ->
+    bố cục, hướng trục, độ co giống gốc mà không phải đọc px (L12_C5_2_4: 32 hình phải để ảnh vì `huong_truc` không diễn tả được bố cục).
+    Tự chạy khi: có ảnh gốc, không có mặt cầu, không khai `chieu` / `goc_px` / `giu_chieu`. Khớp kém -> None (dựng theo `huong_truc` như cũ)."""
+    gp = [(k, q) for k, q in (v.get('goc_px') or {}).items() if k in X]
+    if len(gp) >= 4 and not v.get('cau') and not v.get('tron') and not v.get('chieu') and not v.get('giu_chieu'):   # hình khối KHÔNG có hệ trục: 4 điểm không đồng phẳng định đúng một phép chiếu
+        P_ = np.array([np.r_[X[k], 1.0] for k, _ in gp]); Q_ = np.array([[float(q[0]), -float(q[1])] for _, q in gp])
+        if np.linalg.matrix_rank(P_, tol=1e-6 * np.abs(P_).max()) == 4:
+            N_ = np.linalg.lstsq(P_, Q_, rcond=None)[0].T; M = N_[:, :3]; lech = float(np.abs(P_ @ N_.T - Q_).max())
+            if lech > 12: D.qa(f, f'GỐC VẼ LỆCH — các điểm goc_px lệch tới {lech:.0f} px so với mọi phép chiếu của tọa độ đề; kiểm lại px và tọa độ')
+            M = nan_thang(M / np.linalg.norm(M, axis=0).max(), X, list(v.get('canh') or [])); d = np.cross(M[0], M[1]); d = d / np.linalg.norm(d)
+            if v.get('khoi') and v.get('khuat'):                       # nhìn từ phía nào: phía làm các cạnh `khuat` (gốc vẽ đứt) khuất thật
+                from scipy.spatial import ConvexHull
+                tn = list(v['khoi']); F_ = [[tn[i] for i in t_] for t_ in ConvexHull(np.array([X[k] for k in tn])).simplices]
+                dem = lambda dd: sum(bi_che((X[a] + X[b]) / 2, dd, F_, X) for a, b in (e.split('-') for e in v['khuat']) if a in X and b in X)   # noqa: E731
+                if dem(-d) > dem(d): d = -d
+            elif d[2] < 0: d = -d
+            print(f'  phép chiếu theo gốc: từ {len(gp)} điểm goc_px, lệch tối đa {lech:.1f} px'); return M, d
+    if v.get('cau') or v.get('tron') or v.get('goc_px') or v.get('chieu') or v.get('giu_chieu') or v.get('ti_le_x'): return None
+    try: D.anh(D.goc_png(pkg, f))
+    except (Exception, SystemExit): return None
+    A, _ = chieu(v, X); SEG = []
+    for e in list(v.get('canh') or []) + list(v.get('vecto') or []):
+        a, b = e.split('-')
+        if a in X and b in X: SEG.append((e, X[a], X[b], False))
+    if len(SEG) < 5: return None                                       # quá ít nét: nhiều phép chiếu khớp như nhau
+    if v.get('truc', 'O' in X):
+        ext = max(float(np.abs(p).max()) for p in X.values())
+        for i, t in enumerate('xyz'):
+            m = max(0.0, max(p[i] for p in X.values())); SEG.append((f'O-_{t}', np.zeros(3), np.eye(3)[i] * (m + 0.25 * ext if m > 1e-9 else 0.6 * ext), False))
+    Z = np.array([q for _, p0, p1, _ in SEG for q in (p0, p1)])
+    be = np.maximum(Z.max(0) - Z.min(0), 1e-9); SC = [(t, p0 / be, p1 / be, k) for t, p0, p1, k in SEG]   # đơn vị ba trục chênh nhau (6a, 8a, 12a) -> chia theo bề rộng từng trục
+    def dat(k):                                                          # đạt: cả hình khớp, hoặc ≥ 70% chiều dài nét khớp chặt (phần còn lại = điểm gốc đặt lệch)
+        if not k: return False
+        tot = sum(l for _, _, l in k[3]) or 1.0; sai = 1.5 * max(1.0, tot / len(k[3]) / 200); tot_ok = sum(l for _, c, l in k[3] if c <= sai) / tot
+        return (k[1] <= 1.6 and k[2] >= 0.7) or (k[1] <= 0.8 and k[2] >= 0.6) or (tot_ok >= 0.7 and sum(c <= sai for _, c, _ in k[3]) >= 5 and k[2] >= 0.6)
+    kq = so_net(D, pkg, f, v, SC, lambda p: A @ (p * be), chi_khop=True)
+    if not kq: return None
+    if not dat(kq): kq = min((kq, so_net(D, pkg, f, v, SC, lambda p: A @ (p * be), chi_khop='rong')), key=lambda k: k[1] - 4 * k[2])   # `huong_truc` khai sai: dò mọi hướng
+    th, lech, phu, doan_ = kq; th = np.r_[(th[:6].reshape(2, 3) / be).ravel(), th[6:]]; M = np.diag([1.0, -1.0]) @ th[:6].reshape(2, 3); M = M / np.linalg.norm(M, axis=0).max()
+    print(f'  phép chiếu theo gốc: lệch {lech:.2f} px, phủ mực {phu:.0%}')
+    if not dat(kq):
+        D.qa(f, f'không khớp được phép chiếu của gốc (lệch {lech:.1f} px, phủ {phu:.0%}) -> dựng theo `huong_truc`, bố cục có thể khác gốc; kiểm lại tọa độ/cạnh khai và `huong_truc`'); return None
+    xa = [t for t, c, _ in doan_ if c > 3.0]; LECH[:] = [t for t, c, _ in doan_ if c > 1.3]   # > 3 px: báo; > 1,3 px: mực của nét lệch có thể bị tưởng là chữ -> ký hiệu thiếu chỉ báo, không chặn
+    if xa: D.qa(f, 'GỐC VẼ LỆCH — đoạn ' + ', '.join(xa[:8]) + ' trên gốc không nằm đúng chỗ theo tọa độ của đề; bản dựng theo đề (kiểm lại tọa độ khai của các điểm này)')
+    TH0.append(th); M = nan_thang(M, X, list(v.get('canh') or [])); d = np.cross(M[0], M[1]); d = d / np.linalg.norm(d)
+    return M, (d if d[2] > 1e-9 or (abs(d[2]) <= 1e-9 and d[0] > 0) else -d)
 
 
 def bi_che(P, d, F, X):
@@ -326,7 +398,12 @@ def kiem_khoi(D, pkg, f, v, de):
     Trước: khai 5 cạnh của hình hộp vẫn qua mọi cửa (4_4 FIG004). Miễn: `bo_khoi: "lý do"`; hình đã duyệt ở gói giao -> QA."""
     t = (de or ('', '', ''))[2] if isinstance(de, tuple) else ''
     import khoi_de
-    td, tc = khoi_de.thieu(t, v.get('diem'), v.get('canh'))
+    ten = {}                                                           # [30a] A_1 có nhãn $A'$ = điểm A' của đề
+    for k, n_ in (v.get('nhan') or {}).items():
+        m = re.fullmatch(r"\$([A-Z])('+)\$", str(n_.get('chu') if isinstance(n_, dict) else n_))
+        if m: ten[k] = m[1] + m[2]
+    dt = lambda k: ten.get(k, k)                                        # noqa: E731
+    td, tc = khoi_de.thieu(t, {dt(k): x for k, x in (v.get('diem') or {}).items()}, ['-'.join(map(dt, e.split('-'))) for e in v.get('canh') or []])
     if not (td or tc): return
     msg = 'THIẾU ĐỈNH/CẠNH của khối trong đề: ' + (f'đỉnh {td} ' if td else '') + (f'cạnh {tc}' if tc else '') + \
           ' — thêm vào dung.yaml (`python3 tools/khoi_de.py thu "<đề>"` in khung đủ), hoặc `bo_khoi: "lý do"` nếu gốc chỉ vẽ một phần'
@@ -341,8 +418,11 @@ def mau_goc(D, pkg, f):
         from PIL import Image
         a = np.asarray(Image.open(D.goc_png(pkg, f)).convert('RGB')).astype(int)
     except (Exception, SystemExit): return None, None   # không có ảnh gốc (ca kiểm thử, hình chưa có gốc): giữ đen
+    from scipy.ndimage import binary_dilation, binary_opening, minimum_filter
     s = a.max(2) - a.min(2); m = (s > 60) & (a.max(2) > 40)
-    if m.mean() < 0.003: return None, None
+    mang = binary_dilation(binary_opening(a.min(2) < 235, np.ones((13, 13), bool)), iterations=2); mang &= a.max(2) > 150   # [30a] mảng tô (mặt hồng, xanh) không phải màu nét
+    m &= ~mang; sang = a.sum(2); loi = (sang < 480) & (sang == minimum_filter(sang, 3)) & ~mang   # lõi nét = điểm tối nhất quanh nó
+    if m.mean() < 0.003 or (loi.sum() > 30 and (s[loi] > 60).mean() < 0.25): return None, None      # lõi đen, chỉ viền có màu = khử răng cưa ClearType (L12_C5_2_4 FIG029 từng bị vẽ xanh)
     px = a[m]; mx = px.max(1); mn = px.min(1); d = np.maximum(mx - mn, 1)
     r, g, b = px[:, 0], px[:, 1], px[:, 2]
     h = np.where(mx == r, ((g - b) / d) % 6, np.where(mx == g, (b - r) / d + 2, (r - g) / d + 4)) * 60
@@ -350,9 +430,25 @@ def mau_goc(D, pkg, f):
     o = np.argsort(bins)[::-1]
     hx = lambda k: '%02X%02X%02X' % tuple(int(c) for c in np.median(px[(h // 20).astype(int) % 18 == k], 0))   # noqa: E731
     net = hx(o[0]); cham = None
-    k2 = o[1]
-    if bins[k2] >= 0.015 * bins[o[0]] and min(abs(int(k2) - int(o[0])), 18 - abs(int(k2) - int(o[0]))) >= 2: cham = hx(k2)
+    xa_ = lambda k, k0: min(abs(int(k) - int(k0)), 18 - abs(int(k) - int(k0)))   # noqa: E731
+    to = None                                                          # [30a] sắc của mảng tô: viền mảng tô không được nhận là màu chấm
+    if (mang & (s > 60)).sum() > 50:
+        c = np.median(a[mang & (s > 60)], 0); M_, m_ = c.max(), c.min(); d_ = max(M_ - m_, 1)
+        to = int((((c[1] - c[2]) / d_ % 6) if M_ == c[0] else ((c[2] - c[0]) / d_ + 2) if M_ == c[1] else ((c[0] - c[1]) / d_ + 4)) * 3) % 18
+    k2 = next((k for k in o[1:] if to is None or xa_(k, to) >= 2), o[1])
+    if bins[k2] >= 0.015 * bins[o[0]] and xa_(k2, o[0]) >= 2 and (to is None or xa_(k2, to) >= 2): cham = hx(k2)
     return net, cham
+
+
+def mau_mat(D, pkg, f):
+    """[30a] màu MẢNG TÔ của gốc (mặt hồng, xanh) -> hex | None (gốc tô xám / không tô: giữ `mdb xam`)"""
+    from scipy.ndimage import binary_opening
+    try: a = np.asarray(D.anh(D.goc_png(pkg, f)), float)
+    except (Exception, SystemExit): return None
+    if a.ndim < 3: return None
+    a = a[..., :3] * (255 if a.max() <= 1.5 else 1); m = binary_opening(a.min(2) < 235, np.ones((13, 13), bool))
+    if m.mean() < 0.01: return None
+    c = np.median(a[m], 0); return '%02X%02X%02X' % tuple(int(x) for x in c) if c.max() - c.min() > 25 else None
 
 
 def ve(D, pkg, f, v, kt, de):
@@ -360,9 +456,9 @@ def ve(D, pkg, f, v, kt, de):
     X = dung_diem(D, f, v.get('diem'))
     doi_chieu_de(D, f, X, de)
     kiem_khoi(D, pkg, f, v, de)                                         # [10a] khối đề nêu phải đủ đỉnh + cạnh
-    HD = khop_hinh_dang(D, pkg, f, v, X)                                # [25d] so HÌNH DẠNG với gốc: chỉ đổi tham số phép chiếu song song
+    HD = khop_hinh_dang(D, pkg, f, v, X) if v.get('cau') or v.get('tron') or v.get('chieu') else None                                # [25d] so HÌNH DẠNG với gốc: chỉ đổi tham số phép chiếu song song
     if HD: v = HD['v']
-    KHOP.clear(); FRONT.clear(); A, d = chieu(v, X)
+    KHOP.clear(); FRONT.clear(); TH0.clear(); LECH.clear(); TG = chieu_theo_goc(D, pkg, f, v, X); FRONT.clear(); A, d = TG or chieu(v, X)   # [30a]
     if KHOP:
         print(f'  khớp hướng nhìn theo gốc: phương vị {KHOP[0][0]:.1f}°, cao {KHOP[0][1]:.1f}°, xoay {KHOP[0][2]:.1f}° — lệch hướng cạnh TB {KHOP[0][3]:.1f}°')
         if KHOP[0][4]: D.qa(f, f'GỐC KHÁC ĐỀ: hướng cạnh {", ".join(KHOP[0][4])} trên gốc không khớp được với tọa độ đề ở mọi hướng nhìn -> hình vẽ đúng đề, xem trang so sánh')
@@ -393,15 +489,15 @@ def ve(D, pkg, f, v, kt, de):
         CAU.append((c_, r_, dn, vien)); P2.update({f'_cau{len(CAU)}_{i}': q_ for i, q_ in enumerate(vien[::6])})
     xs = np.array(list(P2.values())); lo, hi = xs.min(0), xs.max(0); rong = max(hi[0] - lo[0], 1e-9)
     try:
-        a_ = D.anh(D.goc_png(pkg, f)); H_, W_ = a_.shape[:2]; rong_cm = D.khung_in(kt, f, W_, H_) * W_ / D.PT
-    except (Exception, SystemExit): rong_cm = 5.0; D.qa(f, 'không có ảnh gốc/cỡ in -> rộng 5 cm')
+        a_ = D.anh(D.goc_png(pkg, f)); H_, W_ = a_.shape[:2]; rong_cm = D.khung_in(kt, f, W_, H_) * W_ / D.PT; co_goc = True
+    except (Exception, SystemExit): co_goc = False; rong_cm = 5.0; D.qa(f, 'không có ảnh gốc/cỡ in -> rộng 5 cm')
     s = 0.88 * rong_cm / rong; T = lambda k: tuple(float(c) for c in (P2[k] - lo) * s)
     if (v.get('chieu') or {}).get('kieu', 'xien') == 'vuong_goc':
         cc = v.get('chieu') or {}
         if 'phuong_vi' in cc or 'do_cao' in cc: D.qa(f, 'chiếu vuông góc theo góc khai tay (`chieu.phuong_vi/do_cao`) — không khớp theo gốc; bỏ hai khóa này + khai `goc_px` để máy quay theo gốc (12f)')
         elif not KHOP: D.qa(f, 'có mặt cầu, chưa khai `goc_px` (đầu các cạnh, px ảnh gốc đọc trên lưới) hoặc `huong_truc` -> hướng nhìn mặc định, có thể khác gốc (12f)')
-    elif not v.get('huong_truc') and not (v.get('chieu') or {}).get('len'): D.qa(f, 'chưa khai `huong_truc` -> hướng trục SGK mặc định; nhìn gốc rồi khai cho giống hướng gốc (G13 mục 3)')
-    V = D.Ve(f, f'oxyz {len(X)} điểm'); V.chat = bool(CAU)   # [25b] chỉ hình có mặt cầu (ca oxyz cũ không đổi)
+    elif not TG and not v.get('huong_truc') and not (v.get('chieu') or {}).get('len'): D.qa(f, 'chưa khai `huong_truc` -> hướng trục SGK mặc định; nhìn gốc rồi khai cho giống hướng gốc (G13 mục 3)')
+    V = D.Ve(f, f'oxyz {len(X)} điểm'); V.chat = bool(CAU) or co_goc   # [30a] có ảnh gốc: đặt nhãn chặt như nhancheck · [25b] chỉ hình có mặt cầu (ca oxyz cũ không đổi)
     F = []
     if v.get('khoi'):
         from scipy.spatial import ConvexHull
@@ -533,8 +629,15 @@ def ve(D, pkg, f, v, kt, de):
         m_ = tuple(float(c) for c in (A @ ((X[a] + X[b]) / 2) - lo) * s); V.neo.append(m_)
         if isinstance(txt, dict): V.nhan(m_, txt['chu'], (txt['vi_tri'],) if txt.get('vi_tri') else V.nhan.__defaults__[0])
         else: V.nhan(m_, txt)
+        q_ = re.search(r'at \((-?[\d.]+),(-?[\d.]+)\)', V.N[-1])       # [30a] nhãn phải gần ĐÚNG cạnh của nó hơn mọi cạnh khác (a√2 của OC từng nằm ngoài BC, đọc thành BC = a√2)
+        if q_:
+            c_ = np.array([float(q_[1]), float(q_[2])]); T2 = lambda p: (A @ p - lo) * s   # noqa: E731
+            def kc(p, q):
+                p, q = T2(p), T2(q); w = q - p; return float(np.linalg.norm(c_ - p - np.clip((c_ - p) @ w / max(w @ w, 1e-12), 0, 1) * w))
+            rieng = kc(X[a], X[b]); lam = [(kc(p, q), t) for t, p, q, _ in SEG if np.linalg.norm(np.cross(q - p, X[b] - X[a])) > 1e-6]
+            if lam and min(lam)[0] < 0.7 * rieng: D.qa(f, f'NHÃN SAI CHỖ — `{txt if isinstance(txt, str) else txt["chu"]}` của {e} nằm gần {min(lam)[1]} hơn: khai `vi_tri`, hoặc ghi số đo cạnh tên điểm như gốc')
     if HD: bao_cao_hinh_dang(D, f, v, X, A, SEG, HD)
-    fit = so_net(D, pkg, f, v, SEG, lambda q: (A @ q - lo) * s, F, X, d)
+    fit = so_net(D, pkg, f, v, SEG, lambda q: (A @ q - lo) * s, F, X, d, th0=TH0[0] if TH0 else None)
     ky_hieu_de(D, f, v, X, de, fit)
     return to_mau(D, pkg, f, v, V.tex())
 
@@ -548,6 +651,8 @@ def to_mau(D, pkg, f, v, tex):
         net, cham = mau_goc(D, pkg, f)
         if net: D.qa(f, f'màu gốc (máy đo): nét #{net}' + (f', chấm #{cham}' if cham else '') + " — sai thì khai `mau: {net: '#hex', cham: '#hex'}` hoặc `mau: khong`"
                      + (' · gốc có chấm màu mà chưa khai `cham: [..]` — khai các điểm gốc chấm' if cham and not v.get('cham') else ''))
+    mat = str(m['mat']).lstrip('#') if isinstance(m, dict) and m.get('mat') else (mau_mat(D, pkg, f) if v.get('mat') else None)
+    if mat: tex = tex.replace('\\fill[mdb xam]', '\\fill[mdbmat]').replace('\\begin{tikzpicture}', '\\definecolor{mdbmat}{HTML}{%s}\n\\begin{tikzpicture}' % mat, 1)
     if not (net or cham): return tex
     L = tex.split('\n'); i = next(k for k, l in enumerate(L) if l.startswith('\\begin{tikzpicture}'))
     if net:
@@ -559,7 +664,7 @@ def to_mau(D, pkg, f, v, tex):
     return '\n'.join(L)
 
 
-def so_net(D, pkg, f, v, SEG, cm, F=(), X=None, d_moi=None):
+def so_net(D, pkg, f, v, SEG, cm, F=(), X=None, d_moi=None, chi_khop=False, th0=None):
     """[24e] so nét LIỀN/ĐỨT từng đoạn với ảnh gốc (L12_C5_2_4: FIG018/028/033/039 máy đoán khuất sai mà không ai báo).
     Khớp PHÉP CHIẾU SONG SONG bất kỳ (ma trận 2×3 + tịnh tiến, 8 tham số — gốc có thể nghiêng trục khác huong_truc) từ tọa độ
     3D lên px gốc theo mực; đo tỉ lệ có mực dọc đoạn (bỏ 15% hai đầu và chỗ cắt nét khác): ≥ 86% liền, 22–86% có ≥ 2 khe
@@ -572,6 +677,20 @@ def so_net(D, pkg, f, v, SEG, cm, F=(), X=None, d_moi=None):
     try: a = D.anh(D.goc_png(pkg, f))
     except (Exception, SystemExit): D.qa(f, 'CHƯA KIỂM ĐƯỢC: liền/đứt so với gốc (so_net) — không đọc được ảnh gốc'); return
     ink = cautruc._ink(a.astype(float))[0]
+    from scipy.ndimage import binary_opening
+    mang = binary_opening(ink, np.ones((13, 13), bool))                  # [30a] MẢNG TÔ (mặt tô hồng, xanh) không phải nét: trước đây cạnh đứt viền mảng tô bị đọc là liền
+    if mang.mean() > 0.01:
+        rgb = np.asarray(a, float); rgb = rgb if rgb.ndim == 3 else rgb[..., None].repeat(3, 2)
+        ink = ink & (np.abs(rgb[..., :3] - np.median(rgb[mang][:, :3], 0)).max(2) > (60 if rgb.max() > 1.5 else 60 / 255))
+    if chi_khop == 'rong':                                               # [30a] lần thử hai: bỏ CHỮ trước khi khớp (nhãn tọa độ dài hút phép chiếu về phía chữ); giữ vạch đứt (thuôn) và nét dài
+        from scipy.ndimage import find_objects, label as _lb
+        lb, _ = _lb(ink, np.ones((3, 3))); sach = ink.copy()
+        for i_, o_ in enumerate(find_objects(lb), 1):
+            q_ = np.argwhere(lb[o_] == i_).astype(float)
+            if max(np.ptp(q_, 0)) + 1 > 34 or len(q_) < 4: continue
+            w_ = np.linalg.eigvalsh(np.cov(q_.T) + 1e-6 * np.eye(2))
+            if math.sqrt(max(w_[0], 0)) > 2.5 and math.sqrt(max(w_[0], 0) / w_[1]) > 0.25: sach[o_] &= lb[o_] != i_
+        if sach.sum() > 0.4 * ink.sum(): ink = sach
     if not SEG or ink.sum() < 50: return
     dist = distance_transform_edt(~ink); H, W = ink.shape
     P3 = np.array([q for _, p0, p1, _ in SEG for q in (p0, p1)]); P2 = np.array([cm(q) for q in P3])
@@ -596,8 +715,8 @@ def so_net(D, pkg, f, v, SEG, cm, F=(), X=None, d_moi=None):
     lo2, hi2 = P2.min(0), P2.max(0); c2 = (lo2 + hi2) / 2
     Mc = np.array([np.linalg.lstsq(np.column_stack([P3, np.ones(len(P3))]), P2[:, r], rcond=None)[0] for r in (0, 1)])
     import bo_dem                                                        # [25g] cache BỀN ngoài gói (onepass xóa V2 mỗi lượt): khóa = ảnh mực + nét dựng + phép chiếu + mã nguồn
-    khoa = bo_dem.khoa(so_net, [(t, np.round(p0, 6), np.round(p1, 6)) for t, p0, p1, _ in SEG], np.round(P2, 6), ink)
-    cu = bo_dem.doc('oxyz_net', khoa); cu = np.array(cu['th']) if cu else None
+    khoa = bo_dem.khoa(so_net, *((_goc_truc(v), chi_khop) if chi_khop else ()), [(t, np.round(p0, 6), np.round(p1, 6)) for t, p0, p1, _ in SEG], np.round(P2, 6), ink)
+    cu = bo_dem.doc('oxyz_net', khoa); cu = np.array(cu['th']) if cu else (None if th0 is None else np.asarray(th0))   # [30a] th0: đã khớp ở chieu_theo_goc, không khớp lại
     best, best_c = None, 1e9; inits = [cu] if cu is not None else []
     if cu is None:
         for k in (0.8, 0.9, 1.0, 1.1):                                     # khởi đầu: phép chiếu của bản dựng, khung trùng khung mực gốc
@@ -612,11 +731,15 @@ def so_net(D, pkg, f, v, SEG, cm, F=(), X=None, d_moi=None):
                 for ey, ez in (((1, 0), (0, -1)), ((0, -1), (1, 0)), ((-1, 0), (0, -1))):
                     for kz in (1.0, 1.3):
                         MS.append(np.column_stack([(L * math.cos(g), -L * math.sin(g)), ey, np.array(ez) * kz]).astype(float))
+        if chi_khop:                                                       # [30a] khởi đầu theo `huong_truc` (hình đặt hệ trục chéo: Ox, Oy theo đường chéo đáy)
+            g0 = _goc_truc(v); dv = lambda g, L: (L * math.cos(math.radians(g)), -L * math.sin(math.radians(g)))
+            MS = [np.column_stack([dv(g0['x'] + dx, lx), dv(g0['y'] + dy, ly), dv(g0['z'], 1.0)])      # tọa độ đã chia theo bề rộng từng trục (chieu_theo_goc)
+                  for lx in (0.35, 0.6, 1.0) for ly in (0.5, 0.8, 1.25) for dx in (-14, 0, 14) for dy in (-14, 0, 14)] + (MS if chi_khop == 'rong' else [])
         tim = []
         for Mv in MS:                                                      # tìm TOÀN CỤC hướng trục + tỉ lệ + tịnh tiến (tương quan FFT)
             Q2 = S3 @ Mv.T; mn = Q2.min(0); Q2 = Q2 - mn; pt = max(np.ptp(Q2[:, 0]), np.ptp(Q2[:, 1]), 1e-6)
             s_bb = max(bx[1] - bx[0], by[1] - by[0]) / pt / R
-            for k in (0.8, 0.9, 1.0, 1.1, 1.2):
+            for k in ((0.8, 0.9, 1.0, 1.1, 1.2) if chi_khop != 'rong' else (0.55, 0.65, 0.75, 0.85, 0.95, 1.05)):   # nhãn dài (tọa độ cạnh điểm) làm khung mực rộng hơn hình
                 U = (Q2 * s_bb * k).round().astype(int); h, w = U[:, 1].max() + 1, U[:, 0].max() + 1
                 if h >= G.shape[0] + 10 or w >= G.shape[1] + 10: continue
                 Mk = np.zeros((h, w)); Mk[U[:, 1], U[:, 0]] = 1
@@ -637,6 +760,9 @@ def so_net(D, pkg, f, v, SEG, cm, F=(), X=None, d_moi=None):
     r = _R(); r.x = best; r.fun = best_c; best = r
     th = best.x; best.fun = cost(th, 8.0, True); phu = cost(th, 8.0, None)
     if cu is None: bo_dem.ghi('oxyz_net', khoa, {'th': np.asarray(th).tolist()})
+    if chi_khop:                                                         # [30a] độ lệch riêng từng đoạn: gốc đặt sai một điểm thì chỉ vài đoạn lệch, phép chiếu vẫn đúng
+        kc = lambda p0, p1: float(np.median([min(8.0, dist[int(np.clip(round(y_), 0, H - 1)), int(np.clip(round(x_), 0, W - 1))]) for x_, y_ in px(np.linspace(p0, p1, 25)[2:-2], th)]))   # noqa: E731
+        return np.asarray(th), float(best.fun), phu, [(t, kc(p0, p1), math.dist(px(np.array([p0]), th)[0], px(np.array([p1]), th)[0])) for t, p0, p1, _ in SEG if '_' not in t[-2:-1]]
     print(f'  so_net: lệch {best.fun:.2f} px, phủ mực {phu:.0%}')                         # chất lượng khớp = nét dựng nằm trên mực gốc
     seg_px = [(ten, px(np.array([p0]), th)[0], px(np.array([p1]), th)[0], dut) for ten, p0, p1, dut in SEG]
     from PIL import Image, ImageDraw
@@ -685,6 +811,10 @@ def so_net(D, pkg, f, v, SEG, cm, F=(), X=None, d_moi=None):
             if len(Q) >= 12:
                 hit = tren(Q, nv); c = float(hit.mean()); khe = int(((~hit[1:]) & hit[:-1]).sum())
                 S_ = 'liền' if c >= 0.86 else ('đứt' if c >= 0.22 and khe >= 2 else None)   # gốc vẽ
+                if S_ == 'đứt':                                            # [30a] dò rộng ±7 px: nét đứt thật thì khe vẫn trống; nét LIỀN mà bản dựng nằm lệch thì khe biến mất -> không kết luận
+                    rong_ = np.zeros(len(Q), bool)
+                    for o in range(-7, 8): R2 = Q + o * nv; rong_ |= ink[np.clip(R2[:, 1].round().astype(int), 0, H - 1), np.clip(R2[:, 0].round().astype(int), 0, W - 1)]
+                    if rong_.mean() >= 0.93: S_ = None
                 R_ = 'đứt' if dut else 'liền'                                               # bản dựng vẽ
                 Pg, Pm = du_doan(np.asarray(p0), np.asarray(p1), d_goc), du_doan(np.asarray(p0), np.asarray(p1), d_moi)   # đề nói (hướng gốc / hướng mình)
                 k = ten.replace('_', '')
@@ -770,7 +900,14 @@ def ky_hieu_de(D, f, v, X, de, fit):
     dd_ = [(k, z) for k, z in dt.items()]
     ds_canh = [(a, b) for a, b in canh] + [(x_, y_) for x_ in X for y_ in X if x_ < y_ and ''.join(sorted((x_, y_))) in dai and (x_, y_) not in canh and (y_, x_) not in canh]
     ds_canh = [(a, b) for a, b in ds_canh if a in X and b in X and not a.startswith('_') and not b.startswith('_') and math.dist(dt[a], dt[b]) >= 90]
+    cum = {i_: np.column_stack(np.nonzero((nhom == i_) & la)[::-1]).astype(float) for i_ in range(1, nn + 1)}; cum = {i_: q for i_, q in cum.items() if len(q) >= 20}
+    nhan_diem = set()                                                  # [30a] điểm có tên mà sát nó (24 px) không có chữ: chữ gần nhất trong 48 px là nhãn của nó, không phải nhãn độ dài
+    for k, z in dt.items():
+        if k.startswith('_') or (v.get('nhan') or {}).get(k, 1) == '': continue
+        g_ = sorted((float(np.linalg.norm(q - z, axis=1).min()), i_) for i_, q in cum.items())
+        if g_ and 24 < g_[0][0] <= 48: nhan_diem.add(g_[0][1])
     for i_ in range(1, nn + 1):
+        if i_ in nhan_diem: continue
         ys, xs = np.nonzero((nhom == i_) & la)
         if len(xs) < 20: continue                                     # chữ nhãn độ dài ≥ 20 px mực (a: 35, 2a: 67 ở L12_C5_2_4)
         P_ = np.column_stack([xs, ys]).astype(float); bw, bh = np.ptp(xs) + 1, np.ptp(ys) + 1
@@ -784,6 +921,7 @@ def ky_hieu_de(D, f, v, X, de, fit):
     for (a, b), n_ in ung.items():
         key = ''.join(sorted((a, b)))
         if n_ >= 25 and key not in nc and key not in bo: thieu.append(f'nhãn độ dài {a}{b} (nhan_canh: {{{a}-{b}: "${dai.get(key, "?")}$"}})')
+    if thieu and LECH: D.qa(f, 'có thể thiếu ký hiệu (gốc vẽ lệch nên máy không chắc, nhìn gốc rồi khai): ' + '; '.join(dict.fromkeys(thieu))); return
     if thieu:
         D.die(f'{f}: oxyz GỐC CÓ KÝ HIỆU CHƯA VẼ — ' + '; '.join(dict.fromkeys(thieu)) + f' (mực lạ trên gốc, xem QA/dung/{f}_net.png). '
               'Khai như gợi ý; mực ấy không phải ký hiệu (nhãn điểm, chữ) -> bo_ky_hieu: {C: "lý do"} (góc tại C) / {OA: "lý do"} (đoạn OA)')

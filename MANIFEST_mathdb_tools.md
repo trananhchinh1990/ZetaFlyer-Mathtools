@@ -1,4 +1,4 @@
-# mathdb_tools_2026-12-29c
+# mathdb_tools_2026-12-30a
 
 > **Bản chuẩn: repo GitHub `trananhchinh1990/ZetaFlyer-Mathtools`, nhánh `main`. Khi gửi zip: luôn CẢ BỘ, không bao giờ zip chỉ gồm file cập nhật** (SKILL mục 0).
 
@@ -15,6 +15,8 @@ Mỗi lần sửa: tăng chữ cuối (…25e → …25f) ở dòng đầu file 
 Zip (chỉ khi người dùng yêu cầu hoặc không push được): `git archive --prefix=mathdb_tools_<ngày><chữ>/ -o mathdb_tools_<ngày><chữ>.zip HEAD` — luôn cả bộ.
 
 ## Nhật ký (chi tiết: `CHANGELOG.md`)
+
+30a (2026-12-30): (1) `oxyz`: phép chiếu THEO GỐC — máy khớp tọa độ của đề lên ảnh gốc rồi dựng bằng chính phép chiếu đó, model không đo px, không khai thêm gì (thử trên L12_C5_2_4: dựng 41 hình có hệ trục, trong đó 30 hình trước phải để ảnh; 39 hình theo phép chiếu gốc, 2 hình gốc lệch nhiều dựng theo `huong_truc`); hình khối không có hệ trục: `goc_px` 4 đỉnh + `khuat`; tắt bằng `giu_chieu: true`; (2) `oxyz`: mặt tô lấy màu gốc, không nhầm màu nét với viền mảng tô hay viền khử răng cưa; nhãn đặt chặt như nhancheck; báo `NHÃN SAI CHỖ` khi nhãn độ dài gần cạnh khác hơn; `A_1` có nhãn `$A'$` tính là A' của đề; bớt báo nhầm nét liền/đứt; (3) `taylint` luật `DIEM_LECH_NET`: chấm điểm sát mà không trên đường (L12_C5_1_1 FIG019: H, B lệch khỏi AB); (4) `imgprint` xóa dải đen ở mép ảnh; `dung.py` đọc cỡ in từ gói đã giao; (5) kiemthu +5 ca `30a_*`.
 
 29c (2026-12-29): kho hình: thay 3 hình đã sửa nhãn (C8B2a FIG015, C910 FIG076, FIG105); QUY_TAC_VE_HINH mục 5f: số đo góc sát đỉnh, bán kính trong khối nét đứt/mảnh, chật thì phóng to hình.
 

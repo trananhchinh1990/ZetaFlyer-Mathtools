@@ -8,6 +8,8 @@ Luật (máy CHẶN; bắt buộc giữ thì figplan `tay_cho_phep: {MÃ: "lý d
   NHAN_DIEM_XA   nhãn điểm (A, B', O_1 …) cách điểm neo > 4pt (đệm + dời) -> nhãn phải sát giao điểm như gốc.
   VEC_DAI_1_CHU  nhãn vectơ MỘT chữ cái dùng \\vec / \\overrightarrow (mũi tên dài, bị tách khỏi chỉ số) -> dùng \\mdbv{u} (mathdb.sty 2.1: mũi tên ngắn đầu nhọn như gốc; hai chữ cái trở lên tự thành mũi tên dài).
   MAU_GOC        [23b, người dùng chốt 2026-11-23] hình gốc CÓ MÀU mà bản vẽ tay không có màu nào -> tái tạo màu gốc (xanh/đỏ/nền tô…); chỉ kiểm khi figflow báo `goc_co_mau`.
+  DIEM_LECH_NET  [30a] chấm điểm nằm SÁT mà KHÔNG TRÊN đường thẳng / đường tròn (lệch 0,5–4,5 pt): điểm thuộc đường mà tọa độ gõ tay lệch
+                 (L12_C5_1_1 FIG019: H, B lệch khỏi AB 3–4 pt vẫn được giao). Tính lại tọa độ điểm theo đề; điểm thật sự không thuộc đường -> `tay_cho_phep`.
   CO_CHU_TO      hình có trục số mà chưa đặt cỡ chữ nhỏ (`every node/.style={font=\\footnotesize}` hoặc font= từng nhãn) — số trục to hơn gốc.
 """
 import re, sys, pathlib
@@ -29,6 +31,37 @@ def num(s):
 
 
 MAU_TEN = re.compile(r'(?<![A-Za-z])(red|blue|green|yellow|orange|purple|violet|cyan|magenta|brown|teal|pink|olive|lime)(?![A-Za-z])|rgb,255|\\definecolor|HTML')
+
+
+_S = r'(-?\d*\.?\d+)'
+_P = re.compile(r'\(\s*%s\s*,\s*%s\s*\)' % (_S, _S))
+
+
+def diem_lech(body, duoi=0.5, tren=4.5):
+    """[30a] -> [(điểm, lệch pt, 'đường thẳng' | 'đường tròn')]: chấm điểm gần mà không trên nét nào đi qua nó"""
+    dv = {'x': 28.4528, 'y': 28.4528}
+    m = re.search(r'\\begin\{tikzpicture\}\s*\[(.*?)\]', body, re.S)
+    for k, v, d in re.findall(r'(?<![A-Za-z ])([xy])\s*=\s*(-?[\d.]+)\s*(pt|cm|mm)', '[' + (m.group(1) if m else '')): dv[k] = float(v) * {'pt': 1, 'cm': 28.4528, 'mm': 2.84528}[d]
+    q = lambda a, b: complex(float(a) * dv['x'], float(b) * dv['y'])   # noqa: E731
+    dut, tron, cham = [], [], []
+    for l in re.findall(r'\\(?:draw|path|filldraw)\b[^;]*;', body):
+        t = re.sub(r'^\\\w+\s*(\[[^\]]*\])?', '', l)
+        for a, b, r in re.findall(r'\(\s*%s\s*,\s*%s\s*\)\s*circle\s*[\[(]\s*(?:radius\s*=\s*)?%s\s*[\])]' % (_S, _S, _S), t): tron.append((q(a, b), float(r) * abs(dv['x'])))
+        for khuc in re.split(r'arc|circle|plot|ellipse|controls|\.\.|rectangle|node|\+', t):
+            ds = [q(a, b) for a, b in _P.findall(khuc)]
+            if len(ds) <= 5: dut += [(a, b) for a, b in zip(ds, ds[1:]) if abs(b - a) > 25]   # đường gấp khúc dài = cung/đồ thị, không phải đoạn thẳng
+    for a, b in re.findall(r'\\fill\s*(?:\[[^\]]*\])?\s*\(\s*%s\s*,\s*%s\s*\)\s*circle' % (_S, _S), body): cham.append((a, b, q(a, b)))
+    out = []
+    for a, b, p in cham:
+        L = []
+        for u, v in dut:
+            w = v - u; t = ((p - u) * w.conjugate()).real / abs(w) ** 2
+            if -0.02 <= t <= 1.02: L.append((abs(p - u - t * w), 'đường thẳng'))
+        L += [(abs(abs(p - c) - r), 'đường tròn') for c, r in tron if r > 20]
+        gan = [x for x in L if x[0] <= tren]
+        for d, k in gan:
+            if d > duoi: out.append((f'({a},{b})', round(d, 1), k))
+    return out
 
 
 def check(tex, allow=None, goc_co_mau=False):
@@ -65,6 +98,8 @@ def check(tex, allow=None, goc_co_mau=False):
             if v is not None: d = max(d, v)
         d += max(abs(opt(o, 'xshift') or 0), abs(opt(o, 'yshift') or 0))
         if s + d > 4.0: out.append(('NHAN_DIEM_XA', t, f'cách điểm neo ≈ {s + d:.1f}pt > 4pt (đặt `inner sep=1pt` + anchor, dời ≤ 2pt)'))
+    for p_, d, k in (diem_lech(body) if 'DIEM_LECH_NET' not in allow else ()):
+        out.append(('DIEM_LECH_NET', p_, f'lệch {k} {d}pt — điểm thuộc {k} thì tính lại tọa độ (giao điểm, hình chiếu, chia đoạn) thay vì đo mắt'))
     # 4. cỡ chữ số trục
     if len(xl) + len(yl) >= 4 and 'font=' not in body:
         out.append(('CO_CHU_TO', 'trục', f'{len(xl) + len(yl)} nhãn số mà chưa đặt cỡ chữ nhỏ'))

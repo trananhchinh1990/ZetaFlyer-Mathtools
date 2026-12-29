@@ -1,0 +1,40 @@
+{
+ "ma_thoat": 0,
+ "in": [
+  "FIG025 [oxyz]",
+  "  phép chiếu theo gốc: lệch 0.17 px, phủ mực 85%",
+  "  so_net: lệch 0.12 px, phủ mực 85%",
+  "  so nét liền/đứt với gốc: khớp (lệch TB 0.1 px, 10 đoạn)",
+  "  ĐẠT -> fig/FIG025.tex · xem QA/dung/SO_SANH_FIG025.png",
+  "dung: 1/1 hình dựng xong, 0 dòng QA -> QA/dung/ket_qua.yaml"
+ ],
+ "FIG025": [
+  "% FIG025 | dựng theo ĐỀ (dung.py, QUY_TAC G20) | oxyz 9 điểm",
+  "\\begin{tikzpicture}[mdb,x=1cm,y=1cm]",
+  "\\draw[mdb truc] (4.722,1.338) -- (5.380,1.672);",
+  "\\draw[mdb truc] (0.781,1.333) -- (0.000,1.531);",
+  "\\draw[mdb truc] (3.406,0.669) -- (3.406,3.974);",
+  "\\draw[mdb canh] (0.763,3.982) -- (0.763,1.338);",
+  "\\draw[mdb canh] (0.763,3.982) -- (2.091,0.000);",
+  "\\draw[mdb canh] (0.763,3.982) -- (4.722,1.338);",
+  "\\draw[mdb canh] (0.763,1.338) -- (2.091,0.000);",
+  "\\draw[mdb canh] (2.091,0.000) -- (4.722,1.338);",
+  "\\draw[mdb phu] (4.722,1.338) -- (0.763,1.338);",
+  "\\draw[mdb phu] (0.763,1.338) -- (3.406,0.669);",
+  "\\fill (3.406,0.669) circle (1.6pt);",
+  "\\fill (0.763,1.338) circle (1.6pt);",
+  "\\fill (2.091,0.000) circle (1.6pt);",
+  "\\fill (4.722,1.338) circle (1.6pt);",
+  "\\fill (0.763,3.982) circle (1.6pt);",
+  "\\node[inner sep=0pt] at (5.590,1.433) {$x$};",
+  "\\node[inner sep=0pt] at (-0.210,1.770) {$y$};",
+  "\\node[inner sep=0pt] at (3.196,4.213) {$z$};",
+  "\\node[inner sep=0pt] at (0.553,1.099) {$A$};",
+  "\\node[inner sep=0pt] at (2.301,-0.239) {$B$};",
+  "\\node[inner sep=0pt] at (4.933,1.099) {$C$};",
+  "\\node[inner sep=0pt] at (3.650,0.430) {$H$};",
+  "\\node[inner sep=0pt] at (0.973,4.221) {$S$};",
+  "\\end{tikzpicture}%",
+  ""
+ ]
+}

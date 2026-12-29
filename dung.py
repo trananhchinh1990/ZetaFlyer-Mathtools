@@ -104,7 +104,7 @@ def kich_thuoc(pkg, cfg, docx=None):
     mt = (pkg / 'main.tex').read_text(encoding='utf-8') if (pkg / 'main.tex').exists() else ''
     for p in sorted((pkg / 'media' / 'fig').glob('FIG*.*')):              # [12e] ảnh không khớp mã băm (bị cắt trong Word, .doc đổi qua LibreOffice): lấy bề rộng in ghi trong main.tex
         if p.stem in kt: continue
-        m = re.search(r'\\includegraphics\[[^\]]*width=([\d.]+)pt[^\]]*\]\{media/fig/%s\.' % p.stem, mt)
+        m = re.search(r'\\includegraphics\[[^\]]*width=([\d.]+)pt[^\]]*\]\{(?:media/)?fig/%s\.' % p.stem, mt)
         if m:
             from PIL import Image
             W, H = Image.open(p).size; w = float(m.group(1)); kt[p.stem] = dict(rong_pt=w, cao_pt=round(w * H / W, 1), px=[W, H], meo=1.0, nguon='main.tex')

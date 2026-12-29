@@ -1,0 +1,21 @@
+{
+ "ham": "taylint",
+ "vao": "\\begin{tikzpicture}[mdb,x=0.60782pt,y=-0.60782pt,>=Stealth]\n\\draw[mdb dothi] (0,15)--(243,192);\n\\draw[mdb dothi] (131,0)--(243,86);\n\\draw[mdb dothi] (190,46)--(133,118);\n\\draw[mdb vach] (0,46)--(243,46);\n\\draw[mdb vach] (190,0)--(190,193);\n\\draw[mdb phu] (133,46)--(133,118);\n\\draw[mdb phu] (133,118)--(190,118);\n\\fill (40,46) circle(3.2);\n\\fill (133,46) circle(3.2);\n\\fill (133,118) circle(3.2);\n\\fill (190,118) circle(3.2);\n\\fill (190,162) circle(3.2);\n\\fill (190,46) circle(3.2);\n\\node[anchor=north east,inner sep=1pt] at (42,66){$A$};\n\\node[anchor=south,inner sep=1pt] at (137,42){$x_{H}$};\n\\node[anchor=south west,inner sep=1pt] at (194,42){$O$};\n\\node[anchor=north,inner sep=1pt] at (133,124){$H$};\n\\node[anchor=west,inner sep=1pt] at (194,122){$y_{H}$};\n\\node[anchor=north east,inner sep=1pt] at (188,184){$B$};\n\\end{tikzpicture}%\n",
+ "ra": [
+  [
+   "DIEM_LECH_NET",
+   "(40,46)",
+   "lệch đường thẳng 0.9pt — điểm thuộc đường thẳng thì tính lại tọa độ (giao điểm, hình chiếu, chia đoạn) thay vì đo mắt"
+  ],
+  [
+   "DIEM_LECH_NET",
+   "(133,118)",
+   "lệch đường thẳng 3.0pt — điểm thuộc đường thẳng thì tính lại tọa độ (giao điểm, hình chiếu, chia đoạn) thay vì đo mắt"
+  ],
+  [
+   "DIEM_LECH_NET",
+   "(190,162)",
+   "lệch đường thẳng 4.2pt — điểm thuộc đường thẳng thì tính lại tọa độ (giao điểm, hình chiếu, chia đoạn) thay vì đo mắt"
+  ]
+ ]
+}

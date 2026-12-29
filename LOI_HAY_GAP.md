@@ -6,6 +6,7 @@
 | `LỖI NHÃN ĐÈ NÉT … gợi ý dời` ở nhãn đặt theo tên điểm | (23a) thêm `xshift`/`yshift` vào tùy chọn của node (gợi ý × 1,25 pt; y của gợi ý hướng xuống nên đổi dấu) |
 | `MODEL_CAN_LAM: …` / `LỆNH TIẾP: …` | (31h) làm đúng việc đó rồi chạy đúng lệnh in ra |
 | `NEN_TRANG_TO` / `THIEU_VACH` / `CO_CHU_TO` / `NHAN_DIEM_XA` (figflow `cat: tay`) | (14f) sửa `CFG/tay/F.tex` theo QUY_TAC G21 mục trình bày (đệm ô trắng ≤ 1,5pt; vạch chia tại mỗi số trục; `font=\footnotesize`; nhãn điểm `inner sep=1pt`, dời ≤ 2pt); `python3 tools/taylint.py CFG/tay/F.tex` kiểm nhanh; bắt buộc giữ → figplan `tay_cho_phep` |
+| `DIEM_LECH_NET` (figflow `cat: tay`) | (30a) chấm điểm nằm sát mà không trên đường: tính lại tọa độ (giao điểm, hình chiếu, chia đoạn), không đo mắt; điểm thật sự không thuộc đường → `tay_cho_phep: {DIEM_LECH_NET: "lý do"}` |
 | `KHI NGƯỜI DÙNG CHỌN A (…): … --chon-a` | (06k) người dùng trả lời "chọn A" → chạy đúng lệnh đó (`--chon-a VD12,B07` = chọn một phần); chọn B → xóa mục `cho_duyet` + dòng SOURCE_ISSUES |
 | `3c. eqcheck: … N KHÁC` | (06k) xem `V1/QA/EQ_CHECK.md`: lỗi nguồn → mkfix (nhóm 1) / SOURCE_ISSUES + bản sửa `cho_duyet` (nhóm 2); máy đọc sai → `CFG/bo_qua.yaml {"chuỗi con": "lý do"}` |
 | `NHÃN ĐÈ NÉT` / `NHÃN DÍNH NHAU` / `MẤP MÔ` (figflow loại 11, sgk) | (06k) xem `QA/figflow/work/FIG/FIG_nhan.png` (đỏ = chạm nét, cam = dính): dời nhãn sang phía trống / đặt giữa khe / nhỏ cỡ / `\shortstack`; bám nét → `tay.tron(…, lech=2–3)`; sửa xong chạy lại figflow → `mkplan` (hộp bo_vung) → figflow (QUY_TAC G18) |

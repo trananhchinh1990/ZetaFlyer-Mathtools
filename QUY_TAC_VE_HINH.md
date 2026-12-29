@@ -161,6 +161,9 @@ Ngoại lệ: số/nhãn ghi trên hình sai so với đề → G4 (báo, ngư�
   - đề nêu khối (hộp, lập phương, lăng trụ, chóp, tứ diện) mà thiếu đỉnh/cạnh → CHẶN (`bo_khoi: "lý do"` khi gốc chỉ vẽ một phần);
   - gốc có màu → nét + chấm lấy màu gốc (máy đo, QA; `mau:` khai tay / `khong`).
   - Model khai `diem` (chép tọa độ như đề; điểm dựng `trung_diem`, `trong_tam`, `hbh`, `chan_dt`, `chan_mp`), `canh`, `vecto`, `khoi` (đỉnh khối lồi), `cham`, `huong_truc` (nhìn gốc), tùy chọn `khuat`, `nhan`, `truc`, `ti_le_x`, `mat` (tô xám mặt phẳng/sân/đáy), `tron` (đường tròn trong mặt // xy, yz, xz), `cau: [{tam, r, xich_dao: xy|yz|xz|khong}]` (MẶT CẦU: viền + đường tròn lớn, nửa sau đứt), điểm `giao_cau` (giao đường thẳng–cầu, tự chấm), `cau.cat_mp` (đường tròn giao cầu–mặt phẳng), `mat: [{dinh, vien: true}]` (viền mặt phẳng);
+  - **Bố cục theo gốc là việc của máy**: hình có hệ trục, không mặt cầu → máy tự khớp phép chiếu của ảnh gốc; model chỉ khai tọa độ, cạnh, `huong_truc`. Không để ảnh vì lý do "chưa khớp bố cục". Hình khối không có hệ trục → `goc_px` 4 đỉnh không đồng phẳng + `khuat`.
+  - dòng QA `GỐC VẼ LỆCH — đoạn …` = gốc đặt điểm sai chỗ: kiểm lại tọa độ khai một lần, đúng rồi thì giữ bản dựng;
+  - `NHÃN SAI CHỖ` → khai `vi_tri`, hoặc ghi số đo cạnh tên điểm bằng một điểm phụ trùng tọa độ;
   - mặt phẳng tiếp xúc = `chan_mp` từ tâm — cú pháp đầu `oxyz.py`.
   - Máy: chiếu song song (trục x rút ½ như SGK) — **mặt cầu theo quy ước SGK, vẫn CHIẾU XIÊN theo `huong_truc` gốc **: viền = đường tròn lớn trong MẶT PHẲNG ĐỨNG (ảnh là đường tròn thật; tiếp điểm với mặt phẳng nằm ngang nằm đúng đáy viền), nửa cầu phía trước thấy/phía sau khuất, xích đạo vẽ elip trục ngang tiếp xúc viền (trừ khi có điểm khai nằm trên nó);
   - hình không có trục: khung `chieu: {len, phai, ti_le, goc_sau}` (`len` thẳng đứng, `phai` nằm ngang, hướng ra sau vẽ xiên co ½ — mặt phẳng nằm thành hình bình hành như gốc);

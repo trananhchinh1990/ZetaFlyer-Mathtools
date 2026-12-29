@@ -47,6 +47,20 @@ def load(path):
     return im
 
 _SR = None
+def bo_dai_den(img):
+    """[30a] dải đen đặc sát mép ảnh, tách khỏi hình bằng khe trắng (lỗi chụp màn hình, L12_C5_1_1 FIG014) -> tô trắng. Ảnh chụp tối tới mép không có khe trắng nên không bị đụng."""
+    im = img.copy(); bo = 0
+    for k in range(4):                                             # xoay để mọi mép đều thành mép phải
+        r = np.rot90(im, k); g = r.min(2) if r.ndim == 3 else r; W = g.shape[1]
+        den = (g < 60).mean(0) > 0.95; trang = (g > 235).mean(0) > 0.95
+        j = W - 1
+        while j > W * 0.7 and trang[j]: j -= 1                    # lề trắng ngoài cùng
+        e = j
+        while j > W * 0.7 and not trang[j]: j -= 1
+        if e > j and e - j <= max(3, 0.05 * W) and den[j + 1:e + 1].mean() > 0.6 and trang[max(0, j - 2):j + 1].all(): r[:, j + 1:] = 255; bo += 1
+    return im, bo
+
+
 def upscale(img):
     """FSRCNN x4 nếu có (OpenCV 4.x contrib), không thì Lanczos."""
     global _SR
@@ -330,6 +344,8 @@ def main():
         seen.add(name)
         c = cfg.get(name, {}) or {}
         img = load(os.path.join(a.pkg, "media", "fig", name + ".png"))
+        img, bo_ = bo_dai_den(img)
+        if bo_: print(f"{name}: bo {bo_} dai den o mep anh")
         dpi = img.shape[1] / (width_pt / 72.27)
         kind, met = classify(img, dpi)
         kind = c.get("kind", kind)

@@ -1,0 +1,88 @@
+FIG010:
+  canh:
+  - A-B
+  - B-C
+  - C-D
+  - D-A
+  - A'-B'
+  - B'-C'
+  - C'-D'
+  - D'-A'
+  - A-A'
+  - B-B'
+  - C-C'
+  - D-D'
+  cham:
+  - A
+  - B
+  - C
+  - D
+  - A'
+  - B'
+  - C'
+  - D'
+  diem:
+    A:
+    - 1
+    - -1
+    - 3
+    A':
+    - 0
+    - 1
+    - 2
+    B:
+    - 0
+    - 2
+    - 4
+    B':
+      hbh:
+      - A'
+      - A
+      - B
+    C:
+      hbh:
+      - B
+      - A
+      - D
+    C':
+      hbh:
+      - A'
+      - A
+      - C
+    D:
+    - 2
+    - -1
+    - 1
+    D':
+      hbh:
+      - A'
+      - A
+      - D
+  goc_px:
+    A:
+    - 86
+    - 329
+    A':
+    - 173
+    - 69
+    B:
+    - 173
+    - 415
+    D:
+    - 346
+    - 329
+  khoi:
+  - A
+  - B
+  - C
+  - D
+  - A'
+  - B'
+  - C'
+  - D'
+  khuat:
+  - A-D
+  - C-D
+  - D-D'
+  mau_hinh: oxyz
+  truc: false

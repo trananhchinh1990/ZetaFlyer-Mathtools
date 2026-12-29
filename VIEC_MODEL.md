@@ -64,6 +64,7 @@ Mỗi hình chỉ có MỘT trong 5 việc. Xét từ trên xuống, dòng đầ
 | # | Máy đã ghi trong `CFG/figplan.yaml` | Model làm | Kết quả |
 |---|---|---|---|
 | 1 | `cat: dung` | điền chỗ còn `…`/`TÍNH TỪ LỜI GIẢI` trong `CFG/dung.yaml` bằng số liệu ĐỀ (oxyz: máy đã điền tọa độ + đỉnh + cạnh, chỉ xem lại) | máy dựng theo đề |
+| 1a | hình khối có hệ trục mà đề cho số đo (không cho tọa độ) | `cat: dung` + `mau_hinh: oxyz`: chép tọa độ trong LỜI GIẢI (độ dài chữ a, h lấy 1), cạnh, `khoi`, `huong_truc` nhìn gốc | máy tự lấy phép chiếu của ảnh gốc, bố cục giống gốc |
 | 1b | `cat: dung`, khung `mau_hinh: phang` / `khoi_tron` | `phang`: chạy `dung.py lam`, chỉ trả lời câu máy hỏi (mục 4b); `khoi_tron`: chép ĐỀ thành các bước dựng | máy đọc ảnh, dựng, kiểm tính chất của đề |
 | 1c | `cat: dung`, khung `mau_hinh: truc_so` / `so_do_cay` / `ven` / `oxy` | điền số liệu ĐỀ vào khung (cú pháp đủ: đầu `mau_don.py`); chữ của đề (a, b, m) khai kèm chỗ đặt | máy bố trí, kiểm tổng xác suất, số phần tử, tọa độ so đề; xem `QA/dung/SO_SANH_F.png` vì máy không so nét với gốc |
 | 2 | `cat: null`, goi_y "loại 2/4" (bảng, biểu đồ, BBT) | bảng: `CFG/tables.py` (`tab_tex`); BBT/biểu đồ: `redraw.py` + `spec.yaml` (RUNBOOK mục 2) | công cụ riêng, máy kiểm tổng/dấu |
