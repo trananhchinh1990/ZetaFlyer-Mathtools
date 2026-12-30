@@ -1,0 +1,61 @@
+FIG042:
+  canh:
+  - B-C
+  - C-D
+  - D-A
+  - A-B
+  - B-M
+  - M-N
+  - M-A
+  - A-N
+  - N-C
+  - N-D
+  cham:
+  - A
+  - B
+  - C
+  - D
+  - M
+  - N
+  diem:
+    A:
+    - 0
+    - 1
+    - 0
+    B:
+    - 0
+    - 0
+    - 0
+    C:
+    - 1
+    - 0
+    - 0
+    D:
+    - 1
+    - 1
+    - 0
+    M:
+    - 0
+    - 0
+    - 0.25
+    N:
+    - 1
+    - 1
+    - 2
+  huong_truc:
+    x: phai
+    y: tren_phai
+    z: len
+  khoi:
+  - A
+  - B
+  - C
+  - D
+  - M
+  - N
+  mau_hinh: oxyz
+  nhan:
+    O: ''
+  truc: true
+  truc_dai:
+    z: 5

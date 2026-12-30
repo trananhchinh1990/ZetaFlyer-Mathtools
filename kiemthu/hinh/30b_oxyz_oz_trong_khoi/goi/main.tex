@@ -1,0 +1,78 @@
+%[source_file: 2_4.docx]
+%[source_sha256: 8c0e8ac70c1889aece2282813c0f55aa73a591e1cfb8410c51026110b0bb6ac0]
+%[mode: fix-source]
+%[record_format: mathdb.sty v1.1 (SKILL V3.2 muc 8)]
+%[grade: 12]
+%[chapter: 5]
+%[role: de_luyen]
+%[status: complete]
+%[canonical: yes]
+%[inherit: record không khai báo trường nào thì lấy giá trị ở khối đầu file này; trường trống được lược bỏ]
+%[section_note: record ghi %[section: Sn]; tên đầy đủ ở các dòng %[section Sn: ...] dưới đây]
+%[section S1: Dạng 4: Tọa độ hóa một số HHKG và ứng dụng thực tế]
+%[section S2: Dạng 4: Tọa độ hóa một số HHKG và ứng dụng thực tế > BÀI TẬP TỰ LUẬN]
+%[section S3: PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn. Mỗi câu hỏi thí sinh chỉ chọn một phương án.]
+%[section S4: PHẦN II. Câu trắc nghiệm đúng sai. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.]
+%[section S5: PHẦN III. Câu trắc nghiệm trả lời ngắn]
+%[change A1: Bài tập 7: mẫu số ME·AC viết sai (√(…·2) → √(…)·2); kết quả √6/3 không đổi]
+%[change A2: Câu 6 (Phần I): thiếu tiêu đề Lời giải; đáp án C không đổi]
+%[change A3: Câu 15 (Phần I): "K∈Oz" sai (K không nằm trên Oz); tọa độ trong lời giải ứng với Oz ∥ HA; đáp án A không đổi]
+%[change A4: Câu 1 (Phần II) ý b: tọa độ SB viết ngược (a;b;-h → b;a;-h) theo lời giải; ý b vẫn Đúng]
+%[change A5: Câu 1 (Phần II): nhãn ý cuối đánh nhầm b) thay vì d)]
+%[change A6: Câu 7 (Phần III): gõ nhầm 11·5 thay 11,5]
+%[change B1a: Câu 7 (Phần III): AB=(18;15;-5) tính sai, đúng là (18;25;-5) vì 27,5−2,5=25]
+%[change B1b: Câu 7 (Phần III): phương trình tham số y=2,5+25t]
+%[change B1c: Câu 7 (Phần III): y=2,5+25·3/5=17,5]
+%[change B1d: Câu 7 (Phần III): tọa độ du khách (13,8; 17,5; 12)]
+%[change B1e: Câu 7 (Phần III): T=13,8+17,5+12=43,3]
+%[change B2: Câu 1 (Phần II) ý d: lời giải chứng minh MN⊥SB ⇔ 4h²=2a²−b², đúng điều kiện đề cho nên ý d phải Đúng]
+%[change B3: Bài tập 3: lời giải dừng ở cos=√3/4, thiếu số đo góc đề hỏi; bổ sung góc ≈ 64,3°]
+%[change B4: Câu 22 (Phần I): phương án B là mảnh vỡ của câu khác (d(M;(P))=11√2/6), không cùng loại với A, C, D; đề xuất thay bằng 32/27 (giá trị gây nhiễu); đáp án A không đổi]
+\documentclass[12pt,a4paper]{article}
+\usepackage[paperwidth=21.00cm,paperheight=29.70cm,top=1.50cm,bottom=1.50cm,left=1.50cm,right=1.50cm,headheight=15pt,headsep=4pt,footskip=16pt]{geometry}
+\usepackage{fancyhdr,lastpage}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\thepage}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{Latin Modern Roman}}}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs}
+\usepackage{graphicx}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,calc}
+\usepackage{enumitem}
+\usepackage[export]{adjustbox}
+\usepackage{longtable,booktabs,array,calc,diagbox}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setkeys{Gin}{max width=\linewidth,keepaspectratio}
+\providecommand{\tightlist}{}
+\usepackage{mathdb}
+\begin{document}
+\begin{ex}{L12.C5.2_4.TL03}
+%[source_label: Bài tập 3]
+%[section: S2]
+%[question_type: tu_luan]
+%[qa_flags: source_fix_applied]
+%[images: FIG003.png]
+\textbf{Bài tập 3:} Cho hình lăng trụ đứng \(ABC\text{.}A'B'C'\) có \(AB=AC=a, BAC=120^{\circ}, AA'=a\). Gọi \(M, N\) lần lượt là trung điểm của \(B'C'\) và \(CC'\). Số đo góc giữa mặt phẳng \(\left( AMN \right)\) và mặt phẳng \(\left( ABC \right)\) bằng
+
+\begin{loigiai}
+{\centering \textbf{Lời giải}\par}
+
+{\centering \includegraphics[width=222.1pt,valign=t]{fig/FIG003.png}\par}
+
+Thiết lập hệ toạ độ \(Oxyz\) trong không gian như hình vẽ, gốc toạ độ \(O\) trùng \(M\).
+
+Dễ dàng tính được \(MB'=MC'=\frac{a\sqrt{3}}{2}; MA'=\frac{a}{2}\) và \(M\left( 0;0;0 \right), N\in \left( Oyz \right)\Rightarrow N\left( 0;-\frac{a\sqrt{3}}{2};\frac{a}{2} \right)\)
+
+Ta có: \(A\in \left( Oxz \right)\Rightarrow A\left( \frac{a}{2};0;a \right)\) và \(\left( ABC \right)\parallel \left( A'B'C' \right); \,\,\left( A'B'C' \right)\equiv \left( Oxy \right)\)
+
+Suy ra mặt phẳng \(\left( ABC \right)\) có một vectơ pháp tuyến là \(\overrightarrow{k}=\left( 0;0;1 \right)\)
+
+Ta có \(\vec{MA}\left( \frac{a}{2};0;0 \right)\) cùng phương \(\vec{u_{1}}=\left( 1;0;2 \right)\);\(\vec{MN}\left( 0;-\frac{a\sqrt{3}}{2};\frac{a}{2} \right)\) cùng phương \(\vec{u_{2}}=\left( 0;-\sqrt{3};1 \right)\)
+
+Mặt phẳng \(\left( AMN \right)\) có một vecto pháp tuyến \(\overrightarrow{n}=\left[ \vec{u_{1}}, \vec{u_{2}} \right]=\left( 2\sqrt{3};-1;-\sqrt{3} \right)\)
+
+Khi đó: \(\cos \left( \left( AMN \right), \left( ABC \right) \right)=\left| \cos \left( \overrightarrow{k}, \overrightarrow{n} \right) \right|=\frac{\sqrt{3}}{4}\Rightarrow \left( \left( AMN \right), \left( ABC \right) \right)=\arccos \frac{\sqrt{3}}{4}\approx 64{,}3^{\circ}\)
+\end{loigiai}
+\end{ex}
+\end{document}

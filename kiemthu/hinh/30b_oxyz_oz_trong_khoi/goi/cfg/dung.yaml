@@ -1,0 +1,75 @@
+FIG003:
+  canh:
+  - A-B
+  - B-C
+  - C-A
+  - A_1-B_1
+  - B_1-C_1
+  - C_1-A_1
+  - A-A_1
+  - B-B_1
+  - C-C_1
+  - A-M
+  - A-N
+  - M-N
+  - A_1-M
+  cham:
+  - M
+  - A
+  - B
+  - C
+  - A_1
+  - B_1
+  - C_1
+  - N
+  diem:
+    A:
+    - 0.5
+    - 0
+    - 1
+    A_1:
+    - 0.5
+    - 0
+    - 0
+    B:
+    - 0
+    - 0.8660254
+    - 1
+    B_1:
+    - 0
+    - 0.8660254
+    - 0
+    C:
+    - 0
+    - -0.8660254
+    - 1
+    C_1:
+    - 0
+    - -0.8660254
+    - 0
+    M:
+    - 0
+    - 0
+    - 0
+    N:
+      trung_diem:
+      - C
+      - C_1
+  huong_truc:
+    x: trai
+    y: duoi_trai
+    z: len
+  khoi:
+  - A
+  - B
+  - C
+  - A_1
+  - B_1
+  - C_1
+  mau_hinh: oxyz
+  nhan:
+    A_1: $A'$
+    B_1: $B'$
+    C_1: $C'$
+    O: ''
+  truc: true

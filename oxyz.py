@@ -41,7 +41,7 @@ Model khai (CFG/dung.yaml) — chỉ dữ kiện của ĐỀ:
   goc_vuong: [[B, C, D]]             # [24c] ký hiệu góc vuông tại đỉnh GIỮA (góc BCD) — chép từ hình gốc
   nhan_canh: {O-A: "$a$"}            # [24c] nhãn độ dài đặt giữa đoạn (đoạn không cần có trong `canh`)
 [30a] PHÉP CHIẾU THEO GỐC (tự động, không khai gì thêm): hình có hệ trục, không mặt cầu -> máy khớp tọa độ của đề lên ảnh gốc rồi dựng bằng chính
-  phép chiếu đó: bố cục, hướng trục, độ co giống gốc. `huong_truc` nên khai (nhìn gốc) để khớp nhanh; tắt: `giu_chieu: true`.
+  phép chiếu đó, nhãn điểm đặt phía gốc đặt; đầu trục tự ló ra ngoài hình (`truc_dai: {z: 1.5}` = kéo dài thêm): bố cục, hướng trục, độ co giống gốc. `huong_truc` nên khai (nhìn gốc) để khớp nhanh; tắt: `giu_chieu: true`.
   Hình khối KHÔNG vẽ hệ trục: khai `goc_px` 4 đỉnh không đồng phẳng + `khuat` các cạnh gốc vẽ đứt -> đúng hướng nhìn của gốc.
 Máy: chiếu song song, nét khuất (tia nhìn cắt mặt khối), nhãn không đè nét, co theo cỡ in Word.
 [24e/24f] so_net: khớp phép chiếu lên ảnh gốc, đo từng đoạn LIỀN/ĐỨT trên gốc, đối chiếu với nét khuất THEO ĐỀ ở hướng nhìn của gốc:
@@ -189,6 +189,8 @@ def chieu_vg(v, X=None):
 
 
 KHOP, FRONT, TH0, LECH = [], [], [], []
+VT = {'below': (0, -1), 'above': (0, 1), 'left': (-1, 0), 'right': (1, 0), 'below left': (-.7, -.7), 'below right': (.7, -.7), 'above left': (-.7, .7), 'above right': (.7, .7)}
+MUI_TRUC = ',line width=0.5pt,-{Stealth[length=2.2mm,width=1.6mm]}'        # [30b] trục tới đầu vẫn khuất: nét đứt vẫn phải có mũi tên
 
 
 def mat_truoc(A, d):
@@ -221,6 +223,91 @@ def chieu(v, X=None):
     A = np.column_stack(E)                                             # 2×3: (x, y, z) -> mặt phẳng hình (y lên)
     d = np.linalg.svd(A)[2][-1]; d = d if d[2] > 1e-9 or (abs(d[2]) < 1e-9 and d[0] > 0) else -d   # hướng về phía người nhìn (nhìn từ trên xuống)
     return A, d
+
+
+def dau_truc(X, A, s, he_so, goc=None):
+    """[30b] đầu trục `_x`, `_y`, `_z` theo độ dài TRÊN GIẤY (trước: +25% theo tọa độ -> trục bị co thì mũi tên dính sát đỉnh, Oz đi trong khối thì mũi tên nằm trong hình).
+    Ló ra 18% cỡ hình (≥ 0,75 cm) kể từ: điểm xa nhất nằm trên trục, và chỗ tia trục ra khỏi viền hình. Trục có điểm mà muốn ra khỏi viền phải kéo > 1,8 lần (trục đi vào trong khối,
+    FIG042 Oy) -> dừng sau điểm đó. `truc_dai: {z: 1.5}` = nhân phần ló ra."""
+    from scipy.spatial import ConvexHull
+    ten = [k for k in X if not k.startswith('_')]; B = np.array([A @ X[k] for k in ten]); O2 = A @ np.zeros(3)
+    co = float(np.ptp(B, 0).max()); mg = max(0.18 * co, 0.75 / s)
+    try: H = B[ConvexHull(B).vertices]
+    except Exception: H = B
+    for i, t in enumerate('xyz'):
+        e = A[:, i]; n = float(np.linalg.norm(e))
+        if n < 1e-6 * co: continue
+        tren = max([float(X[k][i]) for k in ten if np.linalg.norm(np.delete(X[k], i)) < 1e-9 * (1 + abs(X[k][i]))] + [0.0]); ra = 0.0
+        for a, b in zip(H, np.roll(H, -1, 0)):
+            m = np.column_stack([e, a - b])
+            if abs(np.linalg.det(m)) < 1e-12: continue
+            L, u = np.linalg.solve(m, a - O2)
+            if L > 0 and -1e-9 <= u <= 1 + 1e-9: ra = max(ra, float(L))
+        k = float(he_so.get(t, 1.0)) * mg / n
+        L = tren + 1.4 * k if tren > 0 and ra > 1.8 * tren else max(tren, ra) + k
+        if goc and t not in he_so: L = max(L, min(goc.get(t, 0.0), max(tren, ra) + 0.6 * co / n))   # gốc kéo dài hơn -> theo gốc (chặn: đo nhầm sang nét khác)
+        X[f'_{t}'] = np.eye(3)[i] * L
+
+
+def dau_truc_goc(D, pkg, f, X, th):
+    """[30b] đo đầu mũi tên của ba trục trên GỐC: đi dọc tia trục trên ảnh tới khi hết mực (khe > 14 px) -> {t: tọa độ đầu trục}"""
+    import cautruc
+    from scipy.ndimage import distance_transform_edt
+    ink = cautruc._ink(D.anh(D.goc_png(pkg, f)).astype(float))[0]; H, W = ink.shape; gan = distance_transform_edt(~ink)
+    M, t0 = np.asarray(th[:6]).reshape(2, 3), np.asarray(th[6:8]); out = {}
+    for i, t in enumerate('xyz'):
+        n = float(np.linalg.norm(M[:, i]))
+        if n < 1e-6: continue
+        r = cuoi = 0.0
+        while r - cuoi <= 14:
+            x, y = M[:, i] / n * r + t0
+            if not (0 <= x < W and 0 <= y < H): break
+            if gan[int(y), int(x)] <= 2.5: cuoi = r
+            r += 1.0
+        out[t] = cuoi / n
+    return out
+
+
+def huong_nhan(D, pkg, f, v, X, th):
+    """[30b] vị trí nhãn điểm trên GỐC -> {điểm: hướng}: cụm chữ gần điểm nhất (mực ngoài mọi nét). Máy thử hướng này trước, đè nét thì mới sang hướng khác."""
+    import cautruc
+    from scipy.ndimage import label as _lb
+    from PIL import Image, ImageDraw
+    ink = cautruc._ink(D.anh(D.goc_png(pkg, f)).astype(float))[0]; H, W = ink.shape; M, t0 = np.asarray(th[:6]).reshape(2, 3), np.asarray(th[6:8])
+    px = lambda p: M @ p + t0; im = Image.new('L', (W, H), 0); dr = ImageDraw.Draw(im)   # noqa: E731
+    r = max(3, round(0.008 * max(H, W)))
+    for e in [e.split('-') for e in v.get('canh') or []] + [['O', f'_{t}'] for t in 'xyz' if f'_{t}' in X]:
+        if e[0] in X and e[1] in X: dr.line([tuple(px(X[e[0]])), tuple(px(X[e[1]]))], fill=255, width=r)
+    dt = {k: px(X[k]) for k in X if not k.startswith('_')}
+    for z in dt.values(): dr.ellipse([z[0] - r, z[1] - r, z[0] + r, z[1] + r], fill=255)
+    lb, n = _lb(ink & (np.array(im) == 0), np.ones((3, 3))); cum = []
+    for i in range(1, n + 1):
+        ys, xs = np.nonzero(lb == i)
+        if len(ys) >= 15 and 7 <= np.ptp(ys) + 1 <= 0.09 * max(H, W) and np.ptp(xs) + 1 <= 0.09 * max(H, W) and np.ptp(xs) >= 4: cum.append(np.array([xs.mean(), ys.mean()]))
+    out = {}
+    for k, z in dt.items():
+        if not cum: break
+        c = min(cum, key=lambda q: np.linalg.norm(q - z)); g = c - z
+        if np.linalg.norm(g) > 0.08 * max(H, W) or min(dt, key=lambda j: np.linalg.norm(dt[j] - c)) != k and all(np.linalg.norm(dt[j] - z) > 1 for j in [min(dt, key=lambda j: np.linalg.norm(dt[j] - c))]): continue
+        out[k] = ('right', 'above right', 'above', 'above left', 'left', 'below left', 'below', 'below right')[int(round(math.degrees(math.atan2(-g[1], g[0])) / 45)) % 8]
+    return out
+
+
+def gan_trung(X, P, canh):
+    """[30b] hai cạnh KHÁC PHƯƠNG trong không gian mà trên giấy gần chập nhau (lệch < 8°, đầu này sát nét kia) -> [(cạnh, cạnh, góc)].
+    Người đọc tưởng ba điểm thẳng hàng / mặt phẳng thành đường thẳng (L12_C5_2_4 FIG013 mặt EMND, FIG036 MN sát SA)."""
+    out = []; E = [e.split('-') for e in canh]; E = [e for e in E if e[0] in X and e[1] in X]
+    for i, (a, b) in enumerate(E):
+        for c, d in E[i + 1:]:
+            u, w = X[b] - X[a], X[d] - X[c]; p, q = P[b] - P[a], P[d] - P[c]; np_, nq = np.linalg.norm(p), np.linalg.norm(q)
+            if np_ < 1e-9 or nq < 1e-9 or np.linalg.norm(np.cross(u, w)) < 1e-6 * np.linalg.norm(u) * np.linalg.norm(w): continue
+            g = math.degrees(math.asin(min(1.0, abs(p[0] * q[1] - p[1] * q[0]) / np_ / nq)))
+            if g >= 8: continue
+            (a0, n0, r0), (c0, r1, n1) = ((P[a], p / np_, np_), (P[c], P[d], nq)) if np_ >= nq else ((P[c], q / nq, nq), (P[a], P[b], np_))
+            t = sorted(float((z - a0) @ n0) for z in (c0, r1)); lech = [abs(n0[0] * (z - a0)[1] - n0[1] * (z - a0)[0]) for z in (c0, r1)]
+            if min(t[1], r0) - max(t[0], 0) > 0.35 * n1 and max(lech) < 0.45: out.append((f'{a}-{b}', f'{c}-{d}', g))   # chồng dọc ≥ 35%, cách nhau < 0,45 cm
+            elif g < 4 and min(lech) < 0.05 and max(t[0], 0) - min(t[1], r0) < 0.05: out.append((f'{a}-{b}', f'{c}-{d}', g))   # nối đuôi nhau thành một đường thẳng
+    return out
 
 
 def nan_thang(M, X, canh):
@@ -491,7 +578,14 @@ def ve(D, pkg, f, v, kt, de):
     try:
         a_ = D.anh(D.goc_png(pkg, f)); H_, W_ = a_.shape[:2]; rong_cm = D.khung_in(kt, f, W_, H_) * W_ / D.PT; co_goc = True
     except (Exception, SystemExit): co_goc = False; rong_cm = 5.0; D.qa(f, 'không có ảnh gốc/cỡ in -> rộng 5 cm')
-    s = 0.88 * rong_cm / rong; T = lambda k: tuple(float(c) for c in (P2[k] - lo) * s)
+    s = 0.88 * rong_cm / rong
+    TRUC_GIAY = co_truc and co_goc and not CAU3 and (v.get('chieu') or {}).get('kieu', 'xien') != 'vuong_goc'
+    if TRUC_GIAY:                                                       # [30b] độ dài trục tính TRÊN GIẤY: đầu trục ló ra ngoài hình
+        DG = dau_truc_goc(D, pkg, f, X, TH0[0]) if TH0 else None
+        for _ in range(4):
+            dau_truc(X, A, s, v.get('truc_dai') or {}, DG); P2 = {k: A @ p for k, p in X.items()}
+            xs = np.array(list(P2.values())); lo, hi = xs.min(0), xs.max(0); s = 0.88 * rong_cm / max(hi[0] - lo[0], 1e-9)
+    T = lambda k: tuple(float(c) for c in (P2[k] - lo) * s)
     if (v.get('chieu') or {}).get('kieu', 'xien') == 'vuong_goc':
         cc = v.get('chieu') or {}
         if 'phuong_vi' in cc or 'do_cao' in cc: D.qa(f, 'chiếu vuông góc theo góc khai tay (`chieu.phuong_vi/do_cao`) — không khớp theo gốc; bỏ hai khóa này + khai `goc_px` để máy quay theo gốc (12f)')
@@ -533,7 +627,7 @@ def ve(D, pkg, f, v, kt, de):
             if th[i] != 'bo':
                 p0 = X[a] + (X[b] - X[a]) * i / n; p1 = X[a] + (X[b] - X[a]) * j / n
                 q0, q1 = (tuple(float(c) for c in (A @ p - lo) * s) for p in (p0, p1))
-                V.net([q0, q1], (kieu_lien if th[i] else 'mdb phu') + (mui if j == n else '')); SEG.append((ten, p0, p1, not th[i]))
+                V.net([q0, q1], (kieu_lien if th[i] else 'mdb phu') + ((mui or (MUI_TRUC if kieu_lien == 'mdb truc' and not th[i] else '')) if j == n else '')); SEG.append((ten, p0, p1, not th[i]))
             i = j
     VIEN = []
     for m_ in v.get('mat') or []:                                    # [13g] mặt tô xám (dưới nét)
@@ -615,14 +709,24 @@ def ve(D, pkg, f, v, kt, de):
     r_ch = v.get('co_cham', 1.6)                                       # [24d] chấm điểm cỡ như hình gốc SGK (0.6pt cũ gần như không thấy)
     for k in list(v.get('cham') or []) + [g for g in GIAO if g not in (v.get('cham') or []) and k_cham_ok(v, g)]: V.L.append(f'\\fill {V.p(T(k))} circle ({r_ch}pt);')
     nh = v.get('nhan') or {}
-    if co_truc:
+    TAT = V.nhan.__defaults__[0]; HN = {}
+    if co_goc and TH0:
+        HN = huong_nhan(D, pkg, f, v, X, TH0[0])
+    uu_ = lambda k: (HN[k],) + tuple(sorted((u for u in TAT if u != HN[k]), key=lambda u: -np.dot(VT[u], VT[HN[k]]))) if k in HN else TAT   # noqa: E731
+    for e1, e2, g in (gan_trung(X, {k: (A @ p - lo) * s for k, p in X.items()}, v.get('canh') or []) if co_goc and not CAU3 else []):
+        D.qa(f, f'HAI NÉT GẦN TRÙNG — {e1} và {e2} lệch {g:.0f}° trên giấy, dễ đọc nhầm thành một đường thẳng: đổi vị trí điểm tùy ý (M, N…) hoặc hướng trục `huong_truc: {{x: số độ}}` + `giu_chieu: true`')
+    if TRUC_GIAY:                                                       # [30b] tên trục sát mũi tên: trục dựng -> bên cạnh, trục ngang -> dưới
+        for t in 'xyz':
+            q0, q1 = np.array(T('O')), np.array(T(f'_{t}')); w = (q1 - q0) / max(np.linalg.norm(q1 - q0), 1e-9); q_ = tuple(q1 - w * 0.08)
+            V.nhan(q_, f'${t}$', ('right', 'left', 'above') if abs(w[1]) > 0.92 else ('below', 'above', 'right') if abs(w[1]) < 0.35 else ('below right', 'above left', 'below', 'above', 'left', 'right') if w[0] * w[1] > 0 else ('below left', 'above right', 'below', 'above', 'left', 'right'), xa=(3.2, 4.5, 6.0, 8.0, 11.0))
+    elif co_truc:
         for t in 'xyz': V.nhan(T(f'_{t}'), f'${t}$', ('below right', 'right', 'above left', 'below left', 'above'))
     for k in X:
         if k.startswith('_'): continue
         txt = nh.get(k, f'${k}$')
         if isinstance(txt, dict):                                      # [24c] {chu, vi_tri}
-            if txt.get('chu'): V.nhan(T(k), txt['chu'], (txt['vi_tri'],) if txt.get('vi_tri') else V.nhan.__defaults__[0], nen_trang=bool(txt.get('nen')))
-        elif txt: V.nhan(T(k), txt)
+            if txt.get('chu'): V.nhan(T(k), txt['chu'], (txt['vi_tri'],) if txt.get('vi_tri') else uu_(k), nen_trang=bool(txt.get('nen')))
+        elif txt: V.nhan(T(k), txt, uu_(k))
     for e, txt in (v.get('nhan_canh') or {}).items():                 # [24c] nhãn độ dài giữa đoạn
         a, b = e.split('-')
         if a not in X or b not in X: D.die(f'{f}: oxyz nhan_canh {e}: điểm chưa khai')
