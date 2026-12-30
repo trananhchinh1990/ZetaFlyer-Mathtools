@@ -1,0 +1,127 @@
+dhash: 3002531eb07cab0c4d1a544ac732d372935293929314a715c918c11a90d22118
+ti_le: 1.023
+muc:
+- de: 7c6697c306fb
+  de2: e83e0df5d000
+  nguon: L12_C2_2_1 FIG022
+  duyet: duyet ca 50 hinh, hay nhap kho va push di
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[font=\footnotesize,line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PQ) at (1.3686,6.8526);
+
+    \coordinate (PP) at (6.84,6.8526);
+
+    \coordinate (PM) at (0,4.1091);
+
+    \coordinate (PN) at (5.4682,4.1091);
+
+    \coordinate (PO) at (1.3686,2.7436);
+
+    \coordinate (PP1) at (6.84,2.7436);
+
+    \coordinate (PM1) at (0,0);
+
+    \coordinate (PN1) at (5.4682,0);
+
+    \coordinate (PKp) at (3.4153,5.4745);
+
+    \coordinate (PK0) at (3.4153,4.7897);
+
+    \coordinate (PK1) at (3.4153,3.9679);
+
+    \coordinate (PK) at (3.4153,1.3655);
+
+    \coordinate (PW1) at (0.6843,1.3718);
+
+    \coordinate (PW2) at (4.1043,2.7436);
+
+    \draw[semithick,dashed] (PQ)--(PO);
+
+    \draw[semithick,dashed] (PO)--(PW2);
+
+    \draw[semithick,dashed] (PW2)--(PP1);
+
+    \draw[semithick,dashed] (PO)--(PW1);
+
+    \draw[semithick,dashed] (PW1)--(PM1);
+
+    \draw[semithick,dashed] (PQ)--(PK0);
+
+    \draw[semithick,dashed] (PQ)--(PK1);
+
+    \draw[semithick,dashed] (PM)--(PK0);
+
+    \draw[semithick,dashed] (PM)--(PK1);
+
+    \draw[semithick,dashed] (PN)--(PK0);
+
+    \draw[semithick,dashed] (PP)--(PK0);
+
+    \draw[semithick,dashed] (PP)--(PK1);
+
+    \draw[semithick,dashed] (PKp)--(PK0);
+
+    \draw[semithick,dashed] (PK0)--(PK1);
+
+    \draw[semithick,dashed] (PK1)--(PK);
+
+    \draw[semithick,dashed] (PK)--(PW1);
+
+    \draw[semithick,dashed] (PK)--(PW2);
+
+    \draw[semithick] (PQ)--(PP);
+
+    \draw[semithick] (PQ)--(PM);
+
+    \draw[semithick] (PQ)--(PN);
+
+    \draw[semithick] (PM)--(PP);
+
+    \draw[semithick] (PM)--(PN);
+
+    \draw[semithick] (PN)--(PP);
+
+    \draw[semithick] (PM)--(PM1);
+
+    \draw[semithick] (PN)--(PN1);
+
+    \draw[semithick] (PM1)--(PN1);
+
+    \draw[semithick,dashed] (PN)--(PK1);
+
+    \draw[semithick] (PP)--(PP1);
+
+    \draw[semithick] (PP1)--(PN1);
+
+    \foreach \p in {PQ,PP,PM,PN,PO,PP1,PM1,PN1,PKp,PK0,PK1,PK,PW1,PW2} \fill (\p) circle (1.1pt);
+
+    \node[inner sep=0pt] at (1.3424,7.1017) {$Q$};
+
+    \node[inner sep=0pt] at (6.9112,7.0717) {$P$};
+
+    \node[inner sep=0pt] at (-0.2843,4.1290) {$M$};
+
+    \node[inner sep=0pt] at (5.7254,4.0353) {$N$};
+
+    \node[inner sep=0pt] at (1.5547,2.5369) {$O$};
+
+    \node[inner sep=0pt] at (7.1339,2.7436) {$P_{1}$};
+
+    \node[inner sep=0pt] at (-0.3414,-0.0726) {$M_{1}$};
+
+    \node[inner sep=0pt] at (5.6719,-0.2262) {$N_{1}$};
+
+    \node[inner sep=0pt] at (3.5304,5.8287) {$K''$};
+
+    \node[inner sep=0pt] at (3.9903,4.8297) {$K_{0}$};
+
+    \node[inner sep=0pt] at (3.1168,3.7510) {$K_{1}$};
+
+    \node[inner sep=0pt] at (3.4231,1.1435) {$K$};
+
+    \end{tikzpicture}
+
+    '
+vt: 0.996:00008fb88888888888888bff0001c9c7000000000007d9bf00085006c300000039c600c9001c00002c70007d9300058800850000006c9c6000000c1801c0000017d9c700000058080850003bd70006c30000c1081c007d930000002f82058008889c7200000000008f3c1008ffdaccaaaaabbdaaddf8000880210000020300044cd800088000000000000001b6680008800000000000003c4068000880000000000017c200680008800000000004fb000078000f800000000008a000006800498000000000000000006800c1800000000000000000680490800000000000000000680c1080000000000000000068490080000000000000000068c1008000000000000000006c90008000000000000000006f1000d88888888888888888b90000

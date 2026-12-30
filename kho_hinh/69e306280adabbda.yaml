@@ -1,0 +1,67 @@
+dhash: 06000a0016400d203a805490b4c06ce84d649cd099dac838e879b31c18163003
+ti_le: 1.067
+muc:
+- de: c0b9547a8a07
+  de2: 22d55ad7b6a2
+  nguon: L12_C2_1_1B FIG020
+  duyet: duyet ca 50 hinh, hay nhap kho va push di
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PS) at (2.2026,4.4184);
+
+    \coordinate (PA) at (0,1.3453);
+
+    \coordinate (PB) at (1.3453,0);
+
+    \coordinate (PC) at (4.88,0);
+
+    \coordinate (PD) at (3.5347,1.3453);
+
+    \coordinate (PM) at ($(PA)!0.5!(PB)$);
+
+    \coordinate (PN) at ($(PC)!0.5!(PD)$);
+
+    \draw[semithick,dashed] (PS)--(PD);
+
+    \draw[semithick,dashed] (PA)--(PD);
+
+    \draw[semithick,dashed] (PD)--(PN);
+
+    \draw[semithick] (PS)--(PA);
+
+    \draw[semithick] (PS)--(PB);
+
+    \draw[semithick] (PS)--(PC);
+
+    \draw[semithick] (PM)--(PB);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[->,semithick,red!80!black] (PA)--(PM);
+
+    \draw[->,semithick,red!80!black] (PC)--(PN);
+
+    \draw[->,semithick,dashed,green!50!black] (PD)--(PM);
+
+    \draw[->,semithick,dashed,green!50!black] (PB)--(PN);
+
+    \node[inner sep=0pt] at (2.1799,4.6343) {$S$};
+
+    \node[inner sep=0pt] at (-0.2770,1.5168) {$A$};
+
+    \node[inner sep=0pt] at (1.1814,-0.2097) {$B$};
+
+    \node[inner sep=0pt] at (5.0223,-0.2110) {$C$};
+
+    \node[inner sep=0pt] at (3.0890,1.5823) {$D$};
+
+    \node[inner sep=0pt] at (0.3201,0.4852) {$M$};
+
+    \node[inner sep=0pt] at (4.0099,0.3307) {$N$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.074:0000000004f3000000000000000000000ddc000000000000000000009b8f50000000000000000004c853d000000000000000000d2910770000000000000000960e000d1000000000000004c00b0005900000000000000d20380000c300000000000097008700004b000000000004c0008200000a50000000000d2000c00000026000000000970000d00000000000000004c00001900000000d1000000c2000068000000006900000870000044000000000d20000c000000600000000004a00001000000f30000000000b40000000000b000000000002c0005c100038000000000000950009c740e70000000000001e00008f408200000000000fed80000990c00000000000002cf10000b7e000000000000001da00000bce888888888888889f

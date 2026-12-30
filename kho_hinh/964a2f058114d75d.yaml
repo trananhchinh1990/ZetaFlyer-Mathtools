@@ -1,0 +1,43 @@
+dhash: 04000400140014802d001900548034c0346024a064504408d40c8c560c024200
+ti_le: 1.346
+muc:
+- de: 67b30ca618df
+  de2: 844d9ab5f917
+  nguon: L12_C2_4_0 FIG011
+  duyet: duyet ca 50 hinh, hay nhap kho va push di
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PO) at (1.9410,0.0000);
+
+    \coordinate (PA) at (0.0000,1.4940);
+
+    \coordinate (PB) at (5.5470,0.0000);
+
+    \coordinate (PH) at (0.0000,0.0000);
+
+    \draw[semithick] (PO)--(PA);
+
+    \draw[semithick] (PA)--(PB);
+
+    \draw[semithick,dashed] (PO)--(PH);
+
+    \draw[semithick] (PA)--(PH);
+
+    \foreach \p in {PO,PA,PB,PH} \fill (\p) circle (1.1pt);
+
+    \draw[semithick] (PO)--(PB);
+
+    \node[inner sep=0pt] at (1.7051,-0.2278) {$O$};
+
+    \node[inner sep=0pt] at (0.0086,1.7400) {$A$};
+
+    \node[inner sep=0pt] at (5.7547,-0.2307) {$B$};
+
+    \node[inner sep=0pt] at (0.0086,-0.2460) {$H$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.546:00000000a70000000000000000000000fd0000000000000000000006f6900000000000000000000b81b40000000000000000001a801c000000000000000000858005800000000000000000d08000c300000000000000048080002c000000000000000930800007600000000000000d00800000c200000000000067009000004b000000000000b10090000009500000000001a00090000000d100000000086000900000004b000000000d0000900000000a500000004800009000000001d100000093000090000000005a000000d0000090000000000b400006700000900000000001d0000b100000a0000000000059001a000000a000000000000b4085000000a0000000000002c0e7777732d22222000000006898888888c889aaccdeeeefff

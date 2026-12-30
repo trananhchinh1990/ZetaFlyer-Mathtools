@@ -1,0 +1,73 @@
+dhash: 02080208065886088618d618441a449a04d33492a5966554c418acb22d100808
+ti_le: 2.759
+muc:
+- de: e7ba1473e482
+  de2: 50d4aeb980d9
+  nguon: L12_C2_1_1B FIG013
+  duyet: duyet ca 50 hinh, hay nhap kho va push di
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PL1) at (0.0000,2.1318);
+
+    \coordinate (PL2) at (1.0955,1.0265);
+
+    \coordinate (PL3) at (0.3455,0.0000);
+
+    \coordinate (PL4) at (1.8555,0.7501);
+
+    \coordinate (PA) at (2.6352,0.0197);
+
+    \coordinate (PAp) at (5.3098,0.0197);
+
+    \coordinate (PC) at (2.9905,1.8950);
+
+    \coordinate (PCp) at (5.7046,1.8950);
+
+    \coordinate (PB) at (4.1156,0.7600);
+
+    \coordinate (PBp) at (6.8100,0.7600);
+
+    \draw[->,semithick,cyan!65!blue] (PL2)--(PL1);
+
+    \draw[->,semithick,red!80!black] (PL3)--(PL4);
+
+    \draw[->,semithick] (PA)--(PAp);
+
+    \draw[->,semithick] (PA)--(PC);
+
+    \draw[->,semithick] (PC)--(PCp);
+
+    \draw[->,semithick] (PAp)--(PCp);
+
+    \draw[->,semithick,dashed,red!80!black] (PA)--(PB);
+
+    \draw[->,semithick,dashed,cyan!65!blue] (PB)--(PC);
+
+    \draw[->,semithick,dashed] (PB)--(PBp);
+
+    \draw[->,semithick,red!80!black] (PAp)--(PBp);
+
+    \draw[->,semithick,cyan!65!blue] (PBp)--(PCp);
+
+    \node[inner sep=0pt] at (2.4209,-0.1872) {$A$};
+
+    \node[inner sep=0pt] at (5.5794,-0.2065) {$A''$};
+
+    \node[inner sep=0pt] at (3.0944,2.1080) {$C$};
+
+    \node[inner sep=0pt] at (5.8777,2.1516) {$C''$};
+
+    \node[inner sep=0pt] at (4.3434,1.0130) {$B$};
+
+    \node[inner sep=0pt] at (7.1387,0.9064) {$B''$};
+
+    \node[inner sep=0pt] at (0.8296,1.7568) {$\mdbv{b}$};
+
+    \node[inner sep=0pt] at (1.1646,0.0394) {$\mdbv{a}$};
+
+    \end{tikzpicture}
+
+    '
+vt: 3.112:900000000000000000000000e0000000000000000000000082000000008ddddddddf40004800000000d60000000990000d00000000d600000008d0000810000000b000000008830005800000009000000008380000c000000080000000090d000091000000800000000b08200067000000800000000c0480000c000002700000000b00d0000a000004700000000a009100063000065000000008006700000000074000000008000b00000000082000000008000d000004b0080000000018000f00000b40080000000047006a0000590008000000004601d00001d0000a00000000740b40000a40000b00000000835900005b00000b0000000081c10000d100000b000000008950000860000009000000009b00000a0000000deeeeeeefe10000

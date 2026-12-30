@@ -1,0 +1,55 @@
+dhash: 3000580030803a00290068c04964cc32cc189ea4de1c6e30b54259082c201c80
+ti_le: 0.909
+muc:
+- de: 4ab59e4ebceb
+  de2: 877cf5036ab5
+  nguon: L12_C2_1_1B FIG025
+  duyet: duyet ca 50 hinh, hay nhap kho va push di
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PA) at (1.1415,5.4045);
+
+    \coordinate (PB) at (0,1.8006);
+
+    \coordinate (PD) at (4.64,1.8006);
+
+    \coordinate (PC) at (1.6952,0);
+
+    \coordinate (PG) at ($(PB)!2/3!($(PC)!0.5!(PD)$)$); %
+
+    \coordinate (PI) at ($(PA)!0.75!(PG)$); %
+
+    \draw[semithick,dashed] (PB)--(PD);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PC)--(PD);
+
+    \draw[->,semithick,cyan!65!blue] (PA)--(PB);
+
+    \draw[->,semithick,cyan!65!blue] (PA)--(PC);
+
+    \draw[->,semithick,cyan!65!blue] (PA)--(PD);
+
+    \draw[->,semithick,dashed,red!80!black] (PA)--(PG);
+
+    \foreach \p in {PI,PG} \fill (\p) circle (1.1pt);
+
+    \node[inner sep=0pt] at (0.9755,5.6418) {$A$};
+
+    \node[inner sep=0pt] at (-0.2900,1.9509) {$B$};
+
+    \node[inner sep=0pt] at (4.9300,1.9509) {$D$};
+
+    \node[inner sep=0pt] at (1.6082,-0.2373) {$C$};
+
+    \node[inner sep=0pt] at (2.1907,0.9573) {$G$};
+
+    \node[inner sep=0pt] at (2.1250,2.3653) {$I$};
+
+    \end{tikzpicture}
+
+    '
+vt: 0.862:00000ad3000000000000000000000fdd400000000000000000007982c4000000000000000000c1b00b600000000000000002a0f000b8000000000000000860d00008b00000000000000e00a000006b100000000000580083000005c20000000000a300870000004d3000000000d0006800000002d400000007800028000000002c5000000c10000a0000000000b600002b00000e00000000000a9000860000080000000000008b00e000000000000000000006c2c0000008300000000000006e0200000860000000000003ca0c400006800000000002ab3001c6000280000000029c4000000b8000a00000019c4000000000ab00d000008d50000000000006b0e0007d60000000000000005cd26d70000000000000000004ff80000000000000

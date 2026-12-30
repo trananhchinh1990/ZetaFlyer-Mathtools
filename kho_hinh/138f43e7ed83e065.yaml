@@ -1,0 +1,65 @@
+dhash: 030003000b0004d03d4831a451b0a69a638d9594c68c30984cb2036001c002c0
+ti_le: 0.915
+muc:
+- de: abdc61920ce4
+  de2: 052bd448ddc8
+  nguon: L12_C2_1_1B FIG034
+  duyet: duyet ca 50 hinh, hay nhap kho va push di
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PA) at (1.9768,4.4478);
+
+    \coordinate (PB) at (0,1.4892);
+
+    \coordinate (PD) at (3.98,1.4892);
+
+    \coordinate (PC) at (2.4908,0);
+
+    \coordinate (PM) at ($(PA)!0.5!(PB)$); %
+
+    \coordinate (PN) at ($(PC)!0.5!(PD)$); %
+
+    \draw[semithick,dashed] (PB)--(PD);
+
+    \draw[->,semithick,dashed,cyan!65!blue] (PM)--(PN);
+
+    \draw[semithick] (PA)--(PB);
+
+    \draw[semithick] (PA)--(PD);
+
+    \draw[semithick] (PA)--(PC);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PC)--(PD);
+
+    \draw[thin] ($($(PA)!0.5!(PM)$)!0.09cm!90:(PM)$)--($($(PA)!0.5!(PM)$)!0.09cm!-90:(PM)$);
+
+    \draw[thin] ($($(PM)!0.5!(PB)$)!0.09cm!90:(PB)$)--($($(PM)!0.5!(PB)$)!0.09cm!-90:(PB)$);
+
+    \draw[thin] ($($(PC)!0.47!(PN)$)!0.09cm!90:(PN)$)--($($(PC)!0.47!(PN)$)!0.09cm!-90:(PN)$);
+
+    \draw[thin] ($($(PC)!0.53!(PN)$)!0.09cm!90:(PN)$)--($($(PC)!0.53!(PN)$)!0.09cm!-90:(PN)$);
+
+    \draw[thin] ($($(PN)!0.47!(PD)$)!0.09cm!90:(PD)$)--($($(PN)!0.47!(PD)$)!0.09cm!-90:(PD)$);
+
+    \draw[thin] ($($(PN)!0.53!(PD)$)!0.09cm!90:(PD)$)--($($(PN)!0.53!(PD)$)!0.09cm!-90:(PD)$);
+
+    \node[inner sep=0pt] at (1.9241,4.6785) {$A$};
+
+    \node[inner sep=0pt] at (-0.2636,1.6210) {$B$};
+
+    \node[inner sep=0pt] at (4.2568,1.6210) {$D$};
+
+    \node[inner sep=0pt] at (2.4681,-0.2159) {$C$};
+
+    \node[inner sep=0pt] at (0.6623,3.1419) {$M$};
+
+    \node[inner sep=0pt] at (3.4632,0.4916) {$N$};
+
+    \end{tikzpicture}
+
+    '
+vt: 0.895:00000000001dc000000000000000000000bae800000000000000000006a28b400000000000000000ac00b1e20000000000000001d900f04c000000000000000a5000d008900000000000005a00009100c4000000000003c0000084001d20000000000c400000870004c000000000a50000006800007900000005a00000002800000c400000ad000000000b000001d10000c8000000000e0000004c000a60000000000d00000008805b00000000000b10000000c4d1000000000008500000001eab300000000008700000005c03ba20000000068000007bc10004c910000002800050bf50000005d8000000b000de800000000006e70000f003c600000000000007d500d07f800000000000000019c594e840000000000000000029fc20000000

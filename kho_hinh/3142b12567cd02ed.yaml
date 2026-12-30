@@ -1,0 +1,67 @@
+dhash: 180018001800584035203490ae416a306a1b5b0dd93cd2898f32934084c080c0
+ti_le: 0.995
+muc:
+- de: b31d37e03221
+  de2: c2b9200b27f8
+  nguon: L12_C2_4_2 FIG002
+  duyet: duyet ca 50 hinh, hay nhap kho va push di
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PS) at (1.171,3.7666);
+
+    \coordinate (PB) at (0,0);
+
+    \coordinate (PC) at (2.5989,0);
+
+    \coordinate (PA) at (1.3011,1.3011);
+
+    \coordinate (PD) at (3.9,1.3011);
+
+    \coordinate (PO) at (1.9501,0.6505);
+
+    \draw[semithick,dashed] (PS)--(PA);
+
+    \draw[semithick,dashed] (PS)--(PO);
+
+    \draw[semithick,dashed] (PA)--(PB);
+
+    \draw[semithick,dashed] (PA)--(PO);
+
+    \draw[semithick,dashed] (PO)--(PC);
+
+    \draw[semithick,dashed] (PB)--(PO);
+
+    \draw[semithick,dashed] (PO)--(PD);
+
+    \draw[semithick] (PS)--(PB);
+
+    \draw[semithick] (PS)--(PC);
+
+    \draw[semithick] (PS)--(PD);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PC)--(PD);
+
+    \draw[semithick,dashed] (PA)--(PD);
+
+    \foreach \p in {PS,PB,PC,PA,PD,PO} \fill (\p) circle (1.1pt);
+
+    \node[inner sep=0pt] at (1.1796,4.0126) {$S$};
+
+    \node[inner sep=0pt] at (0.0086,-0.2460) {$B$};
+
+    \node[inner sep=0pt] at (2.5859,-0.2440) {$C$};
+
+    \node[inner sep=0pt] at (1.0064,1.4578) {$A$};
+
+    \node[inner sep=0pt] at (4.1278,1.5541) {$D$};
+
+    \node[inner sep=0pt] at (1.8187,0.3253) {$O$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.035:0000002f30000000000000000000007ed400000000000000000000a58c40000000000000000000c0c0b400000000000000000580840b500000000000000008202900b6000000000000000d000c000970000000000000280007600088000000000000840000b00007a00000000000c00000a100005b000000000190000057000005b0000000066000000c0000004c0000000a0000000830000004c100000c00000003800000003b10005800400041c000000002b2008201f9dadcdbaaaaaaaacf00d006cb50001900000000b60280003000000b0000000a500840000000000860000096000c000000000005b000096000190000000000009100870000660000000000005807800000a00000000000000c78000000f88888888888888da0000000

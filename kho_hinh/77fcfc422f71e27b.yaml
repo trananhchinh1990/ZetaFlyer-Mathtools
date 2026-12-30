@@ -1,0 +1,123 @@
+dhash: 0c000c040d022c3c5b643d9ae8624d264d264da64ce45324659860e082200000
+ti_le: 1.556
+muc:
+- de: 654233b65847
+  de2: 5601502a076f
+  nguon: L12_C2_4_3 FIG010
+  duyet: duyet ca 50 hinh, hay nhap kho va push di
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PM) at (1.3667,4.6467);
+
+    \coordinate (PN) at (7.8007,4.6467);
+
+    \coordinate (PP) at (10.2118,6.2585);
+
+    \coordinate (PQ) at (3.7727,6.2585);
+
+    \coordinate (PO) at (3.7727,2.4885);
+
+    \coordinate (PF) at (7.8007,0.8767);
+
+    \coordinate (PM1) at (1.3667,0.8767);
+
+    \coordinate (PR) at (10.2118,2.4885);
+
+    \coordinate (PQ0) at (3.7727,5.6302);
+
+    \coordinate (PQ1) at (3.7727,4.8762);
+
+    \coordinate (PN0) at (7.8007,4.0184);
+
+    \coordinate (PN1) at (7.8007,3.2644);
+
+    \coordinate (PK0) at (5.7867,4.8243);
+
+    \coordinate (PK1) at (5.7867,4.0703);
+
+    \coordinate (PT) at (5.7867,5.4526);
+
+    \coordinate (PU) at (5.7867,1.6826);
+
+    \coordinate (PZt) at (3.7727,7.5585);
+
+    \coordinate (PYt) at (11.3168,2.4885);
+
+    \coordinate (PXt) at (0.0000,0.0000);
+
+    \draw[semithick,dashed] (PM1)--(PR);
+
+    \draw[semithick,dashed] (PQ0)--(PN0);
+
+    \draw[semithick,dashed] (PQ1)--(PN1);
+
+    \draw[semithick,dashed] (PO)--(PF);
+
+    \draw[semithick,dashed] (PT)--(PU);
+
+    \draw[semithick] (PM)--(PN);
+
+    \draw[semithick] (PN)--(PP);
+
+    \draw[semithick] (PP)--(PQ);
+
+    \draw[semithick] (PQ)--(PM);
+
+    \draw[semithick] (PQ)--(PN);
+
+    \draw[semithick] (PM)--(PP);
+
+    \draw[semithick] (PM)--(PM1);
+
+    \draw[semithick] (PM1)--(PF);
+
+    \draw[semithick] (PN)--(PF);
+
+    \draw[semithick] (PP)--(PR);
+
+    \draw[semithick] (PR)--(PF);
+
+    \draw[semithick,dashed] (PO)--(PQ);
+
+    \draw[semithick,dashed] (PO)--(PR);
+
+    \draw[semithick,dashed] (PO)--(PM1);
+
+    \foreach \p in {PM,PN,PP,PQ,PO,PF,PQ0,PQ1,PN0,PN1,PK0,PK1} \fill (\p) circle (1.1pt);
+
+    \draw[->,semithick] (PQ)--(PZt);
+
+    \draw[->,semithick] (PM1)--(PXt);
+
+    \draw[->,semithick] (PR)--(PYt);
+
+    \node[inner sep=0pt] at (1.0378,4.4077) {$M$};
+
+    \node[inner sep=0pt] at (8.0914,4.4028) {$N$};
+
+    \node[inner sep=0pt] at (10.4795,6.0339) {$P$};
+
+    \node[inner sep=0pt] at (4.0675,6.5059) {$Q$};
+
+    \node[inner sep=0pt] at (4.0634,2.7324) {$O$};
+
+    \node[inner sep=0pt] at (7.9178,0.6367) {$F$};
+
+    \node[inner sep=0pt] at (3.3920,5.4278) {$Q_{0}$};
+
+    \node[inner sep=0pt] at (3.4827,4.3562) {$Q_{1}$};
+
+    \node[inner sep=0pt] at (8.1855,3.8471) {$N_{0}$};
+
+    \node[inner sep=0pt] at (8.1855,3.0931) {$N_{1}$};
+
+    \node[inner sep=0pt] at (6.0967,4.9943) {$K_{0}$};
+
+    \node[inner sep=0pt] at (6.0967,4.2403) {$K_{1}$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.758:000000b44444444444444446000004ff988888888888cfff00002b43c5000000059d83b90000b20008a10069d8200c48000b4000004dac710000a508009500c47bb8b90000077008068028db600005c3005a00084d8d96000000002c64c00008ffeaaacaaafaaaaafe100008700000c3000300000900000870000000000000000900000870000000000000000900000870000000000000001a00000870000000000000001c00000870000000000000000900000870000000000000000900001870000000000000004c00008d70000000000000000c0000c270000000000000000c000b407000000000000000090095007000000000000000090680007000000000000000094b000080000000000000000cc00000fdaaaaaaaaaaaaaabe100000

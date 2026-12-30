@@ -1,0 +1,97 @@
+dhash: 0600068c1e3ce526ce86d486dc96de96dc86d8c6d296e49cca98c080c0c88060
+ti_le: 1.015
+muc:
+- de: 799c40a5e7e8
+  de2: f8b9cd4a63f8
+  nguon: L12_C2_1_2B FIG009
+  duyet: duyet ca 50 hinh, hay nhap kho va push di
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[font=\small,line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PA) at (-0.0100,0.0150);
+
+    \coordinate (PD) at (6.0416,0.0150);
+
+    \coordinate (PC) at (10.0058,1.9922);
+
+    \coordinate (PB) at (3.9541,1.9922);
+
+    \coordinate (PE) at (-0.0100,8.0539);
+
+    \coordinate (PF) at (3.9541,10.0310);
+
+    \coordinate (PG) at (10.0058,10.0310);
+
+    \coordinate (PH) at (6.0416,8.0539);
+
+    \coordinate (PP) at ($(PF)!0.5!(PH)$); %
+
+    \coordinate (PQ) at ($(PA)!0.5!(PH)$); %
+
+    \coordinate (PM) at ($(PA)!2/3!($(PF)!0.5!(PH)$)$); %
+
+    \draw[semithick,dashed] (PF)--(PB);
+
+    \draw[semithick,dashed] (PA)--(PB);
+
+    \draw[semithick,dashed] (PB)--(PC);
+
+    \draw[semithick,dashed] (PA)--(PC);
+
+    \draw[semithick,dashed] (PE)--(PC);
+
+    \draw[semithick,dashed] (PA)--(PF);
+
+    \draw[semithick,dashed] (PA)--(PP);
+
+    \draw[semithick,dashed] (PF)--(PQ);
+
+    \draw[semithick] (PA)--(PE);
+
+    \draw[semithick] (PE)--(PH);
+
+    \draw[semithick] (PE)--(PF);
+
+    \draw[semithick] (PF)--(PG);
+
+    \draw[semithick] (PG)--(PH);
+
+    \draw[semithick] (PH)--(PF);
+
+    \draw[semithick] (PG)--(PC);
+
+    \draw[semithick] (PC)--(PD);
+
+    \draw[semithick] (PD)--(PA);
+
+    \draw[semithick] (PD)--(PH);
+
+    \draw[semithick] (PA)--(PH);
+
+    \foreach \p in {PA,PD,PC,PB,PE,PF,PG,PH,PP,PQ,PM} \fill (\p) circle (1.1pt);
+
+    \fill (PM) circle (1.8pt);
+
+    \node[inner sep=0pt] at (-0.1829,-0.2064) {$A$};
+
+    \node[inner sep=0pt] at (6.2385,-0.2037) {$D$};
+
+    \node[inner sep=0pt] at (10.2585,1.9567) {$C$};
+
+    \node[inner sep=0pt] at (3.7307,2.2080) {$B$};
+
+    \node[inner sep=0pt] at (-0.2610,8.1453) {$E$};
+
+    \node[inner sep=0pt] at (3.9623,10.2650) {$F$};
+
+    \node[inner sep=0pt] at (10.2500,10.1836) {$G$};
+
+    \node[inner sep=0pt] at (6.3055,7.8890) {$H$};
+
+    \node[inner sep=0pt] at (3.6986,6.1433) {$M$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.000:00000002afd88888888889ff000002ab3798000000019c580002ab30000a8000019c500802ab3000000098019c500008afb8888888888ebc40000008c644444f44944bc0000000088000000100005bb000000008800000000002d1b00000000880000000000c40b00000000880000000009600b000000008800000000eb000b000000008800000002f1000b00000000880000000c40003b0000000088000000a600004c0000000088000005b000000b000000008800002d1000000b00000000880000c40000000b00000000880009600000000b0000000088004b000000000b000000159802d1000000000b0000006fa80c40000000001d00004ba30cf600000000002d004ba3000fe000000000000b4ba300000ff888888888888fa30000000

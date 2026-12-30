@@ -1,0 +1,81 @@
+dhash: 5000c0c040c059104c90e652c1c8d0c250d2d2d8e85032c059802c200c800d00
+ti_le: 1.303
+muc:
+- de: 17b4497c5306
+  de2: f977833fefa7
+  nguon: L12_C2_2_1 FIG018
+  duyet: duyet ca 50 hinh, hay nhap kho va push di
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[font=\small,line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PS) at (0.7819,3.9607);
+
+    \coordinate (PA) at (0.7819,1.5322);
+
+    \coordinate (PB) at (2.3208,0.0000);
+
+    \coordinate (PC) at (5.3530,1.5322);
+
+    \coordinate (PO) at (3.8281,0.7628);
+
+    \coordinate (PHz) at (3.8281,3.1912);
+
+    \coordinate (PZt) at (3.8281,4.0213);
+
+    \coordinate (PYt) at (0.0000,1.7298);
+
+    \coordinate (PXt) at (6.1540,1.9366);
+
+    \draw[thick,dashed] (PA)--(PC);
+
+    \draw[thick,dashed] (PS)--(PHz);
+
+    \draw[thick,dashed] (PA)--(PO);
+
+    \draw[thick] (PS)--(PA);
+
+    \draw[thick] (PS)--(PB);
+
+    \draw[thick] (PS)--(PC);
+
+    \draw[thick] (PA)--(PB);
+
+    \draw[thick] (PB)--(PO);
+
+    \draw[thick] (PO)--(PC);
+
+    \draw[->,thick] (PO)--(PZt);
+
+    \draw[->,thick] (PA)--(PYt);
+
+    \draw[->,thick] (PO)--(PXt);
+
+    \draw[thin] ($(PA)!0.24cm!(PS)$)--($($(PA)!0.24cm!(PS)$)+($(PA)!0.24cm!(PC)$)-(PA)$)--($(PA)!0.24cm!(PC)$);
+
+    \draw[thin] ($(PHz)!0.24cm!(PS)$)--($($(PHz)!0.24cm!(PS)$)+($(PHz)!0.24cm!(PZt)$)-(PHz)$)--($(PHz)!0.24cm!(PZt)$);
+
+    \draw[thin] ($(PO)!0.24cm!(PA)$)--($($(PO)!0.24cm!(PA)$)+($(PO)!0.24cm!(PZt)$)-(PO)$)--($(PO)!0.24cm!(PZt)$);
+
+    \draw[thin] ($(PO)!0.24cm!(PZt)$)--($($(PO)!0.24cm!(PZt)$)+($(PO)!0.24cm!(PC)$)-(PO)$)--($(PO)!0.24cm!(PC)$);
+
+    \node[inner sep=0pt] at (0.7605,4.1646) {$S$};
+
+    \node[inner sep=0pt] at (0.5771,1.3395) {$A$};
+
+    \node[inner sep=0pt] at (2.3289,-0.1968) {$B$};
+
+    \node[inner sep=0pt] at (5.5499,1.3135) {$C$};
+
+    \node[inner sep=0pt] at (3.9791,0.5390) {$O$};
+
+    \node[inner sep=0pt] at (4.0588,3.9186) {$z$};
+
+    \node[inner sep=0pt] at (0.1280,1.9195) {$y$};
+
+    \node[inner sep=0pt] at (6.0151,2.0707) {$x$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.524:001500000000008700000000004fa0000000008700000000004e8c100000007500000000004f24d40000007500000000004e702c600004b5000000000048a000ab1004f5000000000048d00005d301b50000000000488300003d507500000000004858000000ba750000000000480b00000006f60000000000480c000000008f400000000048084000000076b9000000004804800000007508c1002ef74f40c000000075004d44d858ef80f00000007a0002dc20000d508500000075000ab0000004c0480000007502c600000000960d000000bb5d40000000000d29100004ffb1000000000004b7600004f7000000000000009780004e40000000000000000de008c1000000000000000004f2c900000000000000000000af40000000000000

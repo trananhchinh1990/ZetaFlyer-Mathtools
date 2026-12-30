@@ -1,0 +1,91 @@
+dhash: 10023004a00c4018d0569034907495b493349434a136b034acf58f3890d28270
+ti_le: 0.802
+muc:
+- de: a388b5612bf3
+  de2: b4dc6cd7fdf7
+  nguon: L12_C2_1_2B FIG008
+  duyet: duyet ca 50 hinh, hay nhap kho va push di
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PAp) at (1.0241,7.0329);
+
+    \coordinate (PBp) at (5.0450,7.0329);
+
+    \coordinate (PCp) at (4.0360,5.0250);
+
+    \coordinate (PDp) at (0.0150,5.0250);
+
+    \coordinate (PA) at (1.0241,2.0130);
+
+    \coordinate (PB) at (5.0450,2.0130);
+
+    \coordinate (PC) at (4.0360,0.0050);
+
+    \coordinate (PD) at (0.0150,0.0050);
+
+    \coordinate (PM) at ($(PDp)!0.5!(PD)$); %
+
+    \coordinate (PN) at ($(PCp)!0.5!(PC)$); %
+
+    \draw[semithick,dashed] (PAp)--(PA);
+
+    \draw[semithick,dashed] (PA)--(PB);
+
+    \draw[semithick,dashed] (PA)--(PCp);
+
+    \draw[semithick,dashed] (PA)--(PD);
+
+    \draw[semithick,dashed] (PA)--(PM);
+
+    \draw[semithick,dashed] (PA)--(PN);
+
+    \draw[semithick,dashed] (PA)--(PC);
+
+    \draw[semithick,dashed] (PD)--(PB);
+
+    \draw[semithick] (PAp)--(PBp);
+
+    \draw[semithick] (PBp)--(PCp);
+
+    \draw[semithick] (PCp)--(PDp);
+
+    \draw[semithick] (PDp)--(PAp);
+
+    \draw[semithick] (PBp)--(PB);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PC)--(PD);
+
+    \draw[semithick] (PCp)--(PC);
+
+    \draw[semithick] (PDp)--(PM);
+
+    \draw[semithick] (PM)--(PD);
+
+    \node[inner sep=0pt] at (1.1006,7.2683) {$A''$};
+
+    \node[inner sep=0pt] at (5.3146,7.2591) {$B''$};
+
+    \node[inner sep=0pt] at (4.3882,4.8682) {$C''$};
+
+    \node[inner sep=0pt] at (-0.3211,5.2037) {$D''$};
+
+    \node[inner sep=0pt] at (0.7667,2.4589) {$A$};
+
+    \node[inner sep=0pt] at (4.7444,2.2314) {$B$};
+
+    \node[inner sep=0pt] at (4.2236,-0.2034) {$C$};
+
+    \node[inner sep=0pt] at (-0.2752,-0.0153) {$D$};
+
+    \node[inner sep=0pt] at (-0.3111,2.6884) {$M$};
+
+    \node[inner sep=0pt] at (4.3337,2.6475) {$N$};
+
+    \end{tikzpicture}
+
+    '
+vt: 0.717:0000c988888888888888888f00086000000000000000009c004b000000000000000004b800c100000000000000001c180a500000000000000000b4084a0000000000000000059008e888888888888888888c000893333333333333333388000880000000000000000058000880000000000000000058000880000000000000000058000880000000000000000058000880000000000000000058000880000000000000000058000880000000000000000058000880000000000000000058000880000000000000000078000980000000000000000098001f8000000000000000008800a58000000000000000005805a0800000000000000000581d1080000000000000000058b4008000000000000000005d9000e98888888888888888bc0000

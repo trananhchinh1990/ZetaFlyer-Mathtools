@@ -4,7 +4,7 @@ muc:
 - de: 618af47afb93
   de2: b54802c5f776
   nguon: L12_C2_2_1 FIG017
-  duyet: cac hinh con lai cua nhom2 duoc duyet
+  duyet: duyet ca 50 hinh, hay nhap kho va push di
   loai: tex
   duong: dung
   tex: '\begin{tikzpicture}[font=\small,line cap=round,line join=round,>={Latex[length=2.2mm]}]
@@ -25,11 +25,11 @@ muc:
 
     \coordinate (PXt) at (2.5889,0);
 
-    \coordinate (PKt) at (0,4.722);
+    \coordinate (PKt) at (0.0000,5.1402);
 
-    \coordinate (PJt) at (1.4593,3.5113);
+    \coordinate (PJt) at (2.4699,3.5113);
 
-    \coordinate (PIt) at (0.7698,2.4674);
+    \coordinate (PIt) at (0.5438,2.7738);
 
     \draw[thick,dashed] (PE)--(PS);
 
@@ -59,27 +59,27 @@ muc:
 
     \foreach \p in {PE,PS,PA,PB,PC} \fill (\p) circle (1.1pt);
 
-    \node[inner sep=0pt] at (-0.2896,3.3745) {$B$};
+    \node[inner sep=0pt] at (-0.2499,3.3785) {$B$};
 
-    \node[inner sep=0pt] at (5.2151,3.2598) {$A$};
+    \node[inner sep=0pt] at (5.1368,3.2926) {$A$};
 
-    \node[inner sep=0pt] at (5.0969,7.0019) {$S$};
+    \node[inner sep=0pt] at (5.1005,6.9870) {$S$};
 
-    \node[inner sep=0pt] at (-0.2635,6.7507) {$E$};
+    \node[inner sep=0pt] at (-0.2545,6.7513) {$E$};
 
-    \node[inner sep=0pt] at (1.4329,1.0448) {$C$};
+    \node[inner sep=0pt] at (1.4399,1.0538) {$C$};
 
-    \node[inner sep=0pt] at (-0.2173,8.0899) {$z$};
+    \node[inner sep=0pt] at (-0.2083,8.0905) {$z$};
 
-    \node[inner sep=0pt] at (6.6611,3.7442) {$y$};
+    \node[inner sep=0pt] at (6.6279,3.7361) {$y$};
 
-    \node[inner sep=0pt] at (2.4407,-0.1431) {$x$};
+    \node[inner sep=0pt] at (2.4500,-0.1341) {$x$};
 
-    \node[inner sep=0pt] at (-0.3182,4.4066) {$\mdbv{k}$};
+    \node[inner sep=0pt] at (-0.2416,4.9069) {$\mdbv{k}$};
 
-    \node[inner sep=0pt] at (1.4307,3.0878) {$\mdbv{j}$};
+    \node[inner sep=0pt] at (2.3367,3.1817) {$\mdbv{j}$};
 
-    \node[inner sep=0pt] at (0.2838,2.4284) {$\mdbv{i}$};
+    \node[inner sep=0pt] at (0.4072,2.5372) {$\mdbv{i}$};
 
     \end{tikzpicture}
 

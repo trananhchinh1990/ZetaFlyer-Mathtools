@@ -1,0 +1,103 @@
+dhash: 3300c1000f000720011007001780070a0f4c1d887120ec64d880310022800e00
+ti_le: 1.004
+muc:
+- de: 70b02194393b
+  de2: 292ee3ec6a43
+  nguon: L12_C2_2_1 FIG034
+  duyet: duyet ca 50 hinh, hay nhap kho va push di
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PO) at (0.0000,0.0000);
+
+    \coordinate (PE) at (0.0000,4.0800);
+
+    \coordinate (PA1) at (1.2500,0.0000);
+
+    \coordinate (PA2) at (-1.4477,-0.6235);
+
+    \coordinate (PA3) at (0.1977,0.6235);
+
+    \coordinate (PZt) at (0.0000,5.8480);
+
+    \coordinate (PYt) at (3.2500,0.0000);
+
+    \coordinate (PXt) at (-2.1850,-1.6560);
+
+    \coordinate (PYl) at (-2.3750,0.0000);
+
+    \coordinate (PXl) at (1.8525,1.4040);
+
+    \fill[cyan!18,draw=cyan!60!blue] (-3.895,-1.152)--(0.855,-1.152)--(4.228,1.404)--(-0.523,1.404)--cycle;
+
+    \draw[orange!85!black,dashed,semithick] plot[domain=0:360,samples=73,smooth cycle] ({-0.9500*cos(\x)+1.2500*sin(\x)},{-0.7200*cos(\x)});
+
+    \draw[semithick,blue!55!black] (PYl)--(PO);
+
+    \draw[->,semithick,blue!55!black] (PO)--(PYt);
+
+    \draw[semithick,blue!55!black] (PXl)--(PO);
+
+    \draw[->,semithick,blue!55!black] (PO)--(PXt);
+
+    \draw[->,semithick,blue!55!black] (PO)--(PZt);
+
+    \draw[semithick,green!50!black] (PE)--(PA3);
+
+    \draw[semithick,green!50!black] (PE)--(PA1);
+
+    \draw[semithick,green!50!black] (PE)--(PA2);
+
+    \draw[->,thick,red!75!black] (PE)--($(PE)!0.45!(PA3)$);
+
+    \draw[->,thick,red!75!black] (PE)--($(PE)!0.45!(PA1)$);
+
+    \draw[->,thick,red!75!black] (PE)--($(PE)!0.45!(PA2)$);
+
+    \begin{scope}[shift={(0,4.140)}]
+
+    \fill[gray!65!black,rounded corners=.6pt] (-.32,0) rectangle (.42,.42);
+
+    \fill[cyan!60] (-.2,.07) rectangle (.36,.17);
+
+    \fill[gray!65!black] (-.32,.12)--(-.6,.02)--(-.6,.4)--(-.32,.3)--cycle;
+
+    \fill[gray!65!black,rounded corners=1pt] (-.22,.46) rectangle (.3,.62);
+
+    \end{scope}
+
+    \fill (PE) circle (1.2pt);
+
+    \fill (PA1) circle (1.1pt);
+
+    \fill (PA2) circle (1.1pt);
+
+    \fill (PA3) circle (1.1pt);
+
+    \node[inner sep=0pt] at (1.0081,3.7909) {$E(0;0;6)$};
+
+    \node[inner sep=0pt] at (0.2600,-0.2500) {$O$};
+
+    \node[inner sep=0pt] at (1.2057,-0.4213) {$A_{1}$};
+
+    \node[inner sep=0pt] at (-1.8212,-0.8221) {$A_{2}$};
+
+    \node[inner sep=0pt] at (0.5295,0.9920) {$A_{3}$};
+
+    \node[inner sep=0pt] at (-0.2788,5.6997) {$z$};
+
+    \node[inner sep=0pt] at (3.1452,-0.2593) {$y$};
+
+    \node[inner sep=0pt] at (-1.9198,-1.7741) {$x$};
+
+    \node[inner sep=0pt] at (0.9150,2.5296) {$\mdbv{F}_{1}$};
+
+    \node[inner sep=0pt] at (-0.9784,2.3210) {$\mdbv{F}_{2}$};
+
+    \node[inner sep=0pt] at (0.4350,1.7200) {$\mdbv{F}_{3}$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.096:00000000000680000000000000000000000280000000000000000000000bf800000000000000000004efff00000000000000000004ffff000000000000000000000ac60000000000000000000008f0000000000000000000000cf5000000000000000000000cf9000000000000000000004cfe000000000000000000008aff60000000000000000000b2b980000000000000000000b288c00000000000000000bab98ebfc888888e0000000b48738d8c100001b3000000b30a0286be00001a3000000a300d02d9083001b4000001a888ac8f988888ac8b00002a200077b5000002a1000002a100002c4000003b1000003b100002c4000003b0000000d666667e8666666b00000000000004c1000000000000000000006c000000000000000000

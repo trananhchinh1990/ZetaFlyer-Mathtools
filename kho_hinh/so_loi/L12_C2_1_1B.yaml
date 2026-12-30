@@ -1,4 +1,98 @@
 nguon: L12_C2_1_1B
 so_hinh: 67
 tu_kho: 0
-loi: []
+loi:
+- hinh: FIG001
+  loai: net
+  loi: vector a co do day day hon de noi bat len so voi gia cua vector
+  truoc:
+    tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+      \coordinate (PE1) at (0,0);
+
+      \coordinate (PE2) at (5.6,2.7614);
+
+      \coordinate (PP) at (2.1444,1.049);
+
+      \coordinate (PQ) at (4.7824,2.3603);
+
+      \draw[semithick] (PE1)--(PE2);
+
+      \draw[->,semithick,red!80!black] (PP)--(PQ);
+
+      \node[inner sep=0pt] at (3.0237,1.8975) {$\mdbv{a}$};
+
+      \node[inner sep=0pt] at (0.7379,0.6917) {$d$};
+
+      \end{tikzpicture}
+
+      '
+  sau:
+    tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+      \coordinate (PE1) at (0,0);
+
+      \coordinate (PE2) at (5.6,2.7614);
+
+      \coordinate (PP) at (2.1444,1.049);
+
+      \coordinate (PQ) at (4.7824,2.3603);
+
+      \draw[semithick] (PE1)--(PE2);
+
+      \draw[-{Latex[length=3.4mm,width=2.4mm]},line width=1.6pt,red!80!black] (PP)--(PQ);
+
+      \node[inner sep=0pt] at (3.0237,1.8975) {$\mdbv{a}$};
+
+      \node[inner sep=0pt] at (0.7096,0.6634) {$d$};
+
+      \end{tikzpicture}
+
+      '
+- hinh: FIG011
+  loai: nhan
+  loi: ky hieu vector qua be
+  truoc:
+    tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+      \coordinate (PP1) at (0,0);
+
+      \coordinate (PP2) at (3.9031,2.6203);
+
+      \coordinate (PP3) at (9.67,2.6532);
+
+      \coordinate (PP4) at (5.745,0.0219);
+
+      \draw[->,semithick,cyan!65!blue] (PP1)--(PP2);
+
+      \draw[->,semithick,red!80!black] (PP3)--(PP4);
+
+      \node[inner sep=0pt] at (1.2718,1.5788) {$\mdbv{a}$};
+
+      \node[inner sep=0pt] at (6.8194,1.5788) {$-\mdbv{a}$};
+
+      \end{tikzpicture}
+
+      '
+  sau:
+    tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+      \coordinate (PP1) at (0.0000,0.0000);
+
+      \coordinate (PP2) at (2.4199,1.6246);
+
+      \coordinate (PP3) at (5.9954,1.6450);
+
+      \coordinate (PP4) at (3.5619,0.0136);
+
+      \draw[->,line width=1pt,cyan!65!blue] (PP1)--(PP2);
+
+      \draw[->,line width=1pt,red!80!black] (PP3)--(PP4);
+
+      \node[inner sep=0pt] at (0.7885,0.9789) {\Large $\mdbv{a}$};
+
+      \node[inner sep=0pt] at (4.2073,1.0562) {\Large $-\mdbv{a}$};
+
+      \end{tikzpicture}
+
+      '

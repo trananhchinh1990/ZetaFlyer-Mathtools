@@ -1,0 +1,113 @@
+dhash: 06000e4004802c4059206480a8644ab09b19923ddce051816610b04071004800
+ti_le: 1.041
+muc:
+- de: 244aa4a7cba4
+  de2: c15207adf992
+  nguon: L12_C2_4_2 FIG008
+  duyet: duyet ca 50 hinh, hay nhap kho va push di
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PO) at (0.0000,0.0000);
+
+    \coordinate (PB) at (-2.5894,0.0000);
+
+    \coordinate (PD) at (2.5894,0.0000);
+
+    \coordinate (PC) at (-1.4040,-1.9500);
+
+    \coordinate (PG) at (-0.4680,-0.6500);
+
+    \coordinate (PA) at (-0.4680,3.0270);
+
+    \coordinate (PI) at (0.0000,3.6770);
+
+    \coordinate (PZt) at (0.0000,4.8750);
+
+    \coordinate (PYt) at (4.1860,0.0000);
+
+    \coordinate (PXt) at (-1.9188,-2.6650);
+
+    \coordinate (PIt) at (-0.4680,-0.6500);
+
+    \coordinate (PJt) at (1.4950,0.0000);
+
+    \coordinate (PKt) at (0.0000,1.3000);
+
+    \coordinate (PE) at ($(PA)!0.5!(PB)$);
+
+    \coordinate (PF) at ($(PC)!0.5!(PD)$);
+
+    \coordinate (PW) at (intersection of PA--PD and PO--PI);
+
+    \draw[semithick,dashed] (PB)--(PD);
+
+    \draw[semithick,dashed] (PO)--(PC);
+
+    \draw[semithick,dashed] (PO)--(PW);
+
+    \draw[semithick,dashed] (PA)--(PG);
+
+    \draw[semithick,dashed] (PA)--(PI);
+
+    \draw[thick,blue!55!black] (PA)--(PB);
+
+    \draw[thick,blue!55!black] (PB)--(PC);
+
+    \draw[thick,blue!55!black] (PC)--(PA);
+
+    \draw[thick,blue!55!black] (PA)--(PD);
+
+    \draw[thick,blue!55!black] (PD)--(PC);
+
+    \draw[->,semithick] (PW)--(PZt);
+
+    \draw[->,semithick] (PD)--(PYt);
+
+    \draw[->,semithick] (PC)--(PXt);
+
+    \draw[->,semithick,dashed] (PE)--(PF);
+
+    \draw[->,line width=1.3pt] (PO)--(PIt);
+
+    \draw[->,line width=1.3pt] (PO)--(PJt);
+
+    \draw[->,line width=1.3pt] (PO)--(PKt);
+
+    \foreach \p in {PA,PB,PC,PD,PE,PF,PG,PI,PO} \fill (\p) circle (1.2pt);
+
+    \node[inner sep=0pt] at (-0.7254,3.2756) {$A$};
+
+    \node[inner sep=0pt] at (-2.9013,0.0218) {$B$};
+
+    \node[inner sep=0pt] at (-1.1050,-2.1368) {$C$};
+
+    \node[inner sep=0pt] at (2.7196,-0.2670) {$D$};
+
+    \node[inner sep=0pt] at (-1.8315,1.6745) {$E$};
+
+    \node[inner sep=0pt] at (0.8004,-1.2057) {$F$};
+
+    \node[inner sep=0pt] at (-0.7691,-0.4899) {$G$};
+
+    \node[inner sep=0pt] at (0.2610,3.6770) {$I$};
+
+    \node[inner sep=0pt] at (0.2677,0.2246) {$O$};
+
+    \node[inner sep=0pt] at (-0.2592,4.8931) {$z$};
+
+    \node[inner sep=0pt] at (4.1581,0.2653) {$y$};
+
+    \node[inner sep=0pt] at (-2.1688,-2.6150) {$x$};
+
+    \node[inner sep=0pt] at (-0.2286,-0.8509) {$\mdbv{i}$};
+
+    \node[inner sep=0pt] at (1.5907,0.2945) {$\mdbv{j}$};
+
+    \node[inner sep=0pt] at (-0.2312,1.4680) {$\mdbv{k}$};
+
+    \end{tikzpicture}
+
+    '
+vt: 0.977:000000000d20000000000000000000000b100000000000000000000004000000000000000000000994000000000000000000004fad00000000000000000002ce05c100000000000000000c49004c300000000000000096580002c400000000000006b08400000b7000000000002d10a00000008b0000000000c300e002000005c10000000a5001800d2000004c3000005a0006700400000002c40000f00008500d8f5000002fb88ea4000c00990100003ab400012c000d007500004ba30000000950280000096c920000000001d07700006fa10000000000007682007d70000000000000000dd18d60000000000000000006fc50000000000000000000085000000000000000000000470000000000000000000001f000000000000000000000

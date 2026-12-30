@@ -1,0 +1,71 @@
+dhash: 0c000c0019001c802e400b201bc4516151b4389d70daa052c064c12400008000
+ti_le: 1.246
+muc:
+- de: 61f1dfae8951
+  de2: 0c8b663de47e
+  nguon: L12_C2_3_1_2 FIG007
+  duyet: duyet ca 50 hinh, hay nhap kho va push di
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PS) at (2.2621,4.8081);
+
+    \coordinate (PA) at (2.2621,2.1643);
+
+    \coordinate (PB) at (0.9856,0.943);
+
+    \coordinate (PC) at (4.4057,0.9430);
+
+    \coordinate (PD) at (5.6822,2.1643);
+
+    \coordinate (PZt) at (2.2621,5.6867);
+
+    \coordinate (PYt) at (7,2.1643);
+
+    \coordinate (PXt) at (0,0);
+
+    \draw[semithick,dashed] (PS)--(PA);
+
+    \draw[semithick,dashed] (PA)--(PB);
+
+    \draw[semithick,dashed] (PA)--(PD);
+
+    \draw[semithick] (PS)--(PB);
+
+    \draw[semithick] (PS)--(PC);
+
+    \draw[semithick] (PS)--(PD);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PC)--(PD);
+
+    \draw[->,semithick] (PS)--(PZt);
+
+    \draw[->,semithick] (PD)--(PYt);
+
+    \draw[->,semithick] (PB)--(PXt);
+
+    \foreach \p in {PS,PA,PB,PC,PD} \fill (\p) circle (1.1pt);
+
+    \node[inner sep=0pt] at (1.9445,4.7859) {$S$};
+
+    \node[inner sep=0pt] at (1.9674,2.3210) {$A$};
+
+    \node[inner sep=0pt] at (0.6806,1.1052) {$B$};
+
+    \node[inner sep=0pt] at (4.7360,0.7959) {$C$};
+
+    \node[inner sep=0pt] at (5.9100,2.4173) {$D$};
+
+    \node[inner sep=0pt] at (2.5480,5.6047) {$z$};
+
+    \node[inner sep=0pt] at (6.7887,1.8939) {$y$};
+
+    \node[inner sep=0pt] at (-0.2104,0.1119) {$x$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.274:33333333433333333333333300000000dd00000000000000000000009c0000000000000000000000800000000000000000000000840000000000000000000000cf40000000000000000000009bd400000000000000000006639c4000000000000000000810b2c400000000000000000c00481c400000000000000018000b11c400000000000000760004800c40000000000000900000c100c4000000000000c0000048000c4000000000028000000c1000c500250000084000000580003c88bb00000a00000000c000c2001000000b000000005805800000000038000000000c1c0000000000863332111105e40000000002c8888888888880000000000b1000000000000000000003b4000000000000000000000ab000000000000000000000

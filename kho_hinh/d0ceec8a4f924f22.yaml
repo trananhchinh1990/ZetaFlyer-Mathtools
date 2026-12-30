@@ -1,0 +1,69 @@
+dhash: 2002b40cb27c68c46e0d4c295d28d59ae892c8509a3099f053007420b080a400
+ti_le: 0.876
+muc:
+- de: 4029f1cc1e44
+  de2: f3f4d0ac04c7
+  nguon: L12_C2_1_2B FIG013
+  duyet: duyet ca 50 hinh, hay nhap kho va push di
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PAp) at (1.0988,6.0598);
+
+    \coordinate (PCp) at (5.3792,6.0598);
+
+    \coordinate (PBp) at (2.9110,4.5920);
+
+    \coordinate (PA) at (0.0000,1.6564);
+
+    \coordinate (PB) at (1.8122,0.1886);
+
+    \coordinate (PC) at (4.2804,1.6564);
+
+    \coordinate (PI) at ($(PBp)!0.5!(PC)$); %
+
+    \draw[semithick,dashed] (PA)--(PC);
+
+    \draw[semithick] (PAp)--(PBp);
+
+    \draw[semithick] (PBp)--(PCp);
+
+    \draw[semithick] (PCp)--(PAp);
+
+    \draw[semithick] (PAp)--(PA);
+
+    \draw[semithick] (PCp)--(PC);
+
+    \draw[semithick] (PBp)--(PA);
+
+    \draw[semithick] (PBp)--(PB);
+
+    \draw[semithick] (PBp)--(PI);
+
+    \draw[semithick] (PI)--(PC);
+
+    \draw[semithick] (PA)--(PB);
+
+    \draw[semithick] (PB)--(PC);
+
+    \foreach \p in {PAp,PCp,PBp,PA,PB,PC,PI} \fill (\p) circle (1.1pt);
+
+    \node[inner sep=0pt] at (0.8414,6.3084) {$A''$};
+
+    \node[inner sep=0pt] at (5.7314,6.2166) {$C''$};
+
+    \node[inner sep=0pt] at (2.3104,4.5500) {$B''$};
+
+    \node[inner sep=0pt] at (-0.2008,1.3994) {$A$};
+
+    \node[inner sep=0pt] at (1.5072,0.0264) {$B$};
+
+    \node[inner sep=0pt] at (4.4881,1.4257) {$C$};
+
+    \node[inner sep=0pt] at (3.3418,2.9892) {$I$};
+
+    \end{tikzpicture}
+
+    '
+vt: 0.889:00008fbccdeefddccbaa998b00008b800000000000005bad0000e0c400000000006d92580002901d100000018e81008400087004c000039c600000d0000b10008805ba40000001a0000d00000cd9200000000770005800004fe2000000000a1000840003df3c100000000e0000e0002d4905b0000000480002a001d3860089000000850007701c40b1000b700000d0000a10c400d00001d40001b0000d0b50068000002d2007800058b6000830000004c00920008e70000e000000005b0e0000e90000290000000009b80000fb000087000000002df800004c0000b100000005c9400000079000d0000007e81000000000b505800028d60000000000001d28404ac50000000000000003ce5c930000000000000000008f810000000000000000

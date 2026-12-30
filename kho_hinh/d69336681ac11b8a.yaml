@@ -1,0 +1,71 @@
+dhash: 060006001c8016400d202a901a4853605730353aa5266080c1d080002cc08c80
+ti_le: 0.952
+muc:
+- de: 86ae81e26e5c
+  de2: 3189305ce2fe
+  nguon: L12_C2_3_1_1 FIG001
+  duyet: duyet ca 50 hinh, hay nhap kho va push di
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PA) at (2.7648,1.9747);
+
+    \coordinate (PB) at (1.0384,0.7416);
+
+    \coordinate (PD) at (5.8067,1.9747);
+
+    \coordinate (PC) at (4.0803,0.7416);
+
+    \coordinate (PS) at (2.7648,5.7566);
+
+    \coordinate (PZt) at (2.7648,7.1166);
+
+    \coordinate (PYt) at (7.1667,1.9747);
+
+    \coordinate (PXt) at (-0.0683,-0.0488);
+
+    \draw[semithick,dashed] (PS)--(PA);
+
+    \draw[semithick,dashed] (PA)--(PB);
+
+    \draw[semithick,dashed] (PA)--(PD);
+
+    \draw[semithick] (PS)--(PB);
+
+    \draw[semithick] (PS)--(PD);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PC)--(PD);
+
+    \draw[->,semithick,cyan!65!blue] (PS)--(PC);
+
+    \draw[->,semithick,dashed,red!80!black] (PB)--(PD);
+
+    \draw[->,semithick] (PS)--(PZt);
+
+    \draw[->,semithick] (PD)--(PYt);
+
+    \draw[->,semithick] (PB)--(PXt);
+
+    \node[inner sep=0pt] at (3.1514,1.7331) {\footnotesize $A\equiv O$};
+
+    \node[inner sep=0pt] at (0.7334,0.9038) {$B$};
+
+    \node[inner sep=0pt] at (6.0744,2.1993) {$D$};
+
+    \node[inner sep=0pt] at (4.2679,0.5332) {$C$};
+
+    \node[inner sep=0pt] at (2.4806,5.8600) {$S$};
+
+    \node[inner sep=0pt] at (3.0464,6.9912) {$z$};
+
+    \node[inner sep=0pt] at (6.9554,1.7043) {$y$};
+
+    \node[inner sep=0pt] at (-0.2787,0.0631) {$x$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.060:000000000e00000000000000000000000d00000000000000000000000a00000000000000000000000d20000000000000000000002fc0000000000000000000008cda00000000000000000000d1ab50000000000000000002a0e0c300000000000000000850913d10000000000000000d007705b00000000000000039002800a60000000000000085000e000c40000000000000e0000b0002d100000000000480000850004b00000000000840000480000880000000000e000000c00000c40000000048000001f000018e8888000083000001b30001fc88880000e000000088001c8000000005800000004a04d40000000009510000000fab10000000005fffffffffff60000000002ab100000000000000000000e70000000000000000000000

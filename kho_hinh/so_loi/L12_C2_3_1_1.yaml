@@ -1,4 +1,397 @@
 nguon: L12_C2_3_1_1
 so_hinh: 23
 tu_kho: 0
-loi: []
+loi:
+- hinh: FIG002
+  loai: ky_hieu
+  loi: ky hieu vuong goc giua cac vector phai lam phu hop nhu anh goc
+  truoc:
+    tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+      \draw[thick,-{Latex[length=2.2mm]}] (17.96pt,-118.97pt) -- (17.96pt,-9.73pt);
+
+      \draw[thick,-{Latex[length=2.2mm]}] (17.96pt,-118.97pt) -- (110.74pt,-95.77pt);
+
+      \draw[thick,-{Latex[length=2.2mm]}] (17.96pt,-118.97pt) -- (108.49pt,-151.89pt);
+
+      \draw[thin] (17.96pt,-106.99pt) -- (29.57pt,-104.09pt) -- (29.57pt,-116.06pt);
+
+      \draw[thin] (17.96pt,-99.81pt) -- (26.96pt,-103.08pt) -- (26.96pt,-122.24pt);
+
+      \node[inner sep=0pt] at (1.2608,-0.5785) {$\left[\mdbv{u},\mdbv{v}\right]$};
+
+      \node[inner sep=0pt] at (3.4710,-3.0503) {$\mdbv{u}$};
+
+      \node[inner sep=0pt] at (3.9444,-4.9963) {$\mdbv{v}$};
+
+      \end{tikzpicture}
+
+      '
+  sau:
+    tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+      \draw[thick,-{Latex[length=2.2mm]}] (17.96pt,-118.97pt) -- (17.96pt,-9.73pt);
+
+      \draw[thick,-{Latex[length=2.2mm]}] (17.96pt,-118.97pt) -- (110.74pt,-95.77pt);
+
+      \draw[thick,-{Latex[length=2.2mm]}] (17.96pt,-118.97pt) -- (108.49pt,-151.89pt);
+
+      \draw[semithick] (17.96pt,-106.47pt) -- (31.06pt,-103.20pt) -- (31.06pt,-115.70pt);
+
+      \draw[semithick] (17.96pt,-106.47pt) -- (26.89pt,-109.72pt) -- (26.89pt,-122.22pt);
+
+      \node[inner sep=0pt] at (1.2608,-0.5785) {$\left[\mdbv{u},\mdbv{v}\right]$};
+
+      \node[inner sep=0pt] at (3.4710,-3.0503) {$\mdbv{u}$};
+
+      \node[inner sep=0pt] at (3.9444,-4.9963) {$\mdbv{v}$};
+
+      \end{tikzpicture}
+
+      '
+- hinh: FIG005
+  loai: nhan
+  loi: ky hieu alpha dung chua sat goc
+  truoc:
+    tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+      \coordinate (PO) at (2.2483,1.1262);
+
+      \coordinate (PA) at (1.077,0.7597);
+
+      \coordinate (PB) at (1.4594,2.2736);
+
+      \coordinate (PA1) at (3.3665,0);
+
+      \coordinate (PO1) at (4.5458,0.3665);
+
+      \coordinate (PB1) at (3.749,1.5139);
+
+      \coordinate (PZt) at (2.2483,3.2139);
+
+      \coordinate (PXt) at (0,0.4226);
+
+      \coordinate (PYt) at (5.6,0.018);
+
+      \coordinate (PZ1) at (intersection of PO--PZt and PB--PB1); %
+
+      \draw[semithick,dashed] (PO)--(PA);
+
+      \draw[semithick,dashed] (PO)--(PB);
+
+      \draw[semithick,dashed] (PO)--(PO1);
+
+      \draw[semithick,dashed] (PO)--(PZ1);
+
+      \draw[semithick] (PA)--(PB);
+
+      \draw[semithick] (PB)--(PB1);
+
+      \draw[semithick] (PB1)--(PO1);
+
+      \draw[semithick] (PO1)--(PA1);
+
+      \draw[semithick] (PA1)--(PA);
+
+      \draw[semithick] (PA1)--(PB1);
+
+      \draw[->,semithick] (PZ1)--(PZt);
+
+      \draw[->,semithick] (PA)--(PXt);
+
+      \draw[->,semithick] (PO1)--(PYt);
+
+      \draw[thin] ([shift={(17.2658:0.1912cm)}]PA1) arc[start angle=17.2658,end angle=75.8219,radius=0.1912cm];
+
+      \node[inner sep=0pt] at (3.7865,0.4300) {$\alpha$};
+
+      \node[inner sep=0pt] at (2.5268,1.3598) {$O$};
+
+      \node[inner sep=0pt] at (1.0880,0.4447) {$A$};
+
+      \node[inner sep=0pt] at (1.2358,2.4895) {$B$};
+
+      \node[inner sep=0pt] at (3.3691,-0.2324) {$A''$};
+
+      \node[inner sep=0pt] at (4.8713,0.6178) {$O''$};
+
+      \node[inner sep=0pt] at (4.0255,1.7588) {$B''$};
+
+      \node[inner sep=0pt] at (2.5167,3.2139) {$z$};
+
+      \node[inner sep=0pt] at (-0.2194,0.5392) {$x$};
+
+      \node[inner sep=0pt] at (5.5141,-0.1946) {$y$};
+
+      \end{tikzpicture}
+
+      '
+  sau:
+    tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+      \coordinate (PO) at (2.9228,1.4641);
+
+      \coordinate (PA) at (1.4001,0.9876);
+
+      \coordinate (PB) at (1.8972,2.9557);
+
+      \coordinate (PA1) at (4.3765,0.0000);
+
+      \coordinate (PO1) at (5.9095,0.4764);
+
+      \coordinate (PB1) at (4.8737,1.9681);
+
+      \coordinate (PZt) at (2.9228,4.1781);
+
+      \coordinate (PXt) at (0.0000,0.5494);
+
+      \coordinate (PYt) at (7.2800,0.0234);
+
+      \coordinate (PZ1) at (intersection of PO--PZt and PB--PB1); %
+
+      \draw[semithick,dashed] (PO)--(PA);
+
+      \draw[semithick,dashed] (PO)--(PB);
+
+      \draw[semithick,dashed] (PO)--(PO1);
+
+      \draw[semithick,dashed] (PO)--(PZ1);
+
+      \draw[semithick] (PA)--(PB);
+
+      \draw[semithick] (PB)--(PB1);
+
+      \draw[semithick] (PB1)--(PO1);
+
+      \draw[semithick] (PO1)--(PA1);
+
+      \draw[semithick] (PA1)--(PA);
+
+      \draw[semithick] (PA1)--(PB1);
+
+      \draw[->,semithick] (PZ1)--(PZt);
+
+      \draw[->,semithick] (PA)--(PXt);
+
+      \draw[->,semithick] (PO1)--(PYt);
+
+      \draw[thin] ([shift={(17.2658:0.28cm)}]PA1) arc[start angle=17.2658,end angle=75.8219,radius=0.28cm];
+
+      \node[inner sep=0pt] at (4.6965,0.3350) {$\alpha$};
+
+      \node[inner sep=0pt] at (3.2646,1.8162) {$O$};
+
+      \node[inner sep=0pt] at (1.4622,0.6354) {$A$};
+
+      \node[inner sep=0pt] at (1.6097,3.1086) {$B$};
+
+      \node[inner sep=0pt] at (4.4248,-0.2761) {$A''$};
+
+      \node[inner sep=0pt] at (6.2128,0.7309) {$O''$};
+
+      \node[inner sep=0pt] at (5.2095,2.1779) {$B''$};
+
+      \node[inner sep=0pt] at (3.2439,4.1781) {$z$};
+
+      \node[inner sep=0pt] at (-0.2194,0.6660) {$x$};
+
+      \node[inner sep=0pt] at (7.1595,-0.2348) {$y$};
+
+      \end{tikzpicture}
+
+      '
+- hinh: FIG014
+  loai: nhan
+  loi: ky hieu dinh chua sat dinh
+  truoc:
+    tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+      \coordinate (PO) at (2.3751,1.5954);
+
+      \coordinate (PC) at (1.1846,0.7957);
+
+      \coordinate (PA) at (5.2005,1.5954);
+
+      \coordinate (PB) at (4.0099,0.7957);
+
+      \coordinate (PO1) at (2.3751,3.1768);
+
+      \coordinate (PC1) at (1.1846,2.3772);
+
+      \coordinate (PA1) at (5.2005,3.1768);
+
+      \coordinate (PB1) at (4.0099,2.3772);
+
+      \coordinate (PI) at ($(PO1)!0.5!(PB1)$); %
+
+      \coordinate (PZt) at (2.3751,4.3052);
+
+      \coordinate (PYt) at (6.3055,1.5954);
+
+      \coordinate (PXt) at (0.0000,0.0000);
+
+      \draw[semithick,dashed] (PO)--(PC);
+
+      \draw[semithick,dashed] (PO)--(PA);
+
+      \draw[semithick,dashed] (PO)--(PO1);
+
+      \draw[semithick] (PC)--(PB);
+
+      \draw[semithick] (PB)--(PA);
+
+      \draw[semithick] (PA)--(PA1);
+
+      \draw[semithick] (PA1)--(PO1);
+
+      \draw[semithick] (PO1)--(PC1);
+
+      \draw[semithick] (PC1)--(PC);
+
+      \draw[semithick] (PC1)--(PB1);
+
+      \draw[semithick] (PB1)--(PA1);
+
+      \draw[semithick] (PB)--(PB1);
+
+      \draw[semithick] (PO1)--(PI);
+
+      \draw[semithick] (PI)--(PB1);
+
+      \draw[->,semithick] (PO1)--(PZt);
+
+      \draw[->,semithick] (PA)--(PYt);
+
+      \draw[->,semithick] (PC)--(PXt);
+
+      \foreach \p in {PI} \fill (\p) circle (1.1pt);
+
+      \node[inner sep=0pt] at (2.0930,1.8004) {$O$};
+
+      \node[inner sep=0pt] at (1.3665,0.5260) {$C$};
+
+      \node[inner sep=0pt] at (5.4937,1.8885) {$A$};
+
+      \node[inner sep=0pt] at (4.0721,0.3958) {$B$};
+
+      \node[inner sep=0pt] at (1.8686,3.3812) {$O''$};
+
+      \node[inner sep=0pt] at (0.6959,2.5282) {$C''$};
+
+      \node[inner sep=0pt] at (5.2449,3.5234) {$A''$};
+
+      \node[inner sep=0pt] at (4.3919,2.0662) {$B''$};
+
+      \node[inner sep=0pt] at (3.5125,2.9070) {$I$};
+
+      \node[inner sep=0pt] at (2.7216,4.2341) {$z$};
+
+      \node[inner sep=0pt] at (6.1689,1.9596) {$y$};
+
+      \node[inner sep=0pt] at (-0.1992,0.1923) {$x$};
+
+      \node[inner sep=0pt] at (0.6248,1.5332) {3 m};
+
+      \node[inner sep=0pt] at (2.6149,0.3958) {8 m};
+
+      \node[inner sep=0pt] at (5.1383,1.0356) {6 m};
+
+      \end{tikzpicture}
+
+      '
+  sau:
+    tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+      \coordinate (PO) at (2.3751,1.5954);
+
+      \coordinate (PC) at (1.1846,0.7957);
+
+      \coordinate (PA) at (5.2005,1.5954);
+
+      \coordinate (PB) at (4.0099,0.7957);
+
+      \coordinate (PO1) at (2.3751,3.1768);
+
+      \coordinate (PC1) at (1.1846,2.3772);
+
+      \coordinate (PA1) at (5.2005,3.1768);
+
+      \coordinate (PB1) at (4.0099,2.3772);
+
+      \coordinate (PI) at ($(PO1)!0.5!(PB1)$); %
+
+      \coordinate (PZt) at (2.3751,4.3052);
+
+      \coordinate (PYt) at (6.3055,1.5954);
+
+      \coordinate (PXt) at (0.0000,0.0000);
+
+      \draw[semithick,dashed] (PO)--(PC);
+
+      \draw[semithick,dashed] (PO)--(PA);
+
+      \draw[semithick,dashed] (PO)--(PO1);
+
+      \draw[semithick] (PC)--(PB);
+
+      \draw[semithick] (PB)--(PA);
+
+      \draw[semithick] (PA)--(PA1);
+
+      \draw[semithick] (PA1)--(PO1);
+
+      \draw[semithick] (PO1)--(PC1);
+
+      \draw[semithick] (PC1)--(PC);
+
+      \draw[semithick] (PC1)--(PB1);
+
+      \draw[semithick] (PB1)--(PA1);
+
+      \draw[semithick] (PB)--(PB1);
+
+      \draw[semithick] (PO1)--(PI);
+
+      \draw[semithick] (PI)--(PB1);
+
+      \draw[->,semithick] (PO1)--(PZt);
+
+      \draw[->,semithick] (PA)--(PYt);
+
+      \draw[->,semithick] (PC)--(PXt);
+
+      \foreach \p in {PI} \fill (\p) circle (1.1pt);
+
+      \node[inner sep=0pt] at (2.1020,1.7938) {$O$};
+
+      \node[inner sep=0pt] at (1.3604,0.5350) {$C$};
+
+      \node[inner sep=0pt] at (5.4682,1.8200) {$A$};
+
+      \node[inner sep=0pt] at (4.0479,0.5801) {$B$};
+
+      \node[inner sep=0pt] at (2.0240,3.3635) {$O''$};
+
+      \node[inner sep=0pt] at (0.8590,2.4957) {$C''$};
+
+      \node[inner sep=0pt] at (5.2422,3.4132) {$A''$};
+
+      \node[inner sep=0pt] at (4.3621,2.1571) {$B''$};
+
+      \node[inner sep=0pt] at (3.4698,2.9503) {$I$};
+
+      \node[inner sep=0pt] at (2.6345,4.3052) {$z$};
+
+      \node[inner sep=0pt] at (6.2007,1.8547) {$y$};
+
+      \node[inner sep=0pt] at (-0.1899,0.1833) {$x$};
+
+      \node[inner sep=0pt] at (0.6248,1.5332) {3 m};
+
+      \node[inner sep=0pt] at (2.6149,0.3958) {8 m};
+
+      \node[inner sep=0pt] at (5.1383,1.0356) {6 m};
+
+      \end{tikzpicture}
+
+      '

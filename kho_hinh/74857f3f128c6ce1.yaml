@@ -1,0 +1,81 @@
+dhash: 082e1c2c381854b5a42dacc584cd458c458d4c4c4ccc485a52d06060c8c080c0
+ti_le: 1.286
+muc:
+- de: 3e11b559ee42
+  de2: 5878055e6210
+  nguon: L12_C2_4_2 FIG001
+  duyet: duyet ca 50 hinh, hay nhap kho va push di
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PA) at (1.5000,0.7500);
+
+    \coordinate (PB) at (4.1000,0.7500);
+
+    \coordinate (PD) at (0.0000,0.0000);
+
+    \coordinate (PC) at (2.6000,0.0000);
+
+    \coordinate (PAp) at (1.5000,3.3500);
+
+    \coordinate (PBp) at (4.1000,3.3500);
+
+    \coordinate (PDp) at (0.0000,2.6000);
+
+    \coordinate (PCp) at (2.6000,2.6000);
+
+    \coordinate (PO) at (2.0500,1.6750);
+
+    \draw[semithick,dashed] (PAp)--(PA);
+
+    \draw[semithick,dashed] (PA)--(PB);
+
+    \draw[semithick,dashed] (PD)--(PA);
+
+    \draw[semithick,dashed] (PA)--(PO);
+
+    \draw[semithick,dashed] (PO)--(PCp);
+
+    \draw[semithick] (PAp)--(PBp);
+
+    \draw[semithick] (PBp)--(PB);
+
+    \draw[semithick] (PAp)--(PDp);
+
+    \draw[semithick] (PBp)--(PCp);
+
+    \draw[semithick] (PDp)--(PCp);
+
+    \draw[semithick] (PDp)--(PD);
+
+    \draw[semithick] (PCp)--(PC);
+
+    \draw[semithick] (PD)--(PC);
+
+    \draw[semithick] (PC)--(PB);
+
+    \foreach \p in {PA,PB,PD,PC,PAp,PBp,PDp,PCp,PO} \fill (\p) circle (1.1pt);
+
+    \node[inner sep=0pt] at (1.1788,0.9208) {$A$};
+
+    \node[inner sep=0pt] at (3.7994,0.9684) {$B$};
+
+    \node[inner sep=0pt] at (-0.3120,-0.0101) {$D$};
+
+    \node[inner sep=0pt] at (2.3641,-0.2278) {$C$};
+
+    \node[inner sep=0pt] at (1.2426,3.5986) {$A''$};
+
+    \node[inner sep=0pt] at (3.8426,3.5986) {$B''$};
+
+    \node[inner sep=0pt] at (-0.3333,2.3578) {$D''$};
+
+    \node[inner sep=0pt] at (2.9155,2.3353) {$C''$};
+
+    \node[inner sep=0pt] at (1.7926,1.9236) {$O$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.157:0000000006fcccccccccccdf000000003d400000000000cc00000001d200000000000b5a0000000c400000000000870a000000b5000000000005a00a0000097000000000004b000a00206a000000000003c1000acdb7c222222222225c20000afc4d888888888888f700000a860a0000000000009600000a000a0000000000007600000a000a0000000000007600000a000a0000000000007600000a000a0000000000007600000a000a0000410000007600000a000a0000e40000007600003d000a0008f70000007600007b000a000175000000760004b0000a00000000000076004c00000a0000000000007602c100000a000000000000761c3000000a00000000000076b40000000a4000000000007e500000000feeeeeeeeeeeee9000000

@@ -1,0 +1,83 @@
+dhash: ccd3e72e503a4ac6430e45a6c314d354d34482049a0c463832c01e8826200a00
+ti_le: 1.234
+muc:
+- de: 7e8dc4636849
+  de2: 942852d0e88a
+  nguon: L12_C2_1_1B FIG022
+  duyet: duyet ca 50 hinh, hay nhap kho va push di
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PA) at (0.5536,4.4365);
+
+    \coordinate (PC) at (5.57,4.4365);
+
+    \coordinate (PB) at (2.7679,3.3214);
+
+    \coordinate (PAp) at (0,1.0992);
+
+    \coordinate (PCp) at (5.0164,1.0992);
+
+    \coordinate (PBp) at (2.2222,0);
+
+    \coordinate (PM) at ($(PA)!0.5!(PB)$); %
+
+    \coordinate (PN) at ($(PA)!0.5!(PC)$); %
+
+    \draw[semithick,dashed] (PAp)--(PCp);
+
+    \draw[semithick] (PA)--(PN);
+
+    \draw[semithick] (PN)--(PC);
+
+    \draw[semithick] (PA)--(PM);
+
+    \draw[semithick] (PM)--(PB);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PA)--(PAp);
+
+    \draw[semithick] (PC)--(PCp);
+
+    \draw[semithick] (PB)--(PBp);
+
+    \draw[semithick] (PAp)--(PBp);
+
+    \draw[->,semithick,red!80!black] (PM)--(PN);
+
+    \draw[->,semithick,red!80!black] (PBp)--(PCp);
+
+    \draw[thin] ($($(PA)!0.46!(PM)$)!0.09cm!90:(PM)$)--($($(PA)!0.46!(PM)$)!0.09cm!-90:(PM)$);
+
+    \draw[thin] ($($(PA)!0.54!(PM)$)!0.09cm!90:(PM)$)--($($(PA)!0.54!(PM)$)!0.09cm!-90:(PM)$);
+
+    \draw[thin] ($($(PM)!0.46!(PB)$)!0.09cm!90:(PB)$)--($($(PM)!0.46!(PB)$)!0.09cm!-90:(PB)$);
+
+    \draw[thin] ($($(PM)!0.54!(PB)$)!0.09cm!90:(PB)$)--($($(PM)!0.54!(PB)$)!0.09cm!-90:(PB)$);
+
+    \draw[thin] ($($(PA)!0.5!(PN)$)!0.09cm!90:(PN)$)--($($(PA)!0.5!(PN)$)!0.09cm!-90:(PN)$);
+
+    \draw[thin] ($($(PN)!0.5!(PC)$)!0.09cm!90:(PC)$)--($($(PN)!0.5!(PC)$)!0.09cm!-90:(PC)$);
+
+    \node[inner sep=0pt] at (0.2854,4.5791) {$A$};
+
+    \node[inner sep=0pt] at (5.8455,4.5592) {$C$};
+
+    \node[inner sep=0pt] at (3.0356,3.0968) {$B$};
+
+    \node[inner sep=0pt] at (-0.3192,0.9830) {$A''$};
+
+    \node[inner sep=0pt] at (5.3426,1.0057) {$C''$};
+
+    \node[inner sep=0pt] at (2.3363,-0.2339) {$B''$};
+
+    \node[inner sep=0pt] at (1.3561,3.6576) {$M$};
+
+    \node[inner sep=0pt] at (3.2041,4.6475) {$N$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.219:00999999e999a9999ca9999900cc9702408e9000050029cb0180df618e700000002ac50b0580119f800000003ac4000e08600004cb60003bb400000b082000003bd54bb3000000180a000000001bb300000000580e00000000083000000000860c000000000900000000008208000000000d0000000000a048000000000d0000000000b0770000000009000000000060830000000038000000000080900000000077000000000480d00000000084000000000770d000000000000000000008309000000000000000000008008000000001d0000000015d00c600000002a000000007f800020400000280000007e81000000ab20005800007e800000000004c80086008e7000000000000007d4828e7000000000000000001afe6000000000000

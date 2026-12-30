@@ -1,0 +1,85 @@
+dhash: 58032d26d81ce4326aa6482453a4d124cb64ccecd1e5d8c8835289c070220020
+ti_le: 1.225
+muc:
+- de: e40ffe398b31
+  de2: fc73d94ce863
+  nguon: L12_C2_1_2B FIG021
+  duyet: duyet ca 50 hinh, hay nhap kho va push di
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PA) at (2.1043,4.6538);
+
+    \coordinate (PB) at (6.1400,4.6538);
+
+    \coordinate (PD) at (0.4633,3.7189);
+
+    \coordinate (PC) at (4.4989,3.7189);
+
+    \coordinate (PAp) at (1.6410,0.9335);
+
+    \coordinate (PBp) at (5.6767,0.9335);
+
+    \coordinate (PCp) at (4.0356,-0.0014);
+
+    \coordinate (PDp) at (-0.0000,-0.0014);
+
+    \coordinate (PO) at ($(PA)!0.5!(PCp)$); %
+
+    \draw[semithick] (PA)--(PB);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PC)--(PD);
+
+    \draw[semithick] (PD)--(PA);
+
+    \draw[semithick] (PD)--(PDp);
+
+    \draw[semithick] (PC)--(PCp);
+
+    \draw[semithick] (PB)--(PBp);
+
+    \draw[semithick] (PDp)--(PCp);
+
+    \draw[semithick] (PCp)--(PBp);
+
+    \draw[semithick,dashed] (PA)--(PAp);
+
+    \draw[semithick,dashed] (PA)--(PCp);
+
+    \draw[semithick,dashed] (PA)--(PDp);
+
+    \draw[semithick,dashed] (PAp)--(PDp);
+
+    \draw[semithick,dashed] (PAp)--(PCp);
+
+    \draw[semithick,dashed] (PAp)--(PBp);
+
+    \draw[semithick,dashed] (PAp)--(PC);
+
+    \foreach \p in {PA,PB,PD,PC,PAp,PBp,PCp,PDp,PO} \fill (\p) circle (1.1pt);
+
+    \node[inner sep=0pt] at (1.7831,4.8246) {$A$};
+
+    \node[inner sep=0pt] at (6.3477,4.8845) {$B$};
+
+    \node[inner sep=0pt] at (0.2625,3.9759) {$D$};
+
+    \node[inner sep=0pt] at (4.7979,3.5321) {$C$};
+
+    \node[inner sep=0pt] at (1.3077,1.1757) {$A''$};
+
+    \node[inner sep=0pt] at (5.9232,0.6597) {$B''$};
+
+    \node[inner sep=0pt] at (4.2087,-0.2580) {$C''$};
+
+    \node[inner sep=0pt] at (-0.3572,0.1563) {$D''$};
+
+    \node[inner sep=0pt] at (3.4630,2.2135) {$O$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.307:0000001becccccccccccccef000004dcd0000000000009cd00007d4ba40000000002ca0e001bb12c38000000004f500f04de88bb8c88888889c3000d08b888cb8a988888bf00000a0840027701700001ad0000380920081800a0000a1a0000680c00090800720093380000880e00360800170660680000860f00810700093900880000840d0080070007a000860000a11a036025000a7000840000c03808004400849000a10000f06809005205607100c00000f0884500703a002700f00000c086900081a0000900e00001908390007a20000810c0000480a55000d622222573a2222880d9000a8c844444b79444ae40f903a3005a500087801bb100f46a0000006b503d74d80000fa60000000006a4ebe400000fcaaaaaaaaaaaaffc1000000

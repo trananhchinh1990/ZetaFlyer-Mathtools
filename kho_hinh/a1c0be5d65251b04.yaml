@@ -1,0 +1,109 @@
+dhash: 0c000c020d16282c5038f424ac64a995a934a736a935753966326a10c0009000
+ti_le: 1.253
+muc:
+- de: 6959df012086
+  de2: 36721d666312
+  nguon: L12_C2_2_1 FIG006
+  duyet: duyet ca 50 hinh, hay nhap kho va push di
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[font=\small,line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PO) at (1.8139,1.7795);
+
+    \coordinate (PA) at (1.8139,4.0911);
+
+    \coordinate (PB) at (5.0132,4.0911);
+
+    \coordinate (PD) at (0.9021,3.1965);
+
+    \coordinate (PC) at (4.1014,3.1965);
+
+    \coordinate (PDp) at (0.9021,0.8849);
+
+    \coordinate (PCp) at (4.1014,0.8849);
+
+    \coordinate (PBp) at (5.0132,1.7795);
+
+    \coordinate (PZt) at (1.8139,4.9411);
+
+    \coordinate (PYt) at (5.8632,1.7795);
+
+    \coordinate (PXt) at (0,0);
+
+    \coordinate (PKt) at (1.8139,2.2418);
+
+    \coordinate (PJt) at (2.8803,1.7795);
+
+    \coordinate (PIt) at (1.3580,1.3322);
+
+    \draw[thick,dashed] (PO)--(PA);
+
+    \draw[thick,dashed] (PO)--(PBp);
+
+    \draw[thick,dashed] (PO)--(PDp);
+
+    \draw[thick] (PA)--(PB);
+
+    \draw[thick] (PA)--(PD);
+
+    \draw[thick] (PB)--(PC);
+
+    \draw[thick] (PD)--(PC);
+
+    \draw[thick] (PD)--(PDp);
+
+    \draw[thick] (PC)--(PCp);
+
+    \draw[thick] (PDp)--(PCp);
+
+    \draw[thick] (PCp)--(PBp);
+
+    \draw[thick] (PB)--(PBp);
+
+    \draw[->,thick] (PA)--(PZt);
+
+    \draw[->,thick] (PDp)--(PXt);
+
+    \draw[->,thick] (PBp)--(PYt);
+
+    \draw[->,semithick,blue!60,dashed] (PO)--(PC);
+
+    \draw[->,semithick,red!80!black] (PO)--(PKt);
+
+    \draw[->,semithick,red!80!black] (PO)--(PJt);
+
+    \draw[->,semithick,red!80!black] (PO)--(PIt);
+
+    \node[inner sep=0pt] at (1.5775,4.2629) {$A$};
+
+    \node[inner sep=0pt] at (5.2375,4.1910) {$B$};
+
+    \node[inner sep=0pt] at (0.6733,3.3628) {$D$};
+
+    \node[inner sep=0pt] at (3.9285,3.4179) {$C$};
+
+    \node[inner sep=0pt] at (0.5707,1.0611) {$D''$};
+
+    \node[inner sep=0pt] at (4.3020,0.6621) {$C''$};
+
+    \node[inner sep=0pt] at (5.2752,1.9993) {$B''$};
+
+    \node[inner sep=0pt] at (2.0446,4.8384) {$z$};
+
+    \node[inner sep=0pt] at (5.7400,1.5100) {$y$};
+
+    \node[inner sep=0pt] at (-0.1581,0.1149) {$x$};
+
+    \node[inner sep=0pt] at (2.2801,1.4010) {$A''\equiv O$};
+
+    \node[inner sep=0pt] at (1.6344,2.3722) {$\mdbv{k}$};
+
+    \node[inner sep=0pt] at (1.2485,1.6033) {$\mdbv{i}$};
+
+    \node[inner sep=0pt] at (2.9289,2.0552) {$\mdbv{j}$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.163:0000000e00000000000000000000000e00000000000000000000000e00000000000000000000000e00000000000000000000004f88888888888bf000000003c100000000001dd00000001c200000000000c4a0000000c400000000000b50a0000008eccccccccccce800a0000008000000000005c300900000080000000000008300a00000080000000000000000a00000080000000000004200a00000080000000000008300a00000080000000000008300a0130008000000000000b303d89b0008000000000000831d2000000500000000000084c4000000080000000000008d500000000bdddddddddddde700000000770000000000000000000005b0000000000000000000005c0000000000000000000000f10000000000000000000000

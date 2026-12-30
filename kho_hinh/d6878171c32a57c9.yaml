@@ -1,0 +1,71 @@
+dhash: e904eb1402004ec05c401c482c20182033603f00070013100300030003000300
+ti_le: 0.771
+muc:
+- de: c881e0f9b125
+  de2: e9d997a0fcb5
+  nguon: L12_C2_4_3 FIG007
+  duyet: duyet ca 50 hinh, hay nhap kho va push di
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PG) at (0.0000,0.0000);
+
+    \coordinate (PO) at (0.0000,3.3000);
+
+    \coordinate (PA) at (-1.1491,-0.3214);
+
+    \coordinate (PB) at (-0.2605,0.4924);
+
+    \coordinate (PC) at (1.4095,-0.1710);
+
+    \coordinate (PPt) at (0.0000,-2.3000);
+
+    \coordinate (PPm) at (0.0000,-0.6600);
+
+    \fill[blue!30!gray!45,draw=blue!55!black] (-1.5,0)--(-1.5,-.16) arc[start angle=180,end angle=360,x radius=1.5cm,y radius=0.5cm]--(1.5,0)--cycle;
+
+    \fill[blue!20,draw=blue!55!black] (PG) ellipse[x radius=1.5cm,y radius=0.5cm];
+
+    \draw[line width=2.4pt,blue!55!black] (-1.5,3.3)--(1.5,3.3);
+
+    \draw[semithick,blue!55!black] (PO)--(PA);
+
+    \draw[semithick,blue!55!black] (PO)--(PB);
+
+    \draw[semithick,blue!55!black] (PO)--(PC);
+
+    \draw[->,line width=1.1pt,blue!55!black] (PO)--($(PO)!0.6!(PA)$);
+
+    \draw[->,line width=1.1pt,blue!55!black] (PO)--($(PO)!0.6!(PB)$);
+
+    \draw[->,line width=1.1pt,blue!55!black] (PO)--($(PO)!0.6!(PC)$);
+
+    \draw[semithick,dashed,red!80!black] (PG)--(PC);
+
+    \draw[semithick,dashed,blue!55!black] (PG)--(PPm);
+
+    \draw[->,thick,blue!55!black] (PPm)--(PPt);
+
+    \fill[red!80!black] (PG) circle (1.3pt);
+
+    \node[inner sep=0pt] at (0.3800,3.0300) {$O$};
+
+    \node[inner sep=0pt] at (-0.8841,-0.1614) {$A$};
+
+    \node[inner sep=0pt] at (-0.3979,0.2544) {$B$};
+
+    \node[inner sep=0pt] at (1.7776,-0.1710) {$C$};
+
+    \node[inner sep=0pt] at (-1.0867,1.1479) {$\mdbv{F}_{1}$};
+
+    \node[inner sep=0pt] at (0.2537,1.6154) {$\mdbv{F}_{2}$};
+
+    \node[inner sep=0pt] at (1.2857,1.2174) {$\mdbv{F}_{3}$};
+
+    \node[inner sep=0pt] at (0.3000,-1.4950) {$\mdbv{P}$};
+
+    \end{tikzpicture}
+
+    '
+vt: 0.657:cccccccccccfeccccccccccc00000000006bd000000000000000000000d58700000000000000000007e00d1000000000000000001f8005a000000000000000009f1001f70000000000000006fa00004c000000000000000af700000a500000000000003dd1000001d0000000000000bc7000000088000000000004be001110000d10000000002cefb88888beaba000000005fb000000000006f400000008f8000000000006e800000003cffeb98889cfffd3000000000388befffeda8500000000000000000f00000000000000000000000f00000000000000000000000f00000000000000000000000f00000000000000000000000f00000000000000000000000f00000000000000000000000f10000000000000000000001f300000000000
