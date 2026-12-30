@@ -20,6 +20,7 @@ MOC = r'(?m)^(?=\\textbf\{(?:Câu|Bài)~?\s?[\d.]+\}|\\textbf\{PHẦN)'
 def tao(t, ma_de=''):
     """main.tex -> (tex bản đề, danh sách dấu hiệu lộ đáp án)"""
     from choice_wrap import wrap
+    import ban_giao, doc_cau; t = doc_cau.bo_lenh(ban_giao.chuyen(t)[0], 'mdchigv')   # [30d] gói cũ, mới: bỏ dấu đáp án theo %[answer]
     pre, body = t.split('\\begin{document}', 1)
     body = body.split('\\end{document}')[0]
     pre = '\n'.join(l for l in pre.split('\n') if not l.startswith('%'))
@@ -52,7 +53,8 @@ def main():
         td = pathlib.Path(td)
         for d in ('fig', 'media'):
             if (g / d).is_dir(): shutil.copytree(g / d, td / d)
-        shutil.copy(g / 'mathdb.sty', td / 'mathdb.sty'); (td / 'de.tex').write_text(t, encoding='utf-8')
+        shutil.copy(pathlib.Path(__file__).resolve().parent / 'mathdb.sty', td / 'mathdb.sty')   # [30d] bản của công cụ: gói cũ chưa có lệnh \mdphuongan
+        (td / 'de.tex').write_text(t, encoding='utf-8')
         for _ in range(2): subprocess.run(['xelatex', '-interaction=nonstopmode', 'de.tex'], cwd=td, capture_output=True, timeout=600)
         log = (td / 'de.log').read_text(errors='ignore') if (td / 'de.log').exists() else ''
         if not (td / 'de.pdf').exists() or '\n!' in log or 'Missing character' in log or 'Overfull \\vbox' in log:

@@ -101,10 +101,10 @@ def cat_giu(goi, noi):
 
 def con_thieu(da_sua, moi, khoa):
     """sau khi chuyển lại: chỗ sửa tay (`khoa`) nào ở bản `da_sua` chưa có trong gói `moi` (so ở dạng công thức \\(…\\))"""
-    import hienthi
+    import ban_giao, hienthi
     da_sua, moi = pathlib.Path(da_sua), pathlib.Path(moi)
     gon = lambda s: re.sub(r'\s+', '', re.sub(r'(?m)^%.*$', '', s))
-    a, b = (khoi(hienthi.ve_dong((g / 'main.tex').read_text(encoding='utf-8'))) for g in (da_sua, moi)); ra = []
+    a, b = (khoi(ban_giao.chuyen(hienthi.ve_dong((g / 'main.tex').read_text(encoding='utf-8')))[0]) for g in (da_sua, moi)); ra = []
     for k in khoa:
         if k.startswith('fig/'):
             x, y = da_sua / k, moi / k

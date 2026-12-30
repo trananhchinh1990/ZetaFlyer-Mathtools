@@ -33,7 +33,7 @@ def get(argv):
             if a.section and a.section.lower() not in (r['section_full'] + ' ' + r.get('section', '')).lower(): continue
             if a.flag and a.flag not in r.get('qa_flags', ''): continue
             if a.pkg and a.pkg not in r['pkg']: continue
-            if a.grep and not re.search(a.grep, mi.plain(r['stem'] + ' ' + r['sol']), re.I): continue
+            if a.grep and not re.search(a.grep, mi.plain(doc_cau.mo_lenh(r['stem']) + ' ' + r['sol']), re.I): continue
             r['_pk'] = pk; out.append(r)
     if a.count: print(len(out)); return
     if a.max: out = out[:a.max]

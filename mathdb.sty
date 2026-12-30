@@ -1,13 +1,14 @@
-% mathdb.sty v2.1 -- khuon record MathDB (SKILL V3.2 muc 8, 9)
+% mathdb.sty v2.2 -- khuon record MathDB (SKILL V3.2 muc 8, 9)
 % Dong boc va metadata khong lam doi noi dung hien thi.
 %   \mathdbshowidtrue  : in ma cau (ban giao vien)
 %   \mathdbhidesoltrue : an loi giai (ban hoc sinh)
+%   \mathdbhocsinh   : [v2.2, 30d] BAN HOC SINH: an loi giai, an dau dap an, an dong \mdchigv{...}
 %   \mdbinxam        : [v2.0, 23a] ban IN den trang: anh fig/F.jpg|png co ban kem fig/F_xam.* thi dung ban xam
 %                      (kho luu ban MAU — nguoi dung chot 2026-11-23; khong co ban _xam = de nhac mau, giu mau)
 % (dat cac lenh tren trong preamble, sau \usepackage{mathdb})
 % Goi giao kem file nay canh main.tex (pack.py tu chep) -> giai nen la bien dich duoc.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{mathdb}[2026/11/23 MathDB record format v2.1]
+\ProvidesPackage{mathdb}[2026/12/30 MathDB record format v2.2]
 \RequirePackage{environ}
 \RequirePackage{needspace}
 % Ky hieu vecto: mui ten dai phu het chieu rong ten (AB), theo yeu cau tai lieu (2026-10-23).
@@ -34,7 +35,35 @@
 \newif\ifmathdbshowid \mathdbshowidfalse
 \newif\ifmathdbhidesol \mathdbhidesolfalse
 \newcommand{\mathdbid}[1]{\ifmathdbshowid\par\noindent{\footnotesize\ttfamily[\detokenize{#1}]}\par\fi}
-\newenvironment{ex}[1]{\par\mathdbid{#1}}{\par}
+% [v2.2, 30d] DAP AN CHI GHI MOT NOI: dong %[answer: ...] ngay sau \begin{ex}{ID}. Voi TeX do la chu thich, nen \begin{ex} tam doi
+% catcode cua % va xuong dong de doc cac dong %[...] roi tra lai nhu cu; \mdphuongan / \mdmenhde tu gach chan nhan dung o ban giao vien.
+%   \mdphuongan{..}{..}{..}{..}: 4 phuong an A.-D. (tu chia 4/2/1 cot nhu \choice); \mdmenhde{..}{..}{..}{..}: 4 y a)-d)
+%   \mdchigv{..}: chi in o ban giao vien (vd. dong "Dap an:" trong de tra loi ngan)
+\newif\ifmdb@hs \mdb@hsfalse
+\newcommand{\mathdbhocsinh}{\mdb@hstrue\mathdbhidesoltrue}
+\let\mdb@ans\@empty
+\begingroup\catcode`\%=12\relax\gdef\mdb@setpc{\let\mdb@pct=%}\endgroup
+\mdb@setpc
+\begingroup\catcode`\^^M=12\relax\gdef\mdb@seteol{\let\mdb@eolt=^^M}\endgroup
+\mdb@seteol
+\begingroup\catcode`\^^M=12\relax%
+\gdef\mdb@line#1^^M{\endgroup\mdb@luu#1\mdb@nil\mdb@doc}%
+\endgroup
+\def\mdb@doc{\begingroup\catcode`\%=12\relax\catcode`\^^M=12\relax\futurelet\mdb@n\mdb@xet}
+\def\mdb@xet{\ifx\mdb@n\mdb@pct\let\mdb@next\mdb@doan\else\ifx\mdb@n\mdb@eolt\let\mdb@next\mdb@bo\else\let\mdb@next\endgroup\fi\fi\mdb@next}
+\def\mdb@bo#1{\endgroup\mdb@doc}
+\def\mdb@doan{\let\do\@makeother\dospecials\catcode32=10\relax\catcode`\^^M=12\relax\mdb@line}
+\begingroup\catcode`\%=12\relax
+\gdef\mdb@luu#1\mdb@nil{\mdb@tach#1%[answer: ]\mdb@stop}
+\gdef\mdb@tach#1%[answer: #2]#3\mdb@stop{\def\mdb@t{#2}\ifx\mdb@t\@empty\else\gdef\mdb@ans{#2}\fi}
+\endgroup
+\newenvironment{ex}[1]{\par\mathdbid{#1}\gdef\mdb@ans{}\mdb@doc}{\par}
+\def\mdb@nhan#1#2#3{% #1 chu, #2 dau sau nhan, #3 chuoi phai co trong dap an
+  \edef\mdb@a{\noexpand\in@{\detokenize{#3}}{\expandafter\detokenize\expandafter{\mdb@ans}}}\mdb@a
+  \ifmdb@hs\in@false\fi\ifin@\underline{\textbf{#1}}\else\textbf{#1}\fi\textbf{#2}}
+\newcommand{\mdphuongan}[4]{\choice{\mdb@nhan{A}{.}{A} #1}{\mdb@nhan{B}{.}{B} #2}{\mdb@nhan{C}{.}{C} #3}{\mdb@nhan{D}{.}{D} #4}}
+\newcommand{\mdmenhde}[4]{\par\mdb@nhan{a}{)}{a)Đ} #1\par\mdb@nhan{b}{)}{b)Đ} #2\par\mdb@nhan{c}{)}{c)Đ} #3\par\mdb@nhan{d}{)}{d)Đ} #4\par}
+\newcommand{\mdchigv}[1]{\ifmdb@hs\else#1\fi}
 \newenvironment{lythuyet}[1]{\par\mathdbid{#1}}{\par}
 % Loi giai: environ (khong dung goi comment) -> \begin/\end{loigiai} dung chung dong cung an duoc (2026-10-26, 25j).
 % [v1.9] Needspace* + nobreak: dong "Loi giai" khong bi bo lai mot minh o cuoi trang (luon kem >= 3 dong noi dung)

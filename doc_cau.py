@@ -8,6 +8,7 @@ Luật tách phương án, ý, mức độ lấy từ nhap_mathdb.py (repo ZetaF
   phương án  \textbf{A.} · \textbf{A}\textbf{.} · \underline{\textbf{A}}\textbf{.} · \textbf{\underline{A}.} · \choice{…}{…}{…}{…} có nhãn bên trong
   ý          a)–d) hoặc e)–h) (đổi về a–d, `nhan_dau` giữ chữ đầu của nguồn), gạch chân hay không
   mức độ     [1] · [Mức độ 2] · (Mức độ 3) · [MĐ 2] · [NB] [TH] [VD] [VDC] đứng đầu đề hoặc đầu ý
+  bản giao kiểu mới [30d]: \mdphuongan{…}{…}{…}{…} · \mdmenhde{…}{…}{…}{…} · \mdchigv{dòng chỉ in ở bản giáo viên}
 Chỉ ĐỌC, không sửa. Không tách được -> phuong_an / y = None (không đoán); đáp án chỉ lấy từ %[answer].
 """
 import fnmatch, json, pathlib, re, sys
@@ -25,6 +26,52 @@ def dong(t, i):
         d += (t[k] == '{') - (t[k] == '}'); k += 1
         if d == 0: return k
     return -1
+
+
+LENH = {'mdphuongan': ('ABCD', '\\textbf{%s.} '), 'mdmenhde': ('abcd', '\\textbf{%s)} ')}
+
+
+def tham_so(t, i, n):
+    """n nhóm {…} liền nhau từ vị trí i -> ([nội dung], vị trí sau) hoặc None"""
+    a = []
+    for _ in range(n):
+        while i < len(t) and t[i].isspace(): i += 1
+        k = dong(t, i) if i < len(t) and t[i] == '{' else -1
+        if k < 0: return None
+        a.append(t[i + 1:k - 1]); i = k
+    return a, i
+
+
+def mo_lenh(t, dap_an=''):
+    """[30d] lệnh kiểu mới -> chữ có nhãn như kiểu cũ (gạch chân nhãn đúng theo dap_an nếu có), để mọi bộ đọc cũ dùng được"""
+    i = 0
+    while True:
+        m = re.compile(r'\\(mdphuongan|mdmenhde|mdchigv)(?![A-Za-z])\s*').search(t, i)
+        if not m: return t
+        x = tham_so(t, m.end(), 1 if m[1] == 'mdchigv' else 4)
+        if not x: i = m.end(); continue
+        if m[1] == 'mdchigv': moi = x[0][0]
+        else:
+            ten, _ = LENH[m[1]]; d = {dap_an.strip()} if m[1] == 'mdphuongan' else {c for c, v in y_dung(dap_an).items() if v}; cham = '.' if m[1] == 'mdphuongan' else ')'
+            moi = '\n\n'.join(('\\underline{\\textbf{%s}}\\textbf{%s} ' if c in d else '\\textbf{%s%s} ') % (c, cham) + y.strip() for c, y in zip(ten, x[0]))
+        t = t[:m.start()] + moi + t[x[1]:]; i = m.start() + len(moi)
+
+
+def bo_lenh(t, ten):
+    """bỏ hẳn \\ten{…} cùng nội dung"""
+    while (m := re.search(r'\\%s(?![A-Za-z])\s*' % ten, t)):
+        x = tham_so(t, m.end(), 1)
+        if not x: return t
+        t = t[:m.start()] + t[x[1]:]
+    return t
+
+
+def mo_goi(tex):
+    """[30d] cả main.tex: mở lệnh kiểu mới trong từng record theo %[answer] của chính record đó"""
+    if '\\mdphuongan' not in tex and '\\mdmenhde' not in tex and '\\mdchigv' not in tex: return tex
+    def f(m):
+        a = re.search(r'(?m)^%\[answer: (.*)\]\s*$', m[0]); return mo_lenh(m[0], a[1] if a else '')
+    return re.sub(r'\\begin\{ex\}\{[^}]*\}.*?\\end\{ex\}', f, tex, flags=re.S)
 
 
 _MUC = re.compile(r'\s*(?:\\textbf\{)?(?:\[\s*(?:(?:[Mm]ức độ|MĐ|M)\s*)?([1-4]|NB|TH|VDC?)\s*\]|\(\s*(?:[Mm]ức độ|MĐ)\s*([1-4])\s*\))\s*(\})?\.?\s*')
@@ -85,8 +132,8 @@ def phuong_an(t):
 _Y = r'(?:\\underline\{\\textbf\{([a-h])\}\}\\textbf\{\s*\)|\\textbf\{\s*\\underline\{([a-h])\}\s*\)|(?P<u>\\underline\{)?\\textbf\{\s*([a-h])\s*\))\s*((?:\[[^\]]*\])?)\s*\}(?(u)\})\s*'
 
 
-def y_dung_sai(t):
-    """(đề, [4 ý], chữ a–d được gạch chân, chữ đầu của nguồn 'a'|'e', [mức độ từng ý]) hoặc None"""
+def y_dung_sai(t, tho=False):
+    """tho=True: ý giữ nguyên nhãn mức độ như nguồn (ban_giao). (đề, [4 ý], chữ a–d được gạch chân, chữ đầu của nguồn 'a'|'e', [mức độ từng ý]) hoặc None"""
     chu = lambda m: m[1] or m[2] or m[4]
     for mau in (r'(?:(?<=\n)|^)\s*' + _Y, _Y):
         N = list(re.finditer(mau, t))
@@ -95,9 +142,13 @@ def y_dung_sai(t):
     b, md = [], []
     for m, e in zip(N, [m.start() for m in N[1:]] + [len(t)]):
         x = _gon(t[m.end():e]); k = muc(m[5])[0] if m[5] else ''
-        if not m[5]: k, x = muc(x)
+        if tho and m[5]: x = '\\textbf{' + m[5] + '} ' + x
+        elif not m[5]: k, x = (muc(x)[0], x) if tho else muc(x)
         b.append(x); md.append(k)
     return t[:N[0].start()], b, ['abcd'['abcdefgh'.index(chu(m)) % 4] for m in N if m[1] or m[2] or m['u']], chu(N[0]), md
+
+
+_DAP = re.compile(r'(?m)^[ \t]*(?:\\(?:textit|textbf|underline)\{\s*)*(?:Đáp án|Đáp số|ĐS|KQ)\s*:.*$')
 
 
 def doc(ma, than, mac_dinh=None, kind='ex'):
@@ -106,7 +157,7 @@ def doc(ma, than, mac_dinh=None, kind='ex'):
     md = dict(mac_dinh or {})
     if kind != 'ex': md.pop('question_type', None)
     meta = {**md, **rieng}
-    t = '\n'.join(l for l in than.split('\n') if not META.match(l)).strip()
+    t = mo_lenh('\n'.join(l for l in than.split('\n') if not META.match(l)).strip(), meta.get('answer', ''))
     de, _, giai = t.partition('\\begin{loigiai}'); giai, _, sau = giai.partition('\\end{loigiai}')
     de = (de.strip() + ('\n\n' + sau.strip() if sau.strip() else '')).strip()
     r = {'id': ma, 'kind': kind, 'meta': meta, 'loai': '', 'nhan': '', 'muc_do': '', 'de': de, 'phuong_an': None, 'y': None, 'nhan_dau': '',
@@ -125,6 +176,8 @@ def doc(ma, than, mac_dinh=None, kind='ex'):
     elif r['loai'] == 'dung_sai':
         p = y_dung_sai(de)
         if p: de, r['y'], r['gach_chan'], r['nhan_dau'], r['muc_do_y'] = p
+    elif r['loai'] == 'tra_loi_ngan': de = _DAP.sub('', de)   # [30d] dòng "Đáp án: …" nằm trong đề
+    r['muc_do'] = r['muc_do'] or meta.get('muc_do', '')
     r['de'] = de.strip()
     return r
 

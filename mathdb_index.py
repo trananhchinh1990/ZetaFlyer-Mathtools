@@ -98,7 +98,7 @@ def records(pkg):
         c = r['cau'] = doc_cau.doc(rid, blk, dflt, kind)   # [30c] bộ đọc chung
         if kind == 'lythuyet' and 'question_type' not in md: r['question_type'] = 'lythuyet'   # mục lý thuyết không kế thừa loại câu
         r['section_full'] = secs.get(r.get('section', ''), r.get('section', ''))
-        p = plain(stem)
+        p = plain(doc_cau.mo_lenh(stem))   # [30d] gói kiểu mới, cũ: cùng một đề -> cùng mã `norm`
         lv = list(dict.fromkeys(re.findall(r'\[(NB|TH|VD|VDC)\]', p)))
         r['level'] = '/'.join(lv) or c['muc_do'] or '/'.join(dict.fromkeys(x for x in c['muc_do_y'] or [] if x))   # [30c] [1], [Mức độ 2]… giữ như nguồn
         p = re.sub(r'^(Câu|Bài|Ví dụ)\s*[\w.]+[.:]?\s*', '', p)
@@ -109,6 +109,7 @@ def records(pkg):
     return out
 
 def check(pkgs):
+    import doc_cau
     issues, allr = [], []
     ids = defaultdict(list)
     for pk in pkgs:
@@ -122,7 +123,7 @@ def check(pkgs):
         qt = r.get('question_type', '')
         if r['kind'] == 'ex' and qt in NEED_ANSWER and not r.get('answer'):
             issues.append((r['pkg'], r['id'], 'thieu_dap_an', qt))
-        items = sorted(set(re.findall(r'^\s*(?:\\quad\s*)?(?:\\textbf\{)?([a-d])[.)]', r['stem'], re.M)))
+        items = sorted(set(re.findall(r'^\s*(?:\\quad\s*)?(?:\\textbf\{)?([a-d])[.)]', doc_cau.mo_lenh(r['stem']), re.M)))
         c = r['cau']; y_ = list('abcd') if c['y'] else items   # [30c] tách được 4 ý (gạch chân, e–h) thì không đếm lại bằng nhãn
         if c['nhan_dau'] == 'e': issues.append((r['pkg'], r['id'], 'nhan_y_e_h', 'đề ghi e) f) g) h), đáp án ghi a)–d)'))
         if qt == 'dung_sai' and r.get('answer') and len(re.findall(r'[a-d]\)', r['answer'])) != len(y_):

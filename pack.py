@@ -208,13 +208,15 @@ def build(pkg, make_zip=True, with_pdf=True, clean=True):
     # [18a] bản GIAO: công thức riêng dòng -> \\[…\\] / align* (hienthi.py); main.tex làm việc trả lại dạng \\(…\\) ở cuối (các bước kiểm đọc dạng đó)
     import hienthi
     lam_viec = (pkg / 'main.tex').read_text(encoding='utf-8'); giao, ht = hienthi.chuyen(lam_viec, goi=pkg)
+    import ban_giao; ht['kieu_cu'] = []   # [30d] đáp án chỉ còn ở %[answer]; bản làm việc giữ nhãn gạch chân cho các bước kiểm
+    if '--kieu-cu' not in sys.argv: giao, _bg = ban_giao.chuyen(giao); ht['kieu_cu'] = _bg['giu']
     try:
         if giao != lam_viec:
             (pkg / 'main.tex').write_text(giao, encoding='utf-8')
             n1 = xelatex(pkg, final=False)[0]
             if n1:   # lỗi biên dịch do đổi dạng -> giao dạng cũ, báo
                 (pkg / 'main.tex').write_text(lam_viec, encoding='utf-8')
-                if xelatex(pkg, final=False)[0] < n1: giao, ht = lam_viec, {'rieng': 0, 'gop': [], 'dai': 0, 'loi': 'đổi dạng công thức gây lỗi biên dịch -> giữ dạng cũ cả file'}
+                if xelatex(pkg, final=False)[0] < n1: giao, ht = lam_viec, {'kieu_cu': [('cả file', 'biên dịch lỗi')], 'rieng': 0, 'gop': [], 'dai': 0, 'loi': 'đổi dạng công thức gây lỗi biên dịch -> giữ dạng cũ cả file'}
                 (pkg / 'main.tex').write_text(giao, encoding='utf-8')
         gt = pkg / 'main_giao.tex'   # bản ứng với main.log/main.pdf (logcheck báo dòng theo file này); không vào zip
         if giao != lam_viec: gt.write_text(giao, encoding='utf-8')
@@ -227,6 +229,7 @@ def build(pkg, make_zip=True, with_pdf=True, clean=True):
 def _build(pkg, make_zip, with_pdf, errs, warns, ht, sua_tay=()):
     import hienthi
     if ht['loi']: warns.append('hienthi: ' + ht['loi'])
+    if ht.get('kieu_cu'): warns.append('ban_giao: %d câu giữ kiểu cũ (bản học sinh còn dấu đáp án): ' % len(ht['kieu_cu']) + '; '.join(f'{i} — {l}' for i, l in ht['kieu_cu'][:8]))
     nerr, pages = xelatex(pkg)
     # [25r] giữ main.aux/.log ở thư mục làm việc (không vào zip) -> lần pack sau nhanh hơn
     if nerr: errs.append(f'main.tex: {nerr} lỗi biên dịch')

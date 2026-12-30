@@ -15,7 +15,7 @@ Dùng:  python3 kiemthu.py [--tang 1,2,3] [--ca TÊN,…] [--jobs N]   # mặc �
 Mã thoát: 0 = mọi ca KHỚP · 1 = có ca KHÁC/LỖI (in diff ngắn + MODEL_CAN_LAM).
 Loại tài liệu chưa có ca tầng 3 -> in rõ "chưa có ca đầy đủ" (không coi là đạt cho loại đó).
 """
-import argparse, difflib, json, os, pathlib, shutil, subprocess, sys, tempfile
+import argparse, difflib, json, os, pathlib, re, shutil, subprocess, sys, tempfile
 
 T = pathlib.Path(__file__).resolve().parent
 K = T / 'kiemthu'
@@ -408,7 +408,20 @@ def _dau_goi(v):   # [30c] sửa tay trong gói -> onepass dừng, không xóa; 
     finally: shutil.rmtree(td, ignore_errors=True)
 
 
-HAM.update({'doc_cau': _doc_cau, 'dau_goi': _dau_goi})
+
+def _ban_giao(v):   # [30d] bản giao: main.tex mới, câu giữ kiểu cũ + lý do; chạy lại không đổi; in thử bản giáo viên / học sinh bằng xelatex
+    import ban_giao, de_hoc_sinh
+    t, k = ban_giao.chuyen(v); ra = {'tex': t.split('\n'), 'kq': k, 'lap_on': ban_giao.chuyen(t)[0] == t, 'de_hs_lo': de_hoc_sinh.tao(v)[1]}
+    with tempfile.TemporaryDirectory(prefix='kt_bg_') as d:
+        shutil.copy(T / 'mathdb.sty', d)
+        for ten, x in (('gv', t), ('hs', ban_giao.ban_hoc_sinh(v))):
+            (pathlib.Path(d) / f'{ten}.tex').write_text(x, encoding='utf-8'); r = subprocess.run(['xelatex', '-interaction=nonstopmode', f'{ten}.tex'], cwd=d, capture_output=True, text=True)
+            chu = subprocess.run(['pdftotext', '-raw', f'{ten}.pdf', '-'], cwd=d, capture_output=True, text=True).stdout
+            ra[ten] = {'loi': r.stdout.count('\n!'), 'dau_dung': re.findall(r'>(\w+)<', chu.replace('\n', '')), 'dong_dap_an': chu.count('Đáp án'), 'loi_giai': chu.count('Lời giải')}
+    return ra
+
+
+HAM.update({'doc_cau': _doc_cau, 'dau_goi': _dau_goi, 'ban_giao': _ban_giao})
 
 
 

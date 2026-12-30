@@ -1,0 +1,108 @@
+{
+ "ham": "ban_giao",
+ "vao": "%[question_type: trac_nghiem_4pa]\n%[change A1: cũ]\n\\documentclass{article}\n\\usepackage{amsmath,fontspec,graphicx}\n\\setmainfont{Liberation Serif}\n\\usepackage{mathdb}\n\\renewcommand{\\underline}[1]{>#1<}\n\\begin{document}\n\\begin{ex}{X.TN01}\n%[source_label: Câu 1]\n%[answer: B]\n\\textbf{Câu 1.}\\quad \\textbf{[2]} Hỏi 50\\% của \\(x\\)?\n\n\\textbf{A.} \\(1\\).\\quad \\underline{\\textbf{B}}\\textbf{.} \\(\\frac{x}{2}\\).\\quad \\textbf{C.} \\(3\\).\\quad \\textbf{D.} \\(4\\).\n\n\\begin{loigiai}\n{\\centering \\textbf{Lời giải}\\par}\n\nChọn B.\n\\end{loigiai}\n\\end{ex}\n\\begin{ex}{X.TN02}\n%[answer: C]\n\\textbf{Câu 2.}\\quad Nguồn mâu thuẫn.\n\n\\underline{\\textbf{A.}} một\n\n\\textbf{B.} hai\n\n\\textbf{C.} ba\n\n\\textbf{D.} bốn\n\\end{ex}\n\\begin{ex}{X.DS01}\n%[question_type: dung_sai]\n%[answer: a)Đ b)S c)Đ d)S]\n\\textbf{Câu 3.}\\quad [Mức độ 3] Xét:\n\n\\textbf{e)} \\(a=1\\).\n\n\\textbf{f)} [NB] hai\n\n\\underline{\\textbf{g}}\\textbf{)} ba\n\n\\textbf{h)} bốn\n\n\\begin{loigiai}\n{\\centering \\textbf{Lời giải}\\par}\n\ne) Đúng.\n\n\\textbf{f)} Sai vì ý g) và f(x), \\(h) \\).\n\ng) Đúng.\n\\end{loigiai}\n\\end{ex}\n\\begin{ex}{X.TLN01}\n%[question_type: tra_loi_ngan]\n%[answer: 5]\n\\textbf{Câu 4.}\\quad Tính.\n\n\\textit{\\textbf{Đáp án:}} \\(5\\)\n\\end{ex}\n\\end{document}\n",
+ "ra": {
+  "tex": [
+   "%[question_type: trac_nghiem_4pa]",
+   "%[change A1: cũ]",
+   "%[change A2: nhãn ý e), f), g), h) đổi thành a), b), c), d) trong đề và lời giải, thứ tự ý giữ nguyên: X.DS01]",
+   "\\documentclass{article}",
+   "\\usepackage{amsmath,fontspec,graphicx}",
+   "\\setmainfont{Liberation Serif}",
+   "\\usepackage{mathdb}",
+   "\\renewcommand{\\underline}[1]{>#1<}",
+   "\\begin{document}",
+   "\\begin{ex}{X.TN01}",
+   "%[source_label: Câu 1]",
+   "%[answer: B]",
+   "%[muc_do: 2]",
+   "\\textbf{Câu 1.}\\quad \\textbf{[2]} Hỏi 50\\% của \\(x\\)?",
+   "",
+   "\\mdphuongan",
+   "{\\(1\\).}",
+   "{\\(\\frac{x}{2}\\).}",
+   "{\\(3\\).}",
+   "{\\(4\\).}",
+   "",
+   "\\begin{loigiai}",
+   "{\\centering \\textbf{Lời giải}\\par}",
+   "",
+   "Chọn B.",
+   "\\end{loigiai}",
+   "\\end{ex}",
+   "\\begin{ex}{X.TN02}",
+   "%[answer: C]",
+   "\\textbf{Câu 2.}\\quad Nguồn mâu thuẫn.",
+   "",
+   "\\underline{\\textbf{A.}} một",
+   "",
+   "\\textbf{B.} hai",
+   "",
+   "\\textbf{C.} ba",
+   "",
+   "\\textbf{D.} bốn",
+   "\\end{ex}",
+   "\\begin{ex}{X.DS01}",
+   "%[question_type: dung_sai]",
+   "%[answer: a)Đ b)S c)Đ d)S]",
+   "%[muc_do: 3]",
+   "\\textbf{Câu 3.}\\quad [Mức độ 3] Xét:",
+   "",
+   "\\mdmenhde",
+   "{\\(a=1\\).}",
+   "{[NB] hai}",
+   "{ba}",
+   "{bốn}",
+   "",
+   "\\begin{loigiai}",
+   "{\\centering \\textbf{Lời giải}\\par}",
+   "",
+   "a) Đúng.",
+   "",
+   "\\textbf{b)} Sai vì ý c) và f(x), \\(h) \\).",
+   "",
+   "c) Đúng.",
+   "\\end{loigiai}",
+   "\\end{ex}",
+   "\\begin{ex}{X.TLN01}",
+   "%[question_type: tra_loi_ngan]",
+   "%[answer: 5]",
+   "\\textbf{Câu 4.}\\quad Tính.",
+   "",
+   "\\mdchigv{\\textit{\\textbf{Đáp án:}} \\(5\\)}",
+   "\\end{ex}",
+   "\\end{document}",
+   ""
+  ],
+  "kq": {
+   "doi": 3,
+   "giu": [
+    [
+     "X.TN02",
+     "nguồn gạch chân A, đáp án ghi C"
+    ]
+   ],
+   "eh": [
+    "X.DS01"
+   ]
+  },
+  "lap_on": true,
+  "de_hs_lo": [],
+  "gv": {
+   "loi": 0,
+   "dau_dung": [
+    "B",
+    "a",
+    "c"
+   ],
+   "dong_dap_an": 1,
+   "loi_giai": 2
+  },
+  "hs": {
+   "loi": 0,
+   "dau_dung": [],
+   "dong_dap_an": 0,
+   "loi_giai": 0
+  }
+ }
+}
