@@ -24,6 +24,7 @@ python3 tools/onepass.py SRC.docx PRINT.pdf OUT --code <mã> --dir CFG --prefix 
 - Chạy foreground (30–120 s/lượt), gọi `python3 tools/onepass.py …` (không `python3 -I`).
 - Sửa bất kỳ file CFG nào (db.py, fixes.yaml, ff.py, bo_qua.yaml, figplan.yaml) → chạy onepass ĐỦ (không `--hinh`; `--hinh` sẽ dừng và báo).
 - `DỪNG: gói đã bị sửa thẳng` → có người sửa trong gói, chuyển lại sẽ mất. Đưa từng câu/hình máy liệt kê vào CFG (mục 3, 4) rồi chạy LỆNH TIẾP; máy báo `CÒN THIẾU: …` → làm nốt. KHÔNG tự bỏ chỗ sửa nào: hỏi người dùng.
+- `ban_giao: N câu giữ kiểu cũ — <lý do>` (dòng pack) → thường là nguồn gạch chân khác đáp án: tính lại câu đó, sửa ở `db.py`/fixes hoặc báo nhóm 2; không sửa tay bản giao.
 
 ## 1b. Nguồn chỉ có PDF
 - Cùng lệnh onepass, nguồn là `SRC.pdf SRC.pdf`. Dừng lần đầu: hỏi người dùng giữ/bỏ phần ĐỀ trùng (mã 2). Dừng lần hai: viết `CFG/nguon.txt`.

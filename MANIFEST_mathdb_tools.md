@@ -1,4 +1,4 @@
-# mathdb_tools_2026-12-30c
+# mathdb_tools_2026-12-30d
 
 > **Bản chuẩn: repo GitHub `trananhchinh1990/ZetaFlyer-Mathtools`, nhánh `main`. Khi gửi zip: luôn CẢ BỘ, không bao giờ zip chỉ gồm file cập nhật** (SKILL mục 0).
 
@@ -15,6 +15,8 @@ Mỗi lần sửa: tăng chữ cuối (…25e → …25f) ở dòng đầu file 
 Zip (chỉ khi người dùng yêu cầu hoặc không push được): `git archive --prefix=mathdb_tools_<ngày><chữ>/ -o mathdb_tools_<ngày><chữ>.zip HEAD` — luôn cả bộ.
 
 ## Nhật ký (chi tiết: `CHANGELOG.md`)
+
+30d (2026-12-30): bản giao có cấu trúc (`ban_giao.py`, mathdb.sty 2.2), đáp án chỉ ghi ở `%[answer]`; chi tiết CHANGELOG.
 
 30c (2026-12-30): chặn mất bản sửa tay (`dau_goi.py`), bộ đọc câu dùng chung (`doc_cau.py`), CI tầng 1 và 4; chi tiết CHANGELOG.
 

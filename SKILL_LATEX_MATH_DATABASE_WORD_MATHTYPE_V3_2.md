@@ -1,4 +1,4 @@
-# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-30 (30c)
+# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-30 (30d)
 
 File quy tắc DUY NHẤT (riêng quy tắc vẽ lại hình: `QUY_TAC_VE_HINH.md`; hình minh họa toán 2D/3D: `QUY_TAC_G0.md`). Đổi quy tắc → sửa thẳng file đó, xóa dòng cũ; không thêm lớp "ưu tiên hơn". Lệnh: `RUNBOOK.md`;
 - **Đọc ít nhất có thể:** chuyển đề → mọi model đọc `VIEC_MODEL.md` trước (~1/3 độ dài file này), chỉ mở mục được trỏ tới; sửa công cụ, đổi quy tắc → mục 0 và 11.
@@ -156,10 +156,14 @@ Không đổi nội dung ô.
   - Công thức ngắn đóng hộp luôn nằm TRONG đoạn (`\leavevmode` ở `\mdb@m`): công thức đứng đầu đoạn đi liền dấu câu sau nó — không bao giờ để dấu chấm/phẩy rơi xuống một hàng riêng (lỗi cũ: `\(h'(x)=…\).` đầu đoạn ra hai hàng). Kiểm bằng `kiemthu.py` tầng 4.
 - Ảnh giữ lại (mathdb.sty 2.0): ảnh chụp/minh họa không vẽ lại GIỮ MÀU trong kho (`mode: mau`), kèm bản in xám `fig/F_xam.*`; in đen trắng bằng `\mdbinxam`. Hình vẽ lại (TikZ) cũng TÁI TẠO MÀU GỐC (G0.2).
   - Nhãn vectơ trong hình: một chữ cái dùng `\mdbv{u}` (mũi tên ngắn đầu nhọn), hai chữ cái trở lên tự thành mũi tên dài. Ảnh gốc giữ trong media/ được nén (pack nen_anh).
-- Giao diện (mathdb.sty 1.9): khung nội dung (Word: bảng 1 ô rộng hết dòng) là `\begin{mdbkhung}[tiêu đề]` — tách được qua trang, `tabnorm` tự chuyển;
+- Giao diện (mathdb.sty 2.2): khung nội dung (Word: bảng 1 ô rộng hết dòng) là `\begin{mdbkhung}[tiêu đề]` — tách được qua trang, `tabnorm` tự chuyển;
   - KHÔNG dùng tabular 1 ô p{} cho khung (không ngắt trang → mất nội dung).
   - Ký hiệu trong `\(\)` luôn là lệnh (`\perp`, `\parallel`, `\gamma`…), không ký tự Unicode thô.
-  - Phương án A–D thẳng cột: `choice_wrap.py` → `\choice{A}{B}{C}{D}` (tùy chọn; nhãn gạch chân giữ trong tham số). `loigiai` tự giữ "Lời giải" cùng khối sau.
+  - **Đáp án chỉ ghi ở `%[answer]`** (bản giao; `ban_giao.py`, pack tự gọi): phương án → `\mdphuongan{…}{…}{…}{…}` (tự chia 4/2/1 cột), ý Đúng/Sai → `\mdmenhde{…}{…}{…}{…}`, dòng "Đáp án:" trong đề TLN → `\mdchigv{…}`;
+    không viết nhãn A.–D., a)–d), không gạch chân trong bản giao. Bản giáo viên tự gạch chân phương án đúng và MỌI ý đúng; `\mathdbhocsinh` (đặt trước `\begin{document}`) ẩn đáp án và lời giải.
+  - Nguồn đánh ý e)–h) → a)–d) cả đề và lời giải, ghi một dòng `%[change A#]`. Mức độ đứng đầu đề ghi thêm `%[muc_do: …]` đúng như nguồn (không quy 1–4 ra NB–VDC), nhãn in trong đề giữ nguyên.
+  - Câu máy không đổi được (dòng `ban_giao: … giữ kiểu cũ` của pack: nguồn gạch chân khác đáp án, không tách đủ phương án/ý…) → xem lại đáp án, không đổi tay.
+  - Bản LÀM VIỆC `_V2/main.tex` vẫn giữ nhãn gạch chân: các bước kiểm (pacheck…) đọc dạng đó. `loigiai` tự giữ "Lời giải" cùng khối sau.
 - Đánh số câu (tùy chọn cfg): `db.py` định nghĩa `renumber_label(line, seq, section)` → máy đánh lại nhãn `Câu 1.` … `Câu N.` toàn tài liệu (log `renumber`), nhãn gốc giữ ở `%[source_label: Bài 4.5]`; câu thuộc SGK ghi chú ngay sau mức độ: `\textit{(4.5 sgk KNTT)}` (mẫu `mau/cfg_01B_example.py`).
 - Metadata chung khai một lần đầu file (kế thừa); record chỉ ghi phần riêng ngay sau `\begin{ex}{ID}`, mỗi dòng ở cột 1, bỏ trường trống:
 ```latex

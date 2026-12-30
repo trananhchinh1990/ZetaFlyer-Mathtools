@@ -5,6 +5,7 @@
 | `nhancheck: … hình KHÔNG KIỂM ĐƯỢC` / `N node không đọc được cú pháp` | (23a) chưa phải đạt: xem lý do trong ngoặc — thiếu `.sty` của tài liệu thì chép cạnh `main.tex`; cú pháp node lạ thì viết lại dạng `\node[…] at (…) {…};` |
 | `LỖI NHÃN ĐÈ NÉT … gợi ý dời` ở nhãn đặt theo tên điểm | (23a) thêm `xshift`/`yshift` vào tùy chọn của node (gợi ý × 1,25 pt; y của gợi ý hướng xuống nên đổi dấu) |
 | `DỪNG: gói đã bị sửa thẳng` / `SỬA TAY trong …` / `CÒN THIẾU: …` | (30c) `_V2` hoặc gói giải nén có câu/hình sửa tay: đưa vào CFG (mkfix, db.py, khai hình) rồi chạy `--cho-ghi-de`; bản sửa được cất ở `OUT/<tên>_SUA_TAY`; bỏ chỗ sửa → hỏi người dùng |
+| `ban_giao: … câu giữ kiểu cũ` (pack) | (30d) nguồn gạch chân khác `%[answer]`, không tách đủ phương án/ý, hoặc phương án có công thức riêng dòng: tính lại, sửa db.py/fixes; để nguyên thì bản học sinh phải in bằng `de_hoc_sinh.py` |
 | `nhan_y_e_h` (mathdb_index) | (30c) đề đánh ý e)–h) nhưng đáp án ghi a)–d): chỉ là khác nhãn, thứ tự ý vẫn khớp |
 | `MODEL_CAN_LAM: …` / `LỆNH TIẾP: …` | (31h) làm đúng việc đó rồi chạy đúng lệnh in ra |
 | `NEN_TRANG_TO` / `THIEU_VACH` / `CO_CHU_TO` / `NHAN_DIEM_XA` (figflow `cat: tay`) | (14f) sửa `CFG/tay/F.tex` theo QUY_TAC G21 mục trình bày (đệm ô trắng ≤ 1,5pt; vạch chia tại mỗi số trục; `font=\footnotesize`; nhãn điểm `inner sep=1pt`, dời ≤ 2pt); `python3 tools/taylint.py CFG/tay/F.tex` kiểm nhanh; bắt buộc giữ → figplan `tay_cho_phep` |

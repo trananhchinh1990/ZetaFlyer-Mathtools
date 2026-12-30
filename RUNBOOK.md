@@ -1,4 +1,4 @@
-# RUNBOOK — 2026-12-30 (30c)
+# RUNBOOK — 2026-12-30 (30d)
 
 Quy tắc: SKILL. File này chỉ nói lệnh nào, theo thứ tự nào. Model chạy công cụ: thẻ `VIEC_MODEL.md` (2 trang) trước.
 
@@ -49,6 +49,7 @@ Sau khi chạy: xem PDF (bảng không tràn lề) và `QA/figflow/SO_SANH_*.png
   4. Báo cáo ngắn: số chỗ lệch đã xem, lỗi toán của đề (hoặc "không thấy"), phần máy không kết luận (số mũ, hình: nhìn bằng mắt).
 - **Đề đúng toán** (đề mới/đề đã sửa, tiết kiệm token): viết `CFG/kiem_de.yaml` (cú pháp: đầu `kiem_de.py`), chạy `python3 tools/kiem_de.py CFG/kiem_de.yaml --goi OUT/<gói>`; chỉ đọc lại câu báo LỖI. Máy không so với bản gốc.
 - **Mệnh đề lý thuyết** (tài liệu lý thuyết, sổ tay): chép đúng câu "khi và chỉ khi", điều kiện, công thức vào `CFG/menh_de.yaml` (cú pháp: đầu `kiem_menh_de.py`, mẫu `mau/menh_de_example.yaml`), chạy `python3 tools/kiem_menh_de.py CFG/menh_de.yaml`. SAI, THIẾU ĐIỀU KIỆN → tính tay lại phản ví dụ rồi mới báo; ĐẠT chỉ là không gặp phản ví dụ; CHƯA ĐỦ → tham số hóa hoặc tính tay.
+- Đổi gói đã giao sang kiểu mới (tùy chọn, gói cũ vẫn dùng được): giải nén, `python3 tools/pack.py GOI`; chỉ có `main.tex`: `python3 tools/ban_giao.py main.tex`. Giữ kiểu cũ: `pack --kieu-cu`.
 - **Bản đề cho học sinh** (khi người dùng yêu cầu): `python3 tools/de_hoc_sinh.py OUT/<gói> [--ma-de 3112] [-o DE.pdf]`.
 
 4. Từ đây như mục 0 bước 2–9 (db.py, rà toán, figplan vẽ lại hình, duyệt, pack). `kiem` gọi riêng: `python3 tools/pdf_nguon.py kiem SRC.pdf OUT/<tên>_V1 --khoi 01 --work OUT/_pdf_<tên> [--bo-qua CFG/bo_qua.yaml]`.
