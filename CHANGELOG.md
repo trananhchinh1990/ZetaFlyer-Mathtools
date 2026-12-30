@@ -1,5 +1,10 @@
 # CHANGELOG — mathdb_tools
 
+## 30c (2026-12-30)
+- (1) `dau_goi.py` (mới): gói mang DẤU (mã băm từng câu, từng hình); `onepass` chạy đủ mà `_V2` cũ hoặc gói đã giải nén (chứa `--dir`) có chỗ sửa thẳng → DỪNG trước khi xóa, liệt kê câu/hình; `--cho-ghi-de` = cất bản sửa ở `OUT/<tên>_SUA_TAY`, dựng lại, báo chỗ nào chưa có trong bản mới. Trước: mất, không cảnh báo. Công cụ tự đổi gói thì không báo; gói cũ chưa có dấu: cất lại rồi đi tiếp; `--hinh` giữ sửa tay ở main.tex; `--dir` nằm trong `_V2` → dừng (trước: CFG bị xóa cùng gói).
+- (2) `doc_cau.py` (mới): bộ đọc câu dùng chung, luật tách lấy từ `nhap_mathdb.py` của repo Soạn thảo; `mathdb_index`, `mathdb_get`, `export_records` dùng nó: hết báo nhầm `dung_sai_lech_so_y` khi nhãn ý gạch chân (đề 3B: 12 → 0), đề ghi e)–h) có mã riêng `nhan_y_e_h`, đọc mức độ `[1]`, `[Mức độ 2]` (lọc `--level 1` = `--level NB`), mục lý thuyết không còn bị đếm là câu hỏi; `records.json` có thêm `cau` (đề, phương án/ý, mức độ đã tách). Gói giao không đổi.
+- (3) CI GitHub: tầng 1 và 4 sau mỗi lần push. (4) kiemthu: thêm hàm và ca `30c_dau_goi`, `30c_doc_cau` (chỉ cộng thêm).
+
 ## 30b (2026-12-30)
 - `oxyz` (người dùng soi 41 hình L12_C5_2_4): (1) độ dài trục tính TRÊN GIẤY — đầu trục ló ra ngoài viền hình ≥ 18% cỡ hình, gốc kéo dài hơn thì theo gốc (máy đo đầu mũi tên trên ảnh); `truc_dai: {z: 1.5}` để kéo thêm; trục khuất tới đầu vẫn có mũi tên; tên trục nằm sát mũi tên; (2) nhãn điểm thử trước phía mà gốc đặt; (3) QA `HAI NÉT GẦN TRÙNG`: hai cạnh khác phương mà trên giấy lệch < 8° (mặt phẳng trông như đường thẳng: FIG013; MN sát SA: FIG036); (4) kiemthu +2 ca `30b_*`, đổi chuẩn 2 ca `30a_oxyz_theo_goc*` theo độ dài trục mới. (5) kho hình +43 hình người dùng duyệt (L12_C5_2_4: 41, L12_C5_1_1: FIG010, FIG019).
 

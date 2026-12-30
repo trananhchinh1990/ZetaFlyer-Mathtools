@@ -1,4 +1,4 @@
-# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-30 (30b)
+# SKILL — Word/MathType → LaTeX (MathDB) · V3.2 · 2026-12-30 (30c)
 
 File quy tắc DUY NHẤT (riêng quy tắc vẽ lại hình: `QUY_TAC_VE_HINH.md`; hình minh họa toán 2D/3D: `QUY_TAC_G0.md`). Đổi quy tắc → sửa thẳng file đó, xóa dòng cũ; không thêm lớp "ưu tiên hơn". Lệnh: `RUNBOOK.md`;
 - **Đọc ít nhất có thể:** chuyển đề → mọi model đọc `VIEC_MODEL.md` trước (~1/3 độ dài file này), chỉ mở mục được trỏ tới; sửa công cụ, đổi quy tắc → mục 0 và 11.
@@ -185,6 +185,9 @@ Không đổi nội dung ô.
 
 ## 10. Nhiều gói, database
 - Nhiều gói: không đọc từng `main.tex`; dùng `mathdb_index` → `grep` → `mathdb_get`.
+- **Sửa ở đâu:** còn chuyển lại → sửa trong CFG (mkfix, db.py, khai hình), vì onepass dựng `main.tex` từ nguồn + CFG. Sửa thẳng `main.tex`/`fig/` (kể cả `mathdb_get edit`) chỉ khi không chuyển lại nữa;
+  - gói mang dấu (`cfg/DAU_GOI.json`, `dau_goi.py`): chuyển lại gói đã sửa thẳng → onepass DỪNG, liệt kê câu/hình; đưa vào CFG rồi chạy lại với `--cho-ghi-de`. Bỏ chỗ sửa là quyết định của người dùng.
+- Công cụ mới cần đọc record → dùng `doc_cau.py`, không viết regex riêng.
 - `main.tex` đã giao là nguồn chuẩn; `records.json`, index là dẫn xuất (không sửa tay).
 - Converter không giải lại bài, không đổi đáp án/ký hiệu, không thêm/bớt dữ liệu, không tự sửa nhóm 2.
 

@@ -197,6 +197,7 @@ def nen_anh(pkg, tran=64):
 
 def build(pkg, make_zip=True, with_pdf=True, clean=True):
     pkg = pathlib.Path(pkg).resolve()
+    import dau_goi; sua_tay = dau_goi.lech(pkg) or []   # [30c] trước khi pack tự đổi gì
     _n, _sv = nen_anh(pkg)
     if _n: print(f'nen_anh: {_n} anh goc trong media/ nho di {_sv // 1024} KB')
     shutil.copy(TOOLS / 'mathdb.sty', pkg / 'mathdb.sty')   # [25j] goi tu bien dich duoc
@@ -218,12 +219,12 @@ def build(pkg, make_zip=True, with_pdf=True, clean=True):
         gt = pkg / 'main_giao.tex'   # bản ứng với main.log/main.pdf (logcheck báo dòng theo file này); không vào zip
         if giao != lam_viec: gt.write_text(giao, encoding='utf-8')
         else: gt.unlink(missing_ok=True)
-        return _build(pkg, make_zip, with_pdf, errs, warns, ht)
+        return _build(pkg, make_zip, with_pdf, errs, warns, ht, sua_tay)
     finally:
         (pkg / 'main.tex').write_text(lam_viec, encoding='utf-8')
 
 
-def _build(pkg, make_zip, with_pdf, errs, warns, ht):
+def _build(pkg, make_zip, with_pdf, errs, warns, ht, sua_tay=()):
     import hienthi
     if ht['loi']: warns.append('hienthi: ' + ht['loi'])
     nerr, pages = xelatex(pkg)
@@ -238,6 +239,8 @@ def _build(pkg, make_zip, with_pdf, errs, warns, ht):
     res = {'package': pkg.name, 'records': len(re.findall(r'^\\begin\{(?:ex|lythuyet)\}', main, re.M)), 'pages': pages,
            'compile_errors': nerr, 'errors': errs, 'warnings': warns, 'hien_thi': hienthi.tom_tat(ht), 'gop_align': ht['gop']}
     if make_zip and not errs:
+        if '--dau' in sys.argv and (pkg / 'cfg').is_dir():   # [30c] chỉ onepass đóng dấu bản giao; pack tay giữ dấu cũ -> chỗ sửa tay vẫn bị báo
+            import dau_goi; dau_goi.ghi(pkg, dau_goi.GIAO, sua_tay)
         files = deliver_files(pkg, with_pdf)
         zp = pkg.parent / (pkg.name + '.zip')
         with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:

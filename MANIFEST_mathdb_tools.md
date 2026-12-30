@@ -1,4 +1,4 @@
-# mathdb_tools_2026-12-30b
+# mathdb_tools_2026-12-30c
 
 > **Bản chuẩn: repo GitHub `trananhchinh1990/ZetaFlyer-Mathtools`, nhánh `main`. Khi gửi zip: luôn CẢ BỘ, không bao giờ zip chỉ gồm file cập nhật** (SKILL mục 0).
 
@@ -15,6 +15,8 @@ Mỗi lần sửa: tăng chữ cuối (…25e → …25f) ở dòng đầu file 
 Zip (chỉ khi người dùng yêu cầu hoặc không push được): `git archive --prefix=mathdb_tools_<ngày><chữ>/ -o mathdb_tools_<ngày><chữ>.zip HEAD` — luôn cả bộ.
 
 ## Nhật ký (chi tiết: `CHANGELOG.md`)
+
+30c (2026-12-30): chặn mất bản sửa tay (`dau_goi.py`), bộ đọc câu dùng chung (`doc_cau.py`), CI tầng 1 và 4; chi tiết CHANGELOG.
 
 30b (2026-12-30): `oxyz` (người dùng soi 41 hình L12_C5_2_4): (1) độ dài trục tính TRÊN GIẤY — đầu trục ló ra ngoài viền hình ≥ 18% cỡ hình, gốc kéo dài hơn thì theo gốc (máy đo đầu mũi tên trên ảnh); `truc_dai: {z: 1.5}` để kéo thêm; trục khuất tới đầu vẫn có mũi tên; tên trục nằm sát mũi tên; (2) nhãn điểm thử trước phía mà gốc đặt; (3) QA `HAI NÉT GẦN TRÙNG`: hai cạnh khác phương mà trên giấy lệch < 8° (mặt phẳng trông như đường thẳng: FIG013; MN sát SA: FIG036); (4) kiemthu +2 ca `30b_*`, đổi chuẩn 2 ca `30a_oxyz_theo_goc*` theo độ dài trục mới. (5) kho hình +43 hình người dùng duyệt (L12_C5_2_4: 41, L12_C5_1_1: FIG010, FIG019).
 

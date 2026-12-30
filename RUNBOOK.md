@@ -1,4 +1,4 @@
-# RUNBOOK — 2026-12-30 (30b)
+# RUNBOOK — 2026-12-30 (30c)
 
 Quy tắc: SKILL. File này chỉ nói lệnh nào, theo thứ tự nào. Model chạy công cụ: thẻ `VIEC_MODEL.md` (2 trang) trước.
 
@@ -197,7 +197,9 @@ project_write `SYNC_STATE.md` → `claude/SYNC_STATE.md` bằng `edits` (vài d�
 ```
 python3 tools/mathdb_index.py KHO.zip --out idx                # INDEX.tsv, ISSUES.tsv, PREVIEW.tsv
 python3 tools/mathdb_get.py KHO.zip --type dung_sai --fields id,answer
-python3 tools/mathdb_get.py edit GOI/ --id <ID> --old '…' --new '…'
+python3 tools/mathdb_get.py edit GOI/ --id <ID> --old '…' --new '…'   # sửa thẳng gói: chuyển lại sẽ bị onepass chặn (SKILL mục 10)
+python3 tools/dau_goi.py GOI                                   # gói đã bị sửa tay ở câu/hình nào
+python3 tools/doc_cau.py GOI --id '<mẫu>'                      # máy hiểu câu thế nào (JSON)
 ```
 
 ## Gặp thông báo lỗi

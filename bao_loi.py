@@ -53,3 +53,6 @@ def _hook(t, e, tb):
 
 
 if sys.excepthook is _cu: sys.excepthook = _hook
+try:   # [30c] công cụ sửa gói thì dấu của gói đi theo; chỗ người sửa tay vẫn bị báo
+    import dau_goi; dau_goi.theo_doi()
+except ImportError: pass

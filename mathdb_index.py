@@ -83,7 +83,7 @@ def plain(tex):
     return re.sub(r'\s+', ' ', s).strip()
 
 def records(pkg):
-    import hienthi; t = hienthi.ve_dong(pkg.text('main.tex') or '')   # [18a] gói đã giao: \\[…\\]/align* -> \\(…\\) (đề trùng giữa gói cũ và mới vẫn nhận ra)
+    import doc_cau, hienthi; t = hienthi.ve_dong(pkg.text('main.tex') or '')   # [18a] gói đã giao: \\[…\\]/align* -> \\(…\\) (đề trùng giữa gói cũ và mới vẫn nhận ra)
     head = t.split('\\begin{document}', 1)[0]
     dflt = {m.group(1): m.group(2) for l in head.splitlines() if (m := META.match(l)) and m.group(1) not in HEAD_SKIP}
     secs = dict(SECDEF.findall(head))
@@ -95,12 +95,14 @@ def records(pkg):
         stem, _, sol = body.partition('\\begin{loigiai}')
         r = {**dflt, **md, 'id': rid, 'kind': kind, 'pkg': pkg.name, 'stem': stem.strip(),
              'sol': sol.replace('\\end{loigiai}', '').strip(), 'block': m.group(0), 'span': m.span()}
+        c = r['cau'] = doc_cau.doc(rid, blk, dflt, kind)   # [30c] bộ đọc chung
+        if kind == 'lythuyet' and 'question_type' not in md: r['question_type'] = 'lythuyet'   # mục lý thuyết không kế thừa loại câu
         r['section_full'] = secs.get(r.get('section', ''), r.get('section', ''))
         p = plain(stem)
         lv = list(dict.fromkeys(re.findall(r'\[(NB|TH|VD|VDC)\]', p)))
-        r['level'] = '/'.join(lv)
+        r['level'] = '/'.join(lv) or c['muc_do'] or '/'.join(dict.fromkeys(x for x in c['muc_do_y'] or [] if x))   # [30c] [1], [Mức độ 2]… giữ như nguồn
         p = re.sub(r'^(Câu|Bài|Ví dụ)\s*[\w.]+[.:]?\s*', '', p)
-        p = re.sub(r'\[(NB|TH|VD|VDC)\]\.?\s*', '', p)
+        p = re.sub(r'\[(NB|TH|VD|VDC)\]\.?\s*', '', p); p = doc_cau.muc(p)[1]
         r['preview'] = p
         r['norm'] = hashlib.md5(re.sub(r'[^\w$^=+\-*/()]', '', p.lower()).encode()).hexdigest()[:12] if len(p) > 25 else ''
         out.append(r)
@@ -121,8 +123,10 @@ def check(pkgs):
         if r['kind'] == 'ex' and qt in NEED_ANSWER and not r.get('answer'):
             issues.append((r['pkg'], r['id'], 'thieu_dap_an', qt))
         items = sorted(set(re.findall(r'^\s*(?:\\quad\s*)?(?:\\textbf\{)?([a-d])[.)]', r['stem'], re.M)))
-        if qt == 'dung_sai' and r.get('answer') and len(re.findall(r'[a-d]\)', r['answer'])) != len(items):
-            issues.append((r['pkg'], r['id'], 'dung_sai_lech_so_y', f"{r['answer']} / ý {''.join(items)}"))
+        c = r['cau']; y_ = list('abcd') if c['y'] else items   # [30c] tách được 4 ý (gạch chân, e–h) thì không đếm lại bằng nhãn
+        if c['nhan_dau'] == 'e': issues.append((r['pkg'], r['id'], 'nhan_y_e_h', 'đề ghi e) f) g) h), đáp án ghi a)–d)'))
+        if qt == 'dung_sai' and r.get('answer') and len(re.findall(r'[a-d]\)', r['answer'])) != len(y_):
+            issues.append((r['pkg'], r['id'], 'dung_sai_lech_so_y', f"{r['answer']} / ý {''.join(y_)}"))
         if qt == 'tu_luan' and len(items) >= 2:
             issues.append((r['pkg'], r['id'], 'nghi_sai_loai', 'tu_luan có ý a)-d): dung_sai?'))
         for f in re.findall(r'\\input\{(fig/FIG\d+)\}', r['block']):

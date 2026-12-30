@@ -1,6 +1,7 @@
 """Sinh records.json từ main.tex (MathDB, record_format mathdb.sty v1; gói V3 gọn 2026-10-23b).
 - Record kế thừa các trường %[key: value] ở khối đầu file nếu không tự khai báo.
 - %[section: S2] được mở thành tên đầy đủ theo dòng %[section S2: ...] ở đầu file.
+- [30c] Mỗi câu có thêm `cau`: đề, phương án / ý đã tách, mức độ, lời giải (doc_cau.py); mục lý thuyết không mang question_type của đầu file.
 - \\input{fig/FIGnnn}: mặc định giữ nguyên lệnh (gọn); --inline-figs chép TikZ vào stem/solution.
 Dùng:  python export_records.py main.tex [records.json] [--inline-figs]
 """
@@ -11,7 +12,7 @@ SECDEF = re.compile(r'^%\[section (S\d+): (.*)\]$', re.M)
 SKIP = ('source_sha256', 'converter', 'record_format', 'format_fixes_total', 'built_at', 'version', 'inherit',
         'section_note', 'latex_base')
 
-def parse(path, inline_figs=False):
+def parse(path, inline_figs=False, tach=False):
     p = pathlib.Path(path)
     t = p.read_text(encoding='utf-8')
     head = t.split('\\begin{document}', 1)[0]
@@ -29,6 +30,10 @@ def parse(path, inline_figs=False):
         if inline_figs: text = re.sub(r'\\input\{fig/(FIG\d+)\}', fig, text)
         stem, _, sol = text.partition('\\begin{loigiai}')
         r = {**defaults, **meta, 'id': rid, 'kind': kind}
+        if kind == 'lythuyet' and 'question_type' not in meta: r.pop('question_type', None)
+        if tach:
+            import doc_cau; c = doc_cau.doc(rid, body, defaults, kind)
+            r['cau'] = {k: c[k] for k in ('loai', 'muc_do', 'de', 'phuong_an', 'y', 'nhan_dau', 'muc_do_y', 'loi_giai', 'hinh')}
         if r.get('section') in secs: r['section_code'] = r['section']; r['section'] = secs[r['section']]
         for k in ('figs', 'qa_flags', 'depends_on'):
             if k in r and isinstance(r[k], str): r[k] = [x.strip() for x in r[k].split(',') if x.strip()]
@@ -42,7 +47,7 @@ def parse(path, inline_figs=False):
 if __name__ == '__main__':
     import bao_loi  # noqa: F401  [10c] lỗi chưa bắt -> LỖI + MODEL_CAN_LAM (không traceback)
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
-    recs = parse(args[0], '--inline-figs' in sys.argv)
+    recs = parse(args[0], '--inline-figs' in sys.argv, tach=True)
     out = args[1] if len(args) > 1 else 'records.json'
     json.dump(recs, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f'{len(recs)} record -> {out}')

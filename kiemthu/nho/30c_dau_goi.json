@@ -1,0 +1,84 @@
+{
+ "ham": "dau_goi",
+ "vao": {
+  "tex": "\\documentclass{article}\n\\begin{document}\n\\begin{ex}{X.TN01}\nmột\n\\end{ex}\n\\begin{ex}{X.TN02}\nhai\n\\end{ex}\n\\end{document}\n"
+ },
+ "ra": {
+  "khong_sua": [
+   "đi tiếp",
+   []
+  ],
+  "chi_them_khoang_trang": [
+   "đi tiếp",
+   []
+  ],
+  "cong_cu_doi_hinh": [
+   "đi tiếp",
+   []
+  ],
+  "sua_cau": [
+   "dừng",
+   1,
+   "SỬA TAY trong TMP/o1/X_V2: X.TN02",
+   "LỆNH TIẾP: LENH --cho-ghi-de"
+  ],
+  "sua_cau_roi_cong_cu_chay": [
+   "dừng",
+   1,
+   "SỬA TAY trong TMP/o1/X_V2: X.TN02",
+   "LỆNH TIẾP: LENH --cho-ghi-de"
+  ],
+  "cho_ghi_de": [
+   "đi tiếp",
+   [
+    [
+     "X.TN02"
+    ]
+   ],
+   "0. đã cất bản sửa tay của X_V2 -> TMP/o1/X_SUA_TAY"
+  ],
+  "con_thieu": [
+   [
+    "X.TN02"
+   ],
+   []
+  ],
+  "goi_giao_khong_sua": [
+   "đi tiếp",
+   []
+  ],
+  "goi_giao_da_sua": [
+   "dừng",
+   1,
+   "SỬA TAY trong TMP/giao: X.TN02",
+   "LỆNH TIẾP: LENH --cho-ghi-de"
+  ],
+  "goi_giao_cho_ghi_de": [
+   "đi tiếp",
+   [
+    [
+     "X.TN02"
+    ]
+   ],
+   "0. đã cất bản sửa tay của giao -> TMP/o2/X_SUA_TAY"
+  ],
+  "goi_giao_luot_sau": [
+   "đi tiếp",
+   [
+    [
+     "X.TN02"
+    ]
+   ]
+  ],
+  "goi_cu_chua_co_dau": [
+   "đi tiếp",
+   [],
+   "0. gói X_V2 chưa có dấu (dựng trước bản 30c): đã cất main.tex + fig/ ở TMP/o3/X_V2_cu"
+  ],
+  "dir_nam_trong_V2": [
+   "dừng",
+   1,
+   "LỆNH TIẾP: LENH"
+  ]
+ }
+}

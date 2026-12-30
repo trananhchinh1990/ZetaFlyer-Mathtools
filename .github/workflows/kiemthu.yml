@@ -1,0 +1,23 @@
+# [30c] Tầng 1 (ca nhỏ) + tầng 4 (biên dịch mathdb.sty) sau mỗi lần push. KHÔNG thay `python3 kiemthu.py` đủ 5 tầng trước khi push (SKILL mục 0).
+name: kiemthu
+on:
+  push: {branches: [main]}
+  pull_request:
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  tang-1-4:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Cài chương trình và gói Python
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends texlive-xetex texlive-pictures texlive-latex-extra texlive-science texlive-fonts-recommended texlive-lang-other lmodern fonts-liberation fonts-dejavu poppler-utils libreoffice-writer-nogui tesseract-ocr tesseract-ocr-vie
+          pip install numpy Pillow pyyaml lxml pypdf pdfplumber "opencv-contrib-python-headless<5" scipy scikit-image sympy mpmath
+      - name: Tầng 1 và 4
+        run: python3 kiemthu.py --tang 1,4

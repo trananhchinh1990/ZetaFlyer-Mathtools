@@ -1,0 +1,288 @@
+{
+ "ham": "doc_cau",
+ "vao": {
+  "dau": {
+   "question_type": "dung_sai"
+  },
+  "cau": {
+   "L12.C3.3B.DS10": "%[source_label: Câu 1]\n%[section: S4]\n%[answer: a)S b)Đ c)S d)Đ]\n\\textbf{Câu 1.}\\quad Cho hàm số \\(F\\left( x \\right)=\\int \\left( \\frac{1}{4}x^{3}+x+1 \\right)\\mathrm{d}x; \\,G\\left( x \\right)=\\int \\left( \\frac{x^{3}+4x+4}{4} \\right)\\mathrm{d}x\\).\n\n\\textbf{a)} \\(F\\left( x \\right)=\\frac{1}{4}\\int x^{3}\\mathrm{d}x+\\int x\\mathrm{d}x+C\\).\n\n\\underline{\\textbf{b}}\\textbf{)} Khi \\(F\\left( 1 \\right)=\\frac{3}{2}\\) thì \\(F\\left( -1 \\right)=-\\frac{1}{2}\\).\n\n\\textbf{c)} \\(F\\left( x \\right)=G\\left( x \\right)\\).\n\n\\underline{\\textbf{d}}\\textbf{)} \\(F\\left( x \\right)=\\frac{1}{16}x^{4}+\\frac{1}{2}x^{2}+x+C\\).\n\n\\begin{loigiai}\n{\\centering \\textbf{Lời giải}\\par}\n\n+ \\(F\\left( x \\right)=\\int \\left( \\frac{1}{4}x^{3}+x+1 \\right)\\mathrm{d}x=\\frac{1}{4}\\int x^{3}\\mathrm{d}x+\\int x\\mathrm{d}x+\\int \\mathrm{d}x\\). Vậy \\textbf{a)} sai.\n\n+ \\(F\\left( x \\right)=\\frac{1}{4}\\int x^{3}\\mathrm{d}x+\\int x\\mathrm{d}x+\\int \\mathrm{d}x=\\frac{1}{16}x^{4}+\\frac{1}{2}x^{2}+x+C\\).\n\n\\(F\\left( 1 \\right)=\\frac{25}{16}+C=\\frac{3}{2}\\Rightarrow C=-\\frac{1}{16}\\Rightarrow F\\left( x \\right)=\\frac{1}{16}x^{4}+\\frac{1}{2}x^{2}+x-\\frac{1}{16}\\Rightarrow F\\left( -1 \\right)=-\\frac{1}{2}\\). Vậy \\textbf{b)} đúng.\n\n+ \\(F\\left( x \\right)=G\\left( x \\right)+k, \\,k\\in \\mathbb{R}\\). Vậy \\textbf{c)} sai.\n\nVậy ta có: Các mệnh đề\\textbf{ a)} và\\textbf{ c)} sai.\n\nMệnh đề \\textbf{b)} và\\textbf{ d)} đúng.",
+   "L12.C3.3B.DS19": "%[source_label: Câu 1]\n%[section: S5]\n%[answer: a)S b)Đ c)Đ d)S]\n\\textbf{Câu 1.}\\quad Các mệnh đề sau đúng hay sai?\n\n\\textbf{e)} \\(\\int \\sin x\\mathrm{d}x=\\cos x\\).\n\n\\textbf{f)} \\(\\int \\cos x\\mathrm{d}x=\\sin x+C\\).\n\n\\textbf{g)} \\(\\tan x+1\\) là một nguyên hàm của hàm số \\(y=\\frac{1}{\\cos ^{2}x}\\).\n\n\\textbf{h)} \\(\\cot \\left( x+1 \\right)\\) là một nguyên hàm của hàm số \\(y=-\\frac{1}{\\sin ^{2}x}\\).\n\n\\begin{loigiai}\n{\\centering \\textbf{Lời giải}\\par}\n\n\\mdtabbegin\n\\begin{tabular}{|l|}\n\\hline\n\\textbf{Câu 1} \\\\ \\hline\n\\textbf{a)} S \\\\ \\hline\n\\textbf{b)} Đ \\\\ \\hline\n\\textbf{c)} Đ \\\\ \\hline\n\\textbf{d)} S \\\\ \\hline",
+   "L12.C3.3B.DS01": "%[source_label: Câu 1]\n%[section: S1]\n%[answer: a)Đ b)Đ c)S d)Đ]\n\\textbf{Câu 1.}\\quad \\textbf{[Mức độ 2]} Cho \\(f\\left( x \\right)=2x+\\sin x\\) và \\(F\\left( x \\right)\\) là một nguyên hàm của \\(f\\left( x \\right)\\). Xét tính đúng sai của các khẳng định sau.\n\n\\textbf{a)} \\(\\int f\\left( x \\right)\\mathrm{d}x=x^{2}-\\cos x+C\\), với \\(C\\) là hằng số.\n\n\\textbf{b)} Cho \\(G\\left( x \\right)=F\\left( x \\right)+C\\), với \\(C\\) là hằng số, thì \\(G\\left( x \\right)\\) là một nguyên hàm của \\(f\\left( x \\right)\\).\n\n\\textbf{c)} Cho \\(F\\left( 0 \\right)=1\\) thì \\(F\\left( \\frac{\\pi }{2} \\right)=\\frac{\\pi ^{2}}{4}-2\\).\n\n\\textbf{d)} \\(F\\left( \\frac{\\pi }{3} \\right)-F\\left( -\\frac{\\pi }{3} \\right)=0\\).\n\n\\begin{loigiai}\n{\\centering \\textbf{Lời giải}\\par}\n\n\\textbf{a)} Đúng.\n\n\\(\\int f\\left( x \\right)\\mathrm{d}x=\\int \\left( 2x+\\sin x \\right)\\mathrm{d}x=\\,x^{2}-\\cos x+C\\).\n\n\\textbf{b)} Đúng.\n\nTa có: \\(G'\\left( x \\right)=\\left( F\\left( x \\right)+C \\right)^{\\prime}=F'\\left( x \\right)=f\\left( x \\right)\\).\n\nDo đó: \\(G\\left( x \\right)\\) là một nguyên hàm của \\(f\\left( x \\right)\\).\n\n\\textbf{c)} Sai.\n\n+) Ta có: \\(F\\left( x \\right)=\\int f\\left( x \\right)\\mathrm{d}x\\) \\(=\\int \\left( 2x+\\sin x \\right)\\mathrm{d}x=\\,x^{2}-\\cos x+C\\) \\(\\Rightarrow F\\left( x \\right)=\\,x^{2}-\\cos x+C\\).\n\n+) Mà: \\(F\\left( 0 \\right)=1\\) nên \\(\\,C=2\\Rightarrow F\\left( x \\right)=\\,x^{2}-\\cos x+2\\) \\(\\Rightarrow F\\left( \\frac{\\pi }{2} \\right)=\\frac{\\pi ^{2}}{4}+2\\).\n\n\\textbf{d)} Đúng.\n\n\\(F\\left( x \\right)=\\,x^{2}-\\cos x+C\\) \\(\\Rightarrow F\\left( \\frac{\\pi }{3} \\right)-F\\left( -\\frac{\\pi }{3} \\right)\\) \\(=\\left( \\,\\left( \\frac{\\pi }{3} \\right)^{2}-\\cos \\frac{\\pi }{3}+C \\right)-\\left( \\,\\left( -\\frac{\\pi }{3} \\right)^{2}-\\cos \\left( -\\frac{\\pi }{3} \\right)+C \\right)=0\\).",
+   "L12.C3.3B.LT01": "%[section: S6]\n{\\centering Trong mỗi câu sau, ở mỗi ý \\textbf{a), b), c), d)} học sinh chọn đúng hoặc sai.\\par}",
+   "L12.C2.4_4.TN02": "%[source_label: Câu 2]\n%[section: S1]\n%[question_type: trac_nghiem_4pa]\n%[answer: B]\n%[answer_from: underline]\n%[qa_flags: source_fix_applied,figures_redrawn]\n%[figs: FIG001]\n\\textbf{Câu 2.}\\quad \\textbf{[1]} Cho tứ diện \\(ABCD\\). Đặt \\(\\vec{AB}=\\vec{a}, \\vec{AC}=\\vec{b}, \\vec{AD}=\\vec{c}, \\) gọi \\(G\\) là trọng tâm của tam giác \\(BCD\\). Trong các đẳng thức sau, đẳng thức nào đúng?\n\n\\textbf{A.} \\(\\vec{AG}=\\vec{a}+\\vec{b}+\\vec{c}\\).\\quad \\underline{\\textbf{B}}\\textbf{.} \\(\\vec{AG}=\\frac{1}{3}\\left( \\vec{a}+\\vec{b}+\\vec{c} \\right)\\).\\quad \\textbf{C.} \\(\\vec{AG}=\\frac{1}{2}\\left( \\vec{a}+\\vec{b}+\\vec{c} \\right)\\).\\quad \\textbf{D.} \\(\\vec{AG}=\\frac{1}{4}\\left( \\vec{a}+\\vec{b}+\\vec{c} \\right)\\).\n\n\\begin{loigiai}\n{\\centering \\textbf{Lời giải}\\par}\n\n{\\centering \\input{fig/FIG001}\\par}\n\nGọi \\(M\\) là trung điểm \\(CD\\).\n\n\\(\\vec{AG}=\\vec{AB}+\\vec{BG}=\\vec{a}+\\frac{2}{3}\\vec{BM}=\\vec{a}+\\frac{2}{3}\\cdot \\frac{1}{2}\\left( \\vec{BC}+\\vec{BD} \\right)\\)\n\n\\(\\,\\,\\,\\,\\,=\\vec{a}+\\frac{1}{3}\\left( \\vec{AC}-\\vec{AB}+\\vec{AD}-\\vec{AB} \\right)=\\vec{a}+\\frac{1}{3}\\left( -2\\vec{a}+\\vec{b}+\\vec{c} \\right)=\\frac{1}{3}\\left( \\vec{a}+\\vec{b}+\\vec{c} \\right)\\text{.}\\)",
+   "L12.C2.4_4.TN05": "%[source_label: Câu 5]\n%[section: S1]\n%[question_type: trac_nghiem_4pa]\n%[answer: B]\n%[answer_from: underline]\n\\textbf{Câu 5.}\\quad [Mức độ 1] Trong không gian với hệ tọa độ \\(Oxyz, \\) cho điểm \\(A\\left( 1;2;3 \\right)\\text{.}\\) Tọa độ hình chiếu vuông góc của \\(A\\) trên trục \\(Oy\\) là\n\n\\textbf{A.} \\(\\left( 1;0;0 \\right)\\text{.}\\)\\quad \\underline{\\textbf{B}}\\textbf{.} \\(\\left( 0;2;0 \\right)\\text{.}\\)\\quad \\textbf{C.} \\(\\left( 0;0;3 \\right)\\text{.}\\)\\quad \\textbf{D.} \\(\\left( 0;2;3 \\right)\\text{.}\\)\n\n\\begin{loigiai}\n{\\centering \\textbf{Lời giải}\\par}",
+   "L12.C2.4_4.TLN01": "%[source_label: Câu 1]\n%[section: S3]\n%[question_type: tra_loi_ngan]\n%[answer: \\vec{MN}=\\frac{1}{4}\\vec{a}-\\frac{3}{4}\\vec{b}]\n%[answer_from: loigiai]\n%[qa_flags: figures_redrawn]\n%[figs: FIG002]\n\\textbf{Câu 1.}\\quad \\textbf{[2]} Cho tứ diện \\(ABCD\\)\\textit{.} Lấy các điểm \\textit{M} và \\textit{N} lần lượt thuộc \\textit{AD }và \\textit{BC} sao cho \\(\\vec{AM}=3\\vec{MD};\\quad \\vec{NB}=-3\\vec{NC}\\). Biết \\(\\vec{AB}=\\vec{a}\\) và \\(\\vec{CD}=\\vec{b}\\). Hãy biểu diễn vectơ \\(\\vec{MN}\\) theo \\(\\vec{a}\\) và \\(\\vec{b}\\).\n\n\\textit{\\textbf{Đáp án:}}\\(\\vec{MN}=\\frac{1}{4}\\vec{a}-\\frac{3}{4}\\vec{b}\\)\\textit{\\textbf{.}}\n\n\\begin{loigiai}\n{\\centering \\textbf{Lời giải}\\par}\n\n{\\centering \\input{fig/FIG002}\\par}\n\nTa có: \\(\\vec{MN}=\\vec{MD}+\\vec{DC}+\\vec{CN}\\left( 1 \\right)\\).\n\nLại có: \\(\\vec{MN}=\\vec{MA}+\\vec{AB}+\\vec{BN}\\left( 2 \\right)\\).\n\nMặt khác: \\(\\vec{MA}+3\\cdot \\vec{MD}=\\vec{0};\\quad \\vec{NB}+3\\cdot \\vec{NC}=\\vec{0}\\).\n\nTừ \\(\\left( 1 \\right), \\left( 2 \\right)\\) suy ra \\(4\\cdot \\vec{MN}=\\vec{AB}+3\\cdot \\vec{DC}\\).\n\nDo đó \\(\\vec{MN}=\\frac{1}{4}\\vec{a}-\\frac{3}{4}\\vec{b}\\).",
+   "X.TN01": "%[question_type: trac_nghiem_4pa]\n%[answer: B]\n\\textbf{Câu 1.}\\quad [NB] Hỏi?\n\n\\choice{\\textbf{A.} một}{\\underline{\\textbf{B}}\\textbf{.} hai}{\\textbf{C.} ba}{\\textbf{D.} bốn}",
+   "X.TN02": "%[question_type: trac_nghiem_4pa]\n%[answer: A]\n\\textbf{Câu 2.}\\quad Thiếu phương án.\n\n\\textbf{A.} một\\quad \\textbf{B.} hai",
+   "X.DS01": "%[question_type: dung_sai]\n%[answer: a)Đ b)S]\n\\textbf{Câu 3.}\\quad Chỉ có hai ý.\n\n\\textbf{a)} một\n\n\\textbf{b)} hai"
+  }
+ },
+ "ra": {
+  "cau": {
+   "L12.C3.3B.DS10": {
+    "loai": "dung_sai",
+    "nhan": "Câu 1",
+    "muc_do": "",
+    "de": "Cho hàm số \\(F\\left( x \\right)=\\int \\left( \\frac{1}{4}x^{3}+x+1 \\right)\\mathrm{d}x; \\,G\\left( x \\right)=\\int \\left( \\frac{x^{3}+4x+4}{4} \\right)\\mathrm{d}x\\).",
+    "phuong_an": null,
+    "y": [
+     "\\(F\\left( x \\right)=\\frac{1}{4}\\int x^{3}\\mathrm{d}x+\\int x\\mathrm{d}x+C\\).",
+     "Khi \\(F\\left( 1 \\right)=\\frac{3}{2}\\) thì \\(F\\left( -1 \\right)=-\\frac{1}{2}\\).",
+     "\\(F\\left( x \\right)=G\\left( x \\right)\\).",
+     "\\(F\\left( x \\right)=\\frac{1}{16}x^{4}+\\frac{1}{2}x^{2}+x+C\\)."
+    ],
+    "nhan_dau": "a",
+    "muc_do_y": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "gach_chan": [
+     "b",
+     "d"
+    ],
+    "dap_an": "a)S b)Đ c)S d)Đ",
+    "loi_giai": "+ \\(F\\left( x \\right)=\\int \\left( \\frac{1}{4}x^{3}+x+1 \\right)\\mathrm{d}x=\\frac{1}{4}\\int x^{3}\\mathrm{d}x+\\int x\\mathrm{d}x+\\int \\mathrm{d}x\\). Vậy \\textbf{a)} sai.\n\n+ \\(F\\left( x \\right)=\\frac{1}{4}\\int x^{3}\\mathrm{d}x+\\int x\\mathrm{d}x+\\int \\mathrm{d}x=\\frac{1}{16}x^{4}+\\frac{1}{2}x^{2}+x+C\\).\n\n\\(F\\left( 1 \\right)=\\frac{25}{16}+C=\\frac{3}{2}\\Rightarrow C=-\\frac{1}{16}\\Rightarrow F\\left( x \\right)=\\frac{1}{16}x^{4}+\\frac{1}{2}x^{2}+x-\\frac{1}{16}\\Rightarrow F\\left( -1 \\right)=-\\frac{1}{2}\\). Vậy \\textbf{b)} đúng.\n\n+ \\(F\\left( x \\right)=G\\left( x \\right)+k, \\,k\\in \\mathbb{R}\\). Vậy \\textbf{c)} sai.\n\nVậy ta có: Các mệnh đề\\textbf{ a)} và\\textbf{ c)} sai.\n\nMệnh đề \\textbf{b)} và\\textbf{ d)} đúng.",
+    "hinh": []
+   },
+   "L12.C3.3B.DS19": {
+    "loai": "dung_sai",
+    "nhan": "Câu 1",
+    "muc_do": "",
+    "de": "Các mệnh đề sau đúng hay sai?",
+    "phuong_an": null,
+    "y": [
+     "\\(\\int \\sin x\\mathrm{d}x=\\cos x\\).",
+     "\\(\\int \\cos x\\mathrm{d}x=\\sin x+C\\).",
+     "\\(\\tan x+1\\) là một nguyên hàm của hàm số \\(y=\\frac{1}{\\cos ^{2}x}\\).",
+     "\\(\\cot \\left( x+1 \\right)\\) là một nguyên hàm của hàm số \\(y=-\\frac{1}{\\sin ^{2}x}\\)."
+    ],
+    "nhan_dau": "e",
+    "muc_do_y": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "gach_chan": [],
+    "dap_an": "a)S b)Đ c)Đ d)S",
+    "loi_giai": "\\mdtabbegin\n\\begin{tabular}{|l|}\n\\hline\n\\textbf{Câu 1} \\\\ \\hline\n\\textbf{a)} S \\\\ \\hline\n\\textbf{b)} Đ \\\\ \\hline\n\\textbf{c)} Đ \\\\ \\hline\n\\textbf{d)} S \\\\ \\hline",
+    "hinh": []
+   },
+   "L12.C3.3B.DS01": {
+    "loai": "dung_sai",
+    "nhan": "Câu 1",
+    "muc_do": "2",
+    "de": "Cho \\(f\\left( x \\right)=2x+\\sin x\\) và \\(F\\left( x \\right)\\) là một nguyên hàm của \\(f\\left( x \\right)\\). Xét tính đúng sai của các khẳng định sau.",
+    "phuong_an": null,
+    "y": [
+     "\\(\\int f\\left( x \\right)\\mathrm{d}x=x^{2}-\\cos x+C\\), với \\(C\\) là hằng số.",
+     "Cho \\(G\\left( x \\right)=F\\left( x \\right)+C\\), với \\(C\\) là hằng số, thì \\(G\\left( x \\right)\\) là một nguyên hàm của \\(f\\left( x \\right)\\).",
+     "Cho \\(F\\left( 0 \\right)=1\\) thì \\(F\\left( \\frac{\\pi }{2} \\right)=\\frac{\\pi ^{2}}{4}-2\\).",
+     "\\(F\\left( \\frac{\\pi }{3} \\right)-F\\left( -\\frac{\\pi }{3} \\right)=0\\)."
+    ],
+    "nhan_dau": "a",
+    "muc_do_y": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "gach_chan": [],
+    "dap_an": "a)Đ b)Đ c)S d)Đ",
+    "loi_giai": "\\textbf{a)} Đúng.\n\n\\(\\int f\\left( x \\right)\\mathrm{d}x=\\int \\left( 2x+\\sin x \\right)\\mathrm{d}x=\\,x^{2}-\\cos x+C\\).\n\n\\textbf{b)} Đúng.\n\nTa có: \\(G'\\left( x \\right)=\\left( F\\left( x \\right)+C \\right)^{\\prime}=F'\\left( x \\right)=f\\left( x \\right)\\).\n\nDo đó: \\(G\\left( x \\right)\\) là một nguyên hàm của \\(f\\left( x \\right)\\).\n\n\\textbf{c)} Sai.\n\n+) Ta có: \\(F\\left( x \\right)=\\int f\\left( x \\right)\\mathrm{d}x\\) \\(=\\int \\left( 2x+\\sin x \\right)\\mathrm{d}x=\\,x^{2}-\\cos x+C\\) \\(\\Rightarrow F\\left( x \\right)=\\,x^{2}-\\cos x+C\\).\n\n+) Mà: \\(F\\left( 0 \\right)=1\\) nên \\(\\,C=2\\Rightarrow F\\left( x \\right)=\\,x^{2}-\\cos x+2\\) \\(\\Rightarrow F\\left( \\frac{\\pi }{2} \\right)=\\frac{\\pi ^{2}}{4}+2\\).\n\n\\textbf{d)} Đúng.\n\n\\(F\\left( x \\right)=\\,x^{2}-\\cos x+C\\) \\(\\Rightarrow F\\left( \\frac{\\pi }{3} \\right)-F\\left( -\\frac{\\pi }{3} \\right)\\) \\(=\\left( \\,\\left( \\frac{\\pi }{3} \\right)^{2}-\\cos \\frac{\\pi }{3}+C \\right)-\\left( \\,\\left( -\\frac{\\pi }{3} \\right)^{2}-\\cos \\left( -\\frac{\\pi }{3} \\right)+C \\right)=0\\).",
+    "hinh": []
+   },
+   "L12.C3.3B.LT01": {
+    "loai": "",
+    "nhan": "",
+    "muc_do": "",
+    "de": "{\\centering Trong mỗi câu sau, ở mỗi ý \\textbf{a), b), c), d)} học sinh chọn đúng hoặc sai.\\par}",
+    "phuong_an": null,
+    "y": null,
+    "nhan_dau": "",
+    "muc_do_y": null,
+    "gach_chan": [],
+    "dap_an": "",
+    "loi_giai": "",
+    "hinh": []
+   },
+   "L12.C2.4_4.TN02": {
+    "loai": "trac_nghiem_4pa",
+    "nhan": "Câu 2",
+    "muc_do": "1",
+    "de": "Cho tứ diện \\(ABCD\\). Đặt \\(\\vec{AB}=\\vec{a}, \\vec{AC}=\\vec{b}, \\vec{AD}=\\vec{c}, \\) gọi \\(G\\) là trọng tâm của tam giác \\(BCD\\). Trong các đẳng thức sau, đẳng thức nào đúng?",
+    "phuong_an": [
+     "\\(\\vec{AG}=\\vec{a}+\\vec{b}+\\vec{c}\\).",
+     "\\(\\vec{AG}=\\frac{1}{3}\\left( \\vec{a}+\\vec{b}+\\vec{c} \\right)\\).",
+     "\\(\\vec{AG}=\\frac{1}{2}\\left( \\vec{a}+\\vec{b}+\\vec{c} \\right)\\).",
+     "\\(\\vec{AG}=\\frac{1}{4}\\left( \\vec{a}+\\vec{b}+\\vec{c} \\right)\\)."
+    ],
+    "y": null,
+    "nhan_dau": "",
+    "muc_do_y": null,
+    "gach_chan": [
+     "B"
+    ],
+    "dap_an": "B",
+    "loi_giai": "{\\centering \\input{fig/FIG001}\\par}\n\nGọi \\(M\\) là trung điểm \\(CD\\).\n\n\\(\\vec{AG}=\\vec{AB}+\\vec{BG}=\\vec{a}+\\frac{2}{3}\\vec{BM}=\\vec{a}+\\frac{2}{3}\\cdot \\frac{1}{2}\\left( \\vec{BC}+\\vec{BD} \\right)\\)\n\n\\(\\,\\,\\,\\,\\,=\\vec{a}+\\frac{1}{3}\\left( \\vec{AC}-\\vec{AB}+\\vec{AD}-\\vec{AB} \\right)=\\vec{a}+\\frac{1}{3}\\left( -2\\vec{a}+\\vec{b}+\\vec{c} \\right)=\\frac{1}{3}\\left( \\vec{a}+\\vec{b}+\\vec{c} \\right)\\text{.}\\)",
+    "hinh": [
+     "fig/FIG001"
+    ]
+   },
+   "L12.C2.4_4.TN05": {
+    "loai": "trac_nghiem_4pa",
+    "nhan": "Câu 5",
+    "muc_do": "1",
+    "de": "Trong không gian với hệ tọa độ \\(Oxyz, \\) cho điểm \\(A\\left( 1;2;3 \\right)\\text{.}\\) Tọa độ hình chiếu vuông góc của \\(A\\) trên trục \\(Oy\\) là",
+    "phuong_an": [
+     "\\(\\left( 1;0;0 \\right)\\text{.}\\)",
+     "\\(\\left( 0;2;0 \\right)\\text{.}\\)",
+     "\\(\\left( 0;0;3 \\right)\\text{.}\\)",
+     "\\(\\left( 0;2;3 \\right)\\text{.}\\)"
+    ],
+    "y": null,
+    "nhan_dau": "",
+    "muc_do_y": null,
+    "gach_chan": [
+     "B"
+    ],
+    "dap_an": "B",
+    "loi_giai": "",
+    "hinh": []
+   },
+   "L12.C2.4_4.TLN01": {
+    "loai": "tra_loi_ngan",
+    "nhan": "Câu 1",
+    "muc_do": "2",
+    "de": "Cho tứ diện \\(ABCD\\)\\textit{.} Lấy các điểm \\textit{M} và \\textit{N} lần lượt thuộc \\textit{AD }và \\textit{BC} sao cho \\(\\vec{AM}=3\\vec{MD};\\quad \\vec{NB}=-3\\vec{NC}\\). Biết \\(\\vec{AB}=\\vec{a}\\) và \\(\\vec{CD}=\\vec{b}\\). Hãy biểu diễn vectơ \\(\\vec{MN}\\) theo \\(\\vec{a}\\) và \\(\\vec{b}\\).\n\n\\textit{\\textbf{Đáp án:}}\\(\\vec{MN}=\\frac{1}{4}\\vec{a}-\\frac{3}{4}\\vec{b}\\)\\textit{\\textbf{.}}",
+    "phuong_an": null,
+    "y": null,
+    "nhan_dau": "",
+    "muc_do_y": null,
+    "gach_chan": [],
+    "dap_an": "\\vec{MN}=\\frac{1}{4}\\vec{a}-\\frac{3}{4}\\vec{b}",
+    "loi_giai": "{\\centering \\input{fig/FIG002}\\par}\n\nTa có: \\(\\vec{MN}=\\vec{MD}+\\vec{DC}+\\vec{CN}\\left( 1 \\right)\\).\n\nLại có: \\(\\vec{MN}=\\vec{MA}+\\vec{AB}+\\vec{BN}\\left( 2 \\right)\\).\n\nMặt khác: \\(\\vec{MA}+3\\cdot \\vec{MD}=\\vec{0};\\quad \\vec{NB}+3\\cdot \\vec{NC}=\\vec{0}\\).\n\nTừ \\(\\left( 1 \\right), \\left( 2 \\right)\\) suy ra \\(4\\cdot \\vec{MN}=\\vec{AB}+3\\cdot \\vec{DC}\\).\n\nDo đó \\(\\vec{MN}=\\frac{1}{4}\\vec{a}-\\frac{3}{4}\\vec{b}\\).",
+    "hinh": [
+     "fig/FIG002"
+    ]
+   },
+   "X.TN01": {
+    "loai": "trac_nghiem_4pa",
+    "nhan": "Câu 1",
+    "muc_do": "NB",
+    "de": "Hỏi?",
+    "phuong_an": [
+     "một",
+     "hai",
+     "ba",
+     "bốn"
+    ],
+    "y": null,
+    "nhan_dau": "",
+    "muc_do_y": null,
+    "gach_chan": [
+     "B"
+    ],
+    "dap_an": "B",
+    "loi_giai": "",
+    "hinh": []
+   },
+   "X.TN02": {
+    "loai": "trac_nghiem_4pa",
+    "nhan": "Câu 2",
+    "muc_do": "",
+    "de": "Thiếu phương án.\n\n\\textbf{A.} một\\quad \\textbf{B.} hai",
+    "phuong_an": null,
+    "y": null,
+    "nhan_dau": "",
+    "muc_do_y": null,
+    "gach_chan": [],
+    "dap_an": "A",
+    "loi_giai": "",
+    "hinh": []
+   },
+   "X.DS01": {
+    "loai": "dung_sai",
+    "nhan": "Câu 3",
+    "muc_do": "",
+    "de": "Chỉ có hai ý.\n\n\\textbf{a)} một\n\n\\textbf{b)} hai",
+    "phuong_an": null,
+    "y": null,
+    "nhan_dau": "",
+    "muc_do_y": null,
+    "gach_chan": [],
+    "dap_an": "a)Đ b)S",
+    "loi_giai": "",
+    "hinh": []
+   }
+  },
+  "index": [
+   [
+    "L12.C3.3B.DS10",
+    "dung_sai",
+    ""
+   ],
+   [
+    "L12.C3.3B.DS19",
+    "dung_sai",
+    ""
+   ],
+   [
+    "L12.C3.3B.DS01",
+    "dung_sai",
+    "2"
+   ],
+   [
+    "L12.C3.3B.LT01",
+    "lythuyet",
+    ""
+   ],
+   [
+    "L12.C2.4_4.TN02",
+    "trac_nghiem_4pa",
+    "1"
+   ],
+   [
+    "L12.C2.4_4.TN05",
+    "trac_nghiem_4pa",
+    "1"
+   ],
+   [
+    "L12.C2.4_4.TLN01",
+    "tra_loi_ngan",
+    "2"
+   ],
+   [
+    "X.TN01",
+    "trac_nghiem_4pa",
+    "NB"
+   ],
+   [
+    "X.TN02",
+    "trac_nghiem_4pa",
+    ""
+   ],
+   [
+    "X.DS01",
+    "dung_sai",
+    ""
+   ]
+  ],
+  "van_de": [
+   [
+    "L12.C3.3B.DS19",
+    "nhan_y_e_h"
+   ],
+   [
+    "L12.C2.4_4.TN02",
+    "thieu_file_hinh"
+   ],
+   [
+    "L12.C2.4_4.TLN01",
+    "thieu_file_hinh"
+   ]
+  ]
+ }
+}

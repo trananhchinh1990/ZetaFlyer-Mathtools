@@ -363,6 +363,54 @@ def _nhancheck(v):   # [29a] nhancheck trên hình nhỏ {tên: [tikz, he]}: n�
     finally: shutil.rmtree(td, ignore_errors=True)
 HAM = {'nhancheck': _nhancheck, 'so_chep': _so_chep, 'eq_do_la': _eq_do_la, 'do_phay': _do_phay, 'dong_anh': _dong_anh, 'bia_sdt': _bia_sdt, 'kho_hinh': _kho_hinh, 'phang': _phang, 'tach_node': _tach_node, 'eqbien': _eqbien, 'dau_phay': _dau_phay, 'logcheck': _logcheck, 'review_chan': _review_chan, 've_so_lieu': _ve_so_lieu, 'hienthi': _hienthi, 'walk_giua': _walk_giua, 'quan_he': _quan_he, 'bao_loi': _bao_loi, 'gon_tailieu': _gon_tl, 'khoi_de': _khoi_de, 'ma_thoat': _ma_thoat, 'dung_lai': _dung_lai, 'da_thu': _da_thu, 'cfg_yaml': _cfg_yaml, 'duyet_khoa': _duyet_khoa, 'mau_vat': _mau_vat, 'gocsai': _gocsai, 'goc_sai': _goc_sai, 'hinhdang': _hinhdang, 'tabnorm': _tabnorm, 'taylint': _taylint, 'oxyz': _oxyz, 'loai_cu': _loai_cu, 'sgk': _sgk, 'tln_answer': _tln, 'sol_line': _sol, 'dot_mul': _dot, 'compact': _compact, 'lint_math': _lint, 'muot': _muot, 'eqcheck': _eq, 'pacheck': _pacheck, 'mkfix_gon': _mkfix_gon, 'lint_ngat': _lint_ngat, 'pdf_nguon': _pdf_nguon, 'unicode_math': _uni, 'pdf_anh': _pdf_anh, 'sosanh': _sosanh, 'de_hs': _de_hs, 'kiem_de': _kiem_de, 'kiem_menh_de': _kiem_menh_de, 'de_hs_lo': _de_hs_lo}   # [23c] mkfix_gon, lint_ngat   # [22d] pacheck   # [06k] muot, eqcheck   # [06j] dot_mul, compact, lint_math
 
+def _doc_cau(v):   # [30c] bộ đọc chung: record -> phần đã tách; chỉ mục nhiều gói trên cùng record (không báo nhầm nhãn gạch chân, e–h)
+    import doc_cau, mathdb_index as mi
+    ra = {k: {x: y for x, y in doc_cau.doc(k, t, v.get('dau'), 'lythuyet' if '.LT' in k else 'ex').items() if x not in ('id', 'kind', 'meta')} for k, t in v['cau'].items()}
+    dau = '\n'.join(f'%[{a}: {b}]' for a, b in (v.get('dau') or {}).items())
+    tex = dau + '\n\\begin{document}\n' + '\n'.join('\\begin{%s}{%s}\n%s\n\\end{%s}' % (m, k, t, m) for k, t in v['cau'].items() for m in ['lythuyet' if '.LT' in k else 'ex']) + '\n\\end{document}\n'
+    rs, iss = mi.check([mi.Pkg('G', {'main.tex': tex.encode()})])
+    return {'cau': ra, 'index': [[r['id'], r.get('question_type'), r['level']] for r in rs], 'van_de': [[i[1], i[2]] for i in iss]}
+
+
+def _dau_goi(v):   # [30c] sửa tay trong gói -> onepass dừng, không xóa; không sửa / công cụ tự đổi -> không báo
+    import argparse, contextlib, io, dau_goi as D, onepass
+    td = pathlib.Path(tempfile.mkdtemp(prefix='kt_dau_')); ra = {}; onepass.BASE = 'LENH'
+
+    def goi(d, ten):
+        (d / 'fig').mkdir(parents=True); (d / 'cfg').mkdir(); (d / 'main.tex').write_text(v['tex'], encoding='utf-8'); (d / 'mathdb.sty').write_text('', encoding='utf-8')
+        (d / 'fig' / 'FIG001.tex').write_text('a', encoding='utf-8'); (d / 'cfg' / 'db.py').write_text('', encoding='utf-8')
+        if ten: D.ghi(d, ten)
+        return d
+
+    def thu(cd, out, cho=False):
+        o = io.StringIO()
+        with contextlib.redirect_stdout(o):
+            try: r = onepass.giu_sua_tay(argparse.Namespace(cho_ghi_de=cho), cd, out, 'X', out / 'X_V2'); r = ['đi tiếp', [k for _, k in r]]
+            except SystemExit as e: r = ['dừng', e.code]
+        return r + [l.replace(str(td), 'TMP') for l in o.getvalue().split('\n') if l.startswith(('SỬA', '0.', 'LỆNH'))]
+
+    def sua(f, a, b): f.write_text(f.read_text(encoding='utf-8').replace(a, b), encoding='utf-8')
+    try:
+        c = td / 'CFG'; c.mkdir(); o1, o2, o3, o4 = (td / x for x in ('o1', 'o2', 'o3', 'o4'))
+        g = goi(o1 / 'X_V2', D.LAM_VIEC); ra['khong_sua'] = thu(c, o1)
+        sua(g / 'main.tex', '\n', '  \n'); ra['chi_them_khoang_trang'] = thu(c, o1)
+        subprocess.run([sys.executable, '-c', "import sys, pathlib; sys.argv = ['figflow.py', sys.argv[1]]; import bao_loi; f = pathlib.Path(sys.argv[1]) / 'fig/FIG001.tex'; f.write_text('b')", str(g)], cwd=str(T))
+        ra['cong_cu_doi_hinh'] = thu(c, o1)
+        sua(g / 'main.tex', 'hai', 'ba'); ra['sua_cau'] = thu(c, o1)
+        subprocess.run([sys.executable, '-c', "import sys, pathlib; sys.argv = ['figflow.py', sys.argv[1]]; import bao_loi; f = pathlib.Path(sys.argv[1]) / 'fig/FIG001.tex'; f.write_text('c')", str(g)], cwd=str(T))
+        ra['sua_cau_roi_cong_cu_chay'] = thu(c, o1); ra['cho_ghi_de'] = thu(c, o1, True)
+        ra['con_thieu'] = [D.con_thieu(o1 / 'X_SUA_TAY', goi(td / 'moi', None), ['X.TN02']), D.con_thieu(o1 / 'X_SUA_TAY', g, ['X.TN02'])]
+        g = goi(td / 'giao', D.GIAO); o2.mkdir(); ra['goi_giao_khong_sua'] = thu(g / 'cfg', o2)
+        sua(g / 'main.tex', 'hai', 'ba'); ra['goi_giao_da_sua'] = thu(g / 'cfg', o2); ra['goi_giao_cho_ghi_de'] = thu(g / 'cfg', o2, True); ra['goi_giao_luot_sau'] = thu(g / 'cfg', o2)
+        g = goi(o3 / 'X_V2', None); ra['goi_cu_chua_co_dau'] = thu(c, o3)
+        g = goi(o4 / 'X_V2', D.LAM_VIEC); ra['dir_nam_trong_V2'] = thu(g / 'cfg', o4)
+        return ra
+    finally: shutil.rmtree(td, ignore_errors=True)
+
+
+HAM.update({'doc_cau': _doc_cau, 'dau_goi': _dau_goi})
+
+
 
 def build_fig(d, f):
     td = pathlib.Path(tempfile.mkdtemp(prefix='kt_'))

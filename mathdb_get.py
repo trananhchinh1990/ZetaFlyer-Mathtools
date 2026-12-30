@@ -5,6 +5,7 @@ TRÍCH (mặc định không in tọa độ hình, không in metadata):
   python mathdb_get.py NGUON... [--id MẪU] [--type LOẠI] [--level NB|TH|VD|VDC] [--section CHUỖI]
                         [--flag CỜ] [--grep REGEX] [--pkg CHUỖI]
                         [--part stem|sol|all] [--meta] [--figs] [--fields id,answer,...] [--count] [--max N]
+  --level nhận cả hai kiểu: 1 = NB, 2 = TH, 3 = VD, 4 = VDC (kho giữ nhãn như nguồn).
   --id dùng mẫu kiểu shell: 'L12.C1.1_2B.C0*'.  --grep tìm trên chữ đã bỏ LaTeX (đề + lời giải).
   --fields in bảng TSV các trường (id, pkg, question_type, answer, level, section_full, figs, qa_flags, preview).
   --figs chép TikZ của hình vào chỗ \input (chỉ dùng khi cần sửa/xem hình).
@@ -14,7 +15,7 @@ SỬA (chỉ trên thư mục gói, không trên zip; thay đúng 1 chỗ trong 
 """
 import sys, re, fnmatch, argparse, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import mathdb_index as mi
+import doc_cau, mathdb_index as mi
 
 def get(argv):
     ap = argparse.ArgumentParser(); ap.add_argument('src', nargs='+')
@@ -28,7 +29,7 @@ def get(argv):
         for r in mi.records(pk):
             if a.id and not fnmatch.fnmatch(r['id'], a.id): continue
             if a.type and r.get('question_type') != a.type: continue
-            if a.level and r['level'] != a.level: continue
+            if a.level and '/'.join(map(doc_cau.so_muc, r['level'].split('/'))) != '/'.join(map(doc_cau.so_muc, a.level.split('/'))): continue   # [30c]
             if a.section and a.section.lower() not in (r['section_full'] + ' ' + r.get('section', '')).lower(): continue
             if a.flag and a.flag not in r.get('qa_flags', ''): continue
             if a.pkg and a.pkg not in r['pkg']: continue

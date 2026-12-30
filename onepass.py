@@ -26,6 +26,7 @@ T = pathlib.Path(__file__).resolve().parent
 MA = {}   # [22a-12] mã thoát lần chạy cuối của từng công cụ
 KIEM = {'eqcheck', 'oxyz_check', 'pacheck', 'logcheck', 'review_draft', 'check_db'}
 TG = {}   # [31c] thời gian từng công cụ (giây) -> in cuối lượt
+DANG_DUNG = None   # [30c] _V2 đang dựng dở (chưa có dấu): stop() đóng dấu, để lượt sau không nhầm là gói lạ
 BASE = ''  # [31h] lệnh onepass đầy đủ (để in LỆNH TIẾP)
 # [10a] mã thoát (MỌI công cụ cho model): 0 = xong, giao được · 1 = model sửa CFG theo MODEL_CAN_LAM rồi chạy LỆNH TIẾP ·
 #       2 = CHỜ NGƯỜI DÙNG (dừng, báo; LỆNH TIẾP để trống) · 3 = gói đã đóng nhưng CÒN VIỆC CỦA MODEL (chưa được giao)
@@ -66,6 +67,8 @@ def hint_for(k, out):
 
 def stop(msg, todo, nxt=None, code=1):
     """[31h] dừng có hướng dẫn máy-đọc-được: MODEL_CAN_LAM (việc) + LỆNH TIẾP (chép chạy)."""
+    if DANG_DUNG and (DANG_DUNG / 'main.tex').is_file():
+        import dau_goi; dau_goi.ghi(DANG_DUNG)
     print(msg)
     print('MODEL_CAN_LAM:', todo)
     if code == 2:   # [10a] chờ người dùng: model KHÔNG có lệnh nào để chạy (trước: LỆNH TIẾP = `figflow duyet …` -> model yếu tự duyệt)
@@ -143,6 +146,8 @@ def main():
                     'hoặc sau figflow duyet. Đổi db.py/fixes/ff/run.json/tables thì chạy đủ (không --hinh)')
     ap.add_argument('--chon-a', nargs='?', const='*', metavar='VD12,B07',
                     help='[06k] người dùng chọn phương án A: bỏ `cho_duyet: true` ở các mục nhóm 2 soạn sẵn (tất cả, hoặc các câu liệt kê) trong spec rồi chạy đủ')
+    ap.add_argument('--cho-ghi-de', action='store_true',
+                    help='[30c] gói cũ có chỗ sửa tay: đã đưa vào CFG (hoặc người dùng bảo bỏ) -> dựng lại; bản sửa tay vẫn được cất ở OUT/<tên>_SUA_TAY')
     a = ap.parse_args()
     import deps_check   # [11d] thiếu gói -> dừng ngay với một lệnh cài, không chết giữa lượt
     if deps_check.main(): sys.exit(1)
@@ -178,8 +183,12 @@ def main():
         if _moi:
             stop('--hinh', 'CFG đã đổi sau lần chuyển trước: %s — --hinh chỉ làm lại hình + pack, KHÔNG áp dụng thay đổi này' % ', '.join(_moi),
                  BASE.replace(' --scan', ''), code=1)
+        import dau_goi; _h = [k for k in dau_goi.lech(v2) or [] if k.startswith('fig/')]
+        if _h: print('0. hình sửa tay (%s) sẽ được dựng lại từ CFG: đã cất bản sửa ở %s' % (dau_goi.ten_cho(_h), dau_goi.cat_giu(v2, out / (name + '_SUA_TAY'))))   # [30c] --hinh giữ main.tex, chỉ dựng lại hình
         (out / (name + '_V2.zip')).unlink(missing_ok=True)
         return step_hinh_pack(a, cd, out, name, v2, ck_keep)
+    global DANG_DUNG
+    sua = giu_sua_tay(a, cd, out, name, v2)   # [30c] trước khi xóa _V2
     for d in (v1, v2):                       # [25x] giữ CHECKLIST hình đã duyệt (hình không đổi thì không phải xem lại)
         if d.exists(): shutil.rmtree(d)
     (out / (name + '_V2.zip')).unlink(missing_ok=True)
@@ -269,7 +278,7 @@ def main():
     if tong: print('3b. oxyz_check:', tong[0], '(chi tiết V1/QA/OXYZ_CHECK.md)' if 'KHÁC' in o else '')
     eq_run(v1, cd, '3c. ')
     # 4. bọc record + kiểm
-    shutil.copytree(v1, v2)
+    shutil.copytree(v1, v2); DANG_DUNG = v2
     shutil.copy(cd / 'db.py', v2 / 'QA' / ('cfg_%s.py' % a.code))
     run([sys.executable, T / 'mathdb_convert.py', v2 / 'QA' / ('cfg_%s.py' % a.code)])
     o = run([sys.executable, T / 'check_db.py', v2], must=False); res = o.strip().split('\n')[-1]; print('4. check_db:', res)
@@ -291,7 +300,45 @@ def main():
         import tabnorm
         t, nt, sk = tabnorm.normalize(t); print('4c. tabnorm: %d bảng' % nt + ('; bỏ qua (multicolumn/lồng) dòng %s' % sk if sk else ''))
     p.write_text(t, encoding='utf-8')
+    import dau_goi; dau_goi.ghi(v2); DANG_DUNG = None   # [30c] từ đây main.tex chỉ đổi qua công cụ (tự ghi dấu) hoặc sửa tay
+    if sua: bao_con_thieu(sua, v2)
     return step_hinh_pack(a, cd, out, name, v2, ck_keep)
+
+
+def giu_sua_tay(a, cd, out, name, v2):
+    """[30c] _V2 cũ hoặc gói chứa --dir có chỗ SỬA TAY -> dừng (chuyển lại dựng từ nguồn + CFG, không đọc main.tex cũ nên sẽ mất).
+    --cho-ghi-de -> cất bản sửa tay, đi tiếp; trả [(bản đã sửa, khóa)] để so sau khi dựng. Gói chưa có dấu -> chỉ cất/nhắc."""
+    import dau_goi
+    if cd == v2 or v2 in cd.parents or cd == v2.parent / (name + '_V1'):
+        stop('--dir nằm trong %s — thư mục này bị dựng lại, CFG sẽ mất' % v2, 'chép %s ra ngoài (vd. %s) rồi chạy lại với --dir mới' % (cd, out / 'CFG'))
+    ra, giu = [], []; goi = cd.parent
+    nguon = [(v2, dau_goi.LAM_VIEC)] + ([(goi, dau_goi.GIAO)] if (goi / 'main.tex').is_file() and (goi / 'mathdb.sty').is_file() else [])
+    for g, ten in nguon:
+        if not (g / 'main.tex').is_file(): continue
+        k = dau_goi.lech(g, ten)
+        if k and g == goi:   # gói đã giải nén không bị xóa nên lượt nào cũng thấy: đã cất đúng bản này rồi thì không dừng nữa
+            cu = next((q for q in sorted(out.glob(name + '_SUA_TAY*')) if (q / 'main.tex').is_file() and dau_goi.tinh(q) == dau_goi.tinh(g)), None)
+            if cu: giu.append((cu, k)); continue
+        if k: ra.append((g, k))
+        elif k is None and g == v2: print('0. gói %s chưa có dấu (dựng trước bản 30c): đã cất main.tex + fig/ ở %s' % (g.name, dau_goi.cat_giu(g, out / (name + '_V2_cu'))))
+        elif k is None: print('0. gói chứa --dir chưa có dấu (đóng trước bản 30c): máy không biết main.tex đã bị sửa tay hay chưa — có sửa thì đưa vào CFG trước')
+    if ra and not a.cho_ghi_de:
+        for g, k in ra: print('SỬA TAY trong %s: %s' % (g, dau_goi.ten_cho(k)))
+        stop('DỪNG: gói đã bị sửa thẳng; chuyển lại sẽ làm mất các chỗ này (chưa xóa gì)',
+             'đưa từng chỗ sửa vào CFG (chữ, công thức: mkfix.py -> fixes.yaml; đáp án: db.py; hình: file khai của hình), hoặc người dùng bảo bỏ; '
+             'rồi chạy LỆNH TIẾP (máy cất bản sửa tay và báo chỗ nào còn thiếu)', BASE + ' --cho-ghi-de')
+    for g, k in ra:
+        p = dau_goi.cat_giu(g, out / (name + '_SUA_TAY')); giu.append((p, k)); print('0. đã cất bản sửa tay của %s -> %s' % (g.name, p))
+    return giu
+
+
+def bao_con_thieu(sua, v2):
+    import dau_goi
+    for p, k in sua:
+        chu = [x for x in k if not x.startswith('fig/')]; hinh = [x for x in k if x.startswith('fig/')]   # hình dựng ở bước 4d, sau bước này
+        t = dau_goi.con_thieu(p, v2, chu)
+        print('4c. SỬA TAY: %d/%d chỗ chữ đã có trong bản mới' % (len(chu) - len(t), len(chu)) + ('; CÒN THIẾU: ' + dau_goi.ten_cho(t, 40) + ' (xem %s)' % p if t else '')
+              + ('; hình sửa tay cần so bằng mắt: ' + dau_goi.ten_cho(hinh, 40) if hinh else ''))
 
 
 def ma_thoat(con_viec, v2='V2', lc=0):
@@ -392,13 +439,13 @@ def step_hinh_pack(a, cd, out, name, v2, ck_keep):
         print('4d. HÌNH: chưa có CFG/figplan.yaml -> hình giữ nguyên ảnh. Làm: figflow.py plan %s --cfg %s, điền cat, rồi chạy lại onepass' % (v2, cd))
     # 5. giao — [31l] kèm cfg/ của lượt (bỏ nhap/, ảnh, __pycache__) + CHECKLIST hình đã duyệt
     if (v2 / 'cfg').exists(): shutil.rmtree(v2 / 'cfg')
-    shutil.copytree(cd, v2 / 'cfg', ignore=shutil.ignore_patterns('nhap', '__pycache__', '*.png', '*.pdf'))
+    shutil.copytree(cd, v2 / 'cfg', ignore=shutil.ignore_patterns('nhap', '__pycache__', '*.png', '*.pdf', 'DAU_GOI.json'))
     ck = v2 / 'QA' / 'figflow' / 'CHECKLIST.yaml'
     if ck.exists(): shutil.copy(ck, v2 / 'cfg' / 'CHECKLIST_duyet.yaml')
     for y in (v2 / 'cfg').glob('*.yaml'):          # image_dir tương đối tới gói: chuyển lại từ chính gói
         t = y.read_text(encoding='utf-8')
         if re.search(r'(?m)^image_dir:', t): y.write_text(re.sub(r'(?m)^image_dir:.*$', 'image_dir: ../media/fig', t), encoding='utf-8')
-    o = run([sys.executable, T / 'pack.py', v2]); js = json.loads(o[o.index('{'):])
+    o = run([sys.executable, T / 'pack.py', v2, '--dau']); js = json.loads(o[o.index('{'):])
     print('5. pack:', {k: js.get(k) for k in ('records', 'pages', 'compile_errors', 'ok', 'zip_kb')}, js.get('warnings'), '| hienthi:', js.get('hien_thi'))
     o_lc = run([sys.executable, T / 'logcheck.py', v2], must=False)   # [18b] SKILL mục 12 bắt buộc logcheck 0 lỗi -> máy tự chạy
     lc = len([l for l in o_lc.split('\n') if l.startswith('LOI')])
