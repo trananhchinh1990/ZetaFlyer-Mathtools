@@ -1,0 +1,125 @@
+dhash: 2900280029002c801e4019205290324a3730a9192bbb66b068e044488460a000
+ti_le: 1.212
+muc:
+- de: 6dbea3800243
+  nguon: L12.C5.2_4 FIG017
+  duyet: chon A
+  loai: ve
+  khai:
+    canh:
+    - S-A
+    - S-B
+    - S-C
+    - S-H
+    - A-B
+    - B-C
+    - C-A
+    - A-H
+    - H-C
+    cham:
+    - S
+    - A
+    - B
+    - C
+    - H
+    diem:
+      A:
+      - 1.4142136
+      - 0
+      - 0
+      B:
+      - 1.4142136
+      - 1
+      - 0
+      C:
+      - 0
+      - 1
+      - 0
+      H:
+      - 0
+      - 0
+      - 0
+      S:
+      - 0
+      - 0
+      - 1
+    huong_truc:
+      x: duoi_trai
+      y: phai
+      z: len
+    khoi:
+    - S
+    - A
+    - B
+    - C
+    - H
+    mau_hinh: oxyz
+    nhan:
+      O: ''
+    nhan_canh:
+      A-B: $a$
+      A-C:
+        chu: $a\sqrt{3}$
+        vi_tri: above left
+    truc: true
+  tex: '% FIG017 | dựng theo ĐỀ (dung.py, QUY_TAC G20) | oxyz 9 điểm
+
+    \begin{tikzpicture}[mdb,x=1cm,y=1cm]
+
+    \draw[mdb truc] (0.599,0.603) -- (0.000,0.000);
+
+    \draw[mdb truc] (4.781,1.808) -- (6.009,1.808);
+
+    \draw[mdb truc] (1.798,4.232) -- (1.798,5.040);
+
+    \draw[mdb canh] (1.798,4.199) -- (0.602,0.605);
+
+    \draw[mdb canh] (1.798,4.199) -- (3.605,0.605);
+
+    \draw[mdb canh] (1.798,4.199) -- (4.801,1.808);
+
+    \draw[mdb phu] (1.798,4.199) -- (1.798,1.808);
+
+    \draw[mdb canh] (0.602,0.605) -- (3.605,0.605);
+
+    \draw[mdb canh] (3.605,0.605) -- (4.801,1.808);
+
+    \draw[mdb phu] (4.801,1.808) -- (0.602,0.605);
+
+    \draw[mdb phu] (0.602,0.605) -- (1.798,1.808);
+
+    \draw[mdb phu] (1.798,1.808) -- (4.801,1.808);
+
+    \fill (1.798,4.199) circle (1.6pt);
+
+    \fill (0.602,0.605) circle (1.6pt);
+
+    \fill (3.605,0.605) circle (1.6pt);
+
+    \fill (4.801,1.808) circle (1.6pt);
+
+    \fill (1.798,1.808) circle (1.6pt);
+
+    \node[inner sep=0pt] at (0.292,-0.207) {$x$};
+
+    \node[inner sep=0pt] at (5.929,1.544) {$y$};
+
+    \node[inner sep=0pt] at (2.033,4.960) {$z$};
+
+    \node[inner sep=0pt] at (0.392,0.844) {$A$};
+
+    \node[inner sep=0pt] at (3.816,0.366) {$B$};
+
+    \node[inner sep=0pt] at (5.065,2.100) {$C$};
+
+    \node[inner sep=0pt] at (1.502,2.100) {$H$};
+
+    \node[inner sep=0pt] at (1.535,4.491) {$S$};
+
+    \node[inner sep=0pt] at (2.041,0.340) {$a$};
+
+    \node[inner sep=0pt] at (2.409,1.446) {$a\sqrt{3}$};
+
+    \end{tikzpicture}%
+
+    '

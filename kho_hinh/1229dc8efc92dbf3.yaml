@@ -1,0 +1,165 @@
+dhash: 1c802c000c002d4029a018905440346434b0ad9a6c786ce45302c010c0808800
+ti_le: 1.05
+muc:
+- de: 31ac60f5a9af
+  nguon: L12.C5.2_4 FIG016
+  duyet: chon A
+  loai: ve
+  khai:
+    bo_ky_hieu: {}
+    canh:
+    - A-B
+    - B-C
+    - C-A
+    - O-A
+    - O-B
+    - O-C
+    - O-E
+    - E-C
+    - O-H
+    cham:
+    - O
+    - A
+    - B
+    - C
+    - E
+    - H
+    diem:
+      A:
+      - 0
+      - 0
+      - 2
+      A_9:
+      - 0
+      - 0
+      - 2
+      B:
+      - 2
+      - 0
+      - 0
+      B_9:
+      - 2
+      - 0
+      - 0
+      C:
+      - 0
+      - 1.4142136
+      - 0
+      C_9:
+      - 0
+      - 1.4142136
+      - 0
+      E:
+        trung_diem:
+        - A
+        - B
+      H:
+        chan_mp:
+        - O
+        - A
+        - B
+        - C
+      O:
+      - 0
+      - 0
+      - 0
+    goc_sai: gốc ghi 2b tại B; đề cho OB = 2a
+    huong_truc:
+      x: duoi_trai
+      y: phai
+      z: len
+    khoi:
+    - O
+    - A
+    - B
+    - C
+    mau_hinh: oxyz
+    nhan:
+      A:
+        chu: $A$
+        vi_tri: above right
+      A_9:
+        chu: $2a$
+        vi_tri: left
+      B:
+        chu: $B$
+        vi_tri: below right
+      B_9:
+        chu: $2a$
+        vi_tri: above left
+      C:
+        chu: $C$
+        vi_tri: below
+      C_9:
+        chu: $a\sqrt{2}$
+        vi_tri: above right
+      E: ''
+  tex: '% FIG016 | dựng theo ĐỀ (dung.py, QUY_TAC G20) | oxyz 12 điểm
+
+    \definecolor{mdbnet}{HTML}{2222FF}
+
+    \definecolor{mdbcham}{HTML}{FF0909}
+
+    \begin{tikzpicture}[mdb,mdb canh/.append style={draw=mdbnet},mdb phu/.append style={draw=mdbnet},x=1cm,y=1cm]
+
+    \draw[mdb truc] (0.581,0.468) -- (0.000,0.000);
+
+    \draw[mdb truc] (3.896,1.499) -- (4.653,1.499);
+
+    \draw[mdb truc] (1.859,4.042) -- (1.859,4.799);
+
+    \draw[mdb canh] (1.859,4.049) -- (0.583,0.470);
+
+    \draw[mdb canh] (0.583,0.470) -- (3.903,1.499);
+
+    \draw[mdb canh] (3.903,1.499) -- (1.859,4.049);
+
+    \draw[mdb phu] (1.859,1.499) -- (1.859,4.049);
+
+    \draw[mdb phu] (1.859,1.499) -- (0.583,0.470);
+
+    \draw[mdb phu] (1.859,1.499) -- (3.903,1.499);
+
+    \draw[mdb phu] (1.859,1.499) -- (1.221,2.260);
+
+    \draw[mdb canh] (1.221,2.260) -- (3.903,1.499);
+
+    \draw[mdb phu] (1.859,1.499) -- (2.562,1.879);
+
+    \fill[mdbcham] (1.859,1.499) circle (1.6pt);
+
+    \fill[mdbcham] (1.859,4.049) circle (1.6pt);
+
+    \fill[mdbcham] (0.583,0.470) circle (1.6pt);
+
+    \fill[mdbcham] (3.903,1.499) circle (1.6pt);
+
+    \fill[mdbcham] (1.221,2.260) circle (1.6pt);
+
+    \fill[mdbcham] (2.562,1.879) circle (1.6pt);
+
+    \node[inner sep=0pt] at (0.297,-0.213) {$x$};
+
+    \node[inner sep=0pt] at (4.573,1.235) {$y$};
+
+    \node[inner sep=0pt] at (2.094,4.719) {$z$};
+
+    \node[inner sep=0pt] at (2.122,4.341) {$A$};
+
+    \node[inner sep=0pt] at (1.460,4.049) {$2a$};
+
+    \node[inner sep=0pt] at (0.794,0.231) {$B$};
+
+    \node[inner sep=0pt] at (0.290,0.709) {$2a$};
+
+    \node[inner sep=0pt] at (3.903,1.154) {$C$};
+
+    \node[inner sep=0pt] at (4.249,1.791) {$a\sqrt{2}$};
+
+    \node[inner sep=0pt] at (2.102,1.260) {$O$};
+
+    \node[inner sep=0pt] at (2.806,2.118) {$H$};
+
+    \end{tikzpicture}%
+
+    '

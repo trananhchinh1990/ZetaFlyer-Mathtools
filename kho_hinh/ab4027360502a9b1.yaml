@@ -1,0 +1,109 @@
+dhash: 00406140644060402c406640730070c86a61a853e84c645099c02d8816000480
+ti_le: 1.146
+muc:
+- de: 04c4c745aaa6
+  nguon: L12.C5.2_4 FIG025
+  duyet: chon A
+  loai: ve
+  khai:
+    canh:
+    - S-A
+    - S-B
+    - S-C
+    - A-B
+    - B-C
+    - C-A
+    - A-H
+    cham:
+    - H
+    - A
+    - B
+    - C
+    - S
+    diem:
+      A:
+      - 0
+      - 0.8660254
+      - 0
+      B:
+      - -0.5
+      - 0
+      - 0
+      C:
+      - 0.5
+      - 0
+      - 0
+      H:
+      - 0
+      - 0
+      - 0
+      S:
+      - 0
+      - 0.8660254
+      - 1
+    huong_truc:
+      x: tren_phai
+      y: trai
+      z: len
+    khoi:
+    - S
+    - A
+    - B
+    - C
+    mau_hinh: oxyz
+    nhan:
+      O: ''
+    truc: true
+  tex: '% FIG025 | dựng theo ĐỀ (dung.py, QUY_TAC G20) | oxyz 9 điểm
+
+    \begin{tikzpicture}[mdb,x=1cm,y=1cm]
+
+    \draw[mdb truc] (4.627,1.282) -- (5.380,1.664);
+
+    \draw[mdb truc] (0.843,1.284) -- (0.000,1.498);
+
+    \draw[mdb truc] (3.373,0.644) -- (3.373,4.434);
+
+    \draw[mdb canh] (0.828,3.833) -- (0.828,1.288);
+
+    \draw[mdb canh] (0.828,3.833) -- (2.106,0.000);
+
+    \draw[mdb canh] (0.828,3.833) -- (4.640,1.288);
+
+    \draw[mdb canh] (0.828,1.288) -- (2.106,0.000);
+
+    \draw[mdb canh] (2.106,0.000) -- (4.640,1.288);
+
+    \draw[mdb phu] (4.640,1.288) -- (0.828,1.288);
+
+    \draw[mdb phu] (0.828,1.288) -- (3.373,0.644);
+
+    \fill (3.373,0.644) circle (1.6pt);
+
+    \fill (0.828,1.288) circle (1.6pt);
+
+    \fill (2.106,0.000) circle (1.6pt);
+
+    \fill (4.640,1.288) circle (1.6pt);
+
+    \fill (0.828,3.833) circle (1.6pt);
+
+    \node[inner sep=0pt] at (5.544,1.364) {$x$};
+
+    \node[inner sep=0pt] at (0.213,1.741) {$y$};
+
+    \node[inner sep=0pt] at (3.608,4.354) {$z$};
+
+    \node[inner sep=0pt] at (0.618,1.049) {$A$};
+
+    \node[inner sep=0pt] at (2.317,-0.239) {$B$};
+
+    \node[inner sep=0pt] at (4.850,1.049) {$C$};
+
+    \node[inner sep=0pt] at (3.617,0.405) {$H$};
+
+    \node[inner sep=0pt] at (1.039,4.072) {$S$};
+
+    \end{tikzpicture}%
+
+    '

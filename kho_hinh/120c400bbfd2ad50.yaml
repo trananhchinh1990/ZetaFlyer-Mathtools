@@ -1,0 +1,97 @@
+dhash: 18007a006a006200e9006800aa00a184d2c2406e6a3160e233805a0058001a00
+ti_le: 1.083
+muc:
+- de: 9515a7c7000c
+  nguon: L12.C5.2_4 FIG004
+  duyet: chon A
+  loai: ve
+  khai:
+    canh:
+    - S-A
+    - S-B
+    - S-C
+    - A-B
+    - B-C
+    - C-A
+    cham:
+    - A
+    - B
+    - C
+    - S
+    diem:
+      A:
+      - 1
+      - 0
+      - 0
+      B:
+      - 0
+      - 0
+      - 0
+      C:
+      - 0
+      - 1
+      - 0
+      S:
+      - 1
+      - 0
+      - 1.7320508
+    huong_truc:
+      x: tren_trai
+      y: tren_phai
+      z: len
+    khoi:
+    - S
+    - A
+    - B
+    - C
+    mau_hinh: oxyz
+    nhan:
+      O: ''
+    truc: true
+  tex: '% FIG004 | dựng theo ĐỀ (dung.py, QUY_TAC G20) | oxyz 8 điểm
+
+    \begin{tikzpicture}[mdb,x=1cm,y=1cm]
+
+    \draw[mdb truc] (0.913,1.827) -- (0.000,3.655);
+
+    \draw[mdb truc] (5.342,1.775) -- (6.941,2.582);
+
+    \draw[mdb truc] (1.826,0.000) -- (1.826,6.601);
+
+    \draw[mdb canh] (0.929,5.420) -- (0.929,1.796);
+
+    \draw[mdb canh] (0.929,5.420) -- (1.826,0.000);
+
+    \draw[mdb canh] (0.929,5.420) -- (5.382,1.796);
+
+    \draw[mdb canh] (0.929,1.796) -- (1.826,0.000);
+
+    \draw[mdb canh] (1.826,0.000) -- (5.382,1.796);
+
+    \draw[mdb phu] (5.382,1.796) -- (0.929,1.796);
+
+    \fill (0.929,1.796) circle (1.6pt);
+
+    \fill (1.826,0.000) circle (1.6pt);
+
+    \fill (5.382,1.796) circle (1.6pt);
+
+    \fill (0.929,5.420) circle (1.6pt);
+
+    \node[inner sep=0pt] at (-0.199,3.320) {$x$};
+
+    \node[inner sep=0pt] at (7.104,2.283) {$y$};
+
+    \node[inner sep=0pt] at (2.061,6.521) {$z$};
+
+    \node[inner sep=0pt] at (0.718,1.557) {$A$};
+
+    \node[inner sep=0pt] at (2.036,-0.239) {$B$};
+
+    \node[inner sep=0pt] at (5.593,1.557) {$C$};
+
+    \node[inner sep=0pt] at (1.139,5.659) {$S$};
+
+    \end{tikzpicture}%
+
+    '

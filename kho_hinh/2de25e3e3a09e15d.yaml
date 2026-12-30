@@ -1,0 +1,168 @@
+dhash: 080428003804592818196b2569a948696968696968e963e8686161c880609000
+ti_le: 1.091
+muc:
+- de: c9b1aebf55cc
+  nguon: L12.C5.2_4 FIG033
+  duyet: chon A
+  loai: ve
+  khai:
+    canh:
+    - A-B
+    - B-C
+    - C-D
+    - D-A
+    - E-F
+    - F-G
+    - G-H
+    - H-E
+    - A-E
+    - B-F
+    - C-G
+    - D-H
+    - E-B
+    - E-D
+    - B-D
+    cham:
+    - A
+    - B
+    - C
+    - D
+    - E
+    - F
+    - G
+    - H
+    diem:
+      A:
+      - 0
+      - 0
+      - 0
+      B:
+      - 4
+      - 0
+      - 0
+      C:
+      - 4
+      - 4
+      - 0
+      D:
+      - 0
+      - 4
+      - 0
+      E:
+      - 0
+      - 0
+      - 4
+      F:
+      - 4
+      - 0
+      - 4
+      G:
+      - 4
+      - 4
+      - 4
+      H:
+      - 0
+      - 4
+      - 4
+    huong_truc:
+      x: duoi_trai
+      y: phai
+      z: len
+    khoi:
+    - A
+    - B
+    - C
+    - D
+    - E
+    - F
+    - G
+    - H
+    khuat:
+    - E-B
+    - E-D
+    - B-D
+    mau_hinh: oxyz
+    nhan:
+      O: ''
+    truc: true
+  tex: '% FIG033 | dựng theo ĐỀ (dung.py, QUY_TAC G20) | oxyz 12 điểm
+
+    \begin{tikzpicture}[mdb,x=1cm,y=1cm]
+
+    \draw[mdb truc] (0.829,0.836) -- (0.000,0.000);
+
+    \draw[mdb truc] (5.130,1.910) -- (6.208,1.910);
+
+    \draw[mdb truc] (1.896,4.550) -- (1.896,5.637);
+
+    \draw[mdb phu] (1.896,1.910) -- (0.836,0.842);
+
+    \draw[mdb canh] (0.836,0.842) -- (4.044,0.842);
+
+    \draw[mdb canh] (4.044,0.842) -- (5.104,1.910);
+
+    \draw[mdb phu] (5.104,1.910) -- (1.896,1.910);
+
+    \draw[mdb canh] (1.896,4.576) -- (0.836,3.508);
+
+    \draw[mdb canh] (0.836,3.508) -- (4.044,3.508);
+
+    \draw[mdb canh] (4.044,3.508) -- (5.104,4.576);
+
+    \draw[mdb canh] (5.104,4.576) -- (1.896,4.576);
+
+    \draw[mdb phu] (1.896,1.910) -- (1.896,4.576);
+
+    \draw[mdb canh] (0.836,0.842) -- (0.836,3.508);
+
+    \draw[mdb canh] (4.044,0.842) -- (4.044,3.508);
+
+    \draw[mdb canh] (5.104,1.910) -- (5.104,4.576);
+
+    \draw[mdb phu] (1.896,4.576) -- (0.836,0.842);
+
+    \draw[mdb phu] (1.896,4.576) -- (5.104,1.910);
+
+    \draw[mdb phu] (0.836,0.842) -- (5.104,1.910);
+
+    \fill (1.896,1.910) circle (1.6pt);
+
+    \fill (0.836,0.842) circle (1.6pt);
+
+    \fill (4.044,0.842) circle (1.6pt);
+
+    \fill (5.104,1.910) circle (1.6pt);
+
+    \fill (1.896,4.576) circle (1.6pt);
+
+    \fill (0.836,3.508) circle (1.6pt);
+
+    \fill (4.044,3.508) circle (1.6pt);
+
+    \fill (5.104,4.576) circle (1.6pt);
+
+    \node[inner sep=0pt] at (0.291,-0.207) {$x$};
+
+    \node[inner sep=0pt] at (6.128,1.646) {$y$};
+
+    \node[inner sep=0pt] at (2.131,5.557) {$z$};
+
+    \node[inner sep=0pt] at (1.632,2.202) {$A$};
+
+    \node[inner sep=0pt] at (1.099,0.550) {$B$};
+
+    \node[inner sep=0pt] at (4.254,0.603) {$C$};
+
+    \node[inner sep=0pt] at (5.400,1.618) {$D$};
+
+    \node[inner sep=0pt] at (1.632,4.868) {$E$};
+
+    \node[inner sep=0pt] at (0.625,3.747) {$F$};
+
+    \node[inner sep=0pt] at (4.340,3.217) {$G$};
+
+    \node[inner sep=0pt] at (5.347,4.815) {$H$};
+
+    \end{tikzpicture}%
+
+    '

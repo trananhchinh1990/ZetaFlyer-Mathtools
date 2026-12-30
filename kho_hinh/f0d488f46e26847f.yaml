@@ -1,0 +1,137 @@
+dhash: 260096008400c400ca002e0036002c902cc2b466b2f10e609440858081a00030
+ti_le: 1.239
+muc:
+- de: 4fce573833db
+  nguon: L12.C5.2_4 FIG041
+  duyet: chon A
+  loai: ve
+  khai:
+    canh:
+    - S-A
+    - S-B
+    - S-C
+    - S-D
+    - A-B
+    - B-C
+    - C-D
+    - D-A
+    - A-C
+    - B-D
+    cham:
+    - O
+    - A
+    - B
+    - C
+    - D
+    - S
+    - M
+    diem:
+      A:
+      - 0
+      - -1
+      - 0
+      B:
+      - 1
+      - 0
+      - 0
+      C:
+      - 0
+      - 1
+      - 0
+      D:
+      - -1
+      - 0
+      - 0
+      M:
+        trung_diem:
+        - S
+        - C
+      O:
+      - 0
+      - 0
+      - 0
+      S:
+      - 0
+      - -1
+      - 1.6
+    goc_sai: M là trung điểm SC, M(0;0;m) nên phải nằm trên Oz; gốc vẽ M lệch khỏi Oz và thừa một chấm
+    huong_truc:
+      x: duoi_phai
+      y: phai
+      z: len
+    khoi:
+    - S
+    - A
+    - B
+    - C
+    - D
+    mau_hinh: oxyz
+  tex: '% FIG041 | dựng theo ĐỀ (dung.py, QUY_TAC G20) | oxyz 10 điểm
+
+    \begin{tikzpicture}[mdb,x=1cm,y=1cm]
+
+    \draw[mdb truc] (2.842,0.651) -- (4.011,0.000);
+
+    \draw[mdb truc] (4.039,1.596) -- (5.153,1.859);
+
+    \draw[mdb phu] (2.007,1.116) -- (2.007,2.862);
+
+    \draw[mdb truc] (2.007,2.862) -- (2.007,4.340);
+
+    \draw[mdb canh] (0.000,4.118) -- (0.000,0.642);
+
+    \draw[mdb canh] (0.000,4.118) -- (2.858,0.642);
+
+    \draw[mdb canh] (0.000,4.118) -- (4.013,1.590);
+
+    \draw[mdb phu] (0.000,4.118) -- (1.155,1.590);
+
+    \draw[mdb canh] (0.000,0.642) -- (2.858,0.642);
+
+    \draw[mdb canh] (2.858,0.642) -- (4.013,1.590);
+
+    \draw[mdb phu] (4.013,1.590) -- (1.155,1.590);
+
+    \draw[mdb phu] (1.155,1.590) -- (0.000,0.642);
+
+    \draw[mdb phu] (0.000,0.642) -- (4.013,1.590);
+
+    \draw[mdb phu] (2.858,0.642) -- (1.155,1.590);
+
+    \fill (2.007,1.116) circle (1.6pt);
+
+    \fill (0.000,0.642) circle (1.6pt);
+
+    \fill (2.858,0.642) circle (1.6pt);
+
+    \fill (4.013,1.590) circle (1.6pt);
+
+    \fill (1.155,1.590) circle (1.6pt);
+
+    \fill (0.000,4.118) circle (1.6pt);
+
+    \fill (2.007,2.854) circle (1.6pt);
+
+    \node[inner sep=0pt] at (3.706,-0.225) {$x$};
+
+    \node[inner sep=0pt] at (5.145,2.134) {$y$};
+
+    \node[inner sep=0pt] at (2.242,4.260) {$z$};
+
+    \node[inner sep=0pt] at (-0.210,0.403) {$A$};
+
+    \node[inner sep=0pt] at (2.595,0.350) {$B$};
+
+    \node[inner sep=0pt] at (4.224,1.351) {$C$};
+
+    \node[inner sep=0pt] at (1.356,1.933) {$D$};
+
+    \node[inner sep=0pt] at (1.934,0.850) {$O$};
+
+    \node[inner sep=0pt] at (0.210,4.357) {$S$};
+
+    \node[inner sep=0pt] at (2.303,3.146) {$M$};
+
+    \end{tikzpicture}%
+
+    '

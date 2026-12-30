@@ -1,0 +1,128 @@
+dhash: 14001400148004000f000980194011a514b03699244d231061e2c12080108000
+ti_le: 1.271
+muc:
+- de: 3534344d3c2e
+  nguon: L12.C5.2_4 FIG043
+  duyet: chon A
+  loai: ve
+  khai:
+    canh:
+    - S-A
+    - S-B
+    - S-C
+    - S-D
+    - A-B
+    - B-C
+    - C-D
+    - D-A
+    - A-C
+    - B-D
+    cham:
+    - A
+    - B
+    - C
+    - D
+    - S
+    - I
+    diem:
+      A:
+      - 0
+      - 0
+      - 0
+      B:
+      - 1
+      - 0
+      - 0
+      C:
+      - 1
+      - 1
+      - 0
+      D:
+      - 0
+      - 1
+      - 0
+      I:
+        trung_diem:
+        - A
+        - C
+      S:
+      - 0
+      - 0
+      - 1
+    huong_truc:
+      x: duoi_trai
+      y: phai
+      z: len
+    khoi:
+    - S
+    - A
+    - B
+    - C
+    - D
+    mau_hinh: oxyz
+    nhan:
+      O: ''
+    truc: true
+  tex: '% FIG043 | dựng theo ĐỀ (dung.py, QUY_TAC G20) | oxyz 10 điểm
+
+    \begin{tikzpicture}[mdb,x=1cm,y=1cm]
+
+    \draw[mdb truc] (0.590,0.590) -- (-0.000,-0.000);
+
+    \draw[mdb truc] (5.174,1.771) -- (5.959,1.771);
+
+    \draw[mdb truc] (1.771,5.174) -- (1.771,5.959);
+
+    \draw[mdb phu] (1.771,5.139) -- (1.771,1.771);
+
+    \draw[mdb canh] (1.771,5.139) -- (0.580,0.580);
+
+    \draw[mdb canh] (1.771,5.139) -- (3.948,0.580);
+
+    \draw[mdb canh] (1.771,5.139) -- (5.139,1.771);
+
+    \draw[mdb phu] (1.771,1.771) -- (0.580,0.580);
+
+    \draw[mdb canh] (0.580,0.580) -- (3.948,0.580);
+
+    \draw[mdb canh] (3.948,0.580) -- (5.139,1.771);
+
+    \draw[mdb phu] (5.139,1.771) -- (1.771,1.771);
+
+    \draw[mdb phu] (1.771,1.771) -- (3.948,0.580);
+
+    \draw[mdb phu] (0.580,0.580) -- (5.139,1.771);
+
+    \fill (1.771,1.771) circle (1.6pt);
+
+    \fill (0.580,0.580) circle (1.6pt);
+
+    \fill (3.948,0.580) circle (1.6pt);
+
+    \fill (5.139,1.771) circle (1.6pt);
+
+    \fill (1.771,5.139) circle (1.6pt);
+
+    \fill (2.860,1.176) circle (1.6pt);
+
+    \node[inner sep=0pt] at (0.292,-0.207) {$x$};
+
+    \node[inner sep=0pt] at (5.879,1.507) {$y$};
+
+    \node[inner sep=0pt] at (2.006,5.879) {$z$};
+
+    \node[inner sep=0pt] at (2.034,2.063) {$A$};
+
+    \node[inner sep=0pt] at (0.370,0.819) {$B$};
+
+    \node[inner sep=0pt] at (4.159,0.341) {$C$};
+
+    \node[inner sep=0pt] at (5.435,1.479) {$D$};
+
+    \node[inner sep=0pt] at (2.938,1.500) {$I$};
+
+    \node[inner sep=0pt] at (2.034,5.431) {$S$};
+
+    \end{tikzpicture}%
+
+    '

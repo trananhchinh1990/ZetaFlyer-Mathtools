@@ -1,0 +1,119 @@
+dhash: 0c000c00280008001b00198010c0186034322418290d2cf463006d01c0008100
+ti_le: 1.302
+muc:
+- de: 70ef130aeb36
+  nguon: L12.C5.2_4 FIG029
+  duyet: chon A
+  loai: ve
+  khai:
+    canh:
+    - A-B
+    - A-C
+    - B-C
+    - O-A
+    - O-B
+    - O-C
+    - O-P
+    cham:
+    - A
+    - B
+    - C
+    - P
+    diem:
+      A:
+      - 0
+      - 0
+      - 1
+      B:
+      - 0
+      - 2
+      - 0
+      C:
+      - 2
+      - 0
+      - 0
+      O:
+      - 0
+      - 0
+      - 0
+      P:
+        trung_diem:
+        - B
+        - C
+    huong_truc:
+      x: duoi_trai
+      y: phai
+      z: len
+    khoi:
+    - O
+    - A
+    - B
+    - C
+    khuat:
+    - O-A
+    - O-B
+    - O-C
+    - O-P
+    mau_hinh: oxyz
+    nhan_canh:
+      O-A: $a$
+      O-B: $2a$
+      O-C: $2a$
+    truc: true
+  tex: '% FIG029 | dựng theo ĐỀ (dung.py, QUY_TAC G20) | oxyz 8 điểm
+
+    \begin{tikzpicture}[mdb,x=1cm,y=1cm]
+
+    \draw[mdb truc] (0.817,0.708) -- (-0.000,-0.000);
+
+    \draw[mdb truc] (6.611,2.125) -- (7.705,2.125);
+
+    \draw[mdb truc] (2.452,5.382) -- (2.452,6.468);
+
+    \draw[mdb canh] (2.452,5.414) -- (6.651,2.125);
+
+    \draw[mdb canh] (2.452,5.414) -- (0.796,0.690);
+
+    \draw[mdb canh] (6.651,2.125) -- (0.796,0.690);
+
+    \draw[mdb phu] (2.452,2.125) -- (2.452,5.414);
+
+    \draw[mdb phu] (2.452,2.125) -- (6.651,2.125);
+
+    \draw[mdb phu] (2.452,2.125) -- (0.796,0.690);
+
+    \draw[mdb phu] (2.452,2.125) -- (3.724,1.408);
+
+    \fill (2.452,5.414) circle (1.6pt);
+
+    \fill (6.651,2.125) circle (1.6pt);
+
+    \fill (0.796,0.690) circle (1.6pt);
+
+    \fill (3.724,1.408) circle (1.6pt);
+
+    \node[inner sep=0pt] at (0.296,-0.211) {$x$};
+
+    \node[inner sep=0pt] at (7.625,1.861) {$y$};
+
+    \node[inner sep=0pt] at (2.688,6.388) {$z$};
+
+    \node[inner sep=0pt] at (2.189,5.706) {$A$};
+
+    \node[inner sep=0pt] at (6.651,1.833) {$B$};
+
+    \node[inner sep=0pt] at (1.007,0.451) {$C$};
+
+    \node[inner sep=0pt] at (2.156,2.417) {$O$};
+
+    \node[inner sep=0pt] at (3.934,1.169) {$P$};
+
+    \node[inner sep=0pt] at (2.686,3.841) {$a$};
+
+    \node[inner sep=0pt] at (4.639,2.390) {$2a$};
+
+    \node[inner sep=0pt] at (2.067,1.305) {$2a$};
+
+    \end{tikzpicture}%
+
+    '

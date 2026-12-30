@@ -1,0 +1,169 @@
+dhash: 38089800da18d8f8cba0d268d9c8da88d9281a0bdc8ed97869c2f98818005800
+ti_le: 0.866
+muc:
+- de: e0ce6f57d8cf
+  nguon: L12.C5.2_4 FIG026
+  duyet: chon A
+  loai: ve
+  khai:
+    bo_ky_hieu:
+      BN: ghi bằng nhãn cạnh điểm giữa BN
+    canh:
+    - A-B
+    - B-C
+    - C-A
+    - A_1-B_1
+    - B_1-C_1
+    - C_1-A_1
+    - A-A_1
+    - B-B_1
+    - C-C_1
+    - A-N
+    - N-C_1
+    - A-C_1
+    cham:
+    - A
+    - B
+    - C
+    - A_1
+    - B_1
+    - C_1
+    - N
+    diem:
+      A:
+      - 1
+      - 0
+      - 0
+      A_1:
+      - 1
+      - 0
+      - 1.7320508
+      B:
+      - 0
+      - 0
+      - 0
+      B_1:
+      - 0
+      - 0
+      - 1.7320508
+      C:
+      - 0
+      - 1.4142136
+      - 0
+      C_1:
+      - 0
+      - 1.4142136
+      - 1.7320508
+      N:
+      - 0
+      - 0
+      - 0.5773503
+      N_9:
+      - -0.05
+      - 0
+      - 0.43
+    goc_sai: gốc ghi BN = a/√2; đề cho BN = a/√3
+    huong_truc:
+      x: tren_trai
+      y: tren_phai
+      z: len
+    khoi:
+    - A
+    - B
+    - C
+    - A_1
+    - B_1
+    - C_1
+    mau_hinh: oxyz
+    nhan:
+      A_1: $A'$
+      B_1: $B'$
+      C_1: $C'$
+      N:
+        chu: $N$
+        vi_tri: below left
+      N_9:
+        chu: $\frac{a}{\sqrt{3}}$
+        vi_tri: right
+      O: ''
+    nhan_canh:
+      A-B: $a$
+      B-C: $a\sqrt{2}$
+    truc: true
+  tex: '% FIG026 | dựng theo ĐỀ (dung.py, QUY_TAC G20) | oxyz 12 điểm
+
+    \begin{tikzpicture}[mdb,x=1cm,y=1cm]
+
+    \draw[mdb truc] (0.447,1.346) -- (0.000,2.020);
+
+    \draw[mdb truc] (3.985,1.329) -- (4.771,1.724);
+
+    \draw[mdb truc] (1.341,3.126) -- (1.341,5.359);
+
+    \draw[mdb canh] (0.453,1.338) -- (1.341,0.000);
+
+    \draw[mdb canh] (1.341,0.000) -- (4.002,1.338);
+
+    \draw[mdb phu] (4.002,1.338) -- (0.453,1.338);
+
+    \draw[mdb canh] (0.453,4.447) -- (1.341,3.110);
+
+    \draw[mdb canh] (1.341,3.110) -- (4.002,4.447);
+
+    \draw[mdb canh] (4.002,4.447) -- (0.453,4.447);
+
+    \draw[mdb canh] (0.453,1.338) -- (0.453,4.447);
+
+    \draw[mdb canh] (1.341,0.000) -- (1.341,3.110);
+
+    \draw[mdb canh] (4.002,1.338) -- (4.002,4.447);
+
+    \draw[mdb canh] (0.453,1.338) -- (1.341,1.037);
+
+    \draw[mdb canh] (1.341,1.037) -- (4.002,4.447);
+
+    \draw[mdb phu] (0.453,1.338) -- (4.002,4.447);
+
+    \fill (0.453,1.338) circle (1.6pt);
+
+    \fill (1.341,0.000) circle (1.6pt);
+
+    \fill (4.002,1.338) circle (1.6pt);
+
+    \fill (0.453,4.447) circle (1.6pt);
+
+    \fill (1.341,3.110) circle (1.6pt);
+
+    \fill (4.002,4.447) circle (1.6pt);
+
+    \fill (1.341,1.037) circle (1.6pt);
+
+    \node[inner sep=0pt] at (-0.191,1.689) {$x$};
+
+    \node[inner sep=0pt] at (4.935,1.425) {$y$};
+
+    \node[inner sep=0pt] at (1.576,5.279) {$z$};
+
+    \node[inner sep=0pt] at (0.243,1.099) {$A$};
+
+    \node[inner sep=0pt] at (0.160,4.686) {$A''$};
+
+    \node[inner sep=0pt] at (1.131,-0.239) {$B$};
+
+    \node[inner sep=0pt] at (0.995,2.818) {$B''$};
+
+    \node[inner sep=0pt] at (4.213,1.099) {$C$};
+
+    \node[inner sep=0pt] at (4.295,4.686) {$C''$};
+
+    \node[inner sep=0pt] at (1.098,0.798) {$N$};
+
+    \node[inner sep=0pt] at (1.679,0.705) {$\frac{a}{\sqrt{3}}$};
+
+    \node[inner sep=0pt] at (0.687,0.430) {$a$};
+
+    \node[inner sep=0pt] at (2.965,0.430) {$a\sqrt{2}$};
+
+    \end{tikzpicture}%
+
+    '

@@ -1,0 +1,213 @@
+dhash: 080018c05294198cd118cab459a459244924492459b55a66463866a86e348230
+ti_le: 1.109
+muc:
+- de: 47dfc3aa78a8
+  nguon: L12.C5.2_4 FIG028
+  duyet: chon A
+  loai: ve
+  khai:
+    canh:
+    - D-A
+    - A-B
+    - B-C
+    - C-D
+    - D_1-A_1
+    - A_1-B_1
+    - B_1-C_1
+    - C_1-D_1
+    - D-D_1
+    - A-A_1
+    - B-B_1
+    - C-C_1
+    - M-N
+    - M-P
+    - M-Q
+    - N-P
+    - N-Q
+    - P-Q
+    cham:
+    - D
+    - A
+    - B
+    - C
+    - D_1
+    - A_1
+    - B_1
+    - C_1
+    - M
+    - N
+    - P
+    - Q
+    diem:
+      A:
+      - 1
+      - 0
+      - 0
+      A_1:
+      - 1
+      - 0
+      - 1
+      B:
+      - 1
+      - 1
+      - 0
+      B_1:
+      - 1
+      - 1
+      - 1
+      C:
+      - 0
+      - 1
+      - 0
+      C_1:
+      - 0
+      - 1
+      - 1
+      D:
+      - 0
+      - 0
+      - 0
+      D_1:
+      - 0
+      - 0
+      - 1
+      M:
+        trung_diem:
+        - A
+        - B
+      N:
+        trung_diem:
+        - B
+        - C
+      P:
+        trung_diem:
+        - C_1
+        - D_1
+      Q:
+        trung_diem:
+        - D
+        - D_1
+    huong_truc:
+      x: duoi_trai
+      y: phai
+      z: len
+    khoi:
+    - D
+    - A
+    - B
+    - C
+    - D_1
+    - A_1
+    - B_1
+    - C_1
+    mau_hinh: oxyz
+    nhan:
+      A_1: $A'$
+      B_1: $B'$
+      C_1: $C'$
+      D_1: $D'$
+      O: ''
+    truc: true
+  tex: '% FIG028 | dựng theo ĐỀ (dung.py, QUY_TAC G20) | oxyz 16 điểm
+
+    \begin{tikzpicture}[mdb,x=1cm,y=1cm]
+
+    \draw[mdb truc] (0.743,0.662) -- (0.000,0.000);
+
+    \draw[mdb truc] (5.379,1.588) -- (6.209,1.588);
+
+    \draw[mdb truc] (1.782,4.830) -- (1.782,5.683);
+
+    \draw[mdb phu] (1.782,1.588) -- (0.727,0.648);
+
+    \draw[mdb canh] (0.727,0.648) -- (4.318,0.648);
+
+    \draw[mdb canh] (4.318,0.648) -- (5.373,1.588);
+
+    \draw[mdb phu] (5.373,1.588) -- (1.782,1.588);
+
+    \draw[mdb canh] (1.782,4.847) -- (0.727,3.907);
+
+    \draw[mdb canh] (0.727,3.907) -- (4.318,3.907);
+
+    \draw[mdb canh] (4.318,3.907) -- (5.373,4.847);
+
+    \draw[mdb canh] (5.373,4.847) -- (1.782,4.847);
+
+    \draw[mdb phu] (1.782,1.588) -- (1.782,4.847);
+
+    \draw[mdb canh] (0.727,0.648) -- (0.727,3.907);
+
+    \draw[mdb canh] (4.318,0.648) -- (4.318,3.907);
+
+    \draw[mdb canh] (5.373,1.588) -- (5.373,4.847);
+
+    \draw[mdb phu] (2.523,0.648) -- (4.845,1.118);
+
+    \draw[mdb phu] (2.523,0.648) -- (3.577,4.847);
+
+    \draw[mdb phu] (2.523,0.648) -- (1.782,3.218);
+
+    \draw[mdb phu] (4.845,1.118) -- (3.577,4.847);
+
+    \draw[mdb phu] (4.845,1.118) -- (1.782,3.218);
+
+    \draw[mdb phu] (3.577,4.847) -- (1.782,3.218);
+
+    \fill (1.782,1.588) circle (1.6pt);
+
+    \fill (0.727,0.648) circle (1.6pt);
+
+    \fill (4.318,0.648) circle (1.6pt);
+
+    \fill (5.373,1.588) circle (1.6pt);
+
+    \fill (1.782,4.847) circle (1.6pt);
+
+    \fill (0.727,3.907) circle (1.6pt);
+
+    \fill (4.318,3.907) circle (1.6pt);
+
+    \fill (5.373,4.847) circle (1.6pt);
+
+    \fill (2.523,0.648) circle (1.6pt);
+
+    \fill (4.845,1.118) circle (1.6pt);
+
+    \fill (3.577,4.847) circle (1.6pt);
+
+    \fill (1.782,3.218) circle (1.6pt);
+
+    \node[inner sep=0pt] at (0.295,-0.210) {$x$};
+
+    \node[inner sep=0pt] at (6.129,1.324) {$y$};
+
+    \node[inner sep=0pt] at (2.017,5.603) {$z$};
+
+    \node[inner sep=0pt] at (0.991,0.356) {$A$};
+
+    \node[inner sep=0pt] at (0.434,4.146) {$A''$};
+
+    \node[inner sep=0pt] at (4.528,0.409) {$B$};
+
+    \node[inner sep=0pt] at (4.664,3.615) {$B''$};
+
+    \node[inner sep=0pt] at (5.636,1.296) {$C$};
+
+    \node[inner sep=0pt] at (5.666,5.086) {$C''$};
+
+    \node[inner sep=0pt] at (1.486,1.880) {$D$};
+
+    \node[inner sep=0pt] at (1.403,5.139) {$D''$};
+
+    \node[inner sep=0pt] at (2.450,0.383) {$M$};
+
+    \node[inner sep=0pt] at (5.089,0.879) {$N$};
+
+    \node[inner sep=0pt] at (3.640,5.113) {$P$};
+
+    \node[inner sep=0pt] at (1.512,3.289) {$Q$};
+
+    \end{tikzpicture}%
+
+    '

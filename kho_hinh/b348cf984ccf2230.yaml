@@ -1,0 +1,51 @@
+dhash: 439825cc81a4c99a6599d0b699ab2cc9025805b8049c05a801b2005900b400a6
+ti_le: 1.259
+muc:
+- de: 360e7e27512e
+  nguon: L12.C5.1_1 FIG019
+  duyet: chon A
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[mdb,x=0.60782pt,y=-0.60782pt,>=Stealth]
+
+    \draw[mdb dothi] (0,14.7)--(243,204.6);
+
+    \draw[mdb dothi] (131,-0.1)--(243,87.4);
+
+    \draw[mdb dothi] (190,46)--(133.1,118.8);
+
+    \draw[mdb vach] (0,46)--(243,46);
+
+    \draw[mdb vach] (190,0)--(190,206);
+
+    \draw[mdb phu] (133.1,46)--(133.1,118.8);
+
+    \draw[mdb phu] (133.1,118.8)--(190,118.8);
+
+    \fill (40,46) circle(3.2);
+
+    \fill (133.1,46) circle(3.2);
+
+    \fill (133.1,118.8) circle(3.2);
+
+    \fill (190,118.8) circle(3.2);
+
+    \fill (190,163.2) circle(3.2);
+
+    \fill (190,46) circle(3.2);
+
+    \node[anchor=north,inner sep=1pt] at (36,51){$A$};
+
+    \node[anchor=south,inner sep=1pt] at (137,42){$x_{H}$};
+
+    \node[anchor=south west,inner sep=1pt] at (194,42){$O$};
+
+    \node[anchor=north,inner sep=1pt] at (122.5,121.5){$H$};
+
+    \node[anchor=west,inner sep=1pt] at (194,122){$y_{H}$};
+
+    \node[anchor=north east,inner sep=1pt] at (188,184){$B$};
+
+    \end{tikzpicture}%
+
+    '

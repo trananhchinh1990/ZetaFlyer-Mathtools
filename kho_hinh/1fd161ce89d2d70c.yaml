@@ -1,0 +1,149 @@
+dhash: 0d000d002d000c000c001a801ac0136035302d9d2c9962b061a440c0c8408000
+ti_le: 1.122
+muc:
+- de: 6a726b164de2
+  nguon: L12.C5.2_4 FIG039
+  duyet: chon A
+  loai: ve
+  khai:
+    canh:
+    - S-A
+    - S-B
+    - S-C
+    - S-D
+    - A-B
+    - B-C
+    - C-D
+    - D-A
+    - A-C
+    - B-M
+    cham:
+    - A
+    - B
+    - D
+    - C
+    - S
+    - M
+    - N
+    - I
+    diem:
+      A:
+      - 0
+      - 0
+      - 0
+      B:
+      - 1
+      - 0
+      - 0
+      C:
+      - 1
+      - 1.414214
+      - 0
+      D:
+      - 0
+      - 1.414214
+      - 0
+      I:
+      - 0.333333
+      - 0.471405
+      - 0
+      M:
+        trung_diem:
+        - A
+        - D
+      N:
+        trung_diem:
+        - S
+        - C
+      S:
+      - 0
+      - 0
+      - 1
+    huong_truc:
+      x: duoi_trai
+      y: phai
+      z: len
+    khoi:
+    - S
+    - A
+    - B
+    - C
+    - D
+    khuat:
+    - A-C
+    - B-M
+    mau_hinh: oxyz
+    nhan:
+      O: ''
+    truc: true
+  tex: '% FIG039 | dựng theo ĐỀ (dung.py, QUY_TAC G20) | oxyz 12 điểm
+
+    \begin{tikzpicture}[mdb,x=1cm,y=1cm]
+
+    \draw[mdb truc] (0.690,0.694) -- (0.000,0.000);
+
+    \draw[mdb truc] (5.174,2.082) -- (6.209,2.082);
+
+    \draw[mdb truc] (2.069,4.712) -- (2.069,5.690);
+
+    \draw[mdb phu] (2.069,4.734) -- (2.069,2.082);
+
+    \draw[mdb canh] (2.069,4.734) -- (0.679,0.683);
+
+    \draw[mdb canh] (2.069,4.734) -- (3.753,0.683);
+
+    \draw[mdb canh] (2.069,4.734) -- (5.143,2.082);
+
+    \draw[mdb phu] (2.069,2.082) -- (0.679,0.683);
+
+    \draw[mdb canh] (0.679,0.683) -- (3.753,0.683);
+
+    \draw[mdb canh] (3.753,0.683) -- (5.143,2.082);
+
+    \draw[mdb phu] (5.143,2.082) -- (2.069,2.082);
+
+    \draw[mdb phu] (2.069,2.082) -- (3.753,0.683);
+
+    \draw[mdb phu] (0.679,0.683) -- (3.606,2.082);
+
+    \fill (2.069,2.082) circle (1.6pt);
+
+    \fill (0.679,0.683) circle (1.6pt);
+
+    \fill (5.143,2.082) circle (1.6pt);
+
+    \fill (3.753,0.683) circle (1.6pt);
+
+    \fill (2.069,4.734) circle (1.6pt);
+
+    \fill (3.606,2.082) circle (1.6pt);
+
+    \fill (2.911,2.709) circle (1.6pt);
+
+    \fill (2.630,1.616) circle (1.6pt);
+
+    \node[inner sep=0pt] at (0.292,-0.207) {$x$};
+
+    \node[inner sep=0pt] at (6.129,1.818) {$y$};
+
+    \node[inner sep=0pt] at (2.304,5.610) {$z$};
+
+    \node[inner sep=0pt] at (1.805,2.374) {$A$};
+
+    \node[inner sep=0pt] at (0.469,0.922) {$B$};
+
+    \node[inner sep=0pt] at (3.964,0.444) {$C$};
+
+    \node[inner sep=0pt] at (5.439,2.374) {$D$};
+
+    \node[inner sep=0pt] at (2.536,1.233) {$I$};
+
+    \node[inner sep=0pt] at (3.678,2.348) {$M$};
+
+    \node[inner sep=0pt] at (1.805,5.026) {$S$};
+
+    \node[inner sep=0pt] at (3.154,2.948) {$N$};
+
+    \end{tikzpicture}%
+
+    '

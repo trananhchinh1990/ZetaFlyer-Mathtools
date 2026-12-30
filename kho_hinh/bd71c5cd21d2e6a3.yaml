@@ -1,0 +1,167 @@
+dhash: 000024d0058061286a181b0081c8a4582458255824582459261ce26480686000
+ti_le: 1.2
+muc:
+- de: 2f34d00e0023
+  nguon: L12.C5.2_4 FIG013
+  duyet: chon A
+  loai: ve
+  khai:
+    canh:
+    - O-A
+    - A-B
+    - B-C
+    - C-O
+    - D-E
+    - E-F
+    - F-H
+    - H-D
+    - O-D
+    - A-E
+    - B-F
+    - C-H
+    - E-M
+    - M-F
+    - D-N
+    - N-H
+    - M-N
+    diem:
+      A:
+      - 6
+      - 0
+      - 0
+      B:
+      - 6
+      - 4
+      - 0
+      C:
+      - 0
+      - 4
+      - 0
+      D:
+      - 0
+      - 0
+      - 4
+      E:
+      - 6
+      - 0
+      - 4
+      F:
+      - 6
+      - 4
+      - 4
+      H:
+      - 0
+      - 4
+      - 4
+      M:
+      - 6
+      - 2
+      - 6
+      N:
+      - 0
+      - 2
+      - 6
+      O:
+      - 0
+      - 0
+      - 0
+    giu_chieu: true
+    goc_sai: gốc vẽ mái thấp hơn tọa độ đề cho (M, N cao 6, tường cao 4)
+    huong_truc:
+      x: 245
+      y: phai
+      z: len
+    khoi:
+    - O
+    - A
+    - B
+    - C
+    - D
+    - E
+    - F
+    - H
+    - M
+    - N
+    mau_hinh: oxyz
+    nhan:
+      A: $A(6;0;0)$
+      C: $C(0;4;0)$
+      D: $D(0;0;4)$
+      E: $E(6;0;4)$
+      F: ''
+      M: $M(6;2;6)$
+      N: $N(0;2;6)$
+      O: $O(0;0;0)$
+    ti_le_x: 0.45
+    truc: true
+  tex: '% FIG013 | dựng theo ĐỀ (dung.py, QUY_TAC G20) | oxyz 13 điểm
+
+    \begin{tikzpicture}[mdb,x=1cm,y=1cm]
+
+    \draw[mdb truc] (0.533,1.144) -- (0.000,0.000);
+
+    \draw[mdb truc] (4.903,3.229) -- (6.165,3.229);
+
+    \draw[mdb truc] (1.506,6.627) -- (1.506,7.889);
+
+    \draw[mdb phu] (1.506,3.229) -- (0.542,1.163);
+
+    \draw[mdb canh] (0.542,1.163) -- (3.919,1.163);
+
+    \draw[mdb canh] (3.919,1.163) -- (4.882,3.229);
+
+    \draw[mdb phu] (4.882,3.229) -- (1.506,3.229);
+
+    \draw[mdb canh] (1.506,6.605) -- (0.542,4.540);
+
+    \draw[mdb canh] (0.542,4.540) -- (3.919,4.540);
+
+    \draw[mdb canh] (3.919,4.540) -- (4.882,6.605);
+
+    \draw[mdb phu] (4.882,6.605) -- (1.506,6.605);
+
+    \draw[mdb phu] (1.506,3.229) -- (1.506,6.605);
+
+    \draw[mdb canh] (0.542,1.163) -- (0.542,4.540);
+
+    \draw[mdb canh] (3.919,1.163) -- (3.919,4.540);
+
+    \draw[mdb canh] (4.882,3.229) -- (4.882,6.605);
+
+    \draw[mdb canh] (0.542,4.540) -- (2.231,6.228);
+
+    \draw[mdb canh] (2.231,6.228) -- (3.919,4.540);
+
+    \draw[mdb canh] (1.506,6.605) -- (3.194,8.293);
+
+    \draw[mdb canh] (3.194,8.293) -- (4.882,6.605);
+
+    \draw[mdb canh] (2.231,6.228) -- (3.194,8.293);
+
+    \node[inner sep=0pt] at (0.269,-0.191) {$x$};
+
+    \node[inner sep=0pt] at (6.085,2.965) {$y$};
+
+    \node[inner sep=0pt] at (1.741,7.809) {$z$};
+
+    \node[inner sep=0pt] at (-0.333,1.234) {$A(6;0;0)$};
+
+    \node[inner sep=0pt] at (4.129,0.924) {$B$};
+
+    \node[inner sep=0pt] at (5.723,3.521) {$C(0;4;0)$};
+
+    \node[inner sep=0pt] at (0.593,6.676) {$D(0;0;4)$};
+
+    \node[inner sep=0pt] at (-0.246,4.779) {$E(6;0;4)$};
+
+    \node[inner sep=0pt] at (5.125,6.844) {$H$};
+
+    \node[inner sep=0pt] at (3.202,6.315) {$M(6;2;6)$};
+
+    \node[inner sep=0pt] at (4.015,8.532) {$N(0;2;6)$};
+
+    \node[inner sep=0pt] at (2.380,2.937) {$O(0;0;0)$};
+
+    \end{tikzpicture}%
+
+    '

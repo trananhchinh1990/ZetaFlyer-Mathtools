@@ -1,0 +1,137 @@
+dhash: 5a0018005a0018001c001500128032c82360291578896392cc50c06084400000
+ti_le: 1.179
+muc:
+- de: 353bd07b895b
+  nguon: L12.C5.2_4 FIG011
+  duyet: chon A
+  loai: ve
+  khai:
+    canh:
+    - S-A
+    - S-B
+    - S-C
+    - S-D
+    - A-B
+    - B-C
+    - C-D
+    - D-A
+    - B-D
+    - M-N
+    cham:
+    - A
+    - B
+    - C
+    - D
+    - S
+    - M
+    - N
+    diem:
+      A:
+      - 0
+      - 0
+      - 0
+      B:
+      - 10
+      - 0
+      - 0
+      C:
+      - 10
+      - 10
+      - 0
+      D:
+      - 0
+      - 10
+      - 0
+      M:
+        trung_diem:
+        - S
+        - A
+      N:
+        trung_diem:
+        - C
+        - D
+      S:
+      - 0
+      - 0
+      - 17.3205081
+    huong_truc:
+      x: duoi_trai
+      y: phai
+      z: len
+    khoi:
+    - S
+    - A
+    - B
+    - C
+    - D
+    mau_hinh: oxyz
+    nhan:
+      O: ''
+    truc: true
+  tex: '% FIG011 | dựng theo ĐỀ (dung.py, QUY_TAC G20) | oxyz 11 điểm
+
+    \begin{tikzpicture}[mdb,x=1cm,y=1cm]
+
+    \draw[mdb truc] (0.853,0.863) -- (0.000,0.000);
+
+    \draw[mdb truc] (6.126,2.180) -- (7.450,2.180);
+
+    \draw[mdb truc] (2.155,5.431) -- (2.155,6.514);
+
+    \draw[mdb phu] (2.155,5.438) -- (2.155,2.180);
+
+    \draw[mdb canh] (2.155,5.438) -- (0.831,0.841);
+
+    \draw[mdb canh] (2.155,5.438) -- (4.830,0.841);
+
+    \draw[mdb canh] (2.155,5.438) -- (6.155,2.180);
+
+    \draw[mdb phu] (2.155,2.180) -- (0.831,0.841);
+
+    \draw[mdb canh] (0.831,0.841) -- (4.830,0.841);
+
+    \draw[mdb canh] (4.830,0.841) -- (6.155,2.180);
+
+    \draw[mdb phu] (6.155,2.180) -- (2.155,2.180);
+
+    \draw[mdb phu] (0.831,0.841) -- (6.155,2.180);
+
+    \draw[mdb phu] (2.155,3.809) -- (5.492,1.511);
+
+    \fill (2.155,2.180) circle (1.6pt);
+
+    \fill (0.831,0.841) circle (1.6pt);
+
+    \fill (4.830,0.841) circle (1.6pt);
+
+    \fill (6.155,2.180) circle (1.6pt);
+
+    \fill (2.155,5.438) circle (1.6pt);
+
+    \fill (2.155,3.809) circle (1.6pt);
+
+    \fill (5.492,1.511) circle (1.6pt);
+
+    \node[inner sep=0pt] at (0.291,-0.207) {$x$};
+
+    \node[inner sep=0pt] at (7.370,1.917) {$y$};
+
+    \node[inner sep=0pt] at (2.390,6.434) {$z$};
+
+    \node[inner sep=0pt] at (1.892,2.472) {$A$};
+
+    \node[inner sep=0pt] at (0.621,1.080) {$B$};
+
+    \node[inner sep=0pt] at (5.041,0.602) {$C$};
+
+    \node[inner sep=0pt] at (6.451,2.472) {$D$};
+
+    \node[inner sep=0pt] at (5.736,1.271) {$N$};
+
+    \node[inner sep=0pt] at (1.892,5.730) {$S$};
+
+    \node[inner sep=0pt] at (2.452,4.101) {$M$};
+
+    \end{tikzpicture}%
+
+    '
