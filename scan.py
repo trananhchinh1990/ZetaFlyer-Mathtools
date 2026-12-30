@@ -87,7 +87,8 @@ def main(v1):
         g = groups.setdefault((r['section'] or '(đầu tài liệu)', kind(r)), [0, 0, r['source_label'], r['source_label']])
         g[0 if r['status'] == 'complete' and not r.get('duplicate_of') else 1] += 1; g[3] = r['source_label']
     for (sec, k), (a, b, l0, l1) in groups.items():
-        out.append(f'| {sec} | {k} ({l0}–{l1}) | {a} | {b} |')
+        ten = sec.split(' > ')[-1]; ten = ten if len(ten) <= 90 else ten[:88] + '…'   # [30g] tên mục cha đã in ở dòng trên, không lặp
+        out.append(f'| {ten} | {k} ({l0}–{l1}) | {a} | {b} |')
     out.append('\nLý thuyết: %d khối.' % sum(r['kind'] == 'lythuyet' for r in recs))
     out.append('Loại tài liệu: %s' % loai_tai_lieu(recs))
     dups = [r for r in ex if r.get('duplicate_of')]

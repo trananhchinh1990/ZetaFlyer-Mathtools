@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """[31c] Bản đọc gọn của main.tex để RÀ TOÁN (SKILL mục 7) — tiết kiệm token, không dùng để sửa file.
 Đáp án gạch chân hiện là _B_. Dùng: python3 review_view.py OUT/<gói>_V1/main.tex [> QA/REVIEW_VIEW.txt]
-- Bỏ phần đầu (preamble), dòng trống thừa; '~' -> ' '; \\text{;} -> ;  \\left( -> (  …; nhãn hình -> [FIGnnn].
+- Bỏ phần đầu (preamble), dòng trống thừa; '~' -> ' '; \\text{;} -> ;  \\left( -> (  …; công thức viết trong $…$; nhãn hình -> [FIGnnn].
 - Mỗi câu mở đầu bằng dòng '## <nhãn> · dòng N' (N = dòng trong main.tex) để chép old/new cho fixes.yaml từ main.tex.
 - CHỈ để đọc: old/new trong fixes.yaml phải chép nguyên văn từ main.tex (dùng số dòng in ra), không chép từ bản này.
 """
@@ -17,6 +17,10 @@ SUBS = [
     (r'\\textbf\{([^{}]*)\}', r'*\1*'), (r'\*\*', ''), (r'~', ' '), (r'[ \t]+', ' '),
     (r'\\underline\{\*([A-D])\*\}\*\. ?\*', r'_\1_.'), (r'\*([A-D])\. ?\*', r'\1.'), (r'\\textit\{([^{}]*)\}', r'\1'), (r'[ \t]+', ' '),
 ]
+# [30g] rút thêm token, CHỈ đổi cách viết (mkfix.gon nhận đủ các dạng này): khoảng trắng trong ngoặc, \\mathrm{d}x -> dx, x^{2} -> x^2, \\( \\) -> $, khung bảng
+GON = [(r'\\begin\{(longtable|tabular\*?|tabularx)\}.*', r'[bảng]'), (r'\\end\{(longtable|tabular\*?|tabularx)\}', r'[/bảng]'), (r'\\(?:hline|endhead|endfirsthead)(?![A-Za-z])', ''),
+       (r'\\mathrm ?\{([A-Za-z]+)\}', r'\1'), (r"\^\{\\prime ?\}|\^\\prime(?![A-Za-z])", "'"), (r'(?<=[(\[{]) +| +(?=[)\]}^_])', ''), (r'([\^_])\{([A-Za-z0-9])\}(?!\d)', r'\1\2'),
+       (r'\*?\[Mức độ (\d)\]\*?', r'[M\1]'), (r'\*([a-h]\))\*', r'\1'), (r'\\[()]', '$')]
 LAB = re.compile(r'^\*?(Câu|Bài tập|Bài|Ví dụ) ?(\d+)')   # [22b] + Bài tập N
 
 
@@ -28,10 +32,15 @@ def view(path):
     for n, l in enumerate(src[start:], start + 1):
         if l.startswith('\\end{document}') or l.startswith('%'): continue
         for a, b in SUBS: l = re.sub(a, b, l)
+        lab = LAB.match(l.strip())
+        for a, b in GON: l = re.sub(a, b, l)
         l = l.strip()
         if not l:
             blank = True; continue
-        if LAB.match(l): out.append(f'\n## {LAB.match(l).group(0).strip("*")} · dòng {n}')
+        if lab:
+            out.append(f'\n## {lab.group(0).strip("*")} · dòng {n}'); l = re.sub(r'^\*?(?:Câu|Bài tập|Bài|Ví dụ) ?\d+\*?[.:]?\*? ?', '', l)   # nhãn đã có ở dòng ##
+            blank = False
+            if not l: continue
         elif blank and out: pass
         blank = False; out.append(l)
     return '\n'.join(out).strip() + '\n'

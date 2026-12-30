@@ -1,0 +1,12 @@
+{
+ "kieu": "ham",
+ "ham": "mkfix_gon",
+ "mo_ta": "[30g] mkfix nhận dạng gọn mới của review_view: dx, x^2, F', $…$",
+ "vao": {
+  "dong": [
+   "+) Ta có: \\(\\int\\limits_{0}^{2}{f\\left( x \\right)\\mathrm{d}x}=3x^{2}-F^{\\prime}\\left( 1 \\right)\\), \\(x_{1}=4\\)."
+  ],
+  "tu": "$x_1=4$"
+ },
+ "ra": "\\(x_{1}=4\\)"
+}

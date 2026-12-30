@@ -25,7 +25,7 @@ def variants(t):
     return list(dict.fromkeys(out))
 
 
-_TOK = [(r'\\text\{([;,:.])\}', None), (r'\\left\\?([(\[{|])', None), (r'\\right\\?([)\]}|.])', None), (r'\\[,;!()]', ''), (r'~', ''), (r'\s+', '')]
+_TOK = [(r'\\text\{([;,:.])\}', None), (r'\\left\\?([(\[{|])', None), (r'\\right\\?([)\]}|.])', None), (r'\\[()]', '$'), (r'\\[,;!]', ''), (r'\\mathrm ?\{([A-Za-z]+)\}', None), (r'\^\{\\prime ?\}|\^\\prime(?![A-Za-z])', "'"), (r'\^\{([A-Za-z0-9])\}', '^'), (r'_\{([A-Za-z0-9])\}', '_'), (r'~', ''), (r'\s+', '')]
 
 
 def gon(t):
@@ -35,7 +35,7 @@ def gon(t):
         for pat, rep in _TOK:
             m = re.compile(pat).match(t, i)
             if m:
-                r = m.group(1) if rep is None else rep
+                r = m.group(1) if rep is None else rep + m.group(1) if rep in ('^', '_') else rep
                 if r == '.' and pat.startswith(r'\\right'): r = ''
                 for ch in r: out.append(ch); pos.append((i, m.end()))
                 i = m.end(); break
@@ -46,7 +46,7 @@ def gon(t):
 
 def tim_gon(lines, lo, hi, tu, thanh=''):
     """tìm `tu` (chép từ review_view / gõ có khoảng trắng) theo dạng gọn trong dòng lo..hi -> (i, chuỗi thô) hoặc None"""
-    g, _ = gon(tu)
+    g, _ = gon(re.sub(r'(\\end\{array\}) \.', r'\1', tu))   # dấu . của \right. mà bản gọn còn giữ
     if not g: return None
     for i in range(lo, hi):
         if lines[i].lstrip().startswith('%'): continue
@@ -82,6 +82,9 @@ def main():
     txt = pathlib.Path(a.main).read_text(encoding='utf-8'); lines = txt.split('\n')
     lo = max(a.line - 1, 0) if a.line else 0
     hi = min(lo + 41, len(lines)) if a.line else len(lines)
+    def mo(t):   # [30g] $…$ (chép từ bản gọn) -> \\( … \\)
+        k = iter(range(10 ** 6)); return re.sub(r'(?<!\\)\$', lambda _: '\\(' if next(k) % 2 == 0 else '\\)', t) if t.count('$') % 2 == 0 else t
+    a.thanh = mo(a.thanh)
     hit = None
     for v in variants(a.tu):
         for i in range(lo, hi):
@@ -95,7 +98,8 @@ def main():
     if not hit:
         die('không thấy %r ở dòng %d–%d' % (a.tu, lo + 1, hi), 'kiểm lại số dòng (review_view in "· dòng N") hoặc chuỗi --tu (chép đúng chữ, dấu)')
     i, v = hit
-    new_v = a.thanh.replace(' ', '~') if v != a.tu and '~' in v else a.thanh
+    if '\\mathrm{d}' in v and '\\mathrm{d}' not in a.thanh: a.thanh = re.sub(r'(?<![A-Za-z\\])d(?=[a-z](?![A-Za-z]))', r'\\mathrm{d}', a.thanh)   # [30g] bản gọn viết dx -> giữ \mathrm{d}x như file
+    new_v = re.sub(r'(\\\(.*?\\\))| ', lambda m: m.group(1) or '~', a.thanh) if v != a.tu and '~' in v else a.thanh   # chỉ thay dấu cách NGOÀI công thức
     fx = pathlib.Path(a.fixes) if a.fixes else None
     code = a.code or next_code(fx)
     desc = a.desc or 'dòng %d: %s → %s' % (i + 1, a.tu, a.thanh)

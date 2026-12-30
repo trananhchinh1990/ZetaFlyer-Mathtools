@@ -1,5 +1,8 @@
 # CHANGELOG — mathdb_tools
 
+## 30g (2026-12-30)
+- tiết kiệm token: (1) `review_view`: bỏ khoảng trắng trong ngoặc, `\mathrm{d}x` → `dx`, `x^{2}` → `x^2`, `\(…\)` → `$…$`, khung bảng → `[bảng]`, không in nhãn câu hai lần; đo bằng bộ đếm token Claude cũ: 3B 32,1 → 27,4 nghìn, 4_4 9,9 → 9,3 nghìn; (2) `mkfix` nhận mọi dạng gọn đó, tự trả `\mathrm{d}`, `\(…\)` về file, không đặt `~` vào trong công thức; (3) SCAN chỉ in tên mục cuối. main.tex giao không đổi. kiemthu +3 ca `30g_mkfix_gon_*`.
+
 ## 30f (2026-12-30)
 - sổ lỗi hình (người dùng chọn A): (1) `kho_hinh.py bac`: người dùng chê hình → lưu bản bị chê + loại lỗi + lời người dùng; `them` tự ghép bản đã duyệt, ghi `kho_hinh/so_loi/<nguồn>.yaml` kèm số hình lấy từ kho; (2) `figflow sosanh` (onepass gọi) chụp bản đang gửi vào `<tên>_hinh_da_gui.json` cạnh gói (không nằm trong zip giao), `them` nhắc hình đã đổi mà chưa ghi lý do; (3) `kho_hinh.py so_loi`: đếm lỗi theo loại (≥ 3 lần ở ≥ 2 tài liệu → xét thành quy tắc), tỉ lệ dùng lại. Nạp sẵn các cặp trước/sau của 29b, 29c lấy từ lịch sử git. kiemthu +1 hàm, +1 ca `30f_so_loi`.
 
