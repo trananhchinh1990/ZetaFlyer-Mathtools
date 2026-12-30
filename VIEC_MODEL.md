@@ -76,6 +76,7 @@ Mỗi hình chỉ có MỘT trong 5 việc. Xét từ trên xuống, dòng đầ
 
 Lối thoát cuối — đã làm việc 3 hoặc 5 mà vẫn CHẶN: `{cat: 11, fallback: imgprint, ly_do: "…", da_thu: "<đường đã thử> — <dòng CHẶN cuối>"}`; hình để ảnh là mục CHỜ NGƯỜI DÙNG (A = vẽ lại phiên sau, B = giữ ảnh → `nguoi_dung_giu_anh: "<lời>"`).
 
+- Máy in `KHO CÙNG DÁNG` / `KHO GẦN TRÙNG` → đọc đề TRƯỚC khi vẽ: mọi số liệu, tên điểm giống hình cũ (lệnh in sẵn nhãn của hình để so) → `python3 tools/kho_hinh.py lap GOI FIG --cfg CFG [--ma <mã sau dấu ~>]`, xong hình đó; khác dù một số → vẽ như thường. Hình lắp vẫn nằm trong PDF so sánh cho người dùng duyệt.
 - `goi_y` có "TRÙNG BYTE với FIGa" → vẽ FIGa trước, hình kia khai GIỐNG HỆT FIGa (không đo lại); `cat: tay` thì `file:` trỏ cùng một file: `FIG006: {cat: tay, file: tay/FIG002.tex}`.
 - Script/tệp sinh hình tự viết đặt trong `CFG/` (không để ở /tmp — mất khi chuyển lại).
 - Hình g0/sgk: mỗi `goc_vuong` trong spec → một dòng `quan_he_kiem` vuông góc lấy TỪ ĐỀ/LỜI GIẢI (không suy từ hình vừa vẽ; thiếu → CHẶN).

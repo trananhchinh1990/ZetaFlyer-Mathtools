@@ -1,0 +1,30 @@
+{
+ "kieu": "ham",
+ "ham": "kho_dang",
+ "mo_ta": "[30e] kho hình: ảnh cũ đổi cỡ / thêm lề, đề chỉ khác trình bày, đổi số liệu, hai hình cùng dáng, lệnh lap",
+ "vao": {
+  "de": "Cho tam giác ABC vuông tại A, AB = 6 cm, AC = 8 cm.",
+  "de_trinh_bay": "\\textbf{Câu 7.}\\quad (THPT A 2026) Cho tam giác \\text{ABC} vuông tại A, $AB = 6$ cm, \\(AC = 8\\) cm",
+  "de_doi": "Cho tam giác ABC vuông tại A, AB = 9 cm, AC = 12 cm.",
+  "tikz": "\\begin{tikzpicture}\\draw (0,0)--(0,2)--(3,0)--cycle;\\end{tikzpicture}\n"
+ },
+ "ra": {
+  "thu_nho": "kho",
+  "them_le": "kho",
+  "phong_them_le": "kho",
+  "de_chi_khac_trinh_bay": "kho",
+  "doi_de": [
+   null,
+   true
+  ],
+  "lap": [
+   "kho",
+   true
+  ],
+  "hai_hinh_cung_dang_khong_tu_chon": null,
+  "cung_hinh_nap_hai_co_anh": [
+   2,
+   "kho"
+  ]
+ }
+}

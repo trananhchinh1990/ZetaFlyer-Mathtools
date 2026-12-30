@@ -1,5 +1,9 @@
 # CHANGELOG — mathdb_tools
 
+## 30e (2026-12-30)
+- kho hình, tra cứu: (1) vân tay DÁNG `vt` (nét lớn, cắt sát nét, 24×24 ô): ảnh cũ đổi cỡ, nén JPEG, thêm/cắt lề vẫn nhận ra; đúng đề + đúng một hình cùng dáng (hình thứ hai kém ≥ 0,1) → lắp bản đã duyệt (`cat: kho`), còn lại chỉ gợi ý; 409 mục cũ điền `vt` từ bản vẽ đã duyệt (`kho_hinh.py vt`), mục nạp mới lấy từ ảnh gốc; (2) mã đề nới `de2` (bỏ định dạng, nhãn câu, nguồn đề; giữ mọi số, tên điểm, từ), chỉ có ở mục nạp từ bản này; (3) `kho_hinh.py lap`: model đọc đề thấy số liệu giống hệt thì lắp bằng một lệnh, vẫn qua so sánh và người dùng duyệt; (4) khi có hình khớp, in `KHO: a/b hình lấy từ kho` để đo hiệu quả; đọc kho bằng CSafeLoader.
+- Đo trên 34 ảnh gốc còn trong repo, giả lập thu 70%, thêm lề, bản in PDF: cũ 0/34 khớp; mới 32–33/34 tìm đúng hình. kiemthu +1 hàm, +1 ca `30e_kho_dang`.
+
 ## 30d (2026-12-30)
 - Bản giao có cấu trúc (người dùng duyệt bản in 4_4, 3B): (1) `ban_giao.py` (mới, pack tự gọi): phương án → `\mdphuongan`, ý Đúng/Sai → `\mdmenhde`, dòng "Đáp án:" của câu trả lời ngắn → `\mdchigv`; đề không còn gạch chân, đáp án chỉ ở `%[answer]`; ý e)–h) → a)–d) cả đề và lời giải, ghi `%[change A#]`; thêm `%[muc_do]`; câu không chắc giữ kiểu cũ và báo lý do; đọc lại sau khi đổi, khác nội dung thì không đổi. (2) mathdb.sty 2.2: `\begin{ex}` tự đọc `%[answer]`, gạch chân mọi ý đúng ở bản giáo viên; `\mathdbhocsinh` = bản học sinh. `\choice` giữ nghĩa cũ. (3) `de_hoc_sinh.py` in được cả gói cũ và mới (trước: chặn 4_4 và 3B vì gạch chân). (4) `doc_cau`, `mathdb_index`, `mathdb_get` đọc cả hai kiểu. (5) kiemthu: +1 ca `30d_ban_giao`; ghi lại chuẩn 3B, 4_4, 23b_de_hs, 30c_doc_cau (đổi cách ghi, nội dung toán không đổi).
 
