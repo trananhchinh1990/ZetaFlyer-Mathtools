@@ -1,0 +1,71 @@
+dhash: 2d024d0cb5386566cd448444dd44dd44dd44dd44dc44c946d94cd051cc64b068
+ti_le: 1.299
+muc:
+- de: ff297c15a3e3
+  de2: 33e590cf4e43
+  nguon: L12_C2_2_1 FIG002
+  duyet: ok, nhap nhom 1
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[font=\small,line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PB) at (1.7051,4.2659);
+
+    \coordinate (PC) at (5.09,4.2722);
+
+    \coordinate (PA) at (0.0111,3.4083);
+
+    \coordinate (PD) at (3.396,3.4146);
+
+    \coordinate (PAp) at (0,0);
+
+    \coordinate (PDp) at (3.3849,0.0063);
+
+    \coordinate (PCp) at (5.0789,0.8636);
+
+    \coordinate (PBp) at (1.694,0.8573);
+
+    \draw[thick] (PB)--(PC);
+
+    \draw[thick] (PB)--(PA);
+
+    \draw[thick] (PC)--(PD);
+
+    \draw[thick] (PA)--(PD);
+
+    \draw[thick] (PC)--(PCp);
+
+    \draw[thick] (PD)--(PDp);
+
+    \draw[thick] (PA)--(PAp);
+
+    \draw[thick] (PAp)--(PDp);
+
+    \draw[thick] (PDp)--(PCp);
+
+    \draw[->,semithick,red!80!black,dashed] (PBp)--(PB);
+
+    \draw[->,semithick,red!80!black,dashed] (PBp)--(PCp);
+
+    \draw[->,semithick,red!80!black,dashed] (PBp)--(PAp);
+
+    \node at (1.596,4.5149) {$B$};
+
+    \node at (5.2972,4.5149) {$C$};
+
+    \node at (-0.2705,3.2495) {$A$};
+
+    \node at (3.6838,3.2495) {$D$};
+
+    \node at (-0.3021,-0.1038) {$A''$};
+
+    \node at (3.5889,-0.1987) {$D''$};
+
+    \node at (5.3605,0.9718) {$C''$};
+
+    \node at (1.4378,0.9718) {$B''$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.189:0000005eb8888888888888ff00002bb9a000000000004d880008d40240000000001bc30804d800000000000006e50008bf97777887777777c9100008b88888888888888b7000000880000000000000086000000880000000000000086000000880000000000000086000000880000000000000086000000880000000000000086000000880000000000000086000000880000000000000086000000880000000000000086000000880000000000000086000000880000000000000086000000880000000000000086000000880000000000000086000000880000000000000088000009b8000000000000008800001fc800000000000000860007e508000000000000008604c9100a4000000000000087ac30000fc8888888888888bf6000000

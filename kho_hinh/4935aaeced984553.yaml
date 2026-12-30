@@ -1,0 +1,57 @@
+dhash: 0200ab480b40a692a8d25a263230363432a434a02420ad20b1a0b44080a484a0
+ti_le: 1.647
+muc:
+- de: 1664ab51e5c1
+  de2: 12d620a935c9
+  nguon: L12_C2_2_1 FIG008
+  duyet: ok, nhap nhom 1
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[font=\small,line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PB) at (2.2166,3.5299);
+
+    \coordinate (PA) at (0.4559,2.6589);
+
+    \coordinate (PC) at (4.43,2.6589);
+
+    \coordinate (PAp) at (0,0);
+
+    \coordinate (PCp) at (3.9741,0);
+
+    \coordinate (PBp) at (1.7607,0.8709);
+
+    \draw[thick,dashed] (PB)--(PBp);
+
+    \draw[thick,dashed] (PAp)--(PBp);
+
+    \draw[thick,dashed] (PBp)--(PCp);
+
+    \draw[thick] (PA)--(PB);
+
+    \draw[thick] (PB)--(PC);
+
+    \draw[thick] (PA)--(PC);
+
+    \draw[thick] (PAp)--(PCp);
+
+    \draw[thick] (PC)--(PCp);
+
+    \draw[->,semithick,red!80!black] (PA)--(PAp);
+
+    \node at (-0.4968,3.0362) {$A(1;0;2)$};
+
+    \node at (2.6788,3.8537) {$B(3;2;5)$};
+
+    \node at (5.477,2.9419) {$C(7;-3;9)$};
+
+    \node at (-0.6225,-0.3908) {$A''(5;0;1)$};
+
+    \node at (1.4211,1.024) {$B''$};
+
+    \node at (4.3451,-0.2965) {$C''$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.231:00000000006ff81000000000000000003cb528f81000000000000009d4000018f8100000000005d90000000018f810000002bc30000000000018f810007fb6666678666666666ef800d88888888988888888888d01a00000000000000000000e06800000000000000000000f08700000000000000000000b0850000000000000000000280a20000000000000000000680e00000000000000000000880f00000000000000000000840c00000000000000000000a13900000000000000000000f06800000000000000000000e08700000000000000000001a0840000000000000000000480a10000000000000000000780e00000000000000000000870f00000000000000000000930f00000000000000000000c00f8888888888888888888bf00

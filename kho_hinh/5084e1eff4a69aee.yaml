@@ -1,0 +1,95 @@
+dhash: 080850185912b0706b28c9e8d4cd5cad47246e646ca42828b232b434a0302000
+ti_le: 1.158
+muc:
+- de: 5f579df7a0b4
+  de2: 79189fd5372c
+  nguon: L12_C2_1_1B FIG045
+  duyet: ok, nhap nhom 1
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PA) at (0.5425,0);
+
+    \coordinate (PB) at (3.6089,0);
+
+    \coordinate (PAp) at (0,2.5501);
+
+    \coordinate (PDp) at (0.8911,3.6299);
+
+    \coordinate (PD) at ($(PA)+(PDp)-(PAp)$); %
+
+    \coordinate (PC) at ($(PB)+(PD)-(PA)$); %
+
+    \coordinate (PBp) at ($(PAp)+(PB)-(PA)$); %
+
+    \coordinate (PCp) at ($(PBp)+(PDp)-(PAp)$); %
+
+    \coordinate (PG) at ($(PA)!2/3!($(PBp)!0.5!(PDp)$)$); %
+
+    \coordinate (PK) at ($(PA)!0.5!(PBp)$); %
+
+    \draw[semithick,dashed] (PAp)--(PG);
+
+    \draw[semithick,dashed] (PG)--(PC);
+
+    \draw[semithick,dashed] (PD)--(PC);
+
+    \draw[semithick,dashed] (PD)--(PA);
+
+    \draw[semithick,dashed] (PDp)--(PD);
+
+    \draw[semithick,dashed] (PDp)--(PA);
+
+    \draw[semithick,dashed] (PDp)--(PG);
+
+    \draw[semithick,dashed] (PG)--(PK);
+
+    \draw[semithick] (PA)--(PB);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PAp)--(PBp);
+
+    \draw[semithick] (PBp)--(PCp);
+
+    \draw[semithick] (PCp)--(PDp);
+
+    \draw[semithick] (PDp)--(PAp);
+
+    \draw[semithick] (PA)--(PAp);
+
+    \draw[semithick] (PB)--(PBp);
+
+    \draw[semithick] (PC)--(PCp);
+
+    \draw[semithick] (PDp)--(PBp);
+
+    \draw[semithick] (PA)--(PK);
+
+    \draw[semithick] (PK)--(PBp);
+
+    \foreach \p in {PG} \fill (\p) circle (1.1pt);
+
+    \node at (0.5504,-0.3407) {$A$};
+
+    \node at (3.6168,-0.3407) {$B$};
+
+    \node at (-0.2752,2.516) {$A''$};
+
+    \node at (0.8518,3.8789) {$D''$};
+
+    \node at (1.1008,1.0483) {$D$};
+
+    \node at (4.7831,1.0614) {$C$};
+
+    \node at (3.4333,2.516) {$B''$};
+
+    \node at (3.9706,3.892) {$C''$};
+
+    \node at (1.7036,2.2277) {$G$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.226:0000dfe8888888888888e800000a508c400000000005b900004b0002ca100000001d1e0001d1000005e6000000b40c000a5000000009c40005a008104b00000000003c911d100860e43383333333338fb5000480c8888abd8888888bf0000090a00001330000003cc00000e0e0000000000001d2810000c0b000000000000c4087000082830000000000970048000086770000000005d1000900004838000000003c00000e00000a0b00000006d200000c20000e0e0000000d4000000820000c0a000000a90000000a70000b08300005b30000000680001d0680004c0000000000a000b4028001d20000000000e005a000b00c400000000000b01d1000e0c600000000000083b40000a8a00000000000007ca000008f888888888888889d1000

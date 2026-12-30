@@ -1,0 +1,57 @@
+dhash: 030005000b2016902d401b607334a75a43089604ce1e32709ac42e0812200680
+ti_le: 0.926
+muc:
+- de: 640f986663d6
+  de2: d642bf5f5403
+  nguon: L12_C2_1_2B FIG014
+  duyet: ok, nhap nhom 1
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PA) at (3.5338,7.4277);
+
+    \coordinate (PB) at (0,2.6672);
+
+    \coordinate (PD) at (7,2.5209);
+
+    \coordinate (PC) at (3.0611,0);
+
+    \draw[semithick,dashed] (PB)--(PD);
+
+    \draw[semithick] (PA)--(PB);
+
+    \draw[semithick] (PA)--(PC);
+
+    \draw[semithick] (PA)--(PD);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PC)--(PD);
+
+    \draw[thin] ($($(PA)!0.5!(PB)$)!0.09cm!90:(PB)$)--($($(PA)!0.5!(PB)$)!0.09cm!-90:(PB)$);
+
+    \draw[thin] ($($(PA)!0.5!(PC)$)!0.09cm!90:(PC)$)--($($(PA)!0.5!(PC)$)!0.09cm!-90:(PC)$);
+
+    \draw[thin] ($($(PA)!0.5!(PD)$)!0.09cm!90:(PD)$)--($($(PA)!0.5!(PD)$)!0.09cm!-90:(PD)$);
+
+    \draw[thin] ($($(PB)!0.5!(PC)$)!0.09cm!90:(PC)$)--($($(PB)!0.5!(PC)$)!0.09cm!-90:(PC)$);
+
+    \draw[thin] ($($(PC)!0.5!(PD)$)!0.09cm!90:(PD)$)--($($(PC)!0.5!(PD)$)!0.09cm!-90:(PD)$);
+
+    \draw[thin] ($($(PB)!0.5!(PD)$)!0.09cm!90:(PD)$)--($($(PB)!0.5!(PD)$)!0.09cm!-90:(PD)$);
+
+    \foreach \p in {PA,PB,PD,PC} \fill (\p) circle (1.1pt);
+
+    \node at (3.5675,7.9341) {$A$};
+
+    \node at (-0.4952,2.6334) {$B$};
+
+    \node at (7.4277,2.3746) {$D$};
+
+    \node at (3.0611,-0.4614) {$C$};
+
+    \end{tikzpicture}%
+
+    '
+vt: 0.941:000000000009c0000000000000000000005ff600000000000000000003d87c4000000000000000000d4843d10000000000000000b508205b0000000000000007a009000a600000000000004c000b0000c4000000000002e2000d00004f10000000002c40000e000016b000000000aa00000f000000a600000006b000000d0000000c4000004c0000002b00000003d10001d20000004a000000005b000c4000000028000000000a60b800000000480000000000c4fd100000008f60000000004f1b90000000880000000007d7009b1000008600000004d8000005c2000084000001ab200000004f60008200057d400000000003c60090004d900000000000000ba0b02ab200000000000000007ce7d400000000000000000004f8000000000000

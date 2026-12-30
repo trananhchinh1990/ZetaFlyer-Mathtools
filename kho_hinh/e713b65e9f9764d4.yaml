@@ -1,0 +1,83 @@
+dhash: 06810a0e163e0ce4398c5c7c7014a8a568a86a695050c160c84880d082900a80
+ti_le: 1.005
+muc:
+- de: 8e1394aaff84
+  de2: 9b0c6a888814
+  nguon: L12_C2_4_0 FIG002
+  duyet: ok, nhap nhom 1
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PAp) at (0,0.007);
+
+    \coordinate (PBp) at (2.5083,0);
+
+    \coordinate (PDp) at (1.107,1.6815);
+
+    \coordinate (PCp) at (3.6153,1.6745);
+
+    \coordinate (PA) at (0.7847,2.5363);
+
+    \coordinate (PB) at (3.293,2.5293);
+
+    \coordinate (PD) at (1.8917,4.2108);
+
+    \coordinate (PC) at (4.4,4.2038);
+
+    \coordinate (PM) at (4.0146,2.9497);
+
+    \draw[semithick,dashed] (PD)--(PDp);
+
+    \draw[semithick,dashed] (PDp)--(PAp);
+
+    \draw[semithick,dashed] (PDp)--(PCp);
+
+    \draw[semithick,dashed] (PA)--(PM);
+
+    \draw[semithick] (PA)--(PB);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PC)--(PD);
+
+    \draw[semithick] (PD)--(PA);
+
+    \draw[semithick] (PA)--(PAp);
+
+    \draw[semithick] (PB)--(PBp);
+
+    \draw[semithick] (PAp)--(PBp);
+
+    \draw[semithick] (PBp)--(PCp);
+
+    \draw[semithick] (PA)--(PC);
+
+    \draw[semithick] (PC)--(PM);
+
+    \draw[semithick] (PM)--(PCp);
+
+    \foreach \p in {PAp,PBp,PDp,PCp,PA,PB,PD,PC,PM} \fill (\p) circle (1.1pt);
+
+    \node[inner sep=1.5pt,anchor=north east] at (PAp) {$A''$};
+
+    \node[inner sep=1.5pt,anchor=north west] at (PBp) {$B''$};
+
+    \node[inner sep=1.5pt,anchor=south east] at (PDp) {$D''$};
+
+    \node[inner sep=1.5pt,anchor=north west] at (PCp) {$C''$};
+
+    \node[inner sep=1.5pt,anchor=south east] at (PA) {$A$};
+
+    \node[inner sep=1.5pt,anchor=north west] at (PB) {$B$};
+
+    \node[inner sep=1.5pt,anchor=south east] at (PD) {$D$};
+
+    \node[inner sep=1.5pt,anchor=south west] at (PC) {$C$};
+
+    \node[inner sep=1.5pt,anchor=west] at (PM) {$M$};
+
+    \end{tikzpicture}%
+
+    '
+vt: 1.038:0000000004c88888888889ff000000000c30000000029ccc0000000095000000029c42f800000003c0000003ab400cc20000000c200003ab300068e0000000670004ba300001d380000002c004ba2000000a485000000b45d9200000004f9f0000005dcb5000000000d11a000000ffffdbbb88888c50770000048001000000000e00b10000083000000000003800c000000e000000000000850680000029000000000000d00920000086000000000001a01d000000c000000000000770b4000000b000000000000a15900000067000000000000d1c0000000910000000000058950000000d00000000000087b000000048000000000000ed1000000084000000000002f600000000e0000000000008c000000000fbbbbb8888888d2000000000

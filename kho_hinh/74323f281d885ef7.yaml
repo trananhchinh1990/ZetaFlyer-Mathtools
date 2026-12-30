@@ -1,0 +1,55 @@
+dhash: 050005200b2016500d4829605334b75a6308d354ce1c62319a602e0816200a00
+ti_le: 0.865
+muc:
+- de: f2954be0c016
+  de2: e2ee41b76952
+  nguon: L12_C2_1_2B FIG015
+  duyet: ok, nhap nhom 1
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PS) at (3.6558,8.0905);
+
+    \coordinate (PA) at (0,2.6588);
+
+    \coordinate (PC) at (7,2.5134);
+
+    \coordinate (PB) at (3.0534,0);
+
+    \draw[semithick,dashed] (PA)--(PC);
+
+    \draw[semithick] (PS)--(PA);
+
+    \draw[semithick] (PS)--(PB);
+
+    \draw[semithick] (PS)--(PC);
+
+    \draw[semithick] (PA)--(PB);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[thin] ($($(PS)!0.5!(PA)$)!0.09cm!90:(PA)$)--($($(PS)!0.5!(PA)$)!0.09cm!-90:(PA)$);
+
+    \draw[thin] ($($(PS)!0.5!(PB)$)!0.09cm!90:(PB)$)--($($(PS)!0.5!(PB)$)!0.09cm!-90:(PB)$);
+
+    \draw[thin] ($($(PS)!0.5!(PC)$)!0.09cm!90:(PC)$)--($($(PS)!0.5!(PC)$)!0.09cm!-90:(PC)$);
+
+    \draw[thin] ($($(PA)!0.5!(PB)$)!0.09cm!90:(PB)$)--($($(PA)!0.5!(PB)$)!0.09cm!-90:(PB)$);
+
+    \draw[thin] ($($(PA)!0.5!(PC)$)!0.09cm!90:(PC)$)--($($(PA)!0.5!(PC)$)!0.09cm!-90:(PC)$);
+
+    \foreach \p in {PS,PA,PC,PB} \fill (\p) circle (1.1pt);
+
+    \node at (3.6766,8.5994) {$S$};
+
+    \node at (-0.4985,2.5549) {$A$};
+
+    \node at (7.4258,2.3472) {$C$};
+
+    \node at (3.0223,-0.5401) {$B$};
+
+    \end{tikzpicture}%
+
+    '
+vt: 0.867:000000000003f2000000000000000000000dec00000000000000000000b5b880000000000000000006a180c400000000000000004c04803d0000000000000001e2068007900000000000000c40087000c400000000000098000860002f200000000007b00008300008a0000000003d400009100000b500000000c400000b0000001e1000000b5000000e00000005b000006a0000000f00000000a50004c00000003d000000000d201e200000000b0000000004c0cb0000000028000000000097af100000006b40000000006f05d300000078000000005d80003c600000870000003ca1000000ab20008500002ab30000000008c300820008c40000000000003d509006d60000000000000000bac5d800000000000000000006fa100000000000
