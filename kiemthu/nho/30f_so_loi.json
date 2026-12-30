@@ -1,0 +1,39 @@
+{
+ "kieu": "ham",
+ "ham": "so_loi",
+ "mo_ta": "[30f] sổ lỗi hình: chê, sửa, duyệt, ghi muộn, quên ghi, còn treo",
+ "vao": {
+  "cu": "\\begin{tikzpicture}\\draw (0,0)--(0,2)--(3,0)--cycle;\\node at (1,1) {$A$};\\end{tikzpicture}\n",
+  "moi": "\\begin{tikzpicture}\\draw (0,0)--(0,2)--(3,0)--cycle;\\node at (0,2.3) {$A$};\\end{tikzpicture}\n",
+  "loi": "nhãn A đè nét"
+ },
+ "ra": {
+  "thieu_loi_thi_khong_ghi": true,
+  "ghi_truoc_khi_sua": [
+   [
+    "FIG001",
+    "nhan",
+    true,
+    true
+   ]
+  ],
+  "con_treo": [
+   "FIG002"
+  ],
+  "so_hinh": 2,
+  "quen_ghi_thi_nhac": true,
+  "ghi_muon": [
+   [
+    "FIG001",
+    "nhan",
+    true,
+    true
+   ]
+  ],
+  "tong_ket": [
+   true,
+   true
+  ],
+  "tra_khong_vuong_so_loi": true
+ }
+}

@@ -2,6 +2,8 @@
 """KHO HÌNH ĐÃ DUYỆT (kho_hinh/): gặp lại hình cũ thì dùng lại, không vẽ lại.
   python3 tools/kho_hinh.py tra  GOI --cfg CFG        (dung.py goi_y / lam tự gọi)
   python3 tools/kho_hinh.py lap  GOI FIG005 --cfg CFG [--ma <mã kho>]       (ảnh cùng dáng, máy không chắc đề: model ĐÃ đọc, số liệu + tên điểm giống hệt -> lắp bản đã duyệt; vẫn phải qua so sánh)
+  python3 tools/kho_hinh.py bac  GOI FIG005 --cfg CFG --loai nhan --loi "<lời người dùng>"   (người dùng chê hình: chạy TRƯỚC khi sửa; `them` tự ghép bản đã sửa -> kho_hinh/so_loi/)
+  python3 tools/kho_hinh.py so_loi                                        (đếm lỗi theo loại, tỉ lệ hình lấy từ kho)
   python3 tools/kho_hinh.py vt                                            (bảo trì: điền vân tay dáng cho mục còn thiếu, tính từ bản vẽ đã duyệt)
   python3 tools/kho_hinh.py them GOI --cfg CFG --nguon MÃ --duyet "<lời duyệt của người dùng>" [--bo FIG002,FIG005]   (chỉ sau khi NGƯỜI DÙNG duyệt)
 Mọi đường vẽ đều lưu: dung.py -> khai báo + TikZ; đường khác -> chính bản TikZ/bảng (lắp lại bằng figplan `cat: kho`, chỉ khi đúng đề).
@@ -204,7 +206,7 @@ def them(pkg, cfg, nguon, duyet, loai_ra=()):
         with tempfile.TemporaryDirectory() as td:
             (pathlib.Path(td) / 'main.tex').write_text(day, encoding='utf-8'); de = DG.de_bai(pathlib.Path(td)); nc = chu_quanh(pathlib.Path(td))
     else: de = DG.de_bai(khoa_pkg); nc = chu_quanh(khoa_pkg)
-    KHO.mkdir(exist_ok=True); n = {'ve': 0, 'giu_goc': 0, 'tex': 0, 'anh_in': 0}; bo, gop, khong_khoa = [], [], []
+    KHO.mkdir(exist_ok=True); da = {}; n = {'ve': 0, 'giu_goc': 0, 'tex': 0, 'anh_in': 0}; bo, gop, khong_khoa = [], [], []
     for p in sorted((khoa_pkg / 'media' / 'fig').glob('FIG*.*')):
         f = p.stem; v_fp = fp.get(f) or {}; giu = v_fp.get('giu_goc'); tex = pkg / 'fig' / f'{f}.tex'
         if f in loai_ra or v_fp.get('cat') == 'bo': continue
@@ -235,10 +237,11 @@ def them(pkg, cfg, nguon, duyet, loai_ra=()):
         vt = van_dang(p)
         if vt: e['vt'] = vt                                                  # tính từ ảnh gốc (thay bản tính từ hình vẽ nếu có)
         e.pop('vt_tu', None); e['muc'] = [m for m in e['muc'] if not (m['de'] == muc['de'] and m['loai'] == muc['loai'] and (muc['de'] or m['nguon'] == muc['nguon']))] + [muc]
-        (KHO / f'{ma}.yaml').write_text(yaml.safe_dump(e, allow_unicode=True, sort_keys=False, width=200), encoding='utf-8'); n[muc['loai']] += 1
+        (KHO / f'{ma}.yaml').write_text(yaml.safe_dump(e, allow_unicode=True, sort_keys=False, width=200), encoding='utf-8'); n[muc['loai']] += 1; da[f] = muc
     print(f'kho: thêm {n["ve"]} hình vẽ theo khai báo, {n["tex"]} bản TikZ/bảng, {n["giu_goc"]} ảnh giữ gốc, {n["anh_in"]} ảnh làm sạch' + (f'; bỏ qua {len(bo)} (CHƯA vào kho): {", ".join(bo)}' if bo else '')
           + (f'; {len(khong_khoa)} hình không xác định được đề: có lưu, không tự lắp lại: {",".join(khong_khoa)}' if khong_khoa else '')
           + (f'; {len(gop)} hình trùng ảnh + đề gộp vào mục đã có (số mục trong kho ít hơn số hình): {",".join(gop)}' if gop else ''))
+    if da: ghi_so(pkg, cfg, nguon, len(co), sum(1 for f in co if (fp.get(f) or {}).get('cat') == 'kho' or (plan.get(f) or {}).get('tu_kho')), da)
 
 
 def tra(pkg, cfg):
@@ -325,6 +328,77 @@ def lap(pkg, cfg, f, ma):
     print(f'{f}: lắp bản đã duyệt của {m["nguon"]}. Nhãn trong hình: {" ".join(dict.fromkeys(re.findall(r"[{](.*?)[}];", chr(10).join(l for l in m["tex"].split(chr(10)) if "node" in l))))[:300]}\n  so từng nhãn, số với đề; khác -> bỏ, vẽ như thường. LỆNH TIẾP: figflow run, rồi gửi PDF so sánh cho người dùng')
 
 
+LOAI_LOI = {'nhan': 'nhãn, số đo đặt sai chỗ / đè nét', 'net': 'nét liền/đứt, thiếu/thừa nét', 'truc': 'hệ trục', 'bo_cuc': 'hướng nhìn, tỉ lệ, hai nét trùng nhau, điểm trông thẳng hàng',
+            'ky_hieu': 'góc vuông, vạch bằng nhau, mũi tên, điểm', 'mau': 'màu, miền tô', 'sai_de': 'hình không đúng đề / sai toán', 'khac': 'khác'}
+
+
+def _bay_gio(pkg, cfg, f):
+    """bản đang có của hình: {khai?, tex?}"""
+    import cfg_yaml; v = (cfg_yaml.doc(cfg / 'dung.yaml') or {}).get(f) if cfg and (cfg / 'dung.yaml').exists() else None
+    q = pkg / 'fig' / f'{f}.tex'; t = q.read_text(encoding='utf-8') if q.exists() else ''
+    return {**({'khai': _sach(v)} if v else {}), **({'tex': ban_chu(t)} if t and '\\includegraphics' not in t else {})}
+
+
+def tep_gui(pkg):
+    pkg = pathlib.Path(pkg).resolve(); return pkg.parent / (re.sub(r'_V\d+$', '', pkg.name) + '_hinh_da_gui.json')
+
+
+def ghi_gui(pkg, cfg, figs):
+    """figflow sosanh gọi: chụp bản ĐANG GỬI người dùng xem (tối đa 4 bản khác nhau mỗi hình) — phòng khi model sửa trước rồi mới nhớ ghi lỗi"""
+    q = tep_gui(pkg); d = json.loads(q.read_text(encoding='utf-8')) if q.exists() else {}
+    for f in figs:
+        b = _bay_gio(pathlib.Path(pkg), cfg, f)
+        if b and (d.get(f) or [None])[-1] != json.loads(json.dumps(b, default=str)): d[f] = ((d.get(f) or []) + [b])[-4:]
+    if d: q.write_text(json.dumps(d, ensure_ascii=False, default=str), encoding='utf-8')
+
+
+def bac(pkg, cfg, f, loai, loi):
+    if loai not in LOAI_LOI: sys.exit('bac: --loai phải là ' + ' | '.join(f'{k} ({v})' for k, v in LOAI_LOI.items()))
+    if len(loi.strip()) < 3 or loi.startswith('<'): sys.exit('bac: thiếu --loi "<lời người dùng, chép nguyên>"')
+    gui = json.loads(tep_gui(pkg).read_text(encoding='utf-8')) if tep_gui(pkg).exists() else {}
+    truoc = (gui.get(f) or [None])[-1] or _bay_gio(pkg, cfg, f)
+    if not truoc: sys.exit(f'bac: {f} chưa có bản vẽ nào để lưu')
+    q = cfg / 'bac.yaml'; L = (yaml.safe_load(q.read_text(encoding='utf-8')) or []) if q.exists() else []
+    if any(x['hinh'] == f and x['loi'] == loi.strip() for x in L): print(f'{f}: lỗi này đã ghi'); return
+    L.append(dict(hinh=f, loai=loai, loi=loi.strip()[:300], truoc=truoc)); cfg.mkdir(parents=True, exist_ok=True)
+    q.write_text(yaml.safe_dump(L, allow_unicode=True, sort_keys=False, width=200), encoding='utf-8')
+    print(f'{f}: đã lưu bản bị chê ({loai}). Giờ sửa hình, gửi lại; `them` tự ghép bản đã duyệt')
+
+
+def ghi_so(pkg, cfg, nguon, so_hinh, tu_kho, duyet):
+    """`them` gọi sau khi nạp. duyet: {FIG: mục kho đã duyệt}. Ghép bản bị chê + bản được duyệt -> kho_hinh/so_loi/<nguồn>.yaml; hình còn treo giữ lại trong CFG/bac.yaml"""
+    q = cfg / 'bac.yaml'; L = (yaml.safe_load(q.read_text(encoding='utf-8')) or []) if q.exists() else []; con, xong = [], []
+    gui = json.loads(tep_gui(pkg).read_text(encoding='utf-8')) if tep_gui(pkg).exists() else {}; khac_ = lambda f, t: [b for b in gui.get(f) or [] if b.get('tex') and b['tex'] != t]
+    for x in L:
+        m = duyet.get(x['hinh'])
+        if not m: con.append(x); continue
+        sau = {k: m[k] for k in ('khai', 'tex', 'giu_goc') if k in m}
+        if 'tex' in sau: sau['tex'] = ban_chu(sau['tex'])
+        if x['truoc'].get('tex') and x['truoc']['tex'] == sau.get('tex'):    # ghi lỗi sau khi đã sửa và gửi lại: lấy bản gửi trước đó
+            k = khac_(x['hinh'], sau['tex']); x = dict(x, truoc=k[-1] if k else {})
+        xong.append(dict(x, sau=sau))
+    s = KHO / 'so_loi' / (re.sub(r'[^\w.-]', '_', nguon) + '.yaml'); s.parent.mkdir(parents=True, exist_ok=True)
+    e = (yaml.safe_load(s.read_text(encoding='utf-8')) or {}) if s.exists() else {}
+    cu = [x for x in e.get('loi') or [] if not any((x['hinh'], x['loi']) == (y['hinh'], y['loi']) for y in xong)]
+    s.write_text(yaml.safe_dump(dict(nguon=nguon, so_hinh=so_hinh, tu_kho=tu_kho, loi=cu + xong), allow_unicode=True, sort_keys=False, width=200), encoding='utf-8')
+    if q.exists(): q.write_text(yaml.safe_dump(con, allow_unicode=True, sort_keys=False, width=200), encoding='utf-8')
+    print(f'sổ lỗi: +{len(xong)} lỗi, {tu_kho}/{so_hinh} hình lấy từ kho' + (f'; còn treo (chưa duyệt): {",".join(x["hinh"] for x in con)}' if con else ''))
+    quen = [f for f, m in duyet.items() if 'tex' in m and khac_(f, ban_chu(m['tex'])) and not any(x['hinh'] == f for x in L)]
+    if quen: print(f'  hình đã đổi sau khi xuất PDF so sánh mà CHƯA ghi lý do: {",".join(quen)} -> người dùng chê thì chạy `bac` (máy còn giữ bản đã gửi) rồi `them` lại')
+
+
+def so_loi():
+    import collections; D = [yaml.safe_load(p.read_text(encoding='utf-8')) for p in sorted((KHO / 'so_loi').glob('*.yaml'))]
+    n = collections.Counter(); tl = collections.defaultdict(set); vd = {}
+    for d in D:
+        for x in d.get('loi') or []: n[x['loai']] += 1; tl[x['loai']].add(d['nguon']); vd.setdefault(x['loai'], []).append(f'{d["nguon"]} {x["hinh"]}: {x["loi"]}')
+    for k, c in n.most_common():
+        print(f'{k} ({LOAI_LOI[k]}): {c} lần, {len(tl[k])} tài liệu' + ('  <- ĐỦ để xét thành quy tắc: đọc lại các lời dưới, lỗi có cùng một nguyên nhân không' if c >= 3 and len(tl[k]) >= 2 else ''))
+        for v in vd[k][-5:]: print('   ' + v[:160])
+    T = [d for d in D if d.get('so_hinh')]; a, b = sum(d['tu_kho'] for d in T), sum(d['so_hinh'] for d in T)
+    print(f'dùng lại: {a}/{b} hình lấy từ kho ở {len(T)} tài liệu' + (f' ({100 * a / b:.0f}%)' if b else ' (chưa có số liệu)') + ('; đủ 10 tài liệu: người dùng quyết có nạp tiếp đại trà không (mốc 5%)' if len(T) >= 10 else ''))
+
+
 def dien_vt():
     """điền `vt` cho mục cũ: biên dịch bản vẽ đã duyệt rồi lấy vân tay (kho không giữ ảnh gốc)"""
     import subprocess, shutil; n = 0
@@ -345,9 +419,11 @@ def dien_vt():
 def main():
     a = sys.argv[1:]; g = lambda k: a[a.index(k) + 1] if k in a else None
     if a[:1] == ['vt']: return dien_vt()
-    if len(a) < 2 or a[0] not in ('tra', 'them', 'lap') or not g('--cfg'): sys.exit(__doc__)
+    if a[:1] == ['so_loi']: return so_loi()
+    if len(a) < 2 or a[0] not in ('tra', 'them', 'lap', 'bac') or not g('--cfg'): sys.exit(__doc__)
     pkg, cfg = pathlib.Path(a[1]), pathlib.Path(g('--cfg'))
     if a[0] == 'tra': tra(pkg, cfg)
+    elif a[0] == 'bac': bac(pkg, cfg, a[2], g('--loai') or '', g('--loi') or '')
     elif a[0] == 'lap': lap(pkg, cfg, a[2], g('--ma'))
     else: them(pkg, cfg, g('--nguon') or pkg.name, g('--duyet') or '', (g('--bo') or '').split(','))
 

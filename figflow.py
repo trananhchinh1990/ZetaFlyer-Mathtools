@@ -1222,6 +1222,8 @@ def cmd_sosanh(a):
     pkg = pathlib.Path(a.pkg)
     sosanh_pdf(pkg, pathlib.Path(a.out) if a.out else pkg.parent / (re.sub(r'_V\d+$', '', pkg.resolve().name) + '_so_sanh_hinh.pdf'),
                a.fig.split(',') if a.fig else None)
+    try: import kho_hinh; kho_hinh.ghi_gui(pkg, pathlib.Path(a.cfg) if a.cfg else None, a.fig.split(',') if a.fig else sorted(p.stem for p in (pkg / 'fig').glob('FIG*.tex')))   # [30f] giữ bản đang gửi cho sổ lỗi hình
+    except Exception as e: print(f'sosanh: không chụp được bản đã gửi ({e})')
 
 
 def goc_co_mau(pkg, f):
@@ -1246,7 +1248,7 @@ def main():
     q = sp.add_parser('duyet'); q.add_argument('pkg'); q.add_argument('figs'); q.add_argument('--cfg', required=True)
     q.add_argument('--ghi-chu', dest='ghi_chu'); q.add_argument('--sai', action='append'); q.set_defaults(fn=cmd_duyet)
     q.add_argument('--nguoi-dung', dest='nguoi_dung', help='[10a] BẮT BUỘC: lời duyệt của người dùng (chép nguyên văn)')
-    q = sp.add_parser('sosanh'); q.add_argument('pkg'); q.add_argument('--fig'); q.add_argument('--out'); q.set_defaults(fn=cmd_sosanh)   # [14d] PDF gốc | mới
+    q = sp.add_parser('sosanh'); q.add_argument('pkg'); q.add_argument('--fig'); q.add_argument('--out'); q.add_argument('--cfg'); q.set_defaults(fn=cmd_sosanh)   # [14d] PDF gốc | mới
     q = sp.add_parser('grid'); q.add_argument('pkg'); q.add_argument('figs'); q.add_argument('--scale', type=int, default=4); q.set_defaults(fn=cmd_grid)
     a = ap.parse_args(); a.fn(a)
 

@@ -1,5 +1,8 @@
 # CHANGELOG — mathdb_tools
 
+## 30f (2026-12-30)
+- sổ lỗi hình (người dùng chọn A): (1) `kho_hinh.py bac`: người dùng chê hình → lưu bản bị chê + loại lỗi + lời người dùng; `them` tự ghép bản đã duyệt, ghi `kho_hinh/so_loi/<nguồn>.yaml` kèm số hình lấy từ kho; (2) `figflow sosanh` (onepass gọi) chụp bản đang gửi vào `<tên>_hinh_da_gui.json` cạnh gói (không nằm trong zip giao), `them` nhắc hình đã đổi mà chưa ghi lý do; (3) `kho_hinh.py so_loi`: đếm lỗi theo loại (≥ 3 lần ở ≥ 2 tài liệu → xét thành quy tắc), tỉ lệ dùng lại. Nạp sẵn các cặp trước/sau của 29b, 29c lấy từ lịch sử git. kiemthu +1 hàm, +1 ca `30f_so_loi`.
+
 ## 30e (2026-12-30)
 - kho hình, tra cứu: (1) vân tay DÁNG `vt` (nét lớn, cắt sát nét, 24×24 ô): ảnh cũ đổi cỡ, nén JPEG, thêm/cắt lề vẫn nhận ra; đúng đề + đúng một hình cùng dáng (hình thứ hai kém ≥ 0,1) → lắp bản đã duyệt (`cat: kho`), còn lại chỉ gợi ý; 409 mục cũ điền `vt` từ bản vẽ đã duyệt (`kho_hinh.py vt`), mục nạp mới lấy từ ảnh gốc; (2) mã đề nới `de2` (bỏ định dạng, nhãn câu, nguồn đề; giữ mọi số, tên điểm, từ), chỉ có ở mục nạp từ bản này; (3) `kho_hinh.py lap`: model đọc đề thấy số liệu giống hệt thì lắp bằng một lệnh, vẫn qua so sánh và người dùng duyệt; (4) khi có hình khớp, in `KHO: a/b hình lấy từ kho` để đo hiệu quả; đọc kho bằng CSafeLoader.
 - Đo trên 34 ảnh gốc còn trong repo, giả lập thu 70%, thêm lề, bản in PDF: cũ 0/34 khớp; mới 32–33/34 tìm đúng hình. kiemthu +1 hàm, +1 ca `30e_kho_dang`.

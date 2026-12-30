@@ -111,6 +111,7 @@ git -C tools add kho_hinh && git -C tools commit -m "kho hình: nạp <mã>" -m 
 - GOI là thư mục LÀM VIỆC `_V2` (bản đã duyệt), không phải zip giao; giữ cả `_V1` cạnh nó (máy lấy ảnh + đề từ đó).
 - Hình người dùng ĐÃ DUYỆT RÕ thì vẽ bằng đường nào cũng nạp (dung, g0, sgk, tay, bảng/BBT, ảnh giữ gốc/làm sạch).
 - Chưa được duyệt, hoặc hình người dùng bác → liệt kê vào `--bo`.
+- Người dùng chê hình nào → TRƯỚC khi sửa, mỗi hình một lệnh: `python3 tools/kho_hinh.py bac OUT/<tên>_V2 FIG005 --cfg CFG --loai nhan|net|truc|bo_cuc|ky_hieu|mau|sai_de|khac --loi "<lời người dùng, chép nguyên>"`. Lời khen, lời duyệt thì không ghi.
 - Dòng `bỏ qua N (…)` máy in: hình đó CHƯA vào kho → ghi vào báo cáo.
 - Không push được → giữ nguyên gói + CFG, báo người dùng "hình chưa vào kho".
 

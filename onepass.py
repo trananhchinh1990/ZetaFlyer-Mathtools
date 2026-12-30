@@ -427,7 +427,7 @@ def step_hinh_pack(a, cd, out, name, v2, ck_keep):
             figs = sorted(set(re.findall(r'(FIG\d{3})', '\n'.join(l for l in o.split('\n') if 'checklist' in l))))
             duyet = 'python3 %s duyet %s %s --cfg %s' % (T / 'figflow.py', v2, ','.join(figs) or 'FIG..', cd)
             if figs:   # [22c] cửa duyệt là việc của NGƯỜI DÙNG: máy xuất sẵn PDF so sánh MỌI hình; model dừng, không chạy `duyet`
-                ss = out / (name + '_so_sanh_hinh.pdf'); run([sys.executable, T / 'figflow.py', 'sosanh', v2, '--out', ss], must=False)
+                ss = out / (name + '_so_sanh_hinh.pdf'); run([sys.executable, T / 'figflow.py', 'sosanh', v2, '--out', ss, '--cfg', cd], must=False)
                 _model = [l for l in o.split('\n') if l.startswith('CHẶN') and 'checklist' not in l]
                 if _model:   # [10a] còn CHẶN của model (QA chưa báo, thiếu bước…) -> model sửa trước, chưa gửi người dùng
                     stop('DỪNG ở 4d: còn %d CHẶN không phải việc duyệt' % len(_model), 'làm đúng các dòng CHẶN ở trên (trừ dòng checklist — việc của người dùng)', BASE + ' --hinh', code=1)
@@ -462,7 +462,7 @@ def step_hinh_pack(a, cd, out, name, v2, ck_keep):
     print('thời gian:', {k: round(v) for k, v in TG.items()})
     print('XONG ->', out / (name + '_V2.zip'))
     if (v2 / 'media' / 'fig').exists() and any((v2 / 'media' / 'fig').iterdir()):   # [14d] PDF duyệt hình gốc | mới, gửi kèm zip
-        o_ = run([sys.executable, T / 'figflow.py', 'sosanh', v2, '--out', out / (name + '_so_sanh_hinh.pdf')], must=False)
+        o_ = run([sys.executable, T / 'figflow.py', 'sosanh', v2, '--out', out / (name + '_so_sanh_hinh.pdf'), '--cfg', cd], must=False)
         print('\n'.join(l for l in o_.split('\n') if l.startswith('sosanh')))
         if MA.get('figflow sosanh'): lc += 1; print('   SO SÁNH HÌNH không xuất được PDF -> chưa được giao:', o_.strip()[-200:].replace('\n', ' ¶ '))   # [22a-12]
     o = run([sys.executable, T / 'review_draft.py', v2, '--cfg', cd, '--code', name], must=False)   # [31i] REVIEW nháp + TÓM TẮT
