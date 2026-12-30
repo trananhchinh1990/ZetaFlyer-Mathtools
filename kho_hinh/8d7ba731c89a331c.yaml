@@ -1,0 +1,43 @@
+dhash: 00000680164017202a801a505368b324e3524928d52c850c71b89ca2238809b0
+ti_le: 0.848
+muc:
+- de: 8cc71eb29153
+  de2: 47205c01eeb1
+  nguon: L12_C2_1_1B FIG003
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PA) at (1.519,4.0551);
+
+    \coordinate (PB) at (0,1.0435);
+
+    \coordinate (PC) at (2.021,0);
+
+    \coordinate (PD) at (3.54,1.0435);
+
+    \draw[semithick,dashed] (PB)--(PD);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PC)--(PD);
+
+    \draw[->,semithick,red!80!black] (PA)--(PB);
+
+    \draw[->,semithick,red!80!black] (PA)--(PC);
+
+    \draw[->,semithick,red!80!black] (PA)--(PD);
+
+    \node[inner sep=0pt] at (1.4530,4.2665) {$A$};
+
+    \node[inner sep=0pt] at (-0.2904,1.1052) {$B$};
+
+    \node[inner sep=0pt] at (2.0342,-0.2510) {$C$};
+
+    \node[inner sep=0pt] at (3.8390,1.0855) {$D$};
+
+    \end{tikzpicture}
+
+    '
+vt: 0.869:0000000006f4000000000000000000001ffe1000000000000000000097b6c0000000000000000003d085a900000000000000000c50880c50000000000000005b006802f200000000000000d3002a004c0000000000000790000e0008a000000000001f10000f0000c50000000000a600000c10001e3000000004c0000008500004d00000000c400000088000007b0000006a000000068000000b600000e200000002b0000001d400098000000000e00000004d102e0000000000f000000006b0e80000000000b100000000bcf1000000000089000000004f8e81000000008800000004c9006ca400000068000001ac3000004ac500002a00006e500000000028e7000e004c9000000000000017e83f4ac3000000000000000006cfe500000000

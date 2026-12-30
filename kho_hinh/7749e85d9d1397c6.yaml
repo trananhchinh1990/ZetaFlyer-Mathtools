@@ -1,0 +1,67 @@
+dhash: 8280c180c300cc80b180b180ac00a300a161a138230e27038800d00060004000
+ti_le: 1.538
+muc:
+- de: b22fa5c3ff36
+  de2: 284919d65d35
+  nguon: L12_C2_1_2B FIG012
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PBp) at (0.5,4.1769);
+
+    \coordinate (PCp) at (4,4.1769);
+
+    \coordinate (PAp) at (1.4769,2.9462);
+
+    \coordinate (PB) at (0,1.2385);
+
+    \coordinate (PC) at (3.5,1.2385);
+
+    \coordinate (PD) at (7,1.2385);
+
+    \coordinate (PA) at (0.9769,0);
+
+    \draw[semithick,dashed] (PB)--(PC);
+
+    \draw[semithick] (PBp)--(PCp);
+
+    \draw[semithick] (PCp)--(PAp);
+
+    \draw[semithick] (PAp)--(PBp);
+
+    \draw[semithick] (PAp)--(PD);
+
+    \draw[semithick] (PBp)--(PB);
+
+    \draw[semithick] (PCp)--(PC);
+
+    \draw[semithick] (PAp)--(PA);
+
+    \draw[semithick] (PA)--(PB);
+
+    \draw[semithick] (PA)--(PC);
+
+    \draw[semithick] (PC)--(PD);
+
+    \foreach \p in {PBp,PCp,PAp,PB,PC,PD,PA} \fill (\p) circle (1.1pt);
+
+    \node[inner sep=0pt] at (0.4317,4.4510) {$B''$};
+
+    \node[inner sep=0pt] at (4.2546,4.4597) {$C''$};
+
+    \node[inner sep=0pt] at (1.6305,3.4189) {$A''$};
+
+    \node[inner sep=0pt] at (-0.3140,1.0715) {$B$};
+
+    \node[inner sep=0pt] at (3.6819,0.9688) {$C$};
+
+    \node[inner sep=0pt] at (7.3270,1.1447) {$D$};
+
+    \node[inner sep=0pt] at (0.7875,-0.2424) {$A$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.665:07b888888888ce000000000007a0000000068700000000000664000000a5060000000000070900002a3008000000000007063003b10007000000000007009069000016000000000006007a60000035000000000025002c8100005300000000004300332a8000610000000000610052003a7060000000000060007000004bb000000000006000700000009b6000000000600070000000705b5000000070007000000070005b5000007000700000007000006a4000700070000001500000007b407000700000058444444444bb90025000005a21111111111263043000086000000000000009061001b4000000000000000737002a2000000000000000009604b10000000000000000007977000000000000000000001f50000000000000000000

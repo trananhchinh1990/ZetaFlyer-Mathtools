@@ -1,0 +1,79 @@
+dhash: 2000b05860524038d028916d90cc89e4cb24c8a64ca64a346995607060327008
+ti_le: 0.97
+muc:
+- de: 9f1be05ef233
+  de2: dd0ab8d46998
+  nguon: L12_C2_1_2B FIG006
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PAp) at (0.9833,5.9397);
+
+    \coordinate (PBp) at (4.9366,5.9397);
+
+    \coordinate (PCp) at (3.9482,3.9433);
+
+    \coordinate (PDp) at (-0.0050,3.9433);
+
+    \coordinate (PA) at (1.9618,2.0063);
+
+    \coordinate (PB) at (5.9150,2.0063);
+
+    \coordinate (PC) at (4.9266,0.0099);
+
+    \coordinate (PD) at (0.9734,0.0099);
+
+    \draw[semithick,dashed] (PAp)--(PA);
+
+    \draw[semithick,dashed] (PA)--(PB);
+
+    \draw[semithick,dashed] (PA)--(PCp);
+
+    \draw[semithick,dashed] (PA)--(PC);
+
+    \draw[semithick,dashed] (PA)--(PD);
+
+    \draw[semithick] (PAp)--(PBp);
+
+    \draw[semithick] (PBp)--(PCp);
+
+    \draw[semithick] (PCp)--(PDp);
+
+    \draw[semithick] (PDp)--(PAp);
+
+    \draw[semithick] (PBp)--(PB);
+
+    \draw[semithick] (PCp)--(PC);
+
+    \draw[semithick] (PDp)--(PD);
+
+    \draw[semithick] (PD)--(PC);
+
+    \draw[semithick] (PC)--(PB);
+
+    \draw[thin] ([shift={(104.3056:0.3558cm)}]PC) arc[start angle=104.3056,end angle=145.4432,radius=0.3558cm];
+
+    \node[inner sep=0pt] at (4.4866,0.6399) {$\alpha$};
+
+    \node[inner sep=0pt] at (1.0081,6.2460) {$A''$};
+
+    \node[inner sep=0pt] at (5.2724,6.1495) {$B''$};
+
+    \node[inner sep=0pt] at (4.3734,3.8835) {$C''$};
+
+    \node[inner sep=0pt] at (-0.3501,4.1268) {$D''$};
+
+    \node[inner sep=0pt] at (1.6265,2.1283) {$A$};
+
+    \node[inner sep=0pt] at (6.2057,1.9654) {$B$};
+
+    \node[inner sep=0pt] at (5.2385,-0.1290) {$C$};
+
+    \node[inner sep=0pt] at (0.6143,0.0350) {$D$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.000:0008b88888888888888e7000001c000000000000003b9000008500000000000000a2d00001c000000000000003a0810008500000000000000a2067001c000000000000003a0019008500000000000000a2000d00f555555555555556a0000820c88888b88888888980000670e000000000000000a00001909100000000000000d00000e07700000000000000830000821900000000000000580000670d000000000000000a00001909100000000000000d00000e07700000000000000850000a01900000000000000580000d00d000000000000000a00058009100000000000000d000c1007700000000000000830580001900000000000000580c10000d000000000000007b580000091000000000000bffc1000007c8888888888888df8000

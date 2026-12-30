@@ -1,0 +1,71 @@
+dhash: 18035806304e681a4842894aa86aa86aa96ab8629962906ea06880729464a068
+ti_le: 1.098
+muc:
+- de: 1664ab51e5c1
+  de2: 12d620a935c9
+  nguon: L12_C2_2_1 FIG009
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[font=\small,line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PDp) at (1.711,5.0211);
+
+    \coordinate (PCp) at (5.5875,5.0069);
+
+    \coordinate (PAp) at (0,3.5357);
+
+    \coordinate (PBp) at (3.8764,3.5214);
+
+    \coordinate (PD) at (1.7133,1.5);
+
+    \coordinate (PC) at (5.59,1.4855);
+
+    \coordinate (PA) at (0.0025,0.0146);
+
+    \coordinate (PB) at (3.879,0);
+
+    \draw[thick,dashed] (PDp)--(PD);
+
+    \draw[thick,dashed] (PD)--(PC);
+
+    \draw[thick,dashed] (PD)--(PA);
+
+    \draw[thick] (PAp)--(PBp);
+
+    \draw[thick] (PAp)--(PA);
+
+    \draw[thick] (PBp)--(PB);
+
+    \draw[thick] (PA)--(PB);
+
+    \draw[thick] (PBp)--(PCp);
+
+    \draw[thick] (PB)--(PC);
+
+    \draw[thick] (PCp)--(PC);
+
+    \draw[thick] (PDp)--(PCp);
+
+    \draw[thick] (PAp)--(PDp);
+
+    \node[inner sep=0pt] at (1.5750,5.2566) {$D''$};
+
+    \node[inner sep=0pt] at (5.7963,5.2387) {$C''$};
+
+    \node[inner sep=0pt] at (-0.2707,3.6796) {$A''$};
+
+    \node[inner sep=0pt] at (3.6573,3.8019) {$B''$};
+
+    \node[inner sep=0pt] at (1.4203,1.6558) {$D$};
+
+    \node[inner sep=0pt] at (5.8422,1.3551) {$C$};
+
+    \node[inner sep=0pt] at (-0.0744,-0.2269) {$A$};
+
+    \node[inner sep=0pt] at (3.9755,-0.2269) {$B$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.045:000000bb88888888888888cf00000b7000000000000005c90000b6000000000000006c08001c5000000000000008b00802d400000000000000ba00083d400000000000000c700008fa88888888888888c50000089223333633333333f00000018000000000000000e00000018000000000000000600000088000000000000000a00000088000000000000000d00000088000000000000000c00000088000000000000000c00000094000000000000000c00000090000000000000000e000000c1000000000000000c00001c58000000000000000c0002d408000000000000000c003d4008000000000000000c04d30008000000000000000c4d200009211111111000000ec1000008888888888999999f70000000000000000000000fa000000

@@ -1,0 +1,73 @@
+dhash: 0c020c162ce81a90746444c444446c446c4464446c466c4c48596266ece4c060
+ti_le: 1.269
+muc:
+- de: 298cd16721d1
+  de2: 743c5d1a80fd
+  nguon: L12_C2_1_1B FIG030
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PA) at (0.0082,2.2125);
+
+    \coordinate (PB) at (1.1194,2.9247);
+
+    \coordinate (PC) at (3.3582,2.9247);
+
+    \coordinate (PD) at (2.2471,2.2125);
+
+    \coordinate (PAp) at (0.0082,-0.0033);
+
+    \coordinate (PBp) at (1.1194,0.7089);
+
+    \coordinate (PCp) at (3.3582,0.7089);
+
+    \coordinate (PDp) at (2.2471,-0.0033);
+
+    \draw[semithick,dashed] (PB)--(PBp);
+
+    \draw[semithick,dashed] (PBp)--(PAp);
+
+    \draw[semithick] (PA)--(PB);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PC)--(PD);
+
+    \draw[semithick] (PA)--(PAp);
+
+    \draw[semithick] (PD)--(PDp);
+
+    \draw[semithick] (PC)--(PCp);
+
+    \draw[semithick] (PDp)--(PCp);
+
+    \draw[->,semithick,red!80!black] (PA)--(PD);
+
+    \draw[->,semithick,cyan!65!blue] (PA)--(PC);
+
+    \draw[->,semithick,green!50!black] (PAp)--(PDp);
+
+    \draw[->,semithick,dashed,red!80!black] (PBp)--(PCp);
+
+    \node[inner sep=0pt] at (-0.2690,2.0651) {$A$};
+
+    \node[inner sep=0pt] at (0.8958,3.1406) {$B$};
+
+    \node[inner sep=0pt] at (3.5539,3.1421) {$C$};
+
+    \node[inner sep=0pt] at (2.5673,2.0124) {$D$};
+
+    \node[inner sep=0pt] at (-0.3183,-0.1769) {$A''$};
+
+    \node[inner sep=0pt] at (0.7296,0.9162) {$B''$};
+
+    \node[inner sep=0pt] at (3.6900,0.9163) {$C''$};
+
+    \node[inner sep=0pt] at (2.5274,-0.2385) {$D''$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.118:0000004db8888888888cffff000008d4000000058cfb9ec90002cb0000068dfa8204e708005f5019cef97200008d40080ad98ee9820000002ca00008dfffe88bb88888c9f5000008c77777777777778b800000088000000000000008800000088000000000000008800000088000000000000008800000088000000000000008800000088000000000000008800000088000000000000008800000088000000000000008800000088000000000000008800000088000000000000008800000088000000000000008800000088000000000000008b00000fd8000000000000008800003fa800000000000000880006f508000000000000008801bc200800000000000000884d800008000000000000038cd400000ffffffffffffffffb1000000

@@ -1,0 +1,73 @@
+dhash: 0c0024021cac3018c4929cc684d684c6a4d6a4c29cc6b4d8a0f088c42ed00040
+ti_le: 1.43
+muc:
+- de: 69783b390e7d
+  de2: 75362ac5f298
+  nguon: L12_C2_1_2B FIG020
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PA) at (0.041,0.0717);
+
+    \coordinate (PB) at (2.6135,1.2504);
+
+    \coordinate (PC) at (7,1.1786);
+
+    \coordinate (PD) at (4.4378,0);
+
+    \coordinate (PA1) at (0,3.0849);
+
+    \coordinate (PB1) at (2.5725,4.2635);
+
+    \coordinate (PC1) at (6.959,4.1918);
+
+    \coordinate (PD1) at (4.3968,3.0132);
+
+    \draw[semithick,dashed] (PB)--(PB1);
+
+    \draw[semithick,dashed] (PA)--(PB);
+
+    \draw[semithick,dashed] (PB)--(PC);
+
+    \draw[semithick] (PA1)--(PB1);
+
+    \draw[semithick] (PB1)--(PC1);
+
+    \draw[semithick] (PC1)--(PD1);
+
+    \draw[semithick] (PD1)--(PA1);
+
+    \draw[semithick] (PA)--(PA1);
+
+    \draw[semithick] (PD)--(PD1);
+
+    \draw[semithick] (PC)--(PC1);
+
+    \draw[semithick] (PA)--(PD);
+
+    \draw[semithick] (PD)--(PC);
+
+    \foreach \p in {PA,PB,PC,PD,PA1,PB1,PC1,PD1} \fill (\p) circle (1.1pt);
+
+    \node[inner sep=0pt] at (-0.2665,-0.1537) {$A$};
+
+    \node[inner sep=0pt] at (2.6237,0.8917) {$B$};
+
+    \node[inner sep=0pt] at (7.3080,0.9862) {$C$};
+
+    \node[inner sep=0pt] at (4.5198,-0.3485) {$D$};
+
+    \node[inner sep=0pt] at (-0.2725,3.3480) {$A_{1}$};
+
+    \node[inner sep=0pt] at (2.5930,4.6223) {$B_{1}$};
+
+    \node[inner sep=0pt] at (7.2689,4.4518) {$C_{1}$};
+
+    \node[inner sep=0pt] at (4.2738,3.3821) {$D_{1}$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.620:00000000bffeddcaa988888b0000003db6000000112336ff000006d33300000000005e4c0001bb0000000000000ac10b204d50000000000002c7000ac7c30000000000005e40000aff8888767744224ab100000ae6688888ab888aca0000000ad0000000340000580000000ad0000000000000580000000ad00000000000005800000009e00000000000005800000009f00000000000004800000009e00000000000004800000009c00000000000004800000009c00000000000004800000009c00000000000006b0000005bc00000000000005b000000dfd00000000000002800001ba0e0000000000000280004e500e000000000000028007c2000c0000000000000281ca00000e64321110000002be5000000c88888aabddffffd20000000

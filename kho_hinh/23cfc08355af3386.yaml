@@ -1,0 +1,67 @@
+dhash: 03000b400b0016202c801ad056c8a4e06464c4d0cd9a643979dc18145aea0015
+ti_le: 1.079
+muc:
+- de: c0b9547a8a07
+  de2: 22d55ad7b6a2
+  nguon: L12_C2_1_1B FIG019
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PS) at (1.7124,3.4578);
+
+    \coordinate (PA) at (0,1.0538);
+
+    \coordinate (PB) at (1.067,0);
+
+    \coordinate (PC) at (3.82,0);
+
+    \coordinate (PD) at (2.7530,1.0538);
+
+    \coordinate (PM) at ($(PA)!0.5!(PB)$);
+
+    \coordinate (PN) at ($(PC)!0.5!(PD)$);
+
+    \draw[semithick,dashed] (PS)--(PD);
+
+    \draw[semithick,dashed] (PA)--(PD);
+
+    \draw[semithick,dashed] (PD)--(PN);
+
+    \draw[semithick] (PS)--(PA);
+
+    \draw[semithick] (PS)--(PB);
+
+    \draw[semithick] (PS)--(PC);
+
+    \draw[semithick] (PM)--(PB);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[->,semithick,red!80!black] (PA)--(PM);
+
+    \draw[->,semithick,red!80!black] (PC)--(PN);
+
+    \draw[->,semithick,dashed,green!50!black] (PD)--(PM);
+
+    \draw[->,semithick,dashed,green!50!black] (PB)--(PN);
+
+    \node[inner sep=0pt] at (1.6888,3.6827) {$S$};
+
+    \node[inner sep=0pt] at (-0.2772,1.2012) {$A$};
+
+    \node[inner sep=0pt] at (0.8434,-0.2159) {$B$};
+
+    \node[inner sep=0pt] at (3.9684,-0.2200) {$C$};
+
+    \node[inner sep=0pt] at (2.2718,1.3097) {$D$};
+
+    \node[inner sep=0pt] at (0.1719,0.3347) {$M$};
+
+    \node[inner sep=0pt] at (3.7439,0.8127) {$N$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.098:0000000001e9000000000000000000000aff200000000000000000004cd8a0000000000000000000d682c300000000000000000977804c00000000000000004c08500b5000000000000000d30c0002d000000000000008800f0000960000000000003d001b00001e000000000000c40058000008800000000007900087000000e1000000002d0000930000006900000000c50000e00000000d30000006a00000e000000005b000001e1000029000000000c40000b500000780000000003c0000f000000890000000000a5000b900000b100000000001d0000c70000f000000000000970001f9908c0000000000069e10002db04800000000000fee900002e3880000000000001cf200004da400000000000001da000004fcb88888888888889f

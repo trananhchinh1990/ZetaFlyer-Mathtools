@@ -1,0 +1,107 @@
+dhash: 0120058003802f220d122b70376035b034d02d5a28d020e03040b240b4d03440
+ti_le: 1.178
+muc:
+- de: 43e6e7e6bab7
+  de2: 9e5c2281a616
+  nguon: L12_C2_4_3 FIG006
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PO) at (0,0);
+
+    \coordinate (PE) at (0.0000,2.6763);
+
+    \coordinate (PA) at (3.5580,0.0000);
+
+    \coordinate (PF) at (3.5580,2.6763);
+
+    \coordinate (PH) at (1.2756,4.9149);
+
+    \coordinate (PC) at (1.2756,2.2386);
+
+    \coordinate (PB) at (4.8336,2.2386);
+
+    \coordinate (PG) at (4.8336,4.9149);
+
+    \coordinate (PP) at (1.7790,3.5684);
+
+    \coordinate (PQ) at (3.0546,5.8070);
+
+    \coordinate (PZt) at (0.0000,4.2708);
+
+    \coordinate (PYt) at (1.7413,3.0560);
+
+    \coordinate (PXt) at (5.14,0);
+
+    \draw[semithick,dashed] (PO)--(PC);
+
+    \draw[semithick,dashed] (PC)--(PB);
+
+    \draw[semithick,dashed] (PC)--(PH);
+
+    \draw[semithick,dashed] (PH)--(PG);
+
+    \draw[semithick] (PO)--(PE);
+
+    \draw[semithick] (PE)--(PF);
+
+    \draw[semithick] (PF)--(PA);
+
+    \draw[semithick] (PO)--(PA);
+
+    \draw[semithick] (PE)--(PH);
+
+    \draw[semithick] (PF)--(PG);
+
+    \draw[semithick] (PG)--(PB);
+
+    \draw[semithick] (PB)--(PA);
+
+    \draw[semithick] (PE)--(PP);
+
+    \draw[semithick] (PP)--(PF);
+
+    \draw[semithick] (PP)--(PQ);
+
+    \draw[semithick] (PH)--(PQ);
+
+    \draw[semithick] (PQ)--(PG);
+
+    \draw[->,semithick] (PE)--(PZt);
+
+    \draw[->,semithick] (PA)--(PXt);
+
+    \draw[->,semithick] (PC)--(PYt);
+
+    \node[inner sep=0pt] at (0.7128,-0.3939) {$O(0;0;0)$};
+
+    \node[inner sep=0pt] at (-0.8452,2.6172) {$E(0;0;3)$};
+
+    \node[inner sep=0pt] at (3.5267,-0.3064) {$A$};
+
+    \node[inner sep=0pt] at (3.8652,2.4843) {$F$};
+
+    \node[inner sep=0pt] at (0.9828,5.1276) {$H$};
+
+    \node[inner sep=0pt] at (0.9621,2.3527) {$C$};
+
+    \node[inner sep=0pt] at (5.6811,2.2386) {$B(4;5;0)$};
+
+    \node[inner sep=0pt] at (5.6772,4.9149) {$G(4;5;3)$};
+
+    \node[inner sep=0pt] at (2.8590,3.7202) {$P(2;0;4)$};
+
+    \node[inner sep=0pt] at (3.1900,6.0847) {$Q(2;5;4)$};
+
+    \node[inner sep=0pt] at (4.8649,-0.3314) {$x$};
+
+    \node[inner sep=0pt] at (1.9781,2.9080) {$y$};
+
+    \node[inner sep=0pt] at (-0.3001,4.1708) {$z$};
+
+    \end{tikzpicture}
+
+    '
+vt: 0.823:00000000000003cdc2000000000000000002aae33d50000000000000019c496000aa1000000000008d504b000005d4000000006d6002e10000002c70000006b0000b7000000002f000003c00005a000000000cd0b000c30002d00000000097b0e00960005da000000004c0b0d04b005c817c2000001d10b0d1d13ba10004d50000b500b0db6ab30000000aa005a000b0fec400000000005c5d0000b0ffeeeeefeeeeeeeff40000b0d000000100000000800000b0d000000000000000a00003c0d00000000000000080000c30d00000000000000080009600d0000000000000008004c000d000000000000000800d2000d00000000000000080a50000d00000000000000084b00000d0000000000000008d100000f999999999999999cc9999bd

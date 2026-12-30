@@ -1,0 +1,65 @@
+dhash: 00000a4016402ca01ad0326826b44698060ca6b496d84e30e6e459900c001c80
+ti_le: 0.961
+muc:
+- de: e8a683e5bba0
+  de2: 90aedbb46507
+  nguon: L12_C2_1_2B FIG007
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PA) at (2.4757,5.2688);
+
+    \coordinate (PB) at (0,2.116);
+
+    \coordinate (PC) at (5.29,2.116);
+
+    \coordinate (PD) at (2.116,0);
+
+    \coordinate (PH) at ($(PB)!2/3!($(PC)!0.5!(PD)$)$); %
+
+    \coordinate (PM) at ($(PC)!0.5!(PD)$); %
+
+    \coordinate (PN) at ($(PB)!0.5!(PD)$); %
+
+    \draw[semithick,dashed] (PB)--(PC);
+
+    \draw[semithick,dashed] (PA)--(PH);
+
+    \draw[semithick,dashed] (PB)--(PH);
+
+    \draw[semithick,dashed] (PH)--(PM);
+
+    \draw[semithick,dashed] (PC)--(PH);
+
+    \draw[semithick,dashed] (PH)--(PN);
+
+    \draw[semithick] (PA)--(PB);
+
+    \draw[semithick] (PA)--(PC);
+
+    \draw[semithick] (PA)--(PD);
+
+    \draw[semithick] (PB)--(PD);
+
+    \draw[semithick] (PC)--(PD);
+
+    \node[inner sep=0pt] at (2.6714,5.4862) {$A$};
+
+    \node[inner sep=0pt] at (-0.2875,2.2689) {$B$};
+
+    \node[inner sep=0pt] at (5.5725,2.2926) {$C$};
+
+    \node[inner sep=0pt] at (1.8924,-0.2159) {$D$};
+
+    \node[inner sep=0pt] at (2.5691,1.1015) {$H$};
+
+    \node[inner sep=0pt] at (4.1050,0.8252) {$M$};
+
+    \node[inner sep=0pt] at (0.7652,0.8453) {$N$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.006:0000000000ad2000000000000000000005ebc10000000000000000003c884c000000000000000001d28806b0000000000000000b4085007900000000000000880082000a70000000000004b000800000b500000000002d1000a000000c4000000000c40000c0000001d40000000a600000e00000002d2000005a000000f000000003d10003c0000000d0000000004c101d20000000b00000000005c0b4000000009000000000006bf400000001b100000000005f4c10000002800000000009b104c10000058000000004d500004c100007f10000009b10000004c100087000007d50000000004c1008500009c2000000000004c1083004d6000000000000004c18109c200000000000000005c94d600000000000000000005fc2000000000000

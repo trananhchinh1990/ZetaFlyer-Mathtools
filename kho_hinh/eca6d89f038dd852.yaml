@@ -1,0 +1,146 @@
+dhash: 2c0f59fc359aec62c566ec62b56a916a996a946ad662996299ac90d8c342b224
+ti_le: 1.254
+muc:
+- de: d9c34d0dae32
+  de2: dd6460afe882
+  nguon: L12_C2_4_3 FIG002
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PA) at (0.0000,3.1678);
+
+    \coordinate (PB) at (1.5318,3.9779);
+
+    \coordinate (PC) at (4.7100,3.9779);
+
+    \coordinate (PD) at (3.1782,3.1678);
+
+    \coordinate (PAp) at (0.0000,0.0002);
+
+    \coordinate (PBp) at (1.5318,0.8103);
+
+    \coordinate (PCp) at (4.7100,0.8103);
+
+    \coordinate (PDp) at (3.1782,0.0002);
+
+    \draw[semithick,dashed] (PB)--(PBp);
+
+    \draw[semithick,dashed] (PBp)--(PCp);
+
+    \draw[semithick,dashed] (PBp)--(PAp);
+
+    \draw[semithick] (PA)--(PB);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PC)--(PD);
+
+    \draw[semithick] (PA)--(PAp);
+
+    \draw[semithick] (PD)--(PDp);
+
+    \draw[semithick] (PC)--(PCp);
+
+    \draw[semithick] (PAp)--(PDp);
+
+    \draw[semithick] (PDp)--(PCp);
+
+    \draw[->,semithick,red!80!black] (PA)--(PC);
+
+    \draw[->,semithick,cyan!65!blue] (PA)--(PD);
+
+    \draw[->,semithick,green!50!black] (PA)--(PDp);
+
+    \node[inner sep=0pt] at (-0.2772,3.3152) {$A$};
+
+    \node[inner sep=0pt] at (1.3082,4.1938) {$B$};
+
+    \node[inner sep=0pt] at (4.9057,4.1953) {$C$};
+
+    \node[inner sep=0pt] at (3.4984,2.9677) {$D$};
+
+    \node[inner sep=0pt] at (-0.3314,-0.1401) {$A''$};
+
+    \node[inner sep=0pt] at (1.2104,1.0438) {$B''$};
+
+    \node[inner sep=0pt] at (5.0418,1.0177) {$C''$};
+
+    \node[inner sep=0pt] at (3.4585,-0.2350) {$D''$};
+
+    \end{tikzpicture}
+
+    '
+- de: c66c983a9d06
+  de2: 99c8e1b484b9
+  nguon: L12_C2_4_3 FIG003
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PA) at (0.0000,3.1678);
+
+    \coordinate (PAp) at (0.0000,0.0002);
+
+    \coordinate (PB) at (1.5318,3.9779);
+
+    \coordinate (PBp) at (1.5318,0.8103);
+
+    \coordinate (PC) at (4.7100,3.9779);
+
+    \coordinate (PCp) at (4.7100,0.8103);
+
+    \coordinate (PD) at (3.1782,3.1678);
+
+    \coordinate (PDp) at (3.1782,0.0002);
+
+    \draw[semithick,dashed] (PB)--(PBp);
+
+    \draw[semithick,dashed] (PBp)--(PCp);
+
+    \draw[semithick,dashed] (PBp)--(PAp);
+
+    \draw[semithick] (PA)--(PB);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PC)--(PD);
+
+    \draw[semithick] (PA)--(PAp);
+
+    \draw[semithick] (PD)--(PDp);
+
+    \draw[semithick] (PC)--(PCp);
+
+    \draw[semithick] (PAp)--(PDp);
+
+    \draw[semithick] (PDp)--(PCp);
+
+    \draw[->,semithick,red!80!black] (PA)--(PC);
+
+    \draw[->,semithick,cyan!65!blue] (PA)--(PD);
+
+    \draw[->,semithick,green!50!black] (PA)--(PDp);
+
+    \node[inner sep=0pt] at (-0.2772,3.3152) {$A$};
+
+    \node[inner sep=0pt] at (-0.3314,-0.1401) {$A''$};
+
+    \node[inner sep=0pt] at (1.3082,4.1938) {$B$};
+
+    \node[inner sep=0pt] at (1.2104,1.0438) {$B''$};
+
+    \node[inner sep=0pt] at (4.9057,4.1953) {$C$};
+
+    \node[inner sep=0pt] at (5.0418,1.0177) {$C''$};
+
+    \node[inner sep=0pt] at (3.4984,2.9677) {$D$};
+
+    \node[inner sep=0pt] at (3.4585,-0.2350) {$D''$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.176:0000007e88888888889effff00004c9000000278cfb8bd980019c304368cfb861019c30805e778bfc861000005e60008cffffe9b98888899ca100008fb8888888888888980000008be200000000000038000000885c100000000000380000008806b00000000000380000008800aa00000000003800000088000c700000000038000000880001c400000000380000008800002e400000003800000088000004f200000038000000880000008c000000380000008800000008b00000380000008800000000b800003800000088000000001c500038000000880000000001e600380000008800000000005f2038000019c8000000000004d1380005e6080000000000007c3803ca10080000000000000af89d40000b8888888888888aff8000000

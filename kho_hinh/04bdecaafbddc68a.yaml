@@ -1,0 +1,71 @@
+dhash: 06014a5216062c081a32b6e466644664644c4ccc4cd858d0d6a4c0c8d6802140
+ti_le: 1.497
+muc:
+- de: 832e8d306eb6
+  de2: af4e587466ab
+  nguon: L12_C2_4_3 FIG004
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PA) at (2.052,3.0967);
+
+    \coordinate (PD) at (4.63,3.0967);
+
+    \coordinate (PB) at (0.5121,2.053);
+
+    \coordinate (PC) at (3.0901,2.053);
+
+    \coordinate (PAp) at (1.5399,1.0436);
+
+    \coordinate (PDp) at (4.1182,1.0436);
+
+    \coordinate (PBp) at (0,0);
+
+    \coordinate (PCp) at (2.5783,0);
+
+    \draw[semithick,dashed] (PA)--(PAp);
+
+    \draw[semithick,dashed] (PAp)--(PDp);
+
+    \draw[semithick,dashed] (PAp)--(PBp);
+
+    \draw[semithick] (PA)--(PD);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PD)--(PC);
+
+    \draw[semithick] (PD)--(PDp);
+
+    \draw[semithick] (PC)--(PCp);
+
+    \draw[semithick] (PB)--(PBp);
+
+    \draw[semithick] (PBp)--(PCp);
+
+    \draw[->,semithick,cyan!65!blue] (PA)--(PB);
+
+    \draw[->,semithick,red!80!black] (PDp)--(PCp);
+
+    \node[inner sep=0pt] at (1.8284,3.3126) {$A$};
+
+    \node[inner sep=0pt] at (4.9267,3.2288) {$D$};
+
+    \node[inner sep=0pt] at (0.1630,1.9788) {$B$};
+
+    \node[inner sep=0pt] at (3.3981,1.8606) {$C$};
+
+    \node[inner sep=0pt] at (1.2185,1.2771) {$A''$};
+
+    \node[inner sep=0pt] at (4.5259,1.1009) {$D''$};
+
+    \node[inner sep=0pt] at (-0.3550,-0.1529) {$B''$};
+
+    \node[inner sep=0pt] at (2.9101,-0.2074) {$C''$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.491:0000000004f888888888889f000000004e300000000002de00000004e300000000002d4e0000004f300000000002d40b000004f400000000002d403800004f400000000001c400870005f400000000001d400083003f511111111113c50000b0009888888c88888c700000e000e0000014000008200000a000c000000000000d00000380018000000000000e00000870068000000000001900000830085000000000006800000c00091000000000008500000e000e0000000000009100003a000b000000000000d00002e40028000000000000d0002e4000780000000000028002d4000084000000000007801d4000009000000000000842d4000000f000000000000a2c40000000b000000000000ed500000000b888888888888f8000000000

@@ -1,0 +1,83 @@
+dhash: 08088814190c9839c96858e8d148535852d44d644864586ce96c6364c9488048
+ti_le: 1.243
+muc:
+- de: 6a7a18b39c33
+  de2: ca2c6bbf6f9a
+  nguon: L12_C2_1_1B FIG062
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PAp) at (1.3276,4.1849);
+
+    \coordinate (PDp) at (4.8360,4.1849);
+
+    \coordinate (PBp) at (0.0000,3.4769);
+
+    \coordinate (PCp) at (3.5022,3.4769);
+
+    \coordinate (PA) at (1.3276,0.7080);
+
+    \coordinate (PD) at (4.8360,0.7080);
+
+    \coordinate (PB) at (0.0000,0.0000);
+
+    \coordinate (PC) at (3.5022,0.0000);
+
+    \draw[semithick,dashed] (PAp)--(PA);
+
+    \draw[semithick,dashed] (PA)--(PD);
+
+    \draw[semithick,dashed] (PA)--(PB);
+
+    \draw[semithick,dashed] (PB)--(PAp);
+
+    \draw[semithick,dashed] (PA)--(PDp);
+
+    \draw[semithick] (PAp)--(PDp);
+
+    \draw[semithick] (PDp)--(PCp);
+
+    \draw[semithick] (PCp)--(PBp);
+
+    \draw[semithick] (PBp)--(PAp);
+
+    \draw[semithick] (PBp)--(PB);
+
+    \draw[semithick] (PCp)--(PC);
+
+    \draw[semithick] (PDp)--(PD);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PC)--(PD);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PC)--(PDp);
+
+    \draw[semithick] (PB)--(PCp);
+
+    \foreach \p in {PAp,PDp,PBp,PCp,PA,PD,PB,PC} \fill (\p) circle (1.1pt);
+
+    \node[inner sep=0pt] at (1.2138,4.5515) {$A''$};
+
+    \node[inner sep=0pt] at (5.0705,4.4454) {$D''$};
+
+    \node[inner sep=0pt] at (-0.3633,3.6701) {$B''$};
+
+    \node[inner sep=0pt] at (3.2781,3.7637) {$C''$};
+
+    \node[inner sep=0pt] at (1.4188,0.4273) {$A$};
+
+    \node[inner sep=0pt] at (5.0518,0.4683) {$D$};
+
+    \node[inner sep=0pt] at (-0.2908,-0.2718) {$B$};
+
+    \node[inner sep=0pt] at (3.5527,-0.3983) {$C$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.144:000005fbaaaaaaaaaaaaaaef0002b9600000000000002c9f007c4000000000000009c33f6d7000000000000016d5008eeaaaafcaaaaaaaaafc1000ca800001400000000a780000ba80000000000000690800068a80000000000005b00f00082a8000000000004c0088000d0a800000000002c1000800190a80000000001c20000800760a8000000000c400000800a10a800000000b6000000800d00a80000000880000000804800a80000005b00000000808300a8000004c00000000080d000a800003f100000000081a000a80001e60000000000867000a8000cd30000000000891000a800b4000000000000bf2002e80960000000000000a8006d686a00000000000000f53c700fb000000000000000f9b2000faaaaaaaaaaaaaaabf500000

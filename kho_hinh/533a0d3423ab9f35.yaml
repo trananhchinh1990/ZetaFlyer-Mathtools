@@ -1,0 +1,81 @@
+dhash: 06001400140014000c9a386834c8244aec5ae85031c86600860080000c808c80
+ti_le: 1.239
+muc:
+- de: 6a9cf264baa8
+  de2: 016f297a0a02
+  nguon: L12_C2_3_1_1 FIG013
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PO) at (1.7098,1.138);
+
+    \coordinate (PC) at (0.8534,0.568);
+
+    \coordinate (PA) at (3.7064,1.1374);
+
+    \coordinate (PB) at (2.8501,0.5671);
+
+    \coordinate (PO1) at (1.7098,2.2835);
+
+    \coordinate (PC1) at (0.8534,1.7132);
+
+    \coordinate (PA1) at (3.7064,2.2826);
+
+    \coordinate (PB1) at (2.8501,1.7126);
+
+    \coordinate (PZt) at (1.7098,3.1335);
+
+    \coordinate (PYt) at (4.6,1.1372);
+
+    \coordinate (PXt) at (0,0);
+
+    \draw[semithick,dashed] (PO)--(PC);
+
+    \draw[semithick,dashed] (PO)--(PA);
+
+    \draw[semithick,dashed] (PO)--(PO1);
+
+    \draw[semithick] (PC)--(PB);
+
+    \draw[semithick] (PB)--(PA);
+
+    \draw[semithick] (PA)--(PA1);
+
+    \draw[semithick] (PA1)--(PO1);
+
+    \draw[semithick] (PO1)--(PC1);
+
+    \draw[semithick] (PC1)--(PC);
+
+    \draw[semithick] (PC1)--(PB1);
+
+    \draw[semithick] (PB1)--(PA1);
+
+    \draw[semithick] (PB)--(PB1);
+
+    \draw[->,semithick] (PO1)--(PZt);
+
+    \draw[->,semithick] (PA)--(PYt);
+
+    \draw[->,semithick] (PC)--(PXt);
+
+    \node[inner sep=0pt] at (1.4277,1.3430) {$O$};
+
+    \node[inner sep=0pt] at (2.0047,3.0489) {$z$};
+
+    \node[inner sep=0pt] at (4.4916,1.4055) {$y$};
+
+    \node[inner sep=0pt] at (-0.2194,0.1166) {$x$};
+
+    \node[inner sep=0pt] at (0.4490,1.1669) {3 m};
+
+    \node[inner sep=0pt] at (1.9321,0.3004) {8 m};
+
+    \node[inner sep=0pt] at (3.7394,0.6907) {6 m};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.461:00000000780000000000000000000000870000000000000000000000860000000000000000000000860000000000000000000000860000000000000000000000760000000000000000000000cb88888888cf00000000001c6100000004ce0000000000c4000000005c1d000000001c4000000005c10d00000000bc88aaaaaaac100d00000000800000000077000d00000000800000000077000d00000000800000000077000d00000000800000000087001e44470000800000000087007c888a000080000000007706b0000000008000000000776b000000000080000000007cb00000000002eccceeeeeefb00000000002d3000000000000000000002c3000000000000000000004c2000000000000000000000f20000000000000000000000

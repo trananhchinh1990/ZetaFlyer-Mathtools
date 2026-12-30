@@ -1,0 +1,65 @@
+dhash: 0680064016200c802940196051303519a18c69864c9ec2cccf5891d082c05948
+ti_le: 1.074
+muc:
+- de: f70431373bc7
+  de2: 6cffe0a6281f
+  nguon: L12_C2_1_2B FIG005
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PS) at (2.6349,5.6272);
+
+    \coordinate (PA) at (2.0426,2.0732);
+
+    \coordinate (PB) at (0,0.0409);
+
+    \coordinate (PC) at (4.1974,0);
+
+    \coordinate (PD) at (6.24,2.0323);
+
+    \coordinate (PO) at (intersection of PA--PC and PB--PD); %
+
+    \draw[semithick,dashed] (PS)--(PA);
+
+    \draw[semithick,dashed] (PA)--(PB);
+
+    \draw[semithick,dashed] (PA)--(PD);
+
+    \draw[semithick,dashed] (PA)--(PO);
+
+    \draw[semithick,dashed] (PO)--(PC);
+
+    \draw[semithick,dashed] (PB)--(PO);
+
+    \draw[semithick,dashed] (PO)--(PD);
+
+    \draw[semithick] (PS)--(PB);
+
+    \draw[semithick] (PS)--(PC);
+
+    \draw[semithick] (PS)--(PD);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PC)--(PD);
+
+    \foreach \p in {PS,PA,PB,PC,PD,PO} \fill (\p) circle (1.1pt);
+
+    \node[inner sep=0pt] at (2.5717,5.8805) {$S$};
+
+    \node[inner sep=0pt] at (1.7362,2.2672) {$A$};
+
+    \node[inner sep=0pt] at (-0.3140,-0.1261) {$B$};
+
+    \node[inner sep=0pt] at (4.3188,-0.2490) {$C$};
+
+    \node[inner sep=0pt] at (6.5693,2.0323) {$D$};
+
+    \node[inner sep=0pt] at (2.9962,0.7303) {$O$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.105:0000000006c1000000000000000000000bec000000000000000000002985b000000000000000000093665a000000000000000000c01807800000000000000007500d0096000000000000000c0008100b500000000000005800076000b4000000000000b1000180000c300000000002900000d00001b200000000093000008100002b100000000c00000076000003c000000075000000180000004b000000c00000000d00000005b0000580000000091000000069000b1000000007600000005f0029000000000180000000c400830000000000d000000b4000c00000000002e00000b5000750000000000076000960000c0000000000001800780000580000000000000d06a00000b1000000000000095b000000f9aa98888888888bc0000000

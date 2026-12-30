@@ -1,0 +1,73 @@
+dhash: 1008521830986828486c88cc8cd484d494c6d6cace44486c5268602060244034
+ti_le: 1.135
+muc:
+- de: 51442ca602ad
+  de2: 88c142ed4070
+  nguon: L12_C2_3_1_1 FIG008
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PA) at (0,2.6316);
+
+    \coordinate (PB) at (2.9809,2.622);
+
+    \coordinate (PD) at (1.2775,4.2679);
+
+    \coordinate (PC) at (4.2584,4.2584);
+
+    \coordinate (PA1) at (0.7416,0.0096);
+
+    \coordinate (PB1) at (3.7225,0);
+
+    \coordinate (PD1) at (2.0191,1.6459);
+
+    \coordinate (PC1) at (5,1.6364);
+
+    \draw[semithick,dashed] (PD)--(PD1);
+
+    \draw[semithick,dashed] (PD1)--(PA1);
+
+    \draw[semithick,dashed] (PD1)--(PC1);
+
+    \draw[semithick] (PA)--(PB);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PC)--(PD);
+
+    \draw[semithick] (PD)--(PA);
+
+    \draw[semithick] (PA)--(PA1);
+
+    \draw[semithick] (PA1)--(PB1);
+
+    \draw[semithick] (PB1)--(PC1);
+
+    \draw[semithick] (PC1)--(PC);
+
+    \draw[semithick] (PB)--(PB1);
+
+    \foreach \p in {PA,PB,PD,PC,PA1,PB1,PD1,PC1} \fill (\p) circle (1.1pt);
+
+    \node[inner sep=0pt] at (-0.3071,2.7434) {$A$};
+
+    \node[inner sep=0pt] at (3.3573,2.5141) {$B$};
+
+    \node[inner sep=0pt] at (1.1349,4.5149) {$D$};
+
+    \node[inner sep=0pt] at (4.4742,4.4981) {$C$};
+
+    \node[inner sep=0pt] at (0.5189,-0.2522) {$A''$};
+
+    \node[inner sep=0pt] at (3.7927,-0.2639) {$B''$};
+
+    \node[inner sep=0pt] at (2.2275,1.3172) {$D''$};
+
+    \node[inner sep=0pt] at (5.3497,1.5742) {$C''$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.172:000005c888888888888bc00000001b0000000000000bb0000000b2000000000000848200000570000000000004904700001b0000000000000b00090000b200000000000094000b000560000000000004900008101b0000000000000b00000570b20000000000009400000090c8888888888888b0000000c0c0000000000000b00000008181000000000000820000006666000000000000570000001818000000000000090000000c0c0000000000000e0000000c08000000000000081000002b0750000000000006600000b201800000000000018000065000b0000000000000c0002b0000900000000000008000b2000074000000000000650650000028000000000000182b0000000b0000000000000cb10000000c9888888888888d600000

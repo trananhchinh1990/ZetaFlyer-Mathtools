@@ -1,0 +1,89 @@
+dhash: 180098041838a079c861c869d0d9d0d5cb65ca65d065d96cd86cc74298488040
+ti_le: 1.172
+muc:
+- de: f04ffa1b180a
+  de2: 1d8498739921
+  nguon: L12_C2_4_0 FIG005
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PB) at (0.008,0);
+
+    \coordinate (PC) at (3.9244,0);
+
+    \coordinate (PA) at (1.4836,0.7976);
+
+    \coordinate (PD) at (5.4,0.7976);
+
+    \coordinate (PBp) at (0,3.9244);
+
+    \coordinate (PCp) at (3.9164,3.9244);
+
+    \coordinate (PAp) at (1.4756,4.722);
+
+    \coordinate (PDp) at (5.392,4.722);
+
+    \coordinate (PM) at (1.4756,2.7758);
+
+    \coordinate (PN) at (3.9323,1.9462);
+
+    \draw[semithick,dashed] (PA)--(PAp);
+
+    \draw[semithick,dashed] (PA)--(PB);
+
+    \draw[semithick,dashed] (PA)--(PD);
+
+    \draw[semithick,dashed] (PA)--(PC);
+
+    \draw[semithick,dashed] (PA)--(PDp);
+
+    \draw[semithick,dashed] (PM)--(PN);
+
+    \draw[semithick] (PAp)--(PBp);
+
+    \draw[semithick] (PBp)--(PCp);
+
+    \draw[semithick] (PCp)--(PDp);
+
+    \draw[semithick] (PDp)--(PAp);
+
+    \draw[semithick] (PB)--(PBp);
+
+    \draw[semithick] (PC)--(PCp);
+
+    \draw[semithick] (PD)--(PDp);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PC)--(PD);
+
+    \draw[semithick] (PDp)--(PC);
+
+    \foreach \p in {PB,PC,PA,PD,PBp,PCp,PAp,PDp,PM,PN} \fill (\p) circle (1.1pt);
+
+    \node[inner sep=0pt] at (-0.2372,-0.2368) {$B$};
+
+    \node[inner sep=0pt] at (3.9333,-0.2550) {$C$};
+
+    \node[inner sep=0pt] at (1.5841,0.4884) {$A$};
+
+    \node[inner sep=0pt] at (5.6785,0.5640) {$D$};
+
+    \node[inner sep=0pt] at (-0.2667,4.1820) {$B''$};
+
+    \node[inner sep=0pt] at (3.6923,4.2112) {$C''$};
+
+    \node[inner sep=0pt] at (1.4852,4.9979) {$A''$};
+
+    \node[inner sep=0pt] at (5.6265,4.9825) {$D''$};
+
+    \node[inner sep=0pt] at (1.1072,2.8016) {$M$};
+
+    \node[inner sep=0pt] at (4.2337,2.1991) {$N$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.144:000005fb99999999999999ef0002b9400000000000003c9f007c3000000000000009c33f6d6000000000000006d5008cd88888c8888888889c1000c89000004000000000080000b8900000000000000008000678900000000000000019000828900000000000000008000d0890000000000000000800180890000000000000000800760890000000000000000800a00890000000000000000800c00890000000000000004904800890000000000000002a0830089000000000000000080d000890000000000000000819000890000000000000000867000890000000000000000891000890000000000000000cf3002e90000000000000000a8006d690000000000000000f54c70090000000000000000f9b2000fa99999999999999ef500000

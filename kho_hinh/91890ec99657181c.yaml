@@ -1,0 +1,145 @@
+dhash: 160006101ca018687e8078a07aa07ca074a879a070ec6384cda0de4003000b00
+ti_le: 1.005
+muc:
+- de: b13476e95a19
+  de2: 369a23836168
+  nguon: L12_C2_4_0 FIG009
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PO) at (0.0000,0.0000);
+
+    \coordinate (PA) at (-1.2000,-0.9800);
+
+    \coordinate (PB) at (1.1100,-1.7900);
+
+    \coordinate (PC) at (2.3100,-0.8100);
+
+    \coordinate (POp) at (0.0000,4.1000);
+
+    \coordinate (PAp) at (-1.2000,3.1200);
+
+    \coordinate (PBp) at (1.1100,2.3100);
+
+    \coordinate (PCp) at (2.3100,3.2900);
+
+    \coordinate (PZt) at (0.0000,5.0020);
+
+    \coordinate (PXt) at (-3.0000,-2.4500);
+
+    \coordinate (PYt) at (4.6970,-1.6470);
+
+    \draw[thin,gray!50] (-0.6000,-0.4900)--(3.2500,-1.8400);%
+
+    \draw[thin,gray!50] (-0.6000,-0.4900)--(-0.6000,3.6100);%
+
+    \draw[thin,gray!50] (-1.2000,-0.9800)--(2.6500,-2.3300);%
+
+    \draw[thin,gray!50] (-1.2000,-0.9800)--(-1.2000,3.1200);%
+
+    \draw[thin,gray!50] (-1.8000,-1.4700)--(2.0500,-2.8200);%
+
+    \draw[thin,gray!50] (-1.8000,-1.4700)--(-1.8000,2.6300);%
+
+    \draw[thin,gray!50] (-2.4000,-1.9600)--(1.4500,-3.3100);%
+
+    \draw[thin,gray!50] (-2.4000,-1.9600)--(-2.4000,2.1400);%
+
+    \draw[thin,gray!50] (0.7700,-0.2700)--(-1.6300,-2.2300);%
+
+    \draw[thin,gray!50] (0.7700,-0.2700)--(0.7700,3.8300);%
+
+    \draw[thin,gray!50] (1.5400,-0.5400)--(-0.8600,-2.5000);%
+
+    \draw[thin,gray!50] (1.5400,-0.5400)--(1.5400,3.5600);%
+
+    \draw[thin,gray!50] (2.3100,-0.8100)--(-0.0900,-2.7700);%
+
+    \draw[thin,gray!50] (2.3100,-0.8100)--(2.3100,3.2900);%
+
+    \draw[thin,gray!50] (3.0800,-1.0800)--(0.6800,-3.0400);%
+
+    \draw[thin,gray!50] (3.0800,-1.0800)--(3.0800,3.0200);%
+
+    \draw[thin,gray!50] (3.8500,-1.3500)--(1.4500,-3.3100);%
+
+    \draw[thin,gray!50] (3.8500,-1.3500)--(3.8500,2.7500);%
+
+    \draw[thin,gray!50] (0.0000,0.8200)--(-2.4000,-1.1400);%
+
+    \draw[thin,gray!50] (0.0000,0.8200)--(3.8500,-0.5300);%
+
+    \draw[thin,gray!50] (0.0000,1.6400)--(-2.4000,-0.3200);%
+
+    \draw[thin,gray!50] (0.0000,1.6400)--(3.8500,0.2900);%
+
+    \draw[thin,gray!50] (0.0000,2.4600)--(-2.4000,0.5000);%
+
+    \draw[thin,gray!50] (0.0000,2.4600)--(3.8500,1.1100);%
+
+    \draw[thin,gray!50] (0.0000,3.2800)--(-2.4000,1.3200);%
+
+    \draw[thin,gray!50] (0.0000,3.2800)--(3.8500,1.9300);%
+
+    \draw[thin,gray!50] (0.0000,4.1000)--(-2.4000,2.1400);%
+
+    \draw[thin,gray!50] (0.0000,4.1000)--(3.8500,2.7500);%
+
+    \draw[semithick,dashed] (PO)--(PA);
+
+    \draw[semithick,dashed] (PO)--(PC);
+
+    \draw[semithick,dashed] (PO)--(POp);
+
+    \draw[thick,red!80!black] (PA)--(PB);
+
+    \draw[thick,red!80!black] (PB)--(PC);
+
+    \draw[thick,red!80!black] (PA)--(PAp);
+
+    \draw[thick,red!80!black] (PB)--(PBp);
+
+    \draw[thick,red!80!black] (PC)--(PCp);
+
+    \draw[thick,red!80!black] (PAp)--(PBp);
+
+    \draw[thick,red!80!black] (PBp)--(PCp);
+
+    \draw[thick,red!80!black] (PCp)--(POp);
+
+    \draw[thick,red!80!black] (POp)--(PAp);
+
+    \draw[->,semithick] (POp)--(PZt);
+
+    \draw[->,semithick] (PA)--(PXt);
+
+    \draw[->,semithick] (PC)--(PYt);
+
+    \node[inner sep=1pt,fill=white] at (-0.2821,0.2050) {$O$};
+
+    \node[inner sep=1pt,fill=white] at (-1.1343,-1.3523) {$A$};
+
+    \node[inner sep=1pt,fill=white] at (1.1100,-2.0900) {$B$};
+
+    \node[inner sep=1pt,fill=white] at (2.4290,-1.1763) {$C$};
+
+    \node[inner sep=1pt,fill=white] at (0.3580,4.3237) {$O''$};
+
+    \node[inner sep=1pt,fill=white] at (-1.5282,3.2395) {$A''$};
+
+    \node[inner sep=1pt,fill=white] at (1.4712,2.0843) {$B''$};
+
+    \node[inner sep=1pt,fill=white] at (2.6418,3.4974) {$C''$};
+
+    \node[inner sep=1pt,fill=white] at (-0.2682,5.0208) {$z$};
+
+    \node[inner sep=1pt,fill=white] at (-2.9000,-2.7500) {$x$};
+
+    \node[inner sep=1pt,fill=white] at (4.5970,-1.9970) {$y$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.000:000000000f00000000000000000000000e10000000000000000000002e8200000000000000000004c349d710000000000000004c100006bb60000000000005b000000002f6000000000009ac9000004ca6000000000008026ba605c17600000000000a000018db007600000000000800000067007600000000000800000067008700000000000900000067007600000000000800000067008500000000000800000067008500000000000a000000670085000000000008000000670085000000000009000000a7008500000000000a00000067008500000000000a2000006701cd83000000006bc95000673c4038d831000a90028d836ac2000004bf00b600000038fc10000000004c4000000000000000000000f60000000000000000000000

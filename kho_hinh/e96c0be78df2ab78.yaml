@@ -1,0 +1,51 @@
+dhash: 000017201720020006800cc01a4012a034a02490e4ca5cc8881ce0f078008804
+ti_le: 1.08
+muc:
+- de: 384044bd0963
+  de2: 24992b75fe50
+  nguon: L12_C2_4_1 FIG003
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PS) at (0.0000,3.6000);
+
+    \coordinate (PA) at (-2.3182,0.1165);
+
+    \coordinate (PB) at (0.6212,0.4347);
+
+    \coordinate (PC) at (2.3182,-0.1165);
+
+    \coordinate (PD) at (-0.6212,-0.4347);
+
+    \fill[orange!75!red!85!black] (-2.4,0) arc[start angle=180,end angle=360,x radius=2.4cm,y radius=.45cm] .. controls (2.1,-.95) and (-2.1,-.95) .. cycle;
+
+    \draw[thick,blue!45!black] (0,0) ellipse[x radius=2.4cm,y radius=.45cm];
+
+    \fill[brown!60!black,rounded corners=1.5pt] (-.5,3.5) rectangle (.5,3.85);
+
+    \draw[line width=1.5pt,yellow!45!brown,dash pattern=on 2.2pt off .9pt] (PS)--(PB);
+
+    \draw[line width=1.5pt,yellow!45!brown,dash pattern=on 2.2pt off .9pt] (PS)--(PA);
+
+    \draw[line width=1.5pt,yellow!45!brown,dash pattern=on 2.2pt off .9pt] (PS)--(PD);
+
+    \draw[line width=1.5pt,yellow!45!brown,dash pattern=on 2.2pt off .9pt] (PS)--(PC);
+
+    \foreach \p in {PS,PA,PB,PC,PD} \fill[brown!50!black] (\p) circle (1.7pt);
+
+    \node[inner sep=0pt] at (0.0162,4.0649) {$S$};
+
+    \node[inner sep=0pt] at (-2.6484,0.2921) {$A$};
+
+    \node[inner sep=0pt] at (0.9500,0.7500) {$B$};
+
+    \node[inner sep=0pt] at (2.6953,-0.1165) {$C$};
+
+    \node[inner sep=0pt] at (-0.8838,-0.8896) {$D$};
+
+    \end{tikzpicture}
+
+    '
+vt: 0.955:00000000000d900000000000000000000effffe000000000000000000ffffff0000000000000000004bffb40000000000000000002feee0000000000000000000bb9e9a000000000000000004c88a2c40000000000000001e4b3874c000000000000000890e0480b800000000000002f00d00b00f1000000000000c607900e006c000000000006b0088008300b60000000002e400a60088003d20000000099000d100280006b00000002f0000d0000e0000d5000000d5000790000d00004e000006a0000880000830000880002e20000b300007800000d400b603788f88aa8ac887304c04fea8756c00000032578aef7f5000007800000000000003fce87400950000000000478eb1bffffffedccccdeffffff700028aeffffffffffffb85000

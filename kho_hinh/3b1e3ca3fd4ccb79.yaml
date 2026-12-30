@@ -1,0 +1,73 @@
+dhash: 06010e0a16960c14280c101c3435a9b168286a6850704160c848c0c082901280
+ti_le: 1.017
+muc:
+- de: 353405f533a3
+  de2: 1f612f6f267c
+  nguon: L12_C2_4_0 FIG003
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PAp) at (0,0);
+
+    \coordinate (PBp) at (2.4468,0);
+
+    \coordinate (PDp) at (1.1003,1.6939);
+
+    \coordinate (PCp) at (3.5471,1.6939);
+
+    \coordinate (PA) at (0.7529,2.4758);
+
+    \coordinate (PB) at (3.1997,2.4758);
+
+    \coordinate (PD) at (1.8532,4.1697);
+
+    \coordinate (PC) at (4.3,4.1697);
+
+    \draw[semithick,dashed] (PD)--(PDp);
+
+    \draw[semithick,dashed] (PDp)--(PAp);
+
+    \draw[semithick,dashed] (PDp)--(PCp);
+
+    \draw[semithick] (PA)--(PB);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PC)--(PD);
+
+    \draw[semithick] (PD)--(PA);
+
+    \draw[semithick] (PA)--(PAp);
+
+    \draw[semithick] (PB)--(PBp);
+
+    \draw[semithick] (PC)--(PCp);
+
+    \draw[semithick] (PAp)--(PBp);
+
+    \draw[semithick] (PBp)--(PCp);
+
+    \foreach \p in {PAp,PBp,PDp,PCp,PA,PB,PD,PC} \fill (\p) circle (1.1pt);
+
+    \node[inner sep=0pt] at (-0.3530,-0.1877) {$A''$};
+
+    \node[inner sep=0pt] at (2.8120,-0.1626) {$B''$};
+
+    \node[inner sep=0pt] at (1.3750,1.3888) {$D''$};
+
+    \node[inner sep=0pt] at (3.9044,1.4706) {$C''$};
+
+    \node[inner sep=0pt] at (0.4492,2.6373) {$A$};
+
+    \node[inner sep=0pt] at (2.7797,2.2525) {$B$};
+
+    \node[inner sep=0pt] at (1.6080,4.4065) {$D$};
+
+    \node[inner sep=0pt] at (4.5158,4.4094) {$C$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.038:0000000004c888888888888f000000000d4000000000007d0000000086000000000002f800000002c000000000000bb30000000c30000000000059e000000068000000000001c380000001d000000000000a485000000a4000000000004a0d0000004a000000000000d11a000000ea99998888888b6077000003800a001111111e00a10000085000000000002900d000000d00000000000086058000001a000000000000b00930000077000000000004c03e000000b100000000000680a4000000d000000000000924a00000058000000000000e0d1000000830000000000048950000000e00000000000087c000000038000000000000ec2000000085000000000001f700000000d0000000000007c000000000f999888888888c4000000000

@@ -1,0 +1,95 @@
+dhash: 219ac1daa1d2a1dac1d6d1c6d986dcc6d486c8c668c4716472b5a41d20102010
+ti_le: 2.902
+muc:
+- de: 8bcc20cf285d
+  de2: 80f28c1618fc
+  nguon: L12_C2_2_1 FIG033
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[scale=0.62,line cap=round,line join=round,font=\small]
+
+    \begin{scope}[shift={(1.200,0)}]
+
+    \draw[thick,fill=green!45!yellow!40] (0.000,0.000) -- (2.562,-2.196) -- (15.962,0.484) -- (13.400,2.680) -- cycle;
+
+    \draw[thin] (0.193,-0.166) -- (13.593,2.514);
+
+    \draw[thin] (2.369,-2.030) -- (15.769,0.650);
+
+    \draw[thin] (4.720,0.944) -- (7.282,-1.252);
+
+    \draw[thin] (8.680,1.736) -- (11.242,-0.460);
+
+    \draw[thin] (0.760,0.152) -- (3.322,-2.044);
+
+    \draw[thin] (12.640,2.528) -- (15.202,0.332);
+
+    \draw[thin] (1.281,-1.098) -- (6.001,-0.154);
+
+    \draw[thin] (9.961,0.638) -- (14.681,1.582);
+
+    \draw[thin,gray,fill=gray!8] (6.700,1.340) -- (9.262,-0.856) -- (9.262,0.694) -- (6.700,2.890) -- cycle;
+
+    \draw[very thin,gray!60] (7.020,1.066) -- (7.020,2.615);
+
+    \draw[very thin,gray!60] (7.341,0.791) -- (7.341,2.341);
+
+    \draw[very thin,gray!60] (7.661,0.517) -- (7.661,2.067);
+
+    \draw[very thin,gray!60] (7.981,0.242) -- (7.981,1.792);
+
+    \draw[very thin,gray!60] (8.301,-0.032) -- (8.301,1.518);
+
+    \draw[very thin,gray!60] (8.621,-0.307) -- (8.621,1.243);
+
+    \draw[very thin,gray!60] (8.942,-0.581) -- (8.942,0.969);
+
+    \draw[very thick] (6.700,1.340) -- (6.700,2.890);
+
+    \draw[very thick] (9.262,-0.856) -- (9.262,0.694);
+
+    \draw[thick] (6.700,2.890) -- (9.262,0.694);
+
+    \draw[thick,-{Stealth[length=2.6mm]}] (0.000,0.000) -- (3.192,-2.736);
+
+    \draw[thick,-{Stealth[length=2.6mm]}] (0.000,0.000) -- (15.200,3.040);
+
+    \draw[thick,-{Stealth[length=2.6mm]}] (0.000,0.000) -- (0.000,3.200);
+
+    \draw[thin,<->,>={Stealth[length=1.8mm]}] (2.940,-2.520) -- (16.340,0.160);
+
+    \draw[thin,<->,>={Stealth[length=1.8mm]}] (-1.200,-0.240) -- (1.362,-2.436);
+
+    \draw[thin,<->,>={Stealth[length=1.8mm]}] (6.300,1.360) -- (6.300,2.890);
+
+    \fill (9.262,-0.856) circle (1.4pt);
+
+    \fill (9.262,0.694) circle (1.4pt);
+
+    \fill (0.000,0.000) circle (1.4pt);
+
+    \end{scope}
+
+    \node[inner sep=1.2pt,fill=green!45!yellow!40] at (10.88,0.95) {$B$};%
+
+    \node[inner sep=0pt] at (4.7019,-2.9426) {$x$};
+
+    \node[inner sep=0pt] at (16.6996,3.2962) {$y$};
+
+    \node[inner sep=0pt] at (1.4942,3.4066) {$z$};
+
+    \node[inner sep=0pt,font=\footnotesize] at (11.4000,-1.7500) {13,40 m};
+
+    \node[inner sep=0pt,font=\footnotesize] at (0.2750,-1.4993) {6,10 m};
+
+    \node[inner sep=0pt,font=\footnotesize] at (6.4500,2.2000) {1,55 m};
+
+    \node[inner sep=0pt] at (10.1686,-1.7077) {$A$};
+
+    \node[inner sep=0pt] at (1.6326,0.4946) {$O$};
+
+    \end{tikzpicture}
+
+    '
+vt: 3.320:0009900000004fffffffffff00cff10000004fffffffffff1cfff82000004fffffffffffdfffff8000004fffffffffffffffff8000004fffffffffffdffffff000004fffffffffff8ffffff600004fffffffffff6ffffffd00004fffffffffff0fffffff50004fffffffffff0effffffc0004fffffffffff08fffffff5004fffbbffffff06fffffffb003a86cfffffff00ffffffff3007dfffffffff05ffffffffb04ffffffffff9019fffffff904ffffffffffc006fffffff102ffffffffffd001ffffff80007fffffdfff8000effffe00000cfffdefff80009ffff7000003fffda8fc80007ffff80000009ffe4af880001fffd10000000df50ff7b0000efc5000000004f00cf3c00009f30000000000a20bf0f00007a000000000001888909

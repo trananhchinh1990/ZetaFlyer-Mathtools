@@ -1,0 +1,99 @@
+dhash: 06000e000b00172016200640164853901b4074482490cb32cb1b1a02f200c200
+ti_le: 1.134
+muc:
+- de: 876db44859b7
+  de2: 414f5ba550c6
+  nguon: L12_C2_3_1_1 FIG022
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PO) at (0.0000,0.0000);
+
+    \coordinate (PS) at (0.0000,2.0000);
+
+    \coordinate (PA) at (-0.8200,-0.6200);
+
+    \coordinate (PB) at (1.7500,0.0000);
+
+    \coordinate (PC) at (0.8200,0.6200);
+
+    \coordinate (PD) at (-1.7500,0.0000);
+
+    \coordinate (PZt) at (0.0000,4.1000);
+
+    \coordinate (PZl) at (0.0000,-1.1000);
+
+    \coordinate (PYt) at (2.8000,0.0000);
+
+    \coordinate (PYl) at (-2.1000,0.0000);
+
+    \coordinate (PXt) at (-1.4350,-1.0850);
+
+    \coordinate (PXl) at (1.4350,1.0850);
+
+    \draw[->,semithick] (PZl)--(PZt);
+
+    \draw[->,semithick] (PYl)--(PYt);
+
+    \draw[->,semithick] (PXl)--(PXt);
+
+    \draw[semithick] (PS)--(PC);
+
+    \draw[semithick] (PS)--(PD);
+
+    \draw[semithick] (PS)--(PB);
+
+    \draw[semithick] (PS)--(PA);
+
+    \draw[->,thick,red!80!black] (PS)--($(PS)!0.5!(PC)$);
+
+    \draw[->,thick,red!80!black] (PS)--($(PS)!0.5!(PD)$);
+
+    \draw[->,thick,red!80!black] (PS)--($(PS)!0.5!(PB)$);
+
+    \draw[->,thick,red!80!black] (PS)--($(PS)!0.5!(PA)$);
+
+    \begin{scope}[shift={(PS)}]
+
+    \fill[brown!70!black] (-.3,.32)--(.3,.32)--(.22,.04)--(-.22,.04)--cycle;
+
+    \fill[green!45!black] (0,.95) ellipse[x radius=.42cm,y radius=.28cm] (-.3,.68) circle (.22) (.32,.68) circle (.22);
+
+    \draw[brown!60!black,line width=1.2pt] (0,.32)--(0,.75) (0,.5)--(-.2,.65) (0,.5)--(.22,.65);
+
+    \end{scope}
+
+    \foreach \p in {PS,PO,PA,PB,PC,PD} \fill (\p) circle (1.1pt);
+
+    \node[inner sep=0pt] at (-0.5062,1.9646) {$S$};
+
+    \node[inner sep=0pt] at (-1.7500,-0.2500) {$D$};
+
+    \node[inner sep=0pt] at (0.3014,-0.2529) {$O$};
+
+    \node[inner sep=0pt] at (1.7500,-0.2500) {$B$};
+
+    \node[inner sep=0pt] at (-0.4871,-0.7682) {$A$};
+
+    \node[inner sep=0pt] at (0.9678,0.3171) {$C$};
+
+    \node[inner sep=0pt] at (-0.2930,3.9934) {$z$};
+
+    \node[inner sep=0pt] at (2.6804,-0.2961) {$y$};
+
+    \node[inner sep=0pt] at (-1.6544,-0.9684) {$x$};
+
+    \node[inner sep=0pt] at (-0.8200,0.4000) {$\mdbv{F}_{1}$};
+
+    \node[inner sep=0pt] at (1.1471,1.3918) {$\mdbv{F}_{2}$};
+
+    \node[inner sep=0pt] at (0.3300,0.9500) {$\mdbv{F}_{3}$};
+
+    \node[inner sep=0pt] at (-1.1850,1.3332) {$\mdbv{F}_{4}$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.055:000000000780000000000000000000000790000000000000000000005bf710000000000000000000bfff70000000000000000009ffffb100000000000000000bfffef10000000000000000009ffb200000000000000000008ff9000000000000000000004ff500000000000000000004dfaf4000006b00000000002d9b8af3000a800000000002f2d580cf31c500000000000c5395802fcc400000000000b40bb98009cc00000000000b500d38808b05b000000000780057058b70006900000047c444b548f944444c744467888888c8bfb888888888889a00000766c68000000000000000000d9a058000000000000000002f6005800000000000000002c4000580000000000000005c2000058000000000000008e000000460000000000000

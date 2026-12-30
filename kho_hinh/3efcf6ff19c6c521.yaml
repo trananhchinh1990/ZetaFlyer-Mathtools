@@ -1,0 +1,66 @@
+dhash: 0300030002000304020803300b250640970a868f0c81b4006300830083000000
+ti_le: 1.08
+muc:
+- de: n47c7b9399271
+  nguon: L12_C2_2_1 FIG001
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[font=\small,line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PO) at (3.0076,2.2794);
+
+    \coordinate (PZt) at (3.0076,5.9202);
+
+    \coordinate (PYt) at (6.68,2.2794);
+
+    \coordinate (PYl) at (0,2.2794);
+
+    \coordinate (PXt) at (0.0317,0.0633);
+
+    \coordinate (PXd) at (6.0468,4.543);
+
+    \coordinate (PZd) at (3.0076,0);
+
+    \coordinate (PKt) at (3.0076,3.7357);
+
+    \coordinate (PJt) at (4.179,2.2794);
+
+    \coordinate (PIt) at (1.8679,1.431);
+
+    \draw[semithick,dashed] (PO)--(PXd);
+
+    \draw[semithick,dashed] (PO)--(PYl);
+
+    \draw[semithick,dashed] (PO)--(PZd);
+
+    \draw[->,semithick] (PO)--(PZt);
+
+    \draw[->,semithick] (PO)--(PYt);
+
+    \draw[->,semithick] (PO)--(PXt);
+
+    \draw[->,semithick,red!80!black] (PO)--(PKt);
+
+    \draw[->,semithick,red!80!black] (PO)--(PJt);
+
+    \draw[->,semithick,red!80!black] (PO)--(PIt);
+
+    \node[inner sep=0pt] at (3.2244,5.8897) {$z$};
+
+    \node[inner sep=0pt] at (6.6882,2.0456) {$y$};
+
+    \node[inner sep=0pt] at (-0.1170,0.2537) {$x$};
+
+    \node[inner sep=0pt] at (2.7964,2.4833) {$O$};
+
+    \node[inner sep=0pt] at (3.4508,3.5141) {$\mdbv{k}$};
+
+    \node[inner sep=0pt] at (3.7041,1.6146) {$\mdbv{j}$};
+
+    \node[inner sep=0pt] at (2.4694,1.2347) {$\mdbv{i}$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.148:0000000000b10000000000000000000000b20000000000000000000000800000000000000000000000800000000000000000000000800000000000000000000000800000000000000000000000800000000000000000000000800000000000000000000000800000000000000000000000c20000000000000000000000a10000000000000000000000800000000000000000000000800000000000000000000000800000000000000000000000700000088888880000000000000000045555670000000000000000000000000000000000000000000000000000000000000000000000000000550000000000000000000009b000000000000000000000b8000000000000000000003c5000000000000000000000f50000000000000000000000

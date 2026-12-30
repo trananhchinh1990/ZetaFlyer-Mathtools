@@ -1,0 +1,77 @@
+dhash: 08033816680c48129c622a620a6a1b6a196a092a19a319aa3cec236801e23464
+ti_le: 0.88
+muc:
+- de: d3d774268a5d
+  de2: 9c72ab9a4da4
+  nguon: L12_C2_1_1B FIG041
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PAp) at (1.5632,6.0967);
+
+    \coordinate (PDp) at (5.24,6.0967);
+
+    \coordinate (PBp) at (0,4.5334);
+
+    \coordinate (PCp) at (3.6768,4.5334);
+
+    \coordinate (PA) at (1.5632,1.5632);
+
+    \coordinate (PD) at (5.24,1.5632);
+
+    \coordinate (PB) at (0,0);
+
+    \coordinate (PC) at (3.6768,0);
+
+    \draw[semithick,dashed] (PAp)--(PA);
+
+    \draw[semithick,dashed] (PA)--(PB);
+
+    \draw[semithick,dashed] (PA)--(PD);
+
+    \draw[semithick,dashed] (PAp)--(PC);
+
+    \draw[semithick,dashed] (PA)--(PC);
+
+    \draw[semithick] (PAp)--(PDp);
+
+    \draw[semithick] (PDp)--(PCp);
+
+    \draw[semithick] (PCp)--(PBp);
+
+    \draw[semithick] (PBp)--(PAp);
+
+    \draw[semithick] (PBp)--(PB);
+
+    \draw[semithick] (PDp)--(PD);
+
+    \draw[semithick] (PCp)--(PC);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PC)--(PD);
+
+    \foreach \p in {PAp,PDp,PBp,PCp,PA,PD,PB,PC} \fill (\p) circle (1.1pt);
+
+    \node[inner sep=0pt] at (1.7508,6.3593) {$A''$};
+
+    \node[inner sep=0pt] at (5.4026,6.3905) {$D''$};
+
+    \node[inner sep=0pt] at (-0.2883,4.8118) {$B''$};
+
+    \node[inner sep=0pt] at (4.0654,4.3604) {$C''$};
+
+    \node[inner sep=0pt] at (1.2694,1.8134) {$A$};
+
+    \node[inner sep=0pt] at (5.5602,1.7633) {$D$};
+
+    \node[inner sep=0pt] at (-0.2668,0.2576) {$B$};
+
+    \node[inner sep=0pt] at (3.9848,-0.1924) {$C$};
+
+    \end{tikzpicture}
+
+    '
+vt: 0.863:0000007f888888888888207f0000088100000000000004ca0000b5000000000000006b09001b4000000000000008700902b300000000000000b500095b100003000000003b400009f888888988888888d5000009b00000000000000080000009b00000000000000080000009b00000000000000080000009b00000000000000080000009b00000000000000080000009b00000000000000080000009b00000000000000080000009b00000000000000080000009b00000000000000080000009b00000000000000080000009b0000000000000009300002eb000000000000000800001b6b00000000000000080002b30b0000000000000008004b100b000000000000000805b0000b00000000000000087900000f100588888888888f7000000

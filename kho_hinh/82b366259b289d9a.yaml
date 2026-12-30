@@ -1,0 +1,91 @@
+dhash: 13040b0dbd893418c424ce4c4a4ccb4cc94cd94cd9ccd0dcc0d04848c0c08040
+ti_le: 1.051
+muc:
+- de: 631967181b69
+  de2: 20fa03f354ff
+  nguon: L12_C2_4_3 FIG005
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PA) at (1.1261,3.7387);
+
+    \coordinate (PB) at (3.76,3.7428);
+
+    \coordinate (PD) at (0,2.6229);
+
+    \coordinate (PC) at (2.6339,2.6267);
+
+    \coordinate (PAp) at (1.1261,1.1159);
+
+    \coordinate (PBp) at (3.76,1.1199);
+
+    \coordinate (PDp) at (0,0);
+
+    \coordinate (PCp) at (2.6339,0.0039);
+
+    \draw[semithick,dashed] (PA)--(PAp);
+
+    \draw[semithick,dashed] (PAp)--(PBp);
+
+    \draw[semithick,dashed] (PAp)--(PDp);
+
+    \draw[semithick,dashed] (PA)--(PCp);
+
+    \draw[semithick] (PA)--(PB);
+
+    \draw[semithick] (PA)--(PD);
+
+    \draw[semithick] (PD)--(PC);
+
+    \draw[semithick] (PC)--(PB);
+
+    \draw[semithick] (PD)--(PDp);
+
+    \draw[semithick] (PC)--(PCp);
+
+    \draw[semithick] (PB)--(PBp);
+
+    \draw[semithick] (PDp)--(PCp);
+
+    \draw[semithick] (PBp)--(PCp);
+
+    \draw[thin] (0.9651,3.5448)--(1.2202,3.5448);
+
+    \draw[thin] (1.2202,3.5448)--(1.4137,3.7208);
+
+    \draw[->,semithick] ($(PA)!0!(PB)$)--($(PA)!0.47!(PB)$);
+
+    \draw[->,semithick] ($(PA)!0!(PD)$)--($(PA)!0.55!(PD)$);
+
+    \draw[->,semithick] ($(PA)!0!(PCp)$)--($(PA)!0.49!(PCp)$);
+
+    \foreach \p in {PA,PB,PD,PC,PAp,PBp,PDp,PCp} \fill (\p) circle (1.1pt);
+
+    \node[inner sep=0pt] at (1.0993,3.9935) {$A$};
+
+    \node[inner sep=0pt] at (3.8048,3.9970) {$B$};
+
+    \node[inner sep=0pt] at (-0.2452,2.8597) {$D$};
+
+    \node[inner sep=0pt] at (2.9124,2.3931) {$C$};
+
+    \node[inner sep=0pt] at (0.7380,1.1984) {$A''$};
+
+    \node[inner sep=0pt] at (4.0347,0.8148) {$B''$};
+
+    \node[inner sep=0pt] at (-0.1546,-0.2679) {$D''$};
+
+    \node[inner sep=0pt] at (2.5656,-0.2702) {$C''$};
+
+    \node[inner sep=0pt] at (1.8008,4.0727) {$\mdbv{b}$};
+
+    \node[inner sep=0pt] at (0.5293,3.5991) {$\mdbv{a}$};
+
+    \node[inner sep=0pt] at (1.8781,2.8479) {$\mdbv{c}$};
+
+    \end{tikzpicture}
+
+    '
+vt: 0.986:0000005feeeeeefeccccccce000004ffa0000010000000bc00005c168000000000000b480007f000e00000000000b408004b000085000000000b400804b000002b00000000b400084b0000020b2000000b400008eccccccdcdeccccce40000088000000000e000008000000880000000008600008000000880000000002c00008000000880000000000f60008000000880000000000580008000000880000000000000008000000880000000000000008000000880000000000000008000000880000000000000008000000b80000000000000008000005b8000000000000000800006b0800000000000000080006a0080000000000000008006a000800000000000000080690000800000000000000086900000f888888888888888d9000000

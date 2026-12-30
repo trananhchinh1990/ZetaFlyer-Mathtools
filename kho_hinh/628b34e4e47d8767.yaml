@@ -1,0 +1,75 @@
+dhash: 08045a1059acb65c6334d9c4b84489449244b144984aa35089e4904880604000
+ti_le: 1.114
+muc:
+- de: c881e0f9b125
+  de2: e9d997a0fcb5
+  nguon: L12_C2_4_3 FIG008
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PO) at (1.0677,0.886);
+
+    \coordinate (PA) at (0.0045,0);
+
+    \coordinate (PB) at (3.58,0.8883);
+
+    \coordinate (PC) at (1.0632,2.768);
+
+    \coordinate (PE) at (2.5168,0.0022);
+
+    \coordinate (PF) at (2.5123,1.8842);
+
+    \coordinate (PX) at (0,1.882);
+
+    \coordinate (PY) at (3.5755,2.7702);
+
+    \draw[very thick,dashed] (PO)--(PA);
+
+    \draw[very thick,dashed] (PO)--(PB);
+
+    \draw[very thick,dashed] (PO)--(PC);
+
+    \draw[very thick,dashed] (PO)--(PE);
+
+    \draw[very thick,dashed] (PO)--(PF);
+
+    \draw[very thick] (PA)--(PE);
+
+    \draw[very thick] (PA)--(PX);
+
+    \draw[very thick] (PX)--(PF);
+
+    \draw[very thick] (PE)--(PF);
+
+    \draw[very thick] (PE)--(PB);
+
+    \draw[very thick] (PF)--(PY);
+
+    \draw[very thick] (PB)--(PY);
+
+    \draw[very thick] (PX)--(PC);
+
+    \draw[very thick] (PC)--(PY);
+
+    \draw[very thick] (PC)--(PF);
+
+    \foreach \p in {PA,PC,PO,PF,PB,PE} \fill (\p) circle (1.1pt);
+
+    \node[inner sep=0pt] at (0.7304,1.0654) {$O$};
+
+    \node[inner sep=0pt] at (-0.0968,-0.2507) {$A$};
+
+    \node[inner sep=0pt] at (3.8919,0.6934) {$B$};
+
+    \node[inner sep=0pt] at (1.0000,3.0213) {$C$};
+
+    \node[inner sep=0pt] at (2.5751,-0.2378) {$E$};
+
+    \node[inner sep=0pt] at (2.8195,1.6922) {$F$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.276:0000006ffdddddddddddddef000005d4ca000000000002dd00004e200ac2000000001d5a0004f300006e40000001c60a003f40000004d700000c800a02e4000000001bb100ba000a2d5000020000008d3bb0000adebbbbbebbbbbbbdfb00000af222222222222222b500000af0000000000000008400000af0000000000000008400000af0000000000000008400000af0000000000000008400000af0000000000000008400000af0000000000000008400000af000000000000000a400000bf000000000000001b400005df000000000000000840005d2f00000000000000084004e20f0000000000000008404f300f000000000000000843f4000f00000000000000087e40000f0000000000000008f500000fedddddddddddddde7000000

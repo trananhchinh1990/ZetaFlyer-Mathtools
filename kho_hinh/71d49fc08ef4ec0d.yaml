@@ -1,0 +1,65 @@
+dhash: 3601b1a6b40e733668e4686c496c4d54d4d5d4f186c88ed8e29039800f000180
+ti_le: 0.77
+muc:
+- de: 2b8c0c14815c
+  de2: ad9cb0bbd055
+  nguon: L12_C2_1_1B FIG043
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PAp) at (0,1.5299);
+
+    \coordinate (PBp) at (2.2937,0);
+
+    \coordinate (PCp) at (3.8236,1.5287);
+
+    \coordinate (PC) at (4.58,6.1209);
+
+    \coordinate (PA) at ($(PAp)+(PC)-(PCp)$); %
+
+    \coordinate (PB) at ($(PBp)+(PC)-(PCp)$); %
+
+    \draw[semithick,dashed] (PAp)--(PCp);
+
+    \draw[semithick] (PA)--(PC);
+
+    \draw[semithick] (PA)--(PB);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PA)--(PAp);
+
+    \draw[semithick] (PC)--(PCp);
+
+    \draw[semithick] (PAp)--(PBp);
+
+    \draw[semithick] (PBp)--(PCp);
+
+    \draw[semithick] (PA)--(PBp);
+
+    \draw[semithick] (PB)--(PBp);
+
+    \draw[semithick] (PB)--(PCp);
+
+    \draw[semithick] (PC)--(PBp);
+
+    \foreach \p in {PAp,PBp,PCp,PC,PA,PB} \fill (\p) circle (1.1pt);
+
+    \node[inner sep=0pt] at (-0.3745,1.8273) {$A''$};
+
+    \node[inner sep=0pt] at (2.5483,-0.2828) {$B''$};
+
+    \node[inner sep=0pt] at (4.2275,1.6315) {$C''$};
+
+    \node[inner sep=0pt] at (4.7416,6.3927) {$C$};
+
+    \node[inner sep=0pt] at (0.9106,6.3927) {$A$};
+
+    \node[inner sep=0pt] at (3.0014,5.0558) {$B$};
+
+    \end{tikzpicture}
+
+    '
+vt: 0.752:0004ff9888888888888888bf0005f5c700000000000006ee00089705c70000000001b6c8000b0c0005b70000004b44e7000b09100005c70006b10c8100280670000005b8b60048c0007600b0000000098000c1a0008000a10000000ac004838000d000670000000d910c18400090000c00000018574809000580000a1000007606c10d000830000670000080098018000b000000900000d00b7067000c000000a10000a048c081002800000067000480b191c000760000000b0008448057b000810000000a100a0b100d8000e300000006700e7a000d70008b81000000b018b200a92000004c810000a16a902b40000000004c8000678c15c20000000000004b300bd9a800000000000000003c8bfd400000000000000000004cd20000000000

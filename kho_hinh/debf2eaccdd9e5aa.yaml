@@ -1,0 +1,87 @@
+dhash: c0004008c830c0f041a04650dcd0d193c932ea6a668054002800080006000e00
+ti_le: 0.938
+muc:
+- de: 618af47afb93
+  de2: b54802c5f776
+  nguon: L12_C2_2_1 FIG017
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[font=\small,line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PB) at (0,3.5113);
+
+    \coordinate (PA) at (4.9399,3.5113);
+
+    \coordinate (PS) at (4.9399,6.7691);
+
+    \coordinate (PE) at (0,6.7691);
+
+    \coordinate (PC) at (1.6313,1.2988);
+
+    \coordinate (PZt) at (0,8.1051);
+
+    \coordinate (PYt) at (6.62,3.5113);
+
+    \coordinate (PXt) at (2.5889,0);
+
+    \coordinate (PKt) at (0,4.722);
+
+    \coordinate (PJt) at (1.4593,3.5113);
+
+    \coordinate (PIt) at (0.7698,2.4674);
+
+    \draw[thick,dashed] (PE)--(PS);
+
+    \draw[thick,dashed] (PB)--(PA);
+
+    \draw[thick] (PB)--(PS);
+
+    \draw[thick] (PC)--(PS);
+
+    \draw[thick] (PS)--(PA);
+
+    \draw[thick] (PA)--(PC);
+
+    \draw[thick] (PB)--(PC);
+
+    \draw[->,thick] (PB)--(PZt);
+
+    \draw[->,thick] (PA)--(PYt);
+
+    \draw[->,thick] (PC)--(PXt);
+
+    \draw[->,thick] (PB)--(PKt);
+
+    \draw[->,thick,dashed] (PB)--(PJt);
+
+    \draw[->,thick] (PB)--(PIt);
+
+    \foreach \p in {PE,PS,PA,PB,PC} \fill (\p) circle (1.1pt);
+
+    \node[inner sep=0pt] at (-0.2896,3.3745) {$B$};
+
+    \node[inner sep=0pt] at (5.2151,3.2598) {$A$};
+
+    \node[inner sep=0pt] at (5.0969,7.0019) {$S$};
+
+    \node[inner sep=0pt] at (-0.2635,6.7507) {$E$};
+
+    \node[inner sep=0pt] at (1.4329,1.0448) {$C$};
+
+    \node[inner sep=0pt] at (-0.2173,8.0899) {$z$};
+
+    \node[inner sep=0pt] at (6.6611,3.7442) {$y$};
+
+    \node[inner sep=0pt] at (2.4407,-0.1431) {$x$};
+
+    \node[inner sep=0pt] at (-0.3182,4.4066) {$\mdbv{k}$};
+
+    \node[inner sep=0pt] at (1.4307,3.0878) {$\mdbv{j}$};
+
+    \node[inner sep=0pt] at (0.2838,2.4284) {$\mdbv{i}$};
+
+    \end{tikzpicture}
+
+    '
+vt: 0.859:9000000000000000000000009000000000000000000000009000000000000000000000006000000000000000065000008000000000000004ce70000080000000000002b8b77000008000000000019a257370000080000000006c402c03700000800000004b6000c2037000008000002b8000075003700000f70009a200003a00037000008005c4000000b1000370000084b6000000094000037000119b100000005900000adbbbdf1b10000001b00005b400002303c400000b3004c60000000000bb00005701a9100000000000067002c08b2000000000000000850c7b4000000000000000000baf7000000000000000000000c300000000000000000000001b100000000000000000000003b000000000000000000000004900000000000000

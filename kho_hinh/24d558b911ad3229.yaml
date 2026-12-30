@@ -1,0 +1,77 @@
+dhash: 04040c14180c341284c294c28482854287428e428cc29a4c915884c0d2400060
+ti_le: 1.373
+muc:
+- de: f0535eaf8889
+  de2: 2cfb39547909
+  nguon: L12_C2_1_2B FIG019
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PAp) at (2.3513,4.5610);
+
+    \coordinate (PDp) at (6.4956,4.5610);
+
+    \coordinate (PBp) at (-0.0157,3.2399);
+
+    \coordinate (PCp) at (4.1285,3.2399);
+
+    \coordinate (PA) at (2.5479,1.3211);
+
+    \coordinate (PB) at (0.1808,0.0000);
+
+    \coordinate (PC) at (4.3251,0.0000);
+
+    \coordinate (PD) at (6.6921,1.3211);
+
+    \draw[semithick,dashed] (PAp)--(PA);
+
+    \draw[semithick,dashed] (PA)--(PB);
+
+    \draw[semithick,dashed] (PA)--(PD);
+
+    \draw[semithick,dashed] (PA)--(PCp);
+
+    \draw[semithick,dashed] (PA)--(PC);
+
+    \draw[semithick] (PAp)--(PBp);
+
+    \draw[semithick] (PBp)--(PCp);
+
+    \draw[semithick] (PCp)--(PDp);
+
+    \draw[semithick] (PDp)--(PAp);
+
+    \draw[semithick] (PBp)--(PB);
+
+    \draw[semithick] (PCp)--(PC);
+
+    \draw[semithick] (PDp)--(PD);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PC)--(PD);
+
+    \foreach \p in {PAp,PDp,PBp,PCp,PA,PB,PC,PD} \fill (\p) circle (1.1pt);
+
+    \node[inner sep=0pt] at (2.3609,4.8369) {$A''$};
+
+    \node[inner sep=0pt] at (6.2900,4.8242) {$D''$};
+
+    \node[inner sep=0pt] at (-0.2398,3.5267) {$B''$};
+
+    \node[inner sep=0pt] at (3.9044,3.5267) {$C''$};
+
+    \node[inner sep=0pt] at (2.2486,1.5385) {$A$};
+
+    \node[inner sep=0pt] at (-0.1332,0.1670) {$B$};
+
+    \node[inner sep=0pt] at (4.4981,-0.3146) {$C$};
+
+    \node[inner sep=0pt] at (7.0123,1.5212) {$D$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.435:00000004fccccccccccccbf80000005c1000000000001b5800000890000000000003b3080001c50000000000004c1008003b40000000000008a0000805c1000000000001b60000099d4333333333377b40000009b8888888988887a60000000980000000000000740000000780000000000000660000000aa0000000000000470000000ca0000000000000380000000ba0000000000000180000000a900000000000001800000009b00000000000000800000008b00000000000000800000008a00000000000000800000009900000000000000900000099800000000000000900001c50800000000000000b0003b300800000000000000a005c1000810000000000000a08a00000720000000000000bb60000008eccccccccccdccf40000000

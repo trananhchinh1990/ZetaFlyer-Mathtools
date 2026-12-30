@@ -1,0 +1,65 @@
+dhash: 58001a001800584055203490b6c8aa216a1873ad589656cccf59997003600890
+ti_le: 1.328
+muc:
+- de: d2bf11f0fef9
+  de2: cb60564f8717
+  nguon: L12_C2_1_1B FIG044
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PS) at (1.4266,3.6911);
+
+    \coordinate (PB) at (0,0);
+
+    \coordinate (PC) at (3.7257,0);
+
+    \coordinate (PD) at (5.18,1.2188);
+
+    \coordinate (PA) at (1.4543,1.2188);
+
+    \coordinate (PO) at (intersection of PA--PC and PB--PD); %
+
+    \draw[semithick,dashed] (PS)--(PA);
+
+    \draw[semithick,dashed] (PA)--(PB);
+
+    \draw[semithick,dashed] (PA)--(PD);
+
+    \draw[semithick,dashed] (PA)--(PO);
+
+    \draw[semithick,dashed] (PO)--(PC);
+
+    \draw[semithick,dashed] (PB)--(PO);
+
+    \draw[semithick,dashed] (PO)--(PD);
+
+    \draw[semithick,dashed] (PS)--(PO);
+
+    \draw[semithick] (PS)--(PB);
+
+    \draw[semithick] (PS)--(PC);
+
+    \draw[semithick] (PS)--(PD);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PC)--(PD);
+
+    \node[inner sep=0pt] at (1.4058,4.0720) {$S$};
+
+    \node[inner sep=0pt] at (-0.3324,0.0000) {$B$};
+
+    \node[inner sep=0pt] at (3.9214,-0.2174) {$C$};
+
+    \node[inner sep=0pt] at (5.5817,1.3573) {$D$};
+
+    \node[inner sep=0pt] at (1.1011,1.4404) {$A$};
+
+    \node[inner sep=0pt] at (2.5538,0.2651) {$O$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.393:000000cb0000000000000000000000cfc100000000000000000006898c1000000000000000000823a4d200000000000000000e00c14d300000000000000029005802d40000000000000086000d002d40000000000000a000066001c5000000000000c00000d0001c50000000000580000085000080000000000830000014000000300000000d000000000000008a0000001a0000000000000008b000007700000000410000006b000091000000005800000005c100d0000000000f000000005d0380000000000a700000003d08400000000000d0000001c3090000000000009500000b401a0000000000005c0000a60067000000000000093006a0009200000000000002a04b0000e000000000000000b5d00000d888888888888888ce200000

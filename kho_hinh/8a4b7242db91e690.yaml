@@ -1,0 +1,49 @@
+dhash: 8000c0004800ee00d385d0e0da19c8ec4d08c41ae63033204d60078001800180
+ti_le: 1.006
+muc:
+- de: 10c4e00b8ea3
+  de2: 2e5006c15a46
+  nguon: L12_C2_1_2B FIG018
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PC) at (0,4.7697);
+
+    \coordinate (PO) at (0,1.5899);
+
+    \coordinate (PA) at (2.5294,0);
+
+    \coordinate (PB) at (4.3,2.6378);
+
+    \coordinate (PM) at ($(PA)!0.5!(PB)$); %
+
+    \draw[semithick,dashed] (PO)--(PB);
+
+    \draw[semithick] (PO)--(PC);
+
+    \draw[semithick] (PC)--(PB);
+
+    \draw[semithick] (PB)--(PA);
+
+    \draw[semithick] (PA)--(PO);
+
+    \draw[->,semithick,red!80!black] (PA)--(PC);
+
+    \draw[->,semithick,dashed,red!80!black] (PO)--(PM);
+
+    \node[inner sep=0pt] at (-0.3613,4.8420) {$C$};
+
+    \node[inner sep=0pt] at (-0.3975,1.5899) {$O$};
+
+    \node[inner sep=0pt] at (2.4210,-0.3252) {$A$};
+
+    \node[inner sep=0pt] at (4.6252,2.6739) {$B$};
+
+    \node[inner sep=0pt] at (3.7781,1.1571) {$M$};
+
+    \end{tikzpicture}
+
+    '
+vt: 0.919:fc5000000000000000000000fd8d700000000000000000008e217e81000000000000000085b0005ca30000000000000080c500004ac5000000000000803d00000029d7000000000080097000000007e8100000008001f10000000006ca300000800079000000000004ac500080000c300000000000029d70800004c0000000000000017f800000b5000000000000005c8000002e00000000000002e180000009b300000000000c4080000004e300000000008900b00000005b0000000004c0009c4000000c500000183e200002ca200004d000003ef500000005d8000096000007a00000000007d5001f10004c00000000000019c3079001d2000000000000003c91d30b5000000000000000005ebc7a000000000000000000008fc000000000

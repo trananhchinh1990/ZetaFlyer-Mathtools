@@ -1,0 +1,77 @@
+dhash: c003e68c613868e653045324d904d34db25dca0dce3864e434804e1012400600
+ti_le: 1.188
+muc:
+- de: 7e8dc4636849
+  de2: 942852d0e88a
+  nguon: L12_C2_1_1B FIG023
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PA) at (0.5153,3.9404);
+
+    \coordinate (PC) at (5.0255,3.9404);
+
+    \coordinate (PB) at (2.5098,2.9705);
+
+    \coordinate (PAp) at (0.0000,0.9821);
+
+    \coordinate (PCp) at (4.5102,0.9821);
+
+    \coordinate (PBp) at (1.9944,0.0000);
+
+    \coordinate (PM) at ($(PA)!0.5!(PB)$); %
+
+    \coordinate (PO) at (intersection of PAp--PB and PA--PBp); %
+
+    \draw[semithick,dashed] (PAp)--(PCp);
+
+    \draw[semithick] (PA)--(PM);
+
+    \draw[semithick] (PM)--(PB);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PA)--(PC);
+
+    \draw[semithick] (PA)--(PAp);
+
+    \draw[semithick] (PB)--(PBp);
+
+    \draw[semithick] (PAp)--(PBp);
+
+    \draw[semithick] (PBp)--(PCp);
+
+    \draw[semithick] (PA)--(PBp);
+
+    \draw[semithick] (PAp)--(PB);
+
+    \draw[->,semithick,red!80!black] (PO)--(PM);
+
+    \draw[->,semithick,red!80!black] (PC)--(PCp);
+
+    \draw[thin] ($($(PA)!0.5!(PM)$)!0.09cm!90:(PM)$)--($($(PA)!0.5!(PM)$)!0.09cm!-90:(PM)$);
+
+    \draw[thin] ($($(PM)!0.5!(PB)$)!0.09cm!90:(PB)$)--($($(PM)!0.5!(PB)$)!0.09cm!-90:(PB)$);
+
+    \node[inner sep=0pt] at (0.1607,4.1283) {$A$};
+
+    \node[inner sep=0pt] at (5.3080,4.1170) {$C$};
+
+    \node[inner sep=0pt] at (2.7883,2.7369) {$B$};
+
+    \node[inner sep=0pt] at (-0.3547,0.8548) {$A''$};
+
+    \node[inner sep=0pt] at (4.8714,0.8213) {$C''$};
+
+    \node[inner sep=0pt] at (2.0702,-0.3425) {$B''$};
+
+    \node[inner sep=0pt] at (1.7484,3.7174) {$M$};
+
+    \node[inner sep=0pt] at (0.8192,2.0671) {$O$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.269:00ffb8888888888888888bff00f9cf10000000000004cc4a02aa18e50000000004cc400e058d004ec4000004cb40000d087840885fb004cb4000001908348086028dcb30000000580b00e082004f7000000000870e00a1b004eb2000000000840c0077e03e3b0000000000a118001bc3e30f0000000000e048000dbe300c0000000000e0870008f300180000000001a083003e9000680000000004809002d4e00087000000000780e02d40920083000000000850d2d4006800a0000000000910bd40000c00e0000000000f10f400000b40f2000000001f00ca10000881b200000018e50006e50003a580000019e70000001ac200e8700019e700000000004d808c4019e6000000000000008daf29d6000000000000000002cfe6000000000000

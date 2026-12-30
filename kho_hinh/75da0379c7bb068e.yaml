@@ -1,0 +1,71 @@
+dhash: 0006580c6018e0e6c0e60062001a2007c00860b0186803c8038800e40034000c
+ti_le: 1.135
+muc:
+- de: c4726068b50e
+  de2: 08badcac7451
+  nguon: L12_C2_1_1B FIG029
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PL1) at (0.3985,2.869);
+
+    \coordinate (PL2) at (1.5939,3.666);
+
+    \coordinate (PL3) at (0,2.029);
+
+    \coordinate (PL4) at (1.6051,1.2321);
+
+    \coordinate (PO) at (2.869,2.8579);
+
+    \coordinate (PA) at (4.0644,3.6548);
+
+    \coordinate (PB) at (4.49,2.0561);
+
+    \coordinate (POp) at (2.4705,0.8081);
+
+    \coordinate (PAp) at (3.666,1.6051);
+
+    \coordinate (PBp) at (4.0915,0);
+
+    \draw[->,semithick,red!80!black] (PL1)--(PL2);
+
+    \draw[->,semithick,cyan!65!blue] (PL3)--(PL4);
+
+    \draw[->,semithick,red!80!black] (PO)--(PA);
+
+    \draw[->,semithick,cyan!65!blue] (PO)--(PB);
+
+    \draw[->,semithick,green!50!black] (PA)--(PB);
+
+    \draw[->,semithick,red!80!black] (POp)--(PAp);
+
+    \draw[->,semithick,cyan!65!blue] (POp)--(PBp);
+
+    \draw[->,semithick,green!50!black] (PAp)--(PBp);
+
+    \draw[thin] ([shift={(-26.3166:0.3188cm)}]PO) arc[start angle=-26.3166,end angle=33.6901,radius=0.3188cm];
+
+    \draw[thin] ([shift={(-26.4974:0.3347cm)}]POp) arc[start angle=-26.4974,end angle=33.6901,radius=0.3347cm];
+
+    \node[inner sep=0pt] at (2.5847,3.0091) {$O$};
+
+    \node[inner sep=0pt] at (4.2601,3.8722) {$A$};
+
+    \node[inner sep=0pt] at (4.8059,2.1967) {$B$};
+
+    \node[inner sep=0pt] at (2.1369,0.9855) {$O''$};
+
+    \node[inner sep=0pt] at (3.9463,1.8403) {$A''$};
+
+    \node[inner sep=0pt] at (4.4316,0.0478) {$B''$};
+
+    \node[inner sep=0pt] at (0.7640,3.4670) {$\mdbv{a}$};
+
+    \node[inner sep=0pt] at (0.9089,1.9498) {$\mdbv{b}$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.228:00000008a000000000006f10000000b600000000000a866000002c400000000001c501800004c200000000003c3000c0006b100000000005e70000a0007000000000000c9700008300000000000000006c400048000000000000000001a9100900000000000000000004c50c0000000000000000000007cb80000000000000000000002b5c5000000000000000000000009b200000000000000000000003c70000000000004c0000000005000000000005c9200000000000000000008a067000000000000000000b6000800000000000000002c60000d0000000000000000e770000900000000000000004d9000084000000000000000008c300380000000000000000002b900a000000000000000000005c5c00000000000000000000009f10

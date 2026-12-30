@@ -1,0 +1,79 @@
+dhash: 0a00020025203300e330c730ceca5398ca1cec6038c44e10ce008a008c801e00
+ti_le: 0.785
+muc:
+- de: f457c5c55dbc
+  de2: 98feb1a27fb3
+  nguon: L12_C2_1_1B FIG056
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PO) at (2.4906,6.2171);
+
+    \coordinate (PA1) at (0.0000,3.7082);
+
+    \coordinate (PB1) at (2.9702,4.5088);
+
+    \coordinate (PC1) at (4.4904,4.2174);
+
+    \coordinate (PD1) at ($(PA1)+(PB1)-(PO)$); %
+
+    \coordinate (PA1p) at ($(PA1)+(PC1)-(PO)$); %
+
+    \coordinate (PB1p) at ($(PB1)+(PC1)-(PO)$); %
+
+    \coordinate (PD1p) at ($(PA1)+(PB1)+(PC1)-(PO)-(PO)$); %
+
+    \draw[semithick,dashed] (PB1)--(PD1);
+
+    \draw[semithick,dashed] (PB1)--(PB1p);
+
+    \draw[semithick] (PA1)--(PD1);
+
+    \draw[semithick] (PD1)--(PD1p);
+
+    \draw[semithick] (PA1)--(PA1p);
+
+    \draw[semithick] (PA1p)--(PD1p);
+
+    \draw[semithick] (PC1)--(PA1p);
+
+    \draw[semithick] (PC1)--(PB1p);
+
+    \draw[semithick] (PB1p)--(PD1p);
+
+    \draw[->,semithick] (PO)--(PA1);
+
+    \draw[->,semithick,dashed] (PO)--(PB1);
+
+    \draw[->,semithick] (PO)--(PC1);
+
+    \draw[->,semithick,dashed] (PO)--(PD1p);
+
+    \node[inner sep=0pt] at (2.5274,6.5492) {$O$};
+
+    \node[inner sep=0pt] at (-0.4059,3.6159) {$A_{1}$};
+
+    \node[inner sep=0pt] at (2.9915,3.8976) {$B_{1}$};
+
+    \node[inner sep=0pt] at (4.8714,4.3267) {$C_{1}$};
+
+    \node[inner sep=0pt] at (0.1099,1.8033) {$D_{1}$};
+
+    \node[inner sep=0pt] at (1.6460,1.4514) {$A_{1}''$};
+
+    \node[inner sep=0pt] at (5.3299,2.4059) {$B_{1}''$};
+
+    \node[inner sep=0pt] at (2.4721,-0.4059) {$D_{1}''$};
+
+    \node[inner sep=0pt] at (0.8855,5.2762) {$\mdbv{F}_{1}$};
+
+    \node[inner sep=0pt] at (3.2706,5.0171) {$\mdbv{F}_{2}$};
+
+    \node[inner sep=0pt] at (3.5906,5.7171) {$\mdbv{F}_{3}$};
+
+    \end{tikzpicture}
+
+    '
+vt: 0.806:00000000004dd400000000000000000006c21c870000000000000000aa0003af000000000000001c60000005c2000000000004d4000000003d40000000005c200000000001c600000009b00000000000000aa30001c60000000000000000bc006d400000000000000004db40f400000000000000009c1580fb100000000000000aa300e099d3000000000002c5000085493d50000000004d4000003a0e01b800000006c10000000d086009b10000aa000000003d02b0005d301c7000000005d200c80003d8d4000000008b000009b0001c300000001b800000005c200780000003d40000000004e400d000004d3000000000001c70a30008b100000000000000ab6800b9000000000000000006cf8c500000000000000000004ed30000000000

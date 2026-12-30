@@ -1,0 +1,57 @@
+dhash: 0b400b0006000d402b685324b2506a08430c96464e18676037401c0004000480
+ti_le: 1.035
+muc:
+- de: a8fff331addc
+  de2: 26d59688ea86
+  nguon: L12_C2_1_1B FIG051
+  duyet: cac hinh con lai cua nhom2 duoc duyet
+  loai: tex
+  duong: dung
+  tex: '\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]
+
+    \coordinate (PA) at (1.8292,3.8481);
+
+    \coordinate (PB) at (0,1.3864);
+
+    \coordinate (PC) at (1.4075,0);
+
+    \coordinate (PD) at (3.69,1.4075);
+
+    \coordinate (PG) at (1.8292,0.9489);
+
+    \coordinate (PI) at ($(PA)!0.749!(PG)$); %
+
+    \draw[semithick,dashed] (PB)--(PD);
+
+    \draw[semithick,dashed] (PA)--(PI);
+
+    \draw[semithick,dashed] (PI)--(PG);
+
+    \draw[semithick] (PA)--(PB);
+
+    \draw[semithick] (PA)--(PC);
+
+    \draw[semithick] (PA)--(PD);
+
+    \draw[semithick] (PB)--(PC);
+
+    \draw[semithick] (PC)--(PD);
+
+    \foreach \p in {PA,PB,PC,PD,PG,PI} \fill (\p) circle (1.1pt);
+
+    \node[inner sep=0pt] at (1.6866,4.0951) {$A$};
+
+    \node[inner sep=0pt] at (-0.3174,1.2709) {$B$};
+
+    \node[inner sep=0pt] at (1.3807,-0.2548) {$C$};
+
+    \node[inner sep=0pt] at (4.0187,1.3613) {$D$};
+
+    \node[inner sep=0pt] at (1.8381,0.6939) {$G$};
+
+    \node[inner sep=0pt] at (2.0968,1.7533) {$I$};
+
+    \end{tikzpicture}
+
+    '
+vt: 0.963:00000000000ba0000000000000000000007ee600000000000000000004b93c4000000000000000001c1c31c10000000000000000c40e004c000000000000000a500c0006900000000000005a00180000a5000000000003c0004800000c30000000001c200078000002c100000000b40000850000004b0000000770000082000000078000004b000000b000000000b40002c1000000e0000000000c200c30000000d00000000002c0b500000001a000000000006be400000008800000000001bb1c4000000580000000006d5001c4000008700000004c8000000b5000084000001ab200000000b50008000007d400000000000b600b0004d700000000000000a70e02aa1000000000000000098d7c400000000000000000008f60000000000000
