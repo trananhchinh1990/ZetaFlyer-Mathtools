@@ -77,6 +77,8 @@ Mỗi hình chỉ có MỘT trong 5 việc. Xét từ trên xuống, dòng đầ
 Lối thoát cuối — đã làm việc 3 hoặc 5 mà vẫn CHẶN: `{cat: 11, fallback: imgprint, ly_do: "…", da_thu: "<đường đã thử> — <dòng CHẶN cuối>"}`; hình để ảnh là mục CHỜ NGƯỜI DÙNG (A = vẽ lại phiên sau, B = giữ ảnh → `nguoi_dung_giu_anh: "<lời>"`).
 
 - Máy in `KHO CÙNG DÁNG` / `KHO GẦN TRÙNG` → đọc đề TRƯỚC khi vẽ: mọi số liệu, tên điểm giống hình cũ (lệnh in sẵn nhãn của hình để so) → `python3 tools/kho_hinh.py lap GOI FIG --cfg CFG [--ma <mã sau dấu ~>]`, xong hình đó; khác dù một số → vẽ như thường. Hình lắp vẫn nằm trong PDF so sánh cho người dùng duyệt.
+- Có `CFG/mau/DOC_TRUOC.md` → đọc MỘT lần trước khi vẽ: lời người dùng từng chê (tránh lặp lại) + hình đã duyệt gần nhất cho từng hình. Mẫu là hình của ĐỀ KHÁC: giữ cách dựng, nét khuất, chỗ đặt nhãn; số liệu, tên điểm, hướng nhìn theo đề và ảnh gốc đang làm. Mẫu không hợp → bỏ, vẽ như bảng trên.
+- Dòng `NHÃN XA FIG…` (lúc xuất PDF so sánh) → nhìn lại hình đó, kéo nhãn về sát vật nó ghi (chật thì phóng to hình) rồi mới gửi; máy báo nhầm thì để nguyên.
 - `goi_y` có "TRÙNG BYTE với FIGa" → vẽ FIGa trước, hình kia khai GIỐNG HỆT FIGa (không đo lại); `cat: tay` thì `file:` trỏ cùng một file: `FIG006: {cat: tay, file: tay/FIG002.tex}`.
 - Script/tệp sinh hình tự viết đặt trong `CFG/` (không để ở /tmp — mất khi chuyển lại).
 - Hình g0/sgk: mỗi `goc_vuong` trong spec → một dòng `quan_he_kiem` vuông góc lấy TỪ ĐỀ/LỜI GIẢI (không suy từ hình vừa vẽ; thiếu → CHẶN).
@@ -112,6 +114,7 @@ git -C tools add kho_hinh && git -C tools commit -m "kho hình: nạp <mã>" -m 
 - Hình người dùng ĐÃ DUYỆT RÕ thì vẽ bằng đường nào cũng nạp (dung, g0, sgk, tay, bảng/BBT, ảnh giữ gốc/làm sạch).
 - Chưa được duyệt, hoặc hình người dùng bác → liệt kê vào `--bo`.
 - Người dùng chê hình nào → TRƯỚC khi sửa, mỗi hình một lệnh: `python3 tools/kho_hinh.py bac OUT/<tên>_V2 FIG005 --cfg CFG --loai nhan|net|truc|bo_cuc|ky_hieu|mau|sai_de|khac --loi "<lời người dùng, chép nguyên>"`. Lời khen, lời duyệt thì không ghi.
+  Lệnh in `CÙNG NHÓM …` → xem các hình đó: trong gói, cùng lỗi thì sửa luôn; trong kho, liệt kê cho người dùng (bản y hệt máy tự thay khi `them`).
 - Dòng `bỏ qua N (…)` máy in: hình đó CHƯA vào kho → ghi vào báo cáo.
 - Không push được → giữ nguyên gói + CFG, báo người dùng "hình chưa vào kho".
 

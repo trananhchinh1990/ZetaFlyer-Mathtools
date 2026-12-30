@@ -363,6 +363,19 @@ def bac(pkg, cfg, f, loai, loi):
     L.append(dict(hinh=f, loai=loai, loi=loi.strip()[:300], truoc=truoc)); cfg.mkdir(parents=True, exist_ok=True)
     q.write_text(yaml.safe_dump(L, allow_unicode=True, sort_keys=False, width=200), encoding='utf-8')
     print(f'{f}: đã lưu bản bị chê ({loai}). Giờ sửa hình, gửi lại; `them` tự ghép bản đã duyệt')
+    try: import mau_kho; mau_kho.nhom(pkg, cfg, f, truoc.get('tex'))              # [31a] hình cùng nhóm: xem có cùng lỗi không, sửa một lượt
+    except Exception as e: print(f'  (không tìm được hình cùng nhóm: {e})')
+
+
+def thay_y_het(x, sau, ten):
+    """[31a] bản vẽ trong kho Y HỆT bản bị chê (lỗi trình bày, không phải sai đề) -> thay bằng bản người dùng vừa duyệt. Mục có khai báo: không tự thay (khai báo của đề khác)"""
+    t = (x.get('truoc') or {}).get('tex'); ra = []
+    if x['loai'] in ('sai_de', 'khac') or not t or not t.strip() or not sau.get('tex') or sau['tex'] == t: return ra
+    for k, e in ca_kho():
+        co = [m for m in e['muc'] if m['loai'] == 'tex' and m['nguon'] != ten and ban_chu(m['tex']) == t]
+        for m in co: m.update(tex=sau['tex'], thay_theo=ten); ra.append(m['nguon'])
+        if co: (KHO / f'{k}.yaml').write_text(yaml.safe_dump(e, allow_unicode=True, sort_keys=False, width=200), encoding='utf-8')
+    return ra
 
 
 def ghi_so(pkg, cfg, nguon, so_hinh, tu_kho, duyet):
@@ -376,7 +389,8 @@ def ghi_so(pkg, cfg, nguon, so_hinh, tu_kho, duyet):
         if 'tex' in sau: sau['tex'] = ban_chu(sau['tex'])
         if x['truoc'].get('tex') and x['truoc']['tex'] == sau.get('tex'):    # ghi lỗi sau khi đã sửa và gửi lại: lấy bản gửi trước đó
             k = khac_(x['hinh'], sau['tex']); x = dict(x, truoc=k[-1] if k else {})
-        xong.append(dict(x, sau=sau))
+        xong.append(dict(x, sau=sau)); thay = thay_y_het(x, sau, f'{nguon} {x["hinh"]}')
+        if thay: print(f'  kho: thay luôn {len(thay)} bản y hệt bản bị chê bằng bản vừa duyệt: {", ".join(thay)}')
     s = KHO / 'so_loi' / (re.sub(r'[^\w.-]', '_', nguon) + '.yaml'); s.parent.mkdir(parents=True, exist_ok=True)
     e = (yaml.safe_load(s.read_text(encoding='utf-8')) or {}) if s.exists() else {}
     cu = [x for x in e.get('loi') or [] if not any((x['hinh'], x['loi']) == (y['hinh'], y['loi']) for y in xong)]

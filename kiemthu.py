@@ -308,6 +308,40 @@ def _so_loi(v):   # [30f] sổ lỗi hình: chê -> sửa -> duyệt -> ghép tr
     finally: KH.KHO = cu; shutil.rmtree(td, ignore_errors=True)
 
 
+def _mau_kho(v):   # [31a] kho làm mẫu: mẫu gần nhất theo dạng của đề + lời từng chê; soi nhãn xa; chê một hình -> tìm cả nhóm, thay bản y hệt trong kho
+    import io, contextlib, yaml, kho_hinh as KH, mau_kho as MK
+    from PIL import Image, ImageDraw
+    td = pathlib.Path(tempfile.mkdtemp(prefix='kt_mau_')); cu, KH.KHO = KH.KHO, td / 'kho'
+
+    def goi(ten, de, tex=None, so=1):
+        g = td / ten; (g / 'media' / 'fig').mkdir(parents=True); (g / 'fig').mkdir(); c = td / (ten + '_cfg'); c.mkdir(); s = ''
+        for i in range(1, so + 1):
+            im = Image.new('RGB', (400, 300), 'white'); ImageDraw.Draw(im).line([(200, 20), (40, 180), (180, 280), (360, 180), (200, 20), (180, 280)], fill='black', width=3); im.putpixel((i, 1), (0, 0, 0)); im.save(g / 'media' / 'fig' / f'FIG{i:03d}.png')
+            if tex: (g / 'fig' / f'FIG{i:03d}.tex').write_text(tex, encoding='utf-8')
+            s += '\\begin{ex}{A%d}\n%s\n\\includegraphics{media/fig/FIG%03d.png}\n\\end{ex}\n' % (i, de, i)
+        (g / 'main.tex').write_text(s, encoding='utf-8'); (c / 'figplan.yaml').write_text(yaml.safe_dump({f'FIG{i:03d}': {'cat': 'tay' if tex else None} for i in range(1, so + 1)}), encoding='utf-8'); return g, c
+
+    def chay(fn, *a):
+        o = io.StringIO()
+        with contextlib.redirect_stdout(o):
+            try: fn(*a)
+            except SystemExit as e: print(e)
+        return o.getvalue()
+    try:
+        ra = {'soi': {k: [list(x[:2]) for x in MK.soi_tex(t)] for k, t in v['soi'].items()}, 'dang': [MK.dang_de(d) for d in v['dang']]}
+        g, c = goi('trong', v['de']); ra['kho_rong_im_lang'] = chay(MK.mau, g, c) == '' and not (c / 'mau').exists()
+        chay(KH.them, *goi('a_V2', v['de'], v['tot']), 'A', 'duyệt'); g, c = goi('b', v['de_moi']); o = chay(MK.mau, g, c); f = c / 'mau' / 'FIG001.tex'
+        ra['co_mau'] = ['1/1 hình có mẫu' in o, f.exists() and v['tot'].strip() in f.read_text(encoding='utf-8')]; g, c = goi('b2', v['de_dang_khac']); chay(MK.mau, g, c); ra['khac_dang_khong_dua_mau'] = not (c / 'mau').exists()
+        KH.KHO = td / 'kho2'; chay(KH.them, *goi('c_V2', v['de'], v['xau']), 'C', 'duyệt'); g, c = goi('d', v['de_moi']); chay(MK.mau, g, c); ra['hinh_nhan_xa_khong_lam_mau'] = not (c / 'mau').exists()
+        g, c = goi('e_V2', v['de_moi'], v['xau'], 2); o = chay(KH.bac, g, c, 'FIG001', 'nhan', v['loi']); ra['nhom'] = ['gói: FIG002 · y hệt' in o, 'kho: C FIG001' in o]
+        (g / 'fig' / 'FIG001.tex').write_text(v['tot'], encoding='utf-8'); o = chay(KH.them, g, c, 'E', 'duyệt', ['FIG002']); M = [m for _, e in KH.ca_kho() for m in e['muc'] if m['nguon'] == 'C FIG001']
+        ra['thay_ban_y_het'] = ['thay luôn 1 bản' in o, M[0]['tex'].strip() == v['tot'].strip(), M[0].get('thay_theo')]; g, c = goi('h', v['de_moi']); chay(MK.mau, g, c); ra['nhac_loi'] = v['loi'] in (c / 'mau' / 'DOC_TRUOC.md').read_text(encoding='utf-8')
+        KH.KHO = td / 'kho3'; chay(KH.them, *goi('i_V2', v['de'], v['xau']), 'I', 'duyệt'); g, c = goi('k_V2', v['de_moi'], v['xau']); chay(KH.bac, g, c, 'FIG001', 'sai_de', v['loi']); (g / 'fig' / 'FIG001.tex').write_text(v['tot'], encoding='utf-8'); chay(KH.them, g, c, 'K', 'duyệt')
+        ra['sai_de_khong_thay'] = [m['tex'].strip() == v['xau'].strip() for _, e in KH.ca_kho() for m in e['muc'] if m['nguon'] == 'I FIG001']
+        return ra
+    finally: KH.KHO = cu; shutil.rmtree(td, ignore_errors=True)
+
+
 def _kho_dang(v):   # [30e] ảnh cũ đổi cỡ / nén / thêm lề: đúng đề -> lắp; đề khác -> chỉ gợi ý; hai hình cùng dáng cùng đề -> không tự chọn; `lap`
     import io, contextlib, yaml, kho_hinh as KH
     from PIL import Image, ImageDraw
@@ -435,7 +469,7 @@ def _nhancheck(v):   # [29a] nhancheck trên hình nhỏ {tên: [tikz, he]}: n�
             f = f'FIG{i:03d}'; (td / 'fig' / f'{f}.tex').write_text(t, encoding='utf-8'); ra[k] = [[e['loai'], e['nhan']] for e in nhancheck.check(td, f, td / 'w' / f, None, he)]
         return ra
     finally: shutil.rmtree(td, ignore_errors=True)
-HAM = {'nhancheck': _nhancheck, 'so_chep': _so_chep, 'eq_do_la': _eq_do_la, 'do_phay': _do_phay, 'dong_anh': _dong_anh, 'bia_sdt': _bia_sdt, 'kho_hinh': _kho_hinh, 'kho_dang': _kho_dang, 'so_loi': _so_loi, 'phang': _phang, 'tach_node': _tach_node, 'eqbien': _eqbien, 'dau_phay': _dau_phay, 'logcheck': _logcheck, 'review_chan': _review_chan, 've_so_lieu': _ve_so_lieu, 'hienthi': _hienthi, 'walk_giua': _walk_giua, 'quan_he': _quan_he, 'bao_loi': _bao_loi, 'gon_tailieu': _gon_tl, 'khoi_de': _khoi_de, 'ma_thoat': _ma_thoat, 'dung_lai': _dung_lai, 'da_thu': _da_thu, 'cfg_yaml': _cfg_yaml, 'duyet_khoa': _duyet_khoa, 'mau_vat': _mau_vat, 'gocsai': _gocsai, 'goc_sai': _goc_sai, 'hinhdang': _hinhdang, 'tabnorm': _tabnorm, 'taylint': _taylint, 'oxyz': _oxyz, 'loai_cu': _loai_cu, 'sgk': _sgk, 'tln_answer': _tln, 'sol_line': _sol, 'dot_mul': _dot, 'compact': _compact, 'lint_math': _lint, 'muot': _muot, 'eqcheck': _eq, 'pacheck': _pacheck, 'mkfix_gon': _mkfix_gon, 'lint_ngat': _lint_ngat, 'pdf_nguon': _pdf_nguon, 'unicode_math': _uni, 'pdf_anh': _pdf_anh, 'sosanh': _sosanh, 'de_hs': _de_hs, 'kiem_de': _kiem_de, 'kiem_menh_de': _kiem_menh_de, 'de_hs_lo': _de_hs_lo}   # [23c] mkfix_gon, lint_ngat   # [22d] pacheck   # [06k] muot, eqcheck   # [06j] dot_mul, compact, lint_math
+HAM = {'nhancheck': _nhancheck, 'so_chep': _so_chep, 'eq_do_la': _eq_do_la, 'do_phay': _do_phay, 'dong_anh': _dong_anh, 'bia_sdt': _bia_sdt, 'kho_hinh': _kho_hinh, 'kho_dang': _kho_dang, 'so_loi': _so_loi, 'mau_kho': _mau_kho, 'phang': _phang, 'tach_node': _tach_node, 'eqbien': _eqbien, 'dau_phay': _dau_phay, 'logcheck': _logcheck, 'review_chan': _review_chan, 've_so_lieu': _ve_so_lieu, 'hienthi': _hienthi, 'walk_giua': _walk_giua, 'quan_he': _quan_he, 'bao_loi': _bao_loi, 'gon_tailieu': _gon_tl, 'khoi_de': _khoi_de, 'ma_thoat': _ma_thoat, 'dung_lai': _dung_lai, 'da_thu': _da_thu, 'cfg_yaml': _cfg_yaml, 'duyet_khoa': _duyet_khoa, 'mau_vat': _mau_vat, 'gocsai': _gocsai, 'goc_sai': _goc_sai, 'hinhdang': _hinhdang, 'tabnorm': _tabnorm, 'taylint': _taylint, 'oxyz': _oxyz, 'loai_cu': _loai_cu, 'sgk': _sgk, 'tln_answer': _tln, 'sol_line': _sol, 'dot_mul': _dot, 'compact': _compact, 'lint_math': _lint, 'muot': _muot, 'eqcheck': _eq, 'pacheck': _pacheck, 'mkfix_gon': _mkfix_gon, 'lint_ngat': _lint_ngat, 'pdf_nguon': _pdf_nguon, 'unicode_math': _uni, 'pdf_anh': _pdf_anh, 'sosanh': _sosanh, 'de_hs': _de_hs, 'kiem_de': _kiem_de, 'kiem_menh_de': _kiem_menh_de, 'de_hs_lo': _de_hs_lo}   # [23c] mkfix_gon, lint_ngat   # [22d] pacheck   # [06k] muot, eqcheck   # [06j] dot_mul, compact, lint_math
 
 def _doc_cau(v):   # [30c] bộ đọc chung: record -> phần đã tách; chỉ mục nhiều gói trên cùng record (không báo nhầm nhãn gạch chân, e–h)
     import doc_cau, mathdb_index as mi

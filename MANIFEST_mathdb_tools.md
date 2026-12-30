@@ -1,4 +1,4 @@
-# mathdb_tools_2026-12-30g
+# mathdb_tools_2026-12-31a
 
 > **Bản chuẩn: repo GitHub `trananhchinh1990/ZetaFlyer-Mathtools`, nhánh `main`. Khi gửi zip: luôn CẢ BỘ, không bao giờ zip chỉ gồm file cập nhật** (SKILL mục 0).
 
@@ -15,6 +15,8 @@ Mỗi lần sửa: tăng chữ cuối (…25e → …25f) ở dòng đầu file 
 Zip (chỉ khi người dùng yêu cầu hoặc không push được): `git archive --prefix=mathdb_tools_<ngày><chữ>/ -o mathdb_tools_<ngày><chữ>.zip HEAD` — luôn cả bộ.
 
 ## Nhật ký (chi tiết: `CHANGELOG.md`)
+
+31a (2026-12-31): kho hình làm mẫu (`mau_kho.py`): mẫu gần nhất + lời từng chê trước khi vẽ, cảnh báo nhãn xa, chê một hình tìm cả nhóm; +1 ca `31a_mau_kho`; chi tiết CHANGELOG.
 
 30g (2026-12-30): bản đọc gọn `review_view` ngắn thêm, `mkfix` nhận đủ dạng gọn mới, SCAN không lặp tên mục cha; chi tiết CHANGELOG.
 

@@ -1,0 +1,79 @@
+{
+ "kieu": "ham",
+ "ham": "mau_kho",
+ "mo_ta": "[31a] kho hình làm mẫu: mẫu gần nhất, soi nhãn xa, chê một hình tìm cả nhóm, thay bản y hệt",
+ "vao": {
+  "de": "Cho tứ diện ABCD có AB = 3.",
+  "de_moi": "Cho tứ diện ABCD có AB = 5, M là trung điểm CD.",
+  "de_dang_khac": "Cho hình hộp ABCD.A'B'C'D'.",
+  "loi": "nhãn A chưa sát đỉnh",
+  "tot": "\\begin{tikzpicture}\n\\coordinate (PA) at (2,3);\n\\coordinate (PB) at (0,1);\n\\coordinate (PC) at (1.7,0);\n\\coordinate (PD) at (4,1);\n\\draw (PA)--(PB)--(PC)--(PD)--(PA)--(PC);\n\\draw[dashed] (PB)--(PD);\n\\node at (2,3.3) {$A$};\n\\node at (-.3,1) {$B$};\n\\node at (1.7,-.3) {$C$};\n\\node at (4.3,1) {$D$};\n\\end{tikzpicture}\n",
+  "xau": "\\begin{tikzpicture}\n\\coordinate (PA) at (2,3);\n\\coordinate (PB) at (0,1);\n\\coordinate (PC) at (1.7,0);\n\\coordinate (PD) at (4,1);\n\\draw (PA)--(PB)--(PC)--(PD)--(PA)--(PC);\n\\draw[dashed] (PB)--(PD);\n\\node at (2,3.75) {$A$};\n\\node at (-.3,1) {$B$};\n\\node at (1.7,-.3) {$C$};\n\\node at (4.3,1) {$D$};\n\\end{tikzpicture}\n",
+  "soi": {
+   "F2_qua_ngon_bi_che": "\\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]\n\\coordinate (PG) at (0.0000,0.0000);\n\\coordinate (PO) at (0.0000,3.0000);\n\\coordinate (PA) at (-0.8810,-0.2571);\n\\coordinate (PB) at (-0.1997,0.3939);\n\\coordinate (PC) at (1.0806,-0.1368);\n\\coordinate (PPt) at (0.0000,-2.3000);\n\\coordinate (PPm) at (0.0000,-0.5600);\n\\fill[blue!30!gray!45,draw=blue!55!black] (-1.15,0)--(-1.15,-.16) arc[start angle=180,end angle=360,x radius=1.15cm,y radius=0.4cm]--(1.15,0)--cycle;\n\\fill[blue!20,draw=blue!55!black] (PG) ellipse[x radius=1.15cm,y radius=0.4cm];\n\\draw[line width=2.4pt,blue!55!black] (-1.5,3.0)--(1.5,3.0);\n\\draw[semithick,blue!55!black] (PO)--(PA);\n\\draw[semithick,blue!55!black] (PO)--(PB);\n\\draw[semithick,blue!55!black] (PO)--(PC);\n\\draw[->,thick,blue!55!black] (PO)--($(PO)!0.5!(PA)$);\n\\draw[->,thick,blue!55!black] (PO)--($(PO)!0.5!(PB)$);\n\\draw[->,thick,blue!55!black] (PO)--($(PO)!0.5!(PC)$);\n\\draw[semithick,dashed,red!80!black] (PG)--(PC);\n\\draw[semithick,dashed,blue!55!black] (PG)--(PPm);\n\\draw[->,thick,blue!55!black] (PPm)--(PPt);\n\\fill[red!80!black] (PG) circle (1.3pt);\n\\draw[thin] (0.778,0.741)--(1.228,1.041);\n\\draw[thin] (0.670,-0.085)--(1.500,0.550);\n\\node[inner sep=0pt] at (1.4981,1.1615) {$L$};\n\\node[inner sep=0pt] at (2.0100,0.6200) {18 in};\n\\node[inner sep=0pt] at (0.4359,2.7276) {$O$};\n\\node[inner sep=0pt] at (-1.4136,-0.0632) {$A$};\n\\node[inner sep=0pt] at (-0.3997,0.6439) {$B$};\n\\node[inner sep=0pt] at (1.4277,-0.1368) {$C$};\n\\node[inner sep=0pt] at (-0.7766,1.6886) {$\\mdbv{F}_{1}$};\n\\node[inner sep=0pt] at (0.2562,1.0242) {$\\mdbv{F}_{2}$};\n\\node[inner sep=0pt] at (0.8839,1.6825) {$\\mdbv{F}_{3}$};\n\\node[inner sep=0pt] at (0.3000,-1.4950) {$\\mdbv{P}$};\n\\end{tikzpicture}\n",
+   "F2_da_duyet": "\\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]\n\\coordinate (PG) at (0.0000,0.0000);\n\\coordinate (PO) at (0.0000,3.3000);\n\\coordinate (PA) at (-1.1491,-0.3214);\n\\coordinate (PB) at (-0.2605,0.4924);\n\\coordinate (PC) at (1.4095,-0.1710);\n\\coordinate (PPt) at (0.0000,-2.3000);\n\\coordinate (PPm) at (0.0000,-0.6600);\n\\fill[blue!30!gray!45,draw=blue!55!black] (-1.5,0)--(-1.5,-.16) arc[start angle=180,end angle=360,x radius=1.5cm,y radius=0.5cm]--(1.5,0)--cycle;\n\\fill[blue!20,draw=blue!55!black] (PG) ellipse[x radius=1.5cm,y radius=0.5cm];\n\\draw[line width=2.4pt,blue!55!black] (-1.5,3.3)--(1.5,3.3);\n\\draw[semithick,blue!55!black] (PO)--(PA);\n\\draw[semithick,blue!55!black] (PO)--(PB);\n\\draw[semithick,blue!55!black] (PO)--(PC);\n\\draw[->,line width=1.1pt,blue!55!black] (PO)--($(PO)!0.6!(PA)$);\n\\draw[->,line width=1.1pt,blue!55!black] (PO)--($(PO)!0.6!(PB)$);\n\\draw[->,line width=1.1pt,blue!55!black] (PO)--($(PO)!0.6!(PC)$);\n\\draw[semithick,dashed,red!80!black] (PG)--(PC);\n\\draw[semithick,dashed,blue!55!black] (PG)--(PPm);\n\\draw[->,thick,blue!55!black] (PPm)--(PPt);\n\\fill[red!80!black] (PG) circle (1.3pt);\n\\draw[thin] (1.128,0.523)--(1.578,0.823);\n\\draw[thin] (0.874,-0.106)--(1.850,0.550);\n\\node[inner sep=0pt] at (1.8435,0.9743) {$L$};\n\\node[inner sep=0pt] at (2.3600,0.6200) {18 in};\n\\node[inner sep=0pt] at (0.3800,3.0300) {$O$};\n\\node[inner sep=0pt] at (-0.8841,-0.1614) {$A$};\n\\node[inner sep=0pt] at (-0.3979,0.2544) {$B$};\n\\node[inner sep=0pt] at (1.7776,-0.1710) {$C$};\n\\node[inner sep=0pt] at (-1.0867,1.1479) {$\\mdbv{F}_{1}$};\n\\node[inner sep=0pt] at (0.2537,1.6154) {$\\mdbv{F}_{2}$};\n\\node[inner sep=0pt] at (1.2857,1.2174) {$\\mdbv{F}_{3}$};\n\\node[inner sep=0pt] at (0.3000,-1.4950) {$\\mdbv{P}$};\n\\end{tikzpicture}\n",
+   "alpha_bi_che": "\\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]\n\\coordinate (PO) at (2.2483,1.1262);\n\\coordinate (PA) at (1.077,0.7597);\n\\coordinate (PB) at (1.4594,2.2736);\n\\coordinate (PA1) at (3.3665,0);\n\\coordinate (PO1) at (4.5458,0.3665);\n\\coordinate (PB1) at (3.749,1.5139);\n\\coordinate (PZt) at (2.2483,3.2139);\n\\coordinate (PXt) at (0,0.4226);\n\\coordinate (PYt) at (5.6,0.018);\n\\coordinate (PZ1) at (intersection of PO--PZt and PB--PB1); %\n\\draw[semithick,dashed] (PO)--(PA);\n\\draw[semithick,dashed] (PO)--(PB);\n\\draw[semithick,dashed] (PO)--(PO1);\n\\draw[semithick,dashed] (PO)--(PZ1);\n\\draw[semithick] (PA)--(PB);\n\\draw[semithick] (PB)--(PB1);\n\\draw[semithick] (PB1)--(PO1);\n\\draw[semithick] (PO1)--(PA1);\n\\draw[semithick] (PA1)--(PA);\n\\draw[semithick] (PA1)--(PB1);\n\\draw[->,semithick] (PZ1)--(PZt);\n\\draw[->,semithick] (PA)--(PXt);\n\\draw[->,semithick] (PO1)--(PYt);\n\\draw[thin] ([shift={(17.2658:0.1912cm)}]PA1) arc[start angle=17.2658,end angle=75.8219,radius=0.1912cm];\n\\node[inner sep=0pt] at (3.7865,0.4300) {$\\alpha$};\n\\node[inner sep=0pt] at (2.5268,1.3598) {$O$};\n\\node[inner sep=0pt] at (1.0880,0.4447) {$A$};\n\\node[inner sep=0pt] at (1.2358,2.4895) {$B$};\n\\node[inner sep=0pt] at (3.3691,-0.2324) {$A'$};\n\\node[inner sep=0pt] at (4.8713,0.6178) {$O'$};\n\\node[inner sep=0pt] at (4.0255,1.7588) {$B'$};\n\\node[inner sep=0pt] at (2.5167,3.2139) {$z$};\n\\node[inner sep=0pt] at (-0.2194,0.5392) {$x$};\n\\node[inner sep=0pt] at (5.5141,-0.1946) {$y$};\n\\end{tikzpicture}\n",
+   "alpha_da_duyet": "\\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.2mm]}]\n\\coordinate (PO) at (2.9228,1.4641);\n\\coordinate (PA) at (1.4001,0.9876);\n\\coordinate (PB) at (1.8972,2.9557);\n\\coordinate (PA1) at (4.3765,0.0000);\n\\coordinate (PO1) at (5.9095,0.4764);\n\\coordinate (PB1) at (4.8737,1.9681);\n\\coordinate (PZt) at (2.9228,4.1781);\n\\coordinate (PXt) at (0.0000,0.5494);\n\\coordinate (PYt) at (7.2800,0.0234);\n\\coordinate (PZ1) at (intersection of PO--PZt and PB--PB1); %\n\\draw[semithick,dashed] (PO)--(PA);\n\\draw[semithick,dashed] (PO)--(PB);\n\\draw[semithick,dashed] (PO)--(PO1);\n\\draw[semithick,dashed] (PO)--(PZ1);\n\\draw[semithick] (PA)--(PB);\n\\draw[semithick] (PB)--(PB1);\n\\draw[semithick] (PB1)--(PO1);\n\\draw[semithick] (PO1)--(PA1);\n\\draw[semithick] (PA1)--(PA);\n\\draw[semithick] (PA1)--(PB1);\n\\draw[->,semithick] (PZ1)--(PZt);\n\\draw[->,semithick] (PA)--(PXt);\n\\draw[->,semithick] (PO1)--(PYt);\n\\draw[thin] ([shift={(17.2658:0.28cm)}]PA1) arc[start angle=17.2658,end angle=75.8219,radius=0.28cm];\n\\node[inner sep=0pt] at (4.6965,0.3350) {$\\alpha$};\n\\node[inner sep=0pt] at (3.2646,1.8162) {$O$};\n\\node[inner sep=0pt] at (1.4622,0.6354) {$A$};\n\\node[inner sep=0pt] at (1.6097,3.1086) {$B$};\n\\node[inner sep=0pt] at (4.4248,-0.2761) {$A'$};\n\\node[inner sep=0pt] at (6.2128,0.7309) {$O'$};\n\\node[inner sep=0pt] at (5.2095,2.1779) {$B'$};\n\\node[inner sep=0pt] at (3.2439,4.1781) {$z$};\n\\node[inner sep=0pt] at (-0.2194,0.6660) {$x$};\n\\node[inner sep=0pt] at (7.1595,-0.2348) {$y$};\n\\end{tikzpicture}\n"
+  },
+  "dang": [
+   "hình hộp \\(ABCD.A'B'C'D'\\)",
+   "hình chóp \\(S.ABCD\\)",
+   "hình chóp \\(S.ABC\\)",
+   "lăng trụ \\(ABC.A'B'C'\\)",
+   "tứ diện \\(ABCD\\)",
+   "Cho \\(\\overrightarrow{a}\\)",
+   "tam giác ABC vuông tại A"
+  ]
+ },
+ "ra": {
+  "soi": {
+   "F2_qua_ngon_bi_che": [
+    [
+     "dinh",
+     "A"
+    ],
+    [
+     "vecto",
+     "vec F_2"
+    ]
+   ],
+   "F2_da_duyet": [],
+   "alpha_bi_che": [
+    [
+     "goc",
+     "\\alpha"
+    ]
+   ],
+   "alpha_da_duyet": []
+  },
+  "dang": [
+   "hop",
+   "chop4",
+   "chop3",
+   "lang_tru",
+   "tu_dien",
+   "vecto",
+   ""
+  ],
+  "kho_rong_im_lang": true,
+  "co_mau": [
+   true,
+   true
+  ],
+  "khac_dang_khong_dua_mau": true,
+  "hinh_nhan_xa_khong_lam_mau": true,
+  "nhom": [
+   true,
+   true
+  ],
+  "thay_ban_y_het": [
+   true,
+   true,
+   "E FIG001"
+  ],
+  "nhac_loi": true,
+  "sai_de_khong_thay": [
+   true
+  ]
+ }
+}

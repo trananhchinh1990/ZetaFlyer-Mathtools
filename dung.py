@@ -812,6 +812,8 @@ def cmd_goi_y(pkg, cfg, docx):
         print(f'\nMODEL_CAN_LAM: điền các dấu … trong {fp} bằng số liệu của ĐỀ (không đo ảnh). Hình không thuộc mẫu nào: `mau_hinh: ngoai_mau` + `ly_do`.\n'
               f'LỆNH TIẾP: python3 tools/dung.py ve {pkg} --cfg {cfg}')
     else: print('dung.yaml: không có hình mới cần khai.')
+    try: import mau_kho; mau_kho.mau(pkg, cfg)                           # [31a] hình đã duyệt gần nhất làm mẫu + lời người dùng từng chê (chỉ gợi ý)
+    except Exception as e: print(f'(không lấy được mẫu từ kho: {e})')
 
 
 def so_sanh(pkg, f, kt):

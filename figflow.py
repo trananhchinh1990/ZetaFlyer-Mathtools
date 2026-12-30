@@ -1224,6 +1224,8 @@ def cmd_sosanh(a):
                a.fig.split(',') if a.fig else None)
     try: import kho_hinh; kho_hinh.ghi_gui(pkg, pathlib.Path(a.cfg) if a.cfg else None, a.fig.split(',') if a.fig else sorted(p.stem for p in (pkg / 'fig').glob('FIG*.tex')))   # [30f] giữ bản đang gửi cho sổ lỗi hình
     except Exception as e: print(f'sosanh: không chụp được bản đã gửi ({e})')
+    try: import mau_kho; mau_kho.soi(pkg, a.fig.split(',') if a.fig else None)   # [31a] nhãn xa vật nó ghi: cảnh báo, không chặn
+    except Exception as e: print(f'sosanh: không soi được nhãn ({e})')
 
 
 def goc_co_mau(pkg, f):

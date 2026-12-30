@@ -397,6 +397,7 @@ def init_cfg(a, cd, v1):
     if made: print('CFG mẫu đã tạo trong %s: %s' % (cd, ', '.join(made)))
     todo = []
     if "'TODO'" in (cd / 'db.py').read_text(encoding='utf-8'): todo.append("điền 'TODO' trong db.py")
+    if (cd / 'mau' / 'DOC_TRUOC.md').exists(): todo.append(f'đọc {cd / "mau" / "DOC_TRUOC.md"} trước khi vẽ hình (mẫu đã duyệt + lỗi từng bị chê)')   # [31a]
     if (cd / 'figplan.yaml').exists() and re.search(r'cat: null', (cd / 'figplan.yaml').read_text(encoding='utf-8')):
         _pl = yaml.safe_load((cd / 'figplan.yaml').read_text(encoding='utf-8')) or {}   # [10a] mỗi hình một việc cụ thể
         _g0 = [f for f, v in _pl.items() if isinstance(v, dict) and v.get('cat') is None and v.get('lenh')]
@@ -427,7 +428,8 @@ def step_hinh_pack(a, cd, out, name, v2, ck_keep):
             figs = sorted(set(re.findall(r'(FIG\d{3})', '\n'.join(l for l in o.split('\n') if 'checklist' in l))))
             duyet = 'python3 %s duyet %s %s --cfg %s' % (T / 'figflow.py', v2, ','.join(figs) or 'FIG..', cd)
             if figs:   # [22c] cửa duyệt là việc của NGƯỜI DÙNG: máy xuất sẵn PDF so sánh MỌI hình; model dừng, không chạy `duyet`
-                ss = out / (name + '_so_sanh_hinh.pdf'); run([sys.executable, T / 'figflow.py', 'sosanh', v2, '--out', ss, '--cfg', cd], must=False)
+                ss = out / (name + '_so_sanh_hinh.pdf'); _ns = run([sys.executable, T / 'figflow.py', 'sosanh', v2, '--out', ss, '--cfg', cd], must=False)
+                if 'NHÃN XA' in _ns: print('\n'.join(l for l in _ns.split('\n') if l.startswith('NHÃN XA')) + '\n  (cảnh báo, không chặn: nhìn lại trước khi gửi người dùng)')   # [31a]
                 _model = [l for l in o.split('\n') if l.startswith('CHẶN') and 'checklist' not in l]
                 if _model:   # [10a] còn CHẶN của model (QA chưa báo, thiếu bước…) -> model sửa trước, chưa gửi người dùng
                     stop('DỪNG ở 4d: còn %d CHẶN không phải việc duyệt' % len(_model), 'làm đúng các dòng CHẶN ở trên (trừ dòng checklist — việc của người dùng)', BASE + ' --hinh', code=1)
@@ -463,7 +465,7 @@ def step_hinh_pack(a, cd, out, name, v2, ck_keep):
     print('XONG ->', out / (name + '_V2.zip'))
     if (v2 / 'media' / 'fig').exists() and any((v2 / 'media' / 'fig').iterdir()):   # [14d] PDF duyệt hình gốc | mới, gửi kèm zip
         o_ = run([sys.executable, T / 'figflow.py', 'sosanh', v2, '--out', out / (name + '_so_sanh_hinh.pdf'), '--cfg', cd], must=False)
-        print('\n'.join(l for l in o_.split('\n') if l.startswith('sosanh')))
+        print('\n'.join(l for l in o_.split('\n') if l.startswith(('sosanh', 'NHÃN XA'))))
         if MA.get('figflow sosanh'): lc += 1; print('   SO SÁNH HÌNH không xuất được PDF -> chưa được giao:', o_.strip()[-200:].replace('\n', ' ¶ '))   # [22a-12]
     o = run([sys.executable, T / 'review_draft.py', v2, '--cfg', cd, '--code', name], must=False)   # [31i] REVIEW nháp + TÓM TẮT
     print('\n'.join(l for l in o.split('\n') if l.startswith(('TÓM TẮT', 'REVIEW nháp'))))

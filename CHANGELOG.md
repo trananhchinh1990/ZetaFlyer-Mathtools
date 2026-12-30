@@ -1,5 +1,9 @@
 # CHANGELOG — mathdb_tools
 
+## 31a (2026-12-31)
+- kho hình làm MẪU (người dùng duyệt "làm cả ba việc"), `mau_kho.py` mới: (1) `dung.py goi_y` (onepass `--scan`) đưa hình đã duyệt gần nhất cho hình khối / vectơ còn phải vẽ: đúng dạng theo chữ của đề (hộp, lăng trụ, chóp, tứ diện, khối tròn, vectơ), dáng giống, ưu tiên có khai báo, bỏ hình đang có nhãn xa -> `CFG/mau/F.yaml|F.tex`; (2) lời người dùng từng chê (sổ lỗi) hợp với hình đang làm -> `CFG/mau/DOC_TRUOC.md`; `figflow sosanh` in `NHÃN XA` (tên đỉnh > 10 pt, tên vectơ > 9 pt so với ĐÚNG mũi tên của nó, ký hiệu góc > 9 pt so với cung), chỉ cảnh báo; (3) `kho_hinh.py bac` in hình CÙNG NHÓM trong gói và trong kho; `them` thay bản trong kho y hệt bản bị chê (trừ `sai_de`, mục có khai báo).
+- Đo: 5 lời chê về nhãn ở L12_C2: bắt 4, bản đã duyệt không báo; kho 566 bản vẽ: 40 hình bị cảnh báo; bỏ chính tài liệu của hình ra: 105/143 hình khối có mẫu cùng dạng; đề 4_4 (bỏ hình của nó khỏi kho): 5/5 hình có mẫu đúng dạng. Hình phẳng không đưa mẫu (`dung.py lam` tự đọc ảnh).
+
 ## 30g (2026-12-30)
 - tiết kiệm token: (1) `review_view`: bỏ khoảng trắng trong ngoặc, `\mathrm{d}x` → `dx`, `x^{2}` → `x^2`, `\(…\)` → `$…$`, khung bảng → `[bảng]`, không in nhãn câu hai lần; đo bằng bộ đếm token Claude cũ: 3B 32,1 → 27,4 nghìn, 4_4 9,9 → 9,3 nghìn; (2) `mkfix` nhận mọi dạng gọn đó, tự trả `\mathrm{d}`, `\(…\)` về file, không đặt `~` vào trong công thức; (3) SCAN chỉ in tên mục cuối. main.tex giao không đổi. kiemthu +3 ca `30g_mkfix_gon_*`.
 
