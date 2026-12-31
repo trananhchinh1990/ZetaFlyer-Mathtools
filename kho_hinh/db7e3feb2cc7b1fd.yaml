@@ -1,0 +1,33 @@
+dhash: c000c00020008000e000a000a004649463c269206f00636061e060e060f06030
+ti_le: 1.183
+muc:
+- de: 1a91aebf8669
+  de2: 3a1649d7cc22
+  nguon: LTT FIG026
+  duyet: duyet de xủa A, duyet hinh
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[x=0.34cm,y=0.34cm,>=Stealth,font=\footnotesize,line width=0.6pt,line join=round]
+
+    \coordinate (T) at (0,0); \coordinate (H) at (-1,5); \coordinate (N) at (-2,3); \coordinate (S0) at (16,-12); \coordinate (S) at (13.5,-7.67);
+
+    \draw[->,red!75!black] (-4,0)--(21,0) node[below left,black]{$x$} node[above left,black]{\textbf{Đông}};
+
+    \draw[->,red!75!black] (0,-13.5)--(0,9) node[below right,black]{$y$} node[below left,black]{\textbf{Bắc}};
+
+    \draw (T)--(S0)--(S) (S0)--(10,-12) (S)--(9,-7.67);
+
+    \draw[red!75!black] (S) circle(4.5); \draw[dashed,green!45!black] (S0) circle(2);
+
+    \draw (0.7,0)--(0.7,0.7)--(0,0.7); \draw (3,0) arc(0:-36.87:3); \node at (-20:4){$\alpha$};
+
+    \draw ($(S0)+(120:1.5)$) arc(120:180:1.5); \node[inner sep=1pt] at ($(S0)+(163:2.7)$){$60^{\circ}$};
+
+    \foreach \p in {T,H,N} \fill[red!75!black] (\p) circle(1.6pt); \fill (S) circle(1.4pt) (S0) circle(1.4pt);
+
+    \node[left] at (H){$H$}; \node[left] at (N){$N$}; \node[below left] at (T){$T$}; \node[right] at (S){$S$}; \node[right] at (S0){$S$}; \node[above] at (11,-7.67){$r(t)$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.131:0000840000000000000000000000620000000000000000000000620000000000000000000000620000000000000000000000620000000000000000000000620000000000000000000000620000000000000000000000620000000000000000000000620000000000000000000000620000000000000000000000620000000000000000000000730000000000000000028888beab888888efb88888880000639a00000b519700000000006203a4007620091000000000620006918adb4650000000006200002ac219365000000000620000006c209b00000000006200000008f8b900000000006200000000159d40000000006200000000223fd10000000062000000003336710000000062000000000000000000000062000000000000000000

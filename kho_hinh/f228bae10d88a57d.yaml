@@ -1,0 +1,42 @@
+dhash: 140000c837627030c019a09ca01e43f26e1220f2240a2016a206a0dc6f806002
+ti_le: 1.019
+muc:
+- de: 7611c2390fbc
+  de2: 8147fc7c08b6
+  nguon: LTT FIG025
+  duyet: duyet de xủa A, duyet hinh
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[>=Stealth,font=\footnotesize,line width=0.6pt,line join=round]
+
+    \coordinate (A) at (0.016,3.984);
+
+    \coordinate (B) at (1.000,2.484);
+
+    \coordinate (C) at (5.468,3.484);
+
+    \coordinate (D) at (4.452,4.984);
+
+    \coordinate (E) at (1.210,4.710);
+
+    \coordinate (F) at (3.548,5.210);
+
+    \coordinate (a) at (0.000,1.500);
+
+    \coordinate (b) at (1.000,0.000);
+
+    \coordinate (c) at (5.468,1.000);
+
+    \coordinate (d) at (4.452,2.500);
+
+
+    \draw[red!55!black,line width=0.9pt] (A)--(E)--(F)--(D)--(C)--(B)--(A) (E)--(B) (F)--(C) (A)--(a)--(b)--(c)--(C) (B)--(b);
+
+    \draw[dashed,red!55!black] (A)--(D)--(d)--(a) (d)--(c);
+
+    \node[above left=-1pt] at (A){$A$}; \node[below right=-1pt] at (B){$B$}; \node[right] at (C){$C$}; \node[above right=-1pt] at (D){$D$}; \node[above] at (E){$E$}; \node[above] at (F){$F$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.047:0000000000048aecf9620000000000168db85000b87f100000005f97200000001a84b000002b9b00000000000099950007c30c0000000000000abc10c70018000000000000006fa0f200480000000000000006f4ac007700000000000000005d886085000000000000068ccb80d18200000000178eac3008804b800000289e97200000088009d048bd861000000000088001fb8500000000000000088000c00000000000000000088000c00000000000000000088000d0000000000000000008a000e0000000000000000008d100c00000000000000000084a00c00000000000000000080a40c00000000000000178ea01d0c0000000199889e871000059c00000049ffe91000000000be0068db85000000000000002fea83000000000000000

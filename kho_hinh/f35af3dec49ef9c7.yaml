@@ -1,0 +1,29 @@
+dhash: 000000008300e040db20cf007b807640662436b2363236c916c816345ec01e82
+ti_le: 1.977
+muc:
+- de: 8fc72a8d467d
+  de2: 630321b0329e
+  nguon: LTT FIG016
+  duyet: duyet de xủa A, duyet hinh
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[x=0.45cm,y=0.45cm,>=Stealth,font=\footnotesize,line width=0.6pt,line join=round]
+
+    \coordinate (A) at (-6,6); \coordinate (B) at (2.2,2.345); \coordinate (C) at (-3.4,-5.94);
+
+    \fill[green!45!black!55] (0.75,-6.75) -- plot[domain=0.75:11.6,samples=150] (\x,{-\x+10-12/\x}) -- (11.6,-6.75) -- cycle;
+
+    \fill[cyan!30] (A)--(B)--(C)--cycle; \draw[red!50] (A)--(B)--(C)--cycle;
+
+    \draw[red!45!black,line width=1.1pt] plot[domain=0.75:11.6,samples=150] (\x,{-\x+10-12/\x});
+
+    \fill (A) circle(1.5pt) (B) circle(1.5pt) (C) circle(1.5pt);
+
+    \node[above left=-1pt] at (A){$A$}; \node[above=1pt] at (B){$B$}; \node[below] at (C){$C$};
+
+    \node at (-2.7,1.3){\textit{Ao nuôi tôm}}; \node at (6,-3.5){\textit{Phần đất}}; \node[above right=-1pt] at (7.5,0.9){$(C)$};
+
+    \end{tikzpicture}
+
+    '
+vt: 2.055:d50000000000000000000000b8a100000000000000000000813c5000000000000000000036006b200000000000000000090002b7000620000000000009000006c3bff50000000000054000001bffff40000000000080000008ffffe100000000009000000dfffffb40000000007200003fffffff80000000002700008fffffffe100000000090000affffffff9000000000800049fffffffff300000000550096fffffffffc00000000080097ffffffffff50000000090648ffffffffffd0000000062908fffffffffff6000000018808fffffffffffe00000000d308ffffffffffff800000005009fffffffffffff1000000000afffffffffffff9000000000cffffffffffffff100000000dffffffffffffff900000000dfffffffffffffff

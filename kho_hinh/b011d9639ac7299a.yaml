@@ -1,0 +1,23 @@
+dhash: d008d0004808c00dd010e8107010f41058105a105d10dc914723d98ad088c188
+ti_le: 1.667
+muc:
+- de: 21b5275ea9ad
+  de2: 3a71a4b228c7
+  nguon: LTT FIG024
+  duyet: duyet de xủa A, duyet hinh
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[x=0.42cm,y=0.42cm,>=Stealth,font=\footnotesize,line width=0.6pt,line join=round]
+
+    \fill[red!40] (0,6) -- plot[domain=0:12,samples=100] (\x,{3*(\x-8)*(\x-8)/32}) -- (12,6) -- cycle;
+
+    \draw[red!55!black] (0,6)--(12,6)--(12,0) plot[domain=0:12,samples=100] (\x,{3*(\x-8)*(\x-8)/32});
+
+    \draw[->,red!55!black] (-1.3,0)--(14.6,0) node[above left=-1pt,black]{$x$}; \draw[->,red!55!black] (0,-1)--(0,8.4) node[right,black]{$y$};
+
+    \fill (8,0) circle(1.3pt); \node[below] at (8,0){$(8;0)$}; \node[below] at (12,0){$P$}; \node[below left] at (0,0){$O$}; \node[left] at (0,6){$M$}; \node[above] at (12,6){$N(12;6)$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.593:00b00000000000000000000000900000000000000000000000900000000000000000000000900000000000000000000000900000000000000000000032b0000000000000000000008ef8888888888888888840003fffffffffffffffffff800007cfffffffffffffffff8000009affffffffffffffff80000094ffffffffffffffff80000090cfffffffffffffff800000905fffffffffffffff800000900cffffffffffffff8000009003ffffffffffffff80000090009fffffffffffff80000090008fffffffffffff8000009000ffffffffffffff8000009000435ffffffffffc80000090000003dfffffff82800088c88888888ffffffc89b88932a222222223323242223226009000000000000000000000009000000000000000000000

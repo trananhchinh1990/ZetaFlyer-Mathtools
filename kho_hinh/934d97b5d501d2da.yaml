@@ -1,0 +1,33 @@
+dhash: 03400a000a000e000e000e905e80b6206ea0e232a6a22220726a1ac00e000200
+ti_le: 1.135
+muc:
+- de: 822fb3d107de
+  de2: b3224e235ea8
+  nguon: LTT FIG029
+  duyet: duyet de xủa A, duyet hinh
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[x=0.4cm,y=0.4cm,>=Stealth,font=\footnotesize,line width=0.6pt,line join=round]
+
+    \coordinate (O) at (0,0); \coordinate (I) at (0,6.4); \coordinate (K) at (3.84,5.12); \coordinate (M) at (5.12,3.84); \coordinate (N) at (-6.4,0); \coordinate (H) at (6.4,0);
+
+    \draw[green!45!black,line width=1pt] (O) circle(6.4); \draw[green!45!black,line width=1pt] (I) circle(4.048);
+
+    \draw[->,blue!55!black] (-9.2,0)--(10.2,0) node[right,black]{$y$}; \draw[->,blue!55!black] (0,-7.2)--(0,11.6) node[right,black]{$z$};
+
+    \draw[dashed,blue!55!black] (0,5.12)--(K)--(3.84,0) (0,3.84)--(M)--(5.12,0) (O)--(K)--(N) (O)--(M);
+
+    \foreach \n in {O,I,K,M,N,H} \fill[red] (\n) circle(1.6pt);
+
+    \fill[red] (0,5.12) circle(1.6pt) (0,3.84) circle(1.6pt) (3.84,0) circle(1.6pt) (5.12,0) circle(1.6pt);
+
+    \node[above left=-1pt] at (I){$6400$}; \node[above right=-1pt] at (I){$I$}; \node[above right=-1pt] at (K){$K$}; \node[right] at (M){$M$};
+
+    \node[above left=-1pt] at (N){$-6400$}; \node[below left=-1pt] at (N){$N$}; \node[above right=-1pt] at (H){$H$}; \node[below left=-1pt] at (O){$O$};
+
+    \node[left] at (0,5.12){$5120$}; \node[left] at (0,3.84){$3840$}; \node[below=3pt,inner sep=1pt] at (3.3,0){$3840$}; \node[below=3pt,inner sep=1pt] at (5.45,0){$5120$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.141:00000000002f00000000000000000000000b00000000000000000000000c00000000000000000000000b0000000000000000000005cdc40000000000000000003b0b1c100000000000000000810f0670000000000000000099dfd8800000000000000009d40b2cf400000000000000862c1b3c1b400000000000049004ffa400b000000000000a10000e2000d700000000000a00000a00002a00000000002900000902300c000000aaabddc99bdfdddbcf9988bd00002800000800000c00004500000900000800000a00000000000b1000080000560000000000049000080000c0000000000000a50008000b400000000000000a900802c500000000000000005bbcd92000000000000000000008000000000000000000000008000000000000

@@ -1,0 +1,27 @@
+dhash: 29030c0a2d022c865c145c4c3d2db528bd9abd40ed246d42fd86e9a40c001d04
+ti_le: 1.103
+muc:
+- de: 34c38e3f8c76
+  de2: 3d23869fd95e
+  nguon: LTT FIG023
+  duyet: duyet de xủa A, duyet hinh
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[x=1.1cm,y=1cm,>=Stealth,font=\footnotesize,line width=0.6pt,line join=round]
+
+    \fill[red!30] (-1,0) -- plot[domain=-1:2,samples=80] (\x,{0.5*\x*\x*\x-1.5*\x*\x+3}) -- (2,0) -- cycle;
+
+    \draw[->] (-1.9,0)--(3.6,0) node[above left]{$x$}; \draw[->] (0,-0.9)--(0,4.1) node[below left]{$y$};
+
+    \draw[dashed,red!60!black,line width=0.9pt] (-1,0)--(-1,1)--(2,1)--(2,0);
+
+    \draw[red!60!black,line width=1.1pt] plot[domain=-1.22:3.3,samples=150] (\x,{0.5*\x*\x*\x-1.5*\x*\x+3});
+
+    \foreach \p in {(-1,0),(-1,1),(0,0),(0,1),(0,3),(2,0),(2,1)} \filldraw[fill=white,draw=red!60!black] \p circle(1.4pt);
+
+    \node[below] at (-1,0){$-1$}; \node[below] at (2,0){$2$}; \node[below left] at (0,0){$O$}; \node[above left=-1pt] at (0,1){$1$}; \node[above left=-1pt] at (0,3){$3$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.019:00000004900000000000000a00000005a00000000000000c0000000280000000000000670000000280000000000000a100000008b2000000000000c00000006dbd20000000000670000000d384c0000000000b10000007738077000000001b0000000c13800c20000000760000001a038004b0000000d000000077038000a500000490000000a10380001d10000b20000000e003800005b0004a000000038003800000a700c2000000088003a000000bac500000000b50039000000362000000000d00038000000000000000004800038000000000000000004610038003765032000030aaabaaabdaadffdabbaaabf5000000028000000000000000000000028000000000000000000000028000000000000000000000028000000000000000
