@@ -1,0 +1,33 @@
+dhash: c00492ac93b98329924993998529924990c8ac49d548d448d6c89a4a9b4a84a8
+ti_le: 0.73
+muc:
+- de: 98f55d6d0b35
+  de2: 972b1da34850
+  nguon: HT FIG029
+  duyet: Duyet hinh, cho  A
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[x=1.6mm,y=1.6mm,>=Stealth,line width=0.6pt]
+
+    \draw[line width=1pt] (0,0) rectangle (40,60); \draw[line width=1pt] (30,50) circle[radius=1.6cm];
+
+    \draw[line width=1pt] plot[domain=0:20,samples=80](\x,{-0.3*(\x-10)*(\x-10)+30}); \draw (10,0)--(10,30);
+
+    \draw[->] (-4,0)--(48,0) node[above]{$x$}; \draw[->] (0,-4)--(0,68) node[right]{$y$};
+
+    \draw[dashed] (0,50)--(30,50)--(30,0);
+
+    \draw (11.49,29.33)--(30,50);
+
+    \fill (30,50) circle(1.2pt) (11.49,29.33) circle(1.2pt);
+
+    \node[below left] at (0,0){$A$}; \node[below] at (10,0){$H$}; \node[below] at (20,0){$B$}; \node[anchor=south east,inner sep=1pt,xshift=-2.5pt] at (10,30){$O$};
+
+    \node[anchor=south,inner sep=0.5pt,xshift=-2.5pt,yshift=5pt] at (11.49,29.33){$M$}; \node[above right] at (30,50){$I$};
+
+    \node[left] at (0,60){$J$}; \node[above right] at (40,60){$N$}; \node[below] at (40,0){$K$};
+
+    \end{tikzpicture}
+
+    '
+vt: 0.730:00f40000000000000000000000a00000000000000000000000c99999999999999999900000a0000000008c5005aaf00000a000000006a0000007f00000b10000000c00033000f00000b10000000b101d4000f00000a000000005b0c40009f00000a0000000006fb236c8f00000a0000000009879a720f00000a000000006b0000000f00000a00000004c00000000f00000a002bc44c100000000f00000a00ca9dd2000000000f00000a06978590000000000f00000a0d1780d0000000000f00000a3a078087000000000f00000a8607801b000000000f00000ad007800d000000000f00000ab0078008500000000f00000a80078005800000000f00000a30078000d00012000f01288c8889988888889988898ab009000000000000000000000

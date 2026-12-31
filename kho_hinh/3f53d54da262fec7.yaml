@@ -1,0 +1,35 @@
+dhash: 1a005a00590018803a402d002d806cd04c685c20da50d7708c609448850099a0
+ti_le: 1.497
+muc:
+- de: f76007807c93
+  de2: c5c87886eb66
+  nguon: HT FIG023
+  duyet: Duyet hinh, cho  A
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[line width=0.6pt,scale=1.15]
+
+    \coordinate (A) at (1.2,0.98); \coordinate (B) at (0,0); \coordinate (C) at (3.2,0); \coordinate (D) at (4.4,0.98); \coordinate (S) at (1.2,5.1);
+
+    \coordinate (O) at ($(A)!0.5!(C)$);
+
+    \coordinate (H) at ($(S)!0.8182!(O)$);
+
+    \draw[blue!50!black] (S)--(B)--(C)--(D)--cycle (S)--(C);
+
+    \draw[blue!50!black,dashed] (S)--(A)--(B) (A)--(D) (A)--(C) (B)--(D) (S)--(O) (A)--(H);
+
+    \draw ($(A)!0.18cm!(S)$)--($($(A)!0.18cm!(S)$)+($(A)!0.18cm!(D)$)-(A)$)--($(A)!0.18cm!(D)$);
+
+    \draw ($(H)!0.15cm!(A)$)--($($(H)!0.15cm!(A)$)+($(H)!0.15cm!(O)$)-(H)$)--($(H)!0.15cm!(O)$);
+
+    \foreach \p in {S,A,B,C,D,O,H} \fill[red!50!black] (\p) circle(1.2pt);
+
+    \node[above] at (S){$S$}; \node[above left] at (A){$A$}; \node[left] at (B){$B$}; \node[below right] at (C){$C$}; \node[right] at (D){$D$};
+
+    \node[anchor=north,inner sep=1pt,yshift=-2.4pt] at (O){$O$}; \node[anchor=south west,inner sep=1.5pt,xshift=0pt,yshift=1.5pt] at (H){$H$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.247:00000003f20000000000000000000008ed200000000000000000000d6ac1000000000000000000380a3c100000000000000000830b04c10000000000000000d007604c000000000000000480019004c0000000000000082000d0005b0000000000000d0000850005b000000000005800002900006b00000000009200000d000006a000000000d000002b40000079000000068000009f800000088000000a10000095d00000009700000c00000000830000000a600067000000004800000000b600a1000000000e000000000f01b0000000000920000000b5076000000000058000001c400c000000000000f00003c4001a000000000000a1004c2000750000000000006705c10000d00000000000000b6b000000fa8888888888888e90000000
