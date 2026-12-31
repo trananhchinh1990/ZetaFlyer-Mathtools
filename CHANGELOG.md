@@ -1,6 +1,7 @@
 # CHANGELOG — mathdb_tools
 
 ## 31c (2026-12-31)
+- cỡ hình trên Moodle: rộng 250–400 px tùy cỡ tự nhiên của hình (người dùng chốt), `--rong-anh A-B` thay `--ti-le-anh`.
 - rà soát `moodle_xml.py` (người dùng yêu cầu): (1) đọc thẳng LaTeX tự soạn `doc_tex` (zetafly, ex_test: `\choice`, `\choiceTF`, `\shortans`, `\True`, `\loigiai`, `\immini`, TikZ viết ngay trong đề, `\input` phần), tự nhận loại nguồn; trước phải viết script ngoài; (2) sửa sai nội dung: `\\&` trong hệ/cases mất một dấu `\`, `\\ ` ngoài công thức mất xuống dòng, chú thích `%` cuối dòng lọt vào đề, khung cột `p{…}` lọt vào ô bảng, `<` trong bảng/danh sách chưa thoát HTML; `\heva`, `\hoac` -> array; (3) thiếu hình hoặc bỏ câu: LỖI, mã thoát 1 (trước: mã 0); `--kiem` bắt khối hình rỗng và mọi lệnh LaTeX sót; (4) TLN: dấu trừ Unicode -> `-`, phân số -> `1/3`; (5) ảnh điểm (`\includegraphics`) không thu theo dpi, trần 480 px.
 - Đo: 4_4 từ Word (gói `_V2` chưa duyệt hình), 1212, 1213 từ zetafly, 3B: 0 LỖI; 1848 công thức qua MathJax 3: 0 lỗi; 1212 trùng từng byte với file đã giao.
 
