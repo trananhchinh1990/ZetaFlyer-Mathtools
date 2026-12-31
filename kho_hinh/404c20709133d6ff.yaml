@@ -1,0 +1,73 @@
+dhash: 00062c32c2102d2ca92ea9aca92d892b8d238c638c3386303082885018401840
+ti_le: 3.867
+muc:
+- de: c07948952c4f
+  de2: 46e782e5e6cc
+  nguon: LQD FIG032
+  duyet: ok, duyet hinh
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[x=0.0145cm,y=-0.0145cm,>=Stealth,font=\small,line width=0.5pt,hop/.style={line width=1.6pt,draw=blue!30!black},chu/.style={align=center,font=\scriptsize}]
+
+    \draw[hop] (320,277)--(235,277)--(262,382)--(395,382)--(421,277)--(373,277);
+
+    \node at (346,263){A};
+
+    \draw[hop] (602,277)--(517,277)--(544,382)--(677,382)--(703,277)--(655,277);
+
+    \node at (628,263){B};
+
+    \draw[hop] (874,275)--(789,275)--(816,380)--(949,380)--(975,275)--(927,275);
+
+    \node at (900,261){C};
+
+    \fill[red!90!black] (280,364) circle(16.5);
+
+    \fill[red!90!black] (311,366) circle(16.5);
+
+    \fill[red!90!black] (342,362) circle(16.5);
+
+    \fill[red!90!black] (373,365) circle(16.5);
+
+    \fill[red!90!black] (298,304) circle(16.5);
+
+    \fill[red!90!black] (561,365) circle(16.5);
+
+    \fill[red!90!black] (592,366) circle(16.5);
+
+    \fill[red!90!black] (833,363) circle(16.5);
+
+    \fill[red!90!black] (863,364) circle(16.5);
+
+    \fill[red!90!black] (1040,337) circle(16.5);
+
+    \fill[red!90!black] (1088,330) circle(16.5);
+
+    \fill[red!90!black] (1062,360) circle(16.5);
+
+    \fill[orange!40!yellow] (280,332) circle(16.5);
+
+    \fill[orange!40!yellow] (311,336) circle(16.5);
+
+    \fill[orange!40!yellow] (343,333) circle(16.5);
+
+    \fill[orange!40!yellow] (622,365) circle(16.5);
+
+    \fill[orange!40!yellow] (656,363) circle(16.5);
+
+    \fill[orange!40!yellow] (895,364) circle(16.5);
+
+    \fill[orange!40!yellow] (929,362) circle(16.5);
+
+    \draw[->] (417,356)--(522,356); \draw[->] (694,360)--(799,360); \draw[->] (972,266)--(1055,298);
+
+    \node[chu] at (468,425){Lấy 1 viên từ hộp A\\bỏ sang hộp B};
+
+    \node[chu] at (746,425){Lấy 2 viên từ hộp B\\bỏ sang hộp C};
+
+    \node[chu] at (1050,232){Lấy 3 viên từ hộp C};
+
+    \end{tikzpicture}
+
+    '
+vt: 6.889:0000000000000000000008108850850088807800bcb0bd80ffa0fb00fff0ef00b8808bb080000b008000080080000a7386400b009000090080000b1b8a800a00b0000b00b0000b0a8e800800b0000b00b0000b088f800800b0000b00b0000c008f800800b0000b00c0000b008e800800b0000b00b0000b00bfc80800b0000b00b0000a00fffd2800a0000a00b0000800ffff37008000080080000800efff48008000080080000800bfff48008000080080000800bffe65008000080080002800bffdb4008847d8008e8ce800affff522dffff7008ffff7008ffff988fffffa55fffff8008ffff100bffffb88fffff8008ffff0008ffff800bffff5008ffff0006ffff5007ffff4008ffff0004ffff4006ffff4008ffff0004ffff4003ffff300

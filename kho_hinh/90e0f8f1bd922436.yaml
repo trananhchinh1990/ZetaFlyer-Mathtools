@@ -1,0 +1,50 @@
+dhash: 000028039c0e301c846294628462844a84ca856a84638c669deac26080620028
+ti_le: 1.217
+muc:
+- de: 42882ca41e21
+  de2: 679e85ff5326
+  nguon: LQD FIG028
+  duyet: ok, duyet hinh
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[line width=0.6pt]
+
+    \newcommand{\kien}[1]{\fill[#1] (-0.14,0) ellipse(0.1 and 0.07) (0.02,0.01) ellipse(0.065 and 0.05) (0.15,0.04) circle(0.065);
+
+    \draw[#1,line width=0.45pt] (0,0)--(-0.09,-0.12)--(-0.14,-0.2) (0.02,0)--(0.03,-0.12)--(0.02,-0.2) (0.05,0)--(0.13,-0.11)--(0.19,-0.19) (0.18,0.08)--(0.2,0.18)--(0.27,0.21) (0.15,0.09)--(0.12,0.19)--(0.17,0.24);}\coordinate
+    (A) at (2.650,-4.287);
+
+    \coordinate (B) at (0.738,-5.100);
+
+    \coordinate (C) at (4.525,-5.125);
+
+    \coordinate (D) at (6.412,-4.287);
+
+    \coordinate (a) at (2.650,-0.912);
+
+    \coordinate (b) at (0.738,-1.725);
+
+    \coordinate (c) at (4.525,-1.725);
+
+    \coordinate (d) at (6.412,-0.912);
+
+    \draw[blue!45!black,line width=0.8pt] (a)--(d)--(c)--(b)--cycle (b)--(B)--(C)--(c) (d)--(D)--(C);
+
+    \draw[blue!45!black,line width=0.8pt,dashed] (a)--(A)--(B) (A)--(D)--(B) (A)--(d);
+
+    \begin{scope}[shift={(A)}]\kien{orange!80!red}\end{scope}
+
+    \begin{scope}[shift={(D)},xscale=-1]\kien{black}\end{scope}
+
+    \begin{scope}[text=blue]
+
+    \node[above left=1pt] at (A){$A$}; \node[left] at (B){$B$}; \node[below right] at (C){$C$}; \node[above right=4pt] at (D){$D$};
+
+    \node[above left] at (a){$A''$}; \node[left] at (b){$B''$}; \node[below right] at (c){$C''$}; \node[above right] at (d){$D''$};
+
+    \end{scope}
+
+    \end{tikzpicture}
+
+    '
+vt: 1.347:0000007c98888888888888ff00005c500000000000005c58003c800000000000004c700819a10000100000002a910008fc999999b9999999c30000088000000000000005400000088000000000000005400000088000000000000005400000088000000000000005400000088000000000000006500000088000000000000005400000088000000000000005400000088000000000000005400000088000000000000005400000088000000000000005400000088000000000000005400000088000000140000005400000088000002df0000005400000028000004ff0000005400000008000006fc100000540000000800000051000000560002a2080000000000000054019b200800000000000000546c40000c88888888888888ae6000000

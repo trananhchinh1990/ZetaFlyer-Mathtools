@@ -1,0 +1,178 @@
+nguon: LQD
+so_hinh: 23
+tu_kho: 0
+loi:
+- hinh: FIG026
+  loai: nhan
+  loi: fig026 bi de net, fig031 label diem M chua sat vi tri cua no
+  truoc:
+    tex: '\begin{tikzpicture}[x=1cm,y=0.75cm,>=Stealth,font=\footnotesize,line width=0.5pt]
+
+      \draw[->] (-4.3,0)--(2.9,0) node[below]{$x$}; \draw[->] (0,-6.2)--(0,2.3) node[right]{$y$};
+
+      \draw (0,0.3)--(0.2,0.3)--(0.2,0);
+
+      \draw[dashed] (-3,0)--(-3,-4)--(0,-4) (-1,0)--(-1,-2)--(0,-2);
+
+      \draw[line width=0.9pt] plot[domain=-3.12:1.13,samples=200](\x,{(\x)^3+3*(\x)^2-4});
+
+      \foreach \p in {(-3,0),(-1,0),(-3,-4),(-1,-2),(0,-2),(0,-4)} \fill \p circle(1.3pt);
+
+      \node[above left,inner sep=2pt] at (-3,0){$-3$}; \node[above,inner sep=4pt,text=green!45!black] at (-2,0){$-2$};
+
+      \node[above,inner sep=4pt,text=green!45!black] at (-1,0){$-1$}; \node[below right,inner sep=3pt,text=green!45!black] at (1,0){$1$};
+
+      \node[below right,inner sep=3pt] at (0,0){$O$}; \node[above right,inner sep=2pt,text=green!45!black] at (0,-2){$-2$};
+
+      \node[below right,inner sep=2pt] at (0,-4){$-4$};
+
+      \draw[blue!80!black,line width=0.9pt] (-4.4,-5.4)--(3,2);
+
+      \node[left,text=green!45!black] at (0.85,1.6){$y=f''(x)$};
+
+      \node[right,text=green!45!black] at (-4.0,-5.4){$y=x-1$};
+
+      \end{tikzpicture}
+
+      '
+  sau:
+    tex: '\begin{tikzpicture}[x=1cm,y=0.75cm,>=Stealth,font=\footnotesize,line width=0.5pt]
+
+      \draw[->] (-4.3,0)--(2.9,0) node[below]{$x$}; \draw[->] (0,-6.2)--(0,2.3) node[right]{$y$};
+
+      \draw (0,0.3)--(0.2,0.3)--(0.2,0);
+
+      \draw[dashed] (-3,0)--(-3,-4)--(0,-4) (-1,0)--(-1,-2)--(0,-2);
+
+      \draw[line width=0.9pt] plot[domain=-3.12:1.13,samples=200](\x,{(\x)^3+3*(\x)^2-4});
+
+      \foreach \p in {(-3,0),(-1,0),(-3,-4),(-1,-2),(0,-2),(0,-4)} \fill \p circle(1.3pt);
+
+      \node[above left,inner sep=2pt] at (-3,0){$-3$}; \node[above,inner sep=4pt,text=green!45!black] at (-2,0){$-2$};
+
+      \node[above,inner sep=4pt,text=green!45!black] at (-1,0){$-1$}; \node[below right,inner sep=3pt,text=green!45!black] at (1,0){$1$};
+
+      \node[below right,inner sep=3pt] at (0,0){$O$}; \node[above right,inner sep=2pt,text=green!45!black] at (0,-2){$-2$};
+
+      \node[below right,inner sep=2pt] at (0,-4){$-4$};
+
+      \draw[blue!80!black,line width=0.9pt] (-4.4,-5.4)--(3,2);
+
+      \node[above,inner sep=2pt,text=green!45!black] at (1.15,1.55){$y=f''(x)$};
+
+      \node[above left,inner sep=2pt,text=green!45!black] at (-3.75,-4.75){$y=x-1$};
+
+      \end{tikzpicture}
+
+      '
+- hinh: FIG031
+  loai: nhan
+  loi: fig026 bi de net, fig031 label diem M chua sat vi tri cua no
+  truoc:
+    tex: '\begin{tikzpicture}[line width=0.6pt]
+
+      \coordinate (A) at (2.350,-0.575);
+
+      \coordinate (D) at (6.875,-0.575);
+
+      \coordinate (B) at (0.850,-2.087);
+
+      \coordinate (C) at (5.362,-2.087);
+
+      \coordinate (a) at (2.350,-3.587);
+
+      \coordinate (d) at (6.875,-3.587);
+
+      \coordinate (b) at (0.850,-5.100);
+
+      \coordinate (c) at (5.362,-5.100);
+
+      \coordinate (E) at (6.875,-2.913);
+
+      \coordinate (F) at (5.362,-4.412);
+
+      \coordinate (M) at (2.538,-4.412);
+
+      \coordinate (N) at (4.037,-2.913);
+
+      \coordinate (Ii) at (2.538,-5.100);
+
+      \coordinate (K) at (4.037,-3.587);
+
+      \draw[line width=0.8pt] (A)--(B)--(C)--(D)--cycle (B)--(b)--(c)--(C) (c)--(d)--(D) (b)--(M)--(F)--(E) (M)--(Ii);
+
+      \draw[dashed,line width=0.8pt] (A)--(a)--(b) (a)--(d) (a)--(N)--(E) (M)--(N)--(K)--(Ii);
+
+      \foreach \p in {A,B,C,D,a,b,c,d,N} \fill[blue!70] (\p) circle(1.8pt);
+
+      \foreach \p in {M,Ii,K,E,F} \fill[black!60] (\p) circle(1.6pt);
+
+      \begin{scope}[text=blue!70!black]
+
+      \node[above right] at (A){$A$}; \node[above left] at (B){$B$}; \node[above left] at (C){$C$}; \node[above right] at (D){$D$};
+
+      \node[above left] at (a){$A''$}; \node[left] at (b){$B''$}; \node[below right] at (c){$C''$}; \node[above right] at (d){$D''$};
+
+      \node[above right] at (N){$N$};
+
+      \end{scope}
+
+      \node[above left] at (M){$M$}; \node[below] at (Ii){$I$}; \node[above right] at (K){$K$}; \node[above right] at (E){$E$}; \node[above left] at (F){$F$};
+
+      \end{tikzpicture}
+
+      '
+  sau:
+    tex: '\begin{tikzpicture}[line width=0.6pt]
+
+      \coordinate (A) at (2.350,-0.575);
+
+      \coordinate (D) at (6.875,-0.575);
+
+      \coordinate (B) at (0.850,-2.087);
+
+      \coordinate (C) at (5.362,-2.087);
+
+      \coordinate (a) at (2.350,-3.587);
+
+      \coordinate (d) at (6.875,-3.587);
+
+      \coordinate (b) at (0.850,-5.100);
+
+      \coordinate (c) at (5.362,-5.100);
+
+      \coordinate (E) at (6.875,-2.913);
+
+      \coordinate (F) at (5.362,-4.412);
+
+      \coordinate (M) at (2.538,-4.412);
+
+      \coordinate (N) at (4.037,-2.913);
+
+      \coordinate (Ii) at (2.538,-5.100);
+
+      \coordinate (K) at (4.037,-3.587);
+
+      \draw[line width=0.8pt] (A)--(B)--(C)--(D)--cycle (B)--(b)--(c)--(C) (c)--(d)--(D) (b)--(M)--(F)--(E) (M)--(Ii);
+
+      \draw[dashed,line width=0.8pt] (A)--(a)--(b) (a)--(d) (a)--(N)--(E) (M)--(N)--(K)--(Ii);
+
+      \foreach \p in {A,B,C,D,a,b,c,d,N} \fill[blue!70] (\p) circle(1.8pt);
+
+      \foreach \p in {M,Ii,K,E,F} \fill[black!60] (\p) circle(1.6pt);
+
+      \begin{scope}[text=blue!70!black]
+
+      \node[above right] at (A){$A$}; \node[above left] at (B){$B$}; \node[above left] at (C){$C$}; \node[above right] at (D){$D$};
+
+      \node[above left] at (a){$A''$}; \node[left] at (b){$B''$}; \node[below right] at (c){$C''$}; \node[above right] at (d){$D''$};
+
+      \node[above right] at (N){$N$};
+
+      \end{scope}
+
+      \node[above left,inner sep=0.8pt] at (M){$M$}; \node[below] at (Ii){$I$}; \node[above right] at (K){$K$}; \node[above right] at (E){$E$}; \node[above left] at (F){$F$};
+
+      \end{tikzpicture}
+
+      '

@@ -1,0 +1,63 @@
+dhash: 08045a09303860105024d06c90cc916d97499a499379ac68b840c9609a480000
+ti_le: 1.469
+muc:
+- de: 4982c8df77d4
+  de2: d220d1fd687b
+  nguon: LQD FIG031
+  duyet: ok, duyet hinh
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[line width=0.6pt]
+
+    \coordinate (A) at (2.350,-0.575);
+
+    \coordinate (D) at (6.875,-0.575);
+
+    \coordinate (B) at (0.850,-2.087);
+
+    \coordinate (C) at (5.362,-2.087);
+
+    \coordinate (a) at (2.350,-3.587);
+
+    \coordinate (d) at (6.875,-3.587);
+
+    \coordinate (b) at (0.850,-5.100);
+
+    \coordinate (c) at (5.362,-5.100);
+
+    \coordinate (E) at (6.875,-2.913);
+
+    \coordinate (F) at (5.362,-4.412);
+
+    \coordinate (M) at (2.538,-4.412);
+
+    \coordinate (N) at (4.037,-2.913);
+
+    \coordinate (Ii) at (2.538,-5.100);
+
+    \coordinate (K) at (4.037,-3.587);
+
+    \draw[line width=0.8pt] (A)--(B)--(C)--(D)--cycle (B)--(b)--(c)--(C) (c)--(d)--(D) (b)--(M)--(F)--(E) (M)--(Ii);
+
+    \draw[dashed,line width=0.8pt] (A)--(a)--(b) (a)--(d) (a)--(N)--(E) (M)--(N)--(K)--(Ii);
+
+    \foreach \p in {A,B,C,D,a,b,c,d,N} \fill[blue!70] (\p) circle(1.8pt);
+
+    \foreach \p in {M,Ii,K,E,F} \fill[black!60] (\p) circle(1.6pt);
+
+    \begin{scope}[text=blue!70!black]
+
+    \node[above right] at (A){$A$}; \node[above left] at (B){$B$}; \node[above left] at (C){$C$}; \node[above right] at (D){$D$};
+
+    \node[above left] at (a){$A''$}; \node[left] at (b){$B''$}; \node[below right] at (c){$C''$}; \node[above right] at (d){$D''$};
+
+    \node[above right] at (N){$N$};
+
+    \end{scope}
+
+    \node[above left,inner sep=0.8pt] at (M){$M$}; \node[below] at (Ii){$I$}; \node[above right] at (K){$K$}; \node[above right] at (E){$E$}; \node[above left] at (F){$F$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.320:000008dbbbbbbbbbbbbbbbbf00003c00000000000000009c0000c10000000000000005a8000b40000000000000002c0800670000000000000000c20804b0000000000000000a50084c1000000000000000890008c73334533333333336c00008c8888888888888888b50000880000000000000000610000880000000000000000610000880000000000000000610000880000000000000000810000d80000000000000000610009c800000000000000006100588800000000000000007103c0b80000000000000000710b24b8000000000000000061a41b0800000000000000006980b30800000453533333338c07500800019e8888888888b44a0008018c48000000000062b0000a7c500800000000006c20000ffbbbbdcbbbbbbbbbd800000

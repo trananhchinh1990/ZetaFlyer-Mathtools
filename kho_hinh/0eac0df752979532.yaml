@@ -1,0 +1,39 @@
+dhash: 5201180058005b003580a4c02a326a184b4e599ed5a4c3089b10a0d08a48b148
+ti_le: 0.995
+muc:
+- de: 59f547939c54
+  de2: b03324a9413e
+  nguon: LQD FIG029
+  duyet: ok, duyet hinh
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[line width=0.6pt]
+
+    \coordinate (S) at (1.640,-0.547);
+
+    \coordinate (A) at (1.707,-2.960);
+
+    \coordinate (B) at (0.293,-4.880);
+
+    \coordinate (C) at (3.467,-4.920);
+
+    \coordinate (D) at (4.907,-3.000);
+
+    \coordinate (O) at (2.587,-3.940);
+
+    \coordinate (K) at (2.813,-3.347);
+
+    \draw (S)--(B)--(C)--(D)--cycle (S)--(C);
+
+    \draw[dashed] (S)--(A)--(B) (A)--(D)--(B) (A)--(C) (O)--(K);
+
+    \foreach \p in {S,A,B,C,D,O,K} \fill (\p) circle(1.4pt);
+
+    \node[above left] at (S){$S$}; \node[below=3pt] at (A){$A$}; \node[below] at (B){$B$}; \node[below] at (C){$C$};
+
+    \node[below right] at (D){$D$}; \node[below=3pt] at (O){$O$}; \node[right=2pt] at (K){$K$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.054:0000005d30000000000000000000008cd500000000000000000000d5798000000000000000000190d05b100000000000000007608504b3000000000000000a0019001c500000000000000b000b100099000000000000680005700005b10000000000910000c000004b3000000000d0000083000001c5000000038000002900000009800000084000000b000000005c10000d000000066000000004b3001900000000f0000000001f00760000000083000000006600b0000000005900000003b000b0000000000c0000000b1006700000000008700000940009100000000000c0000490000d00000000000093001b0000480000000000003800b30000830000000000000c06600000c0000000000000078c000000fedcccccccbba98af1000000

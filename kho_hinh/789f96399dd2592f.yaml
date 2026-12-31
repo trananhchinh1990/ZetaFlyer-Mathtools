@@ -1,0 +1,31 @@
+dhash: 0b900b100b000b900b800bc003400f5ee340394a39621e4006500a400a500a50
+ti_le: 0.997
+muc:
+- de: c273e3aaa6be
+  de2: d4c62eea67d8
+  nguon: LQD FIG019
+  duyet: ok, duyet hinh
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[x=0.8cm,y=0.65cm,>=Stealth,font=\footnotesize,line width=0.5pt]
+
+    \draw[->] (-5,0)--(3,0) node[below,inner sep=3pt]{$x$}; \draw[->] (0,-3.3)--(0,5.2) node[right]{$y$};
+
+    \draw[dashed] (-1,-3.3)--(-1,5.2) (-5,1)--(3,1);
+
+    \draw[line width=0.9pt] plot[domain=-5:-1.232,samples=120](\x,{(\x+2)/(\x+1)});
+
+    \draw[line width=0.9pt] plot[domain=-0.762:3,samples=120](\x,{(\x+2)/(\x+1)});
+
+    \foreach \p in {(-2,0),(0,2),(-1,1)} \fill \p circle(1.3pt);
+
+    \node[below left,inner sep=4pt] at (-2,0){$-2$}; \node[below left,inner sep=2pt] at (-1,0){$-1$};
+
+    \node[below right,inner sep=2pt] at (0,0){$O$}; \node[below right,inner sep=2pt] at (0,1){$1$};
+
+    \node[above right,inner sep=2pt] at (0,2){$2$};
+
+    \end{tikzpicture}
+
+    '
+vt: 0.990:000000000000e0a500000000000000000000b0a5000000000000000000009382000000000000000000008682000000000000000000007882000000000000000000002a82000000000000000000000f820000000000000000000008e20000000000000000000001f600000000000000000000008f9300000000000000000000826afd888700000000000000b300003788ec987200000000930000000000368bf810000083000000008888888fe88b98b988888898222122237e33449744444476000000000a500083000000000000000004900082000000000000000000e00082000000000000000000e0008200000000000000000092008200000000000000000085008300000000000000000087008300000000000000000088008300000000

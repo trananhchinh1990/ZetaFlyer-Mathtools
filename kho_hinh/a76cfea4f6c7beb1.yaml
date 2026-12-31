@@ -1,0 +1,35 @@
+dhash: 018081800136a5a2a5a3c9a3c920cd81d58086c0834085808180810001800180
+ti_le: 0.81
+muc:
+- de: 83f6983782a3
+  de2: 4acf8528f008
+  nguon: LQD FIG025
+  duyet: ok, duyet hinh
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[x=1cm,y=0.75cm,>=Stealth,font=\footnotesize,line width=0.5pt]
+
+    \draw[->] (-4.3,0)--(2.9,0) node[below]{$x$}; \draw[->] (0,-6.2)--(0,2.3) node[right]{$y$};
+
+    \draw (0,0.3)--(0.2,0.3)--(0.2,0);
+
+    \draw[dashed] (-3,0)--(-3,-4)--(0,-4) (-1,0)--(-1,-2)--(0,-2);
+
+    \draw[line width=0.9pt] plot[domain=-3.12:1.13,samples=200](\x,{(\x)^3+3*(\x)^2-4});
+
+    \foreach \p in {(-3,0),(-1,0),(-3,-4),(-1,-2),(0,-2),(0,-4)} \fill \p circle(1.3pt);
+
+    \node[above left,inner sep=2pt] at (-3,0){$-3$}; \node[above,inner sep=4pt,text=green!45!black] at (-2,0){$-2$};
+
+    \node[above,inner sep=4pt,text=green!45!black] at (-1,0){$-1$}; \node[below right,inner sep=3pt,text=green!45!black] at (1,0){$1$};
+
+    \node[below right,inner sep=3pt] at (0,0){$O$}; \node[above right,inner sep=2pt,text=green!45!black] at (0,-2){$-2$};
+
+    \node[below right,inner sep=2pt] at (0,-4){$-4$};
+
+    \node[right,text=green!45!black] at (1.2,1.1){$y=f''(x)$};
+
+    \end{tikzpicture}
+
+    '
+vt: 0.818:0000000000002a00000000000000000000000800000000000000000000000800030000000000000000000800080000000000000000000800370000000000000000000a205400000088b8bae889888b88b88888890000b03900000800800000000002700920000800a000000000072001a0000800a0000000000900008300080080000000000a00001b00080370000000000800000b303807400000000027000001a0080800000000006400000092080a0000000000810000001a08080000000000a00000000748650000000000e000000000a9a00000000000c0000000001b2000000000008000000000080000000000027000000000080000000000001000000000080000000000000000000000080000000000000000000000080000000000
