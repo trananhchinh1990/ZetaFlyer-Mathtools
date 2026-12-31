@@ -1,0 +1,42 @@
+dhash: 28012d0e187451caa7126836c5668d4688428d4e994c91c8a7528864c3488848
+ti_le: 1.261
+muc:
+- de: 1b74439b0516
+  de2: 208c7d44848a
+  nguon: TSTH FIG010
+  duyet: Chon A, duyet hinh de 15
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[>=Stealth,font=\footnotesize,line width=0.6pt,line join=round]
+
+    \coordinate (A) at (1.617,1.600);
+
+    \coordinate (B) at (0.000,0.000);
+
+    \coordinate (C) at (3.233,0.000);
+
+    \coordinate (D) at (4.833,1.600);
+
+    \coordinate (a) at (1.617,4.000);
+
+    \coordinate (b) at (0.000,2.400);
+
+    \coordinate (c) at (3.233,2.400);
+
+    \coordinate (d) at (4.833,4.000);
+
+
+    \draw (a)--(d)--(c)--(b)--cycle (b)--(d) (b)--(B)--(C)--(c) (C)--(D)--(d);
+
+    \draw[dashed] (a)--(A)--(B) (A)--(D) (B)--(D);
+
+    \foreach \p in {A,B,C,D,a,b,c,d} \fill[blue!70!black] (\p) circle(1.3pt);
+
+    \node[above left=-1pt] at (a){$A''$}; \node[left] at (b){$B''$}; \node[right] at (c){$C''$}; \node[right] at (d){$D''$};
+
+    \node[above left=-1pt] at (A){$A$}; \node[left] at (B){$B$}; \node[below right=-1pt] at (C){$C$}; \node[right] at (D){$D$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.205:00000009daaaaaaaaaaaadff0000005b300000000006cafc000004c00000000039d7196800002d100000006c94006a080001c30000039d710004c008000b400257d94000003d10080097004ad700000001d3000806a07d93000000000c4000084f9d700010000000a5000008ffc9999bc999999ca0000008800000001000000840000008800000000000000840000008800000000000000840000008800000000000000840000008800000000000000c6000001e8000000000000008400000c4800000000000000840000a60800000000000000b60006a0080000000000000084004b0008000000000000008403c1000800000000000000841d2000080000000000000084c400000b100000000000008d6000000fcaaaaaaaaaaaaad90000000

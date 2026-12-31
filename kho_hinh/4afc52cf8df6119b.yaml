@@ -1,0 +1,76 @@
+dhash: 107067f2bf087069c704b204fd70ee80e79cd194e59cb59875026d6064201d00
+ti_le: 1.727
+muc:
+- de: 07d02aae362a
+  de2: b46d5e298c94
+  nguon: TSTH FIG014
+  duyet: Chon A, duyet hinh de 15
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[>=Stealth,font=\footnotesize,line width=0.6pt,line join=round]
+
+    \coordinate (A) at (1.793,3.517);
+
+    \coordinate (B) at (0.517,2.828);
+
+    \coordinate (C) at (3.052,2.190);
+
+    \coordinate (M) at (1.793,2.507);
+
+    \coordinate (N) at (1.793,0.328);
+
+    \coordinate (K) at (0.517,0.672);
+
+    \coordinate (H) at (3.069,0.000);
+
+    \coordinate (E) at (7.914,0.638);
+
+    \coordinate (F) at (7.914,2.224);
+
+    \coordinate (R) at (6.621,4.172);
+
+    \coordinate (S) at (8.328,2.276);
+
+    \coordinate (T) at (3.534,1.672);
+
+    \coordinate (L) at (0.000,2.534);
+
+    \coordinate (Q) at (0.517,2.552);
+
+
+    \definecolor{tuong}{HTML}{FDBA30}\definecolor{mai}{HTML}{F0431E}\definecolor{cua}{HTML}{6B3A1E}
+
+    \fill[tuong] (B)--(C)--(H)--(K)--cycle; \fill[tuong] (C)--(T)--(F)--(E)--(H)--cycle;
+
+    \fill[mai] (L)--(B)--(Q)--cycle; \draw (L)--(Q); \fill[mai] (A)--(B)--(C)--cycle; \fill[mai] (A)--(R)--(S)--(T)--(C)--cycle;
+
+    \draw (L)--(A)--(R)--(S)--(T)--(C)--(A) (L)--(B)--(A) (B)--(C) (B)--(K)--(H)--(C) (H)--(E)--(F);
+
+    \fill[cua] ($(H)!0.205!(E)$)--($(H)!0.405!(E)$)--($($(H)!0.405!(E)$)+(0,1.40)$)--($($(H)!0.205!(E)$)+(0,1.40)$)--cycle;
+
+    \foreach \u/\v in {0.24/0.75} {\coordinate (w1) at ($(K)!\u!(H)+(0,0.62)$); \coordinate (w2) at ($(K)!\v!(H)+(0,0.62)$);}
+
+    \draw (w1)--(w2)--($(w2)+(0,1.07)$)--($(w1)+(0,1.07)$)--cycle;
+
+    \coordinate (v1) at ($(H)!0.64!(E)+(0,0.30)$); \coordinate (v2) at ($(H)!0.94!(E)+(0,0.30)$);
+
+    \draw (v1)--(v2)--($(v2)+(0,1.07)$)--($(v1)+(0,1.07)$)--cycle ($(v1)!0.5!(v2)$)--($($(v1)!0.5!(v2)$)+(0,1.07)$);
+
+    \foreach \a/\b in {w1/w2,v1/v2} {\foreach \t in {0.18,0.32,0.66,0.80} \draw[line width=0.5pt] ($(\a)!\t!(\b)+(0,0.3)$)--++(0.09,0.42);}
+
+    \draw ($(w1)!0.5!(w2)$)--($($(w1)!0.5!(w2)$)+(0,1.07)$);
+
+    \draw (A)--(N);
+
+    \foreach \p in {K,N,H} \fill[black] (\p) circle(1.3pt);
+
+    \node[above left=-1pt] at (A){$A$}; \node[above left=-1pt] at (B){$B$}; \node[below left=0pt] at (C){$C$}; \node[above right=-1pt] at (M){$M$};
+
+    \node[below left=-1pt] at (K){$K$}; \node[above right=-1pt] at (N){$N$}; \node[below] at (H){$H$}; \node[below right=-1pt] at (E){$E$};
+
+    \node[right] at ($(C)!0.55!(H)$){$5$m}; \node[below left=-1pt] at ($(K)!0.5!(H)$){$10$m}; \node[below right=-1pt] at ($(H)!0.5!(E)$){$12$m};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.952:0000000000000028affa00000000400000179fffffff20000000b2068effffffffff80000000defffffffffffffff1000003effffffffffffffff800542efffffffffffffffffe00a9dfffffffffffffffffff607fffffffffffffffffffffd0cffffffffffffffffffffff5cffffffffffffffffffffffc0effffffffffffffffffffff0efffffffffffffffffffff50efffffffffffffffffffff00efffffffffffffffffffff00efffffffffffffffffffff00efffffffffffffffffffff00efffffffffffffffffffff00efffffffffffffffffffff00efffffffffffffffffffff00ffffffffffffffffffffff008dffffffffffffffffffb700005cffffffffffffc840000000028cffffffd850000000000000004cd85000000000000
