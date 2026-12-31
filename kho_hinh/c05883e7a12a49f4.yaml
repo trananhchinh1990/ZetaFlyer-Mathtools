@@ -1,0 +1,41 @@
+dhash: 4801600361036405422c499cd4c2d670c258d90eb9b6e2ccc9589cc0ab643d20
+ti_le: 1.276
+muc:
+- de: 80a5125487d6
+  de2: ff9928c1546a
+  nguon: LTHP FIG015
+  duyet: ok duyet hinh, push de 9 len zetafly luon nhe
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[line width=0.6pt]
+
+    \coordinate (S) at (1.718,-0.691);
+
+    \coordinate (A) at (0.564,-6.573);
+
+    \coordinate (B) at (2.836,-4.427);
+
+    \coordinate (C) at (8.673,-4.445);
+
+    \coordinate (D) at (6.409,-6.591);
+
+    \coordinate (H) at (1.700,-5.500);
+
+    \coordinate (K) at (4.264,-3.900);
+
+    \tikzset{every path/.style={draw=blue!50!black}}
+
+    \draw (S)--(A)--(D)--(C)--cycle (S)--(D);
+
+    \draw[dashed] (A)--(B)--(C) (S)--(B) (S)--(H) (H)--(K) (H)--(D) (B)--(D);
+
+    \foreach \p in {S,A,B,C,D,H,K} \fill[red!80!black] (\p) circle(1.5pt);
+
+    \node[above] at (S){$S$}; \node[left] at (A){$A$}; \node[left=3pt] at (B){$B$}; \node[right] at (C){$C$}; \node[below right] at (D){$D$};
+
+    \node[above left] at (H){$H$}; \node[above right] at (K){$K$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.363:000f70000000000000000000000dfc100000000000000000000898c4000000000000000000481c1b9000000000000000007506606c20000000000000008100c103d500000000000000900049000aa0000000000000d0000a30005c300000000000a00002c00002c5000000000080000085000009b1000000048000000c0000004c400000075000000580000001c700000810000000c400000008b10009000000004b000000004c400d000000000b4000000001c90a0000000008c0000000005e0800000000006600000000c44800000000000c1000000860750000000000049000004b0081000000000000a30002c000a00000000000002c000c2000d00000000000000850a50000a000000000000000c6900000fbbbbbbbbbbbbbbcfc000000

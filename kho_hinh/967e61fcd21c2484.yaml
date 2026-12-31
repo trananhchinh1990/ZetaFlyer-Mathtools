@@ -1,0 +1,35 @@
+dhash: c000c000c000e000d400eb00ed80d660d238d10ce8b031c019400c000c000000
+ti_le: 0.995
+muc:
+- de: cde7a0fb3cfb
+  de2: 88255df475ab
+  nguon: LTHP FIG010
+  duyet: ok duyet hinh, push de 9 len zetafly luon nhe
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[line width=0.6pt]
+
+    \coordinate (S) at (1.150,-1.000);
+
+    \coordinate (A) at (1.150,-5.425);
+
+    \coordinate (B) at (3.325,-7.600);
+
+    \coordinate (C) at (7.975,-5.425);
+
+    \coordinate (M) at (5.650,-6.525);
+
+    \draw (S)--(A)--(B)--(C)--cycle (S)--(B) (S)--(M);
+
+    \draw[dashed] (A)--(C) (A)--(M);
+
+    \draw ($(A)+(0,0.25)$)--++(0.25,0)--++(0,-0.25);
+
+    \foreach \p in {S,A,B,C,M} \fill (\p) circle(1.3pt);
+
+    \node[above] at (S){$S$}; \node[left] at (A){$A$}; \node[below] at (B){$B$}; \node[right] at (C){$C$}; \node[below right,inner sep=2pt] at (M){$M$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.032:e40000000000000000000000ffa100000000000000000000fa9b5000000000000000000098a48a1000000000000000008c0b13b400000000000000008732b008a100000000000000828049004b4000000000000080c00750008a000000000000808200b30004b400000000008028001b1000099100000000800b0003b000004b40000000800810005800000099000000800370000950000004b400008000b00000b200000009900080009100001b100000004b40f30058000003b00000000099c4000c0000009700000004b81b200900000009400004b81001a20660000000b205c71000001a20900000001cb70000000001b1a0000006b70000000000002a750006b60000000000000002b907b50000000000000000002eb500000000000000

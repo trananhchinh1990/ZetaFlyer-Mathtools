@@ -1,0 +1,55 @@
+dhash: 60007000b0002000250064806a406b306d186c964a54ca4cc0a8d0309010a008
+ti_le: 1.011
+muc:
+- de: 5c776ff6c822
+  de2: b38329e1b4a5
+  nguon: LTHP FIG013
+  duyet: ok duyet hinh, push de 9 len zetafly luon nhe
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[line width=0.6pt]
+
+    \coordinate (S) at (2.107,-0.653);
+
+    \coordinate (A) at (2.000,-5.120);
+
+    \coordinate (H) at (3.093,-5.133);
+
+    \coordinate (B) at (7.813,-5.240);
+
+    \coordinate (C) at (6.840,-8.000);
+
+    \coordinate (D) at (0.947,-8.000);
+
+    \coordinate (I) at (2.040,-8.000);
+
+    \coordinate (K) at (1.227,-7.240);
+
+    \coordinate (E) at (4.520,-6.240);
+
+    \coordinate (b1) at (4.760,-5.173);
+
+    \coordinate (b2) at (6.293,-5.200);
+
+    \coordinate (d1) at (1.720,-5.853);
+
+    \coordinate (d2) at (1.507,-6.453);
+
+    \draw (S)--(D)--(C)--(B)--cycle (S)--(C);
+
+    \draw[dashed] (S)--(A)--(B) (A)--(D) (S)--(H) (H)--(I);
+
+    \draw[dashed,green!55!black] (S)--(E) (H)--(C) (B)--(K);
+
+    \foreach \p in {S,A,H,B,C,D,I,K,E,b1,b2,d1,d2} \fill[red!75!black] (\p) circle(1.3pt);
+
+    \node[left] at (S){$S$}; \node[left] at (A){$A$}; \node[above right] at (H){$H$}; \node[right] at (B){$B$};
+
+    \node[below] at (C){$C$}; \node[below left] at (D){$D$}; \node[below] at (I){$I$}; \node[below right,inner sep=2.5pt] at (K){$K$};
+
+    \node[left=12pt] at (E){$E$};
+
+    \end{tikzpicture}
+
+    '
+vt: 0.938:0005d300000000000000000000077d70000000000000000000080a791000000000000000000901a1a30000000000000000090048087000000000000000080008304a10000000000000350000a001a3000000000000720000390008600000000000800000074000491000000000a0000000a10001a300000000900000002a0000096000000080000000065000005a1000045000000000a1000002a3000720000000002a000000086008000000000005700000005a0a000000000000a200000009090000000000001a000000091700000000000004800000635600000000000000a30000b072000000000000000a0002808000000000000000048008109000000000000000008409008000000000000000000a5600a6666666666666666669f000

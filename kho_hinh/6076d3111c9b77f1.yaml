@@ -1,0 +1,33 @@
+dhash: 014801c001c001c001400140b36393dab14e9540f34019404540164006400240
+ti_le: 0.881
+muc:
+- de: ce5fe4e33703
+  de2: b723454d15a7
+  nguon: LTHP FIG008
+  duyet: ok duyet hinh, push de 9 len zetafly luon nhe
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[x=0.75cm,y=0.65cm,>=Stealth,font=\footnotesize,line width=0.5pt]
+
+    \draw[->] (-5,0)--(3,0) node[above,inner sep=4pt]{$x$}; \draw[->] (0,-5)--(0,4) node[right]{$y$};
+
+    \draw (-1,-5)--(-1,4) (-5,-1)--(3,-1);
+
+    \draw[dashed] (-3,0)--(-3,-2)--(0,-2);
+
+    \draw[line width=0.9pt] plot[domain=-5:-1.5,samples=100](\x,{(1-\x)/(\x+1)});
+
+    \draw[line width=0.9pt] plot[domain=-0.6:3,samples=100](\x,{(1-\x)/(\x+1)});
+
+    \foreach \p in {(-3,0),(-1,0),(0,0),(1,0),(0,1),(0,-1),(0,-2),(-3,-2)} \fill \p circle(1.2pt);
+
+    \node[above] at (-3,0){$-3$}; \node[above left,inner sep=2pt] at (-1,0){$-1$}; \node[above,inner sep=4pt] at (1,0){$1$};
+
+    \node[right,inner sep=3pt] at (0,1.15){$1$}; \node[below left,inner sep=2pt] at (0,0){$O$};
+
+    \node[below left,inner sep=2pt] at (0,-1){$-1$}; \node[below left,inner sep=2pt] at (0,-2){$-2$};
+
+    \end{tikzpicture}
+
+    '
+vt: 0.887:0000000000044776000000000000000000044975000000000000000000044d74000000000000000000044c740000000000000000000448840000000000000000000446d40000000000000000000441f40000000000000000000440a500000000000000000004407b00000000000000000004407ab000000099999999999bb9cbce9999aa00000120000440740048da8800000000000440740000001588888888888aa8ba888888888872000000044074000000000168ca7000075075000000000000029a000640750000000000000005b004407400000000000000008504407400000000000000000c044074000000000000000008244074000000000000000006744074000000000000000000844074000000000000000000c4407400000000
