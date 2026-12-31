@@ -1,0 +1,46 @@
+dhash: 040216d4162d0d992ce028221b6053d031d435a0e1a8654811800d2016400a00
+ti_le: 1.35
+muc:
+- de: 6b7547ee9185
+  de2: b56bb10a35f8
+  nguon: C13HP FIG013
+  duyet: duyet hinh, chon A cho cau lang tru
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[>=Stealth,font=\footnotesize,line width=0.6pt,line join=round]
+
+    \begin{scope}[blue!50!black]
+
+    \coordinate (a) at (1.522,4.167);
+
+    \coordinate (c) at (4.678,4.167);
+
+    \coordinate (b) at (3.378,3.144);
+
+    \coordinate (A) at (0.000,1.033);
+
+    \coordinate (C) at (3.122,1.033);
+
+    \coordinate (B) at (1.800,0.000);
+
+    \coordinate (M) at (2.456,0.511);
+
+    \coordinate (N) at (2.867,2.133);
+
+
+    \draw (a)--(c)--(b)--cycle (a)--(A)--(B)--(b) (B)--(C)--(c)--(N);
+
+    \draw[dashed] (A)--(C) (a)--(M);
+
+    \foreach \p in {A,B,C,a,b,c,M,N} \fill[black] (\p) circle(1.3pt);
+
+    \node[above] at (a){$A''$}; \node[above right=-1pt] at (b){}; \node[above=2pt] at (b){$B''$}; \node[right] at (c){$C''$};
+
+    \node[left] at (A){$A$}; \node[below] at (B){$B$}; \node[right] at (C){$C$}; \node[below right=-1pt] at (M){$M$}; \node[left] at (N){$N$};
+
+    \end{scope}
+
+    \end{tikzpicture}
+
+    '
+vt: 1.118:0000000afc888888888888bf0000002c2ba10000000004fa00000085005e600000006ff3000000d000009c300008fdc000000770000003c900bcd95000000d0000000006dc7c4d00000058000000000078b577000000b20000000000d790e0000003a00000000005cc058000000950000000000ce10c1000001d00000000004f4049000000860000000000b600a3000000e00000000002c002c000000680000000000850095000000c10000000000d001d0000004a0000000000760076000000a30000000000e000e0000000e00000000006800880000000ac200000000c206c1000000004d60000004908b0000000000009c30000b3b9000000000000003c8002cb7000000000000000007c49f500000000000000000002cf40000000000000

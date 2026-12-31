@@ -1,0 +1,36 @@
+dhash: a504301c30d9b665a53264d862644730554cd5a6d296c8cdc668943289b45010
+ti_le: 0.987
+muc:
+- de: 7d94e316183b
+  de2: 0b09b7988e79
+  nguon: C13HP FIG012
+  duyet: duyet hinh, chon A cho cau lang tru
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[>=Stealth,font=\footnotesize,line width=0.6pt,line join=round]
+
+    \begin{scope}[blue!50!black]
+
+    \coordinate (S) at (0.870,3.930);
+
+    \coordinate (A) at (0.900,1.480);
+
+    \coordinate (B) at (3.900,1.470);
+
+    \coordinate (C) at (3.000,0.020);
+
+    \coordinate (D) at (0.000,0.000);
+
+
+    \draw (S)--(D)--(C)--(B)--(S)--(C); \draw[dashed] (S)--(A)--(B) (A)--(D);
+
+    \foreach \p in {S,A,B,C,D} \fill[black] (\p) circle(1.3pt);
+
+    \node[above left=-1pt] at (S){$S$}; \node[above left=-1pt] at (A){$A$}; \node[right] at (B){$B$}; \node[below] at (C){$C$}; \node[below left=-1pt] at (D){$D$};
+
+    \end{scope}
+
+    \end{tikzpicture}
+
+    '
+vt: 0.994:00000f60000000000000000000002ffa0000000000000000000078b8c1000000000000000000813b4c400000000000000000e00a41c60000000000000000a001c00aa000000000000005800085006c1000000000000840000d0004c400000000000b00000670002c50000000000d000000d10000aa000000002800000059000006c1000000770000000c2000004c3000008100000004a0000002c50000e000000000b30000000a9000a0000000003c40000000cc0580000000000a500000005c08400000000001d0000000c30a00000000000086000005900d0000000000000d00001d0018000000000000068000a4007700000000000000c104b0008200000000000000590c1000e2000000000000000c960000f8998999999aaaaaade00000

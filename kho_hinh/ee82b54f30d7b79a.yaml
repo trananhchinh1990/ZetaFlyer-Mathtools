@@ -1,0 +1,54 @@
+dhash: 18001a000e100dc019701930312868d8c896d89450a4c0e24390d8809c000000
+ti_le: 1.607
+muc:
+- de: 74bd03a745b0
+  de2: efd1db84d94a
+  nguon: C13HP FIG015
+  duyet: duyet hinh, chon A cho cau lang tru
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[>=Stealth,font=\footnotesize,line width=0.6pt,line join=round]
+
+    \coordinate (z) at (2.853,5.653);
+
+    \coordinate (S) at (4.027,4.920);
+
+    \coordinate (A) at (2.840,3.747);
+
+    \coordinate (D) at (7.093,3.747);
+
+    \coordinate (B) at (0.947,2.307);
+
+    \coordinate (C) at (5.200,2.307);
+
+    \coordinate (O) at (2.840,2.133);
+
+    \coordinate (K) at (7.093,2.133);
+
+    \coordinate (y) at (8.787,2.133);
+
+    \coordinate (M) at (0.933,0.693);
+
+    \coordinate (N) at (5.200,0.693);
+
+    \coordinate (x) at (0.000,0.000);
+
+
+    \draw (B)--(S)--(C)--cycle (S)--(D)--(C) (B)--(M)--(N)--(C) (N)--(K)--(D);
+
+    \draw[dashed] (S)--(A)--(B) (A)--(D) (A)--(O)--(M) (O)--(K);
+
+    \draw[->] (A)--(z) node[below left]{$z$}; \draw[->] (K)--(y) node[below]{$y$}; \draw[->] (M)--(x) node[below right=-1pt]{$x$};
+
+    \foreach \p in {A,B,C,D,S,M,N,O,K} \fill[black] (\p) circle(1.3pt);
+
+    \node[above left=-1pt] at (S){$S$}; \node[inner sep=1pt] at ($(A)+(-0.25,0.3)$){$A$}; \node[left] at (B){$B$}; \node[right=1pt] at (C){$C$}; \node[right] at (D){$D$};
+
+    \node[below right=-1pt] at (M){$M$}; \node[below right=-1pt] at (N){$N$}; \node[inner sep=1pt] at ($(O)+(0.22,-0.24)$){$O$}; \node[below right=0pt] at (K){$K$};
+
+    \node[below] at ($(M)!0.5!(N)$){$1200$ cm}; \node[below right=-1pt] at ($(N)!0.45!(K)$){$900$ cm}; \node[right] at ($(K)!0.5!(D)$){$450$ cm};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.562:0000000810000000000000000000000820000000000000000000000700110000000000000000000700ad40000000000000000007056769200000000000000007290801a7000000000000002aa0053004a40000000000008f3001700006a200000000008a100090000067000000000290000071000294000000000900000025001a040000000092000000080091040000000660000000070920040000003b0000000004a40004000000977778777777800007225700700000000000600067446800700000000000400470000000700000000000402a000000007000000000004190000000007000000000004a1000000000800000000000d30000000002b7777777777740000000003a0000000000000000000000e30000000000000000000000

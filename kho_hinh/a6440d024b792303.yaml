@@ -1,0 +1,66 @@
+dhash: 0d000c002c002a201b10b68836e4b54269686d344c96d2c8a75d925c02c20144
+ti_le: 1.281
+muc:
+- de: 86e46710bac1
+  de2: 5aab80391e0f
+  nguon: C13HP FIG018
+  duyet: duyet hinh, chon A cho cau lang tru
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[>=Stealth,font=\footnotesize,line width=0.6pt,line join=round]
+
+    \coordinate (S) at (2.427,5.040);
+
+    \coordinate (F) at (1.560,3.213);
+
+    \coordinate (K) at (4.480,2.733);
+
+    \coordinate (H) at (2.427,1.680);
+
+    \coordinate (C) at (6.880,1.680);
+
+    \coordinate (B) at (0.000,0.000);
+
+    \coordinate (A) at (4.440,0.000);
+
+    \coordinate (E) at (6.467,0.493);
+
+    \coordinate (Q) at (3.440,0.840);
+
+    \coordinate (T) at (4.447,1.087);
+
+
+    \draw[red,line width=0.9pt] (B)--(S)--(C) (S)--(A)--(B);
+
+    \draw[blue!50!black,line width=0.9pt] (S)--(E)--(A);
+
+    \draw[red,dashed] (B)--(C)--(A);
+
+    \draw[blue!50!black,dashed] (S)--(H)--(B) (H)--(C) (H)--(A) (H)--(E) (H)--(F) (H)--(K);
+
+    \coordinate (p) at ($(B)!5pt!(A)$); \coordinate (q) at ($(B)!5pt!(H)$); \draw[blue!50!black] (p)--($(p)+(q)-(B)$)--(q);
+
+    \coordinate (p) at ($(C)!5pt!(H)$); \coordinate (q) at ($(C)!5pt!(A)$); \draw[blue!50!black] (p)--($(p)+(q)-(C)$)--(q);
+
+    \coordinate (p) at ($(A)!5pt!(B)$); \coordinate (q) at ($(A)!5pt!(C)$); \draw[blue!50!black] (p)--($(p)+(q)-(A)$)--(q);
+
+    \coordinate (p) at ($(H)!5pt!(B)$); \coordinate (q) at ($(H)!5pt!(C)$); \draw[blue!50!black] (p)--($(p)+(q)-(H)$)--(q);
+
+    \coordinate (p) at ($(F)!5pt!(H)$); \coordinate (q) at ($(F)!5pt!(S)$); \draw[blue!50!black] (p)--($(p)+(q)-(F)$)--(q);
+
+    \coordinate (p) at ($(K)!5pt!(H)$); \coordinate (q) at ($(K)!5pt!(S)$); \draw[blue!50!black] (p)--($(p)+(q)-(K)$)--(q);
+
+    \coordinate (p) at ($(T)!5pt!(H)$); \coordinate (q) at ($(T)!5pt!(C)$); \draw[blue!50!black] (p)--($(p)+(q)-(T)$)--(q);
+
+    \coordinate (p) at ($(E)!5pt!(H)$); \coordinate (q) at ($(E)!5pt!(A)$); \draw[blue!50!black] (p)--($(p)+(q)-(E)$)--(q);
+
+    \foreach \p in {S,H,A,B,C,E,F,K,Q,T} \fill[black] (\p) circle(1.2pt);
+
+    \node[above] at (S){$S$}; \node[below] at (A){$A$}; \node[left] at (B){$B$}; \node[right] at (C){$C$}; \node[below right=-1pt] at (E){$E$};
+
+    \node[left] at (F){$F$}; \node[above right=-1pt] at (K){$K$}; \node[inner sep=1pt] at ($(H)+(-0.33,0.22)$){$H$}; \node[inner sep=1pt] at ($(Q)+(-0.05,-0.33)$){$O$}; \node[inner sep=1pt] at ($(T)+(0.12,-0.34)$){$I$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.354:00000000f60000000000000000000006ff600000000000000000000b3ef50000000000000000001b0dcf50000000000000000076084cb50000000000000000c005878c50000000000000029000c0c3c4000000000000085000a03c0c4000000000000e0000760771c400000000003f30001900c21c40000000008e10000d003c01c400000000d0000008408e601c40000005800000049018d201d4000009200c4000f0004b001d40000d002fc7009100095002e30067004cff00690000e106bf00b10008fa000b00005b02dc01b0000000000c16100a75c007600000000008efb001eb000c0000000000048000007a0029000000000000e000000d4086000000000000820000ffa0df2000000000008ef69e8400dea88888888888ffe8400000

@@ -1,0 +1,65 @@
+dhash: c890a223e226da5082200aa0d652c203ea8e228c1248d25ada60da60c6340020
+ti_le: 2.215
+muc:
+- de: 96d4a5677c13
+  de2: 9ac9109af79c
+  nguon: C13HP FIG009
+  duyet: duyet hinh, chon A cho cau lang tru
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+
+    \draw[blue!60!black] (0,0) rectangle (9.00,-4.00);
+
+    \draw[blue!60!black] (1.50,0)--(1.50,-4.00);
+
+    \node at (0.75,-0.45) {$x$};
+
+    \node at (2.10,-0.45) {$-\infty$};
+
+    \node at (4.20,-0.45) {$0$};
+
+    \node at (6.30,-0.45) {$1$};
+
+    \node at (8.40,-0.45) {$+\infty$};
+
+    \draw[blue!60!black] (0,-0.90)--(9.00,-0.90);
+
+    \node at (0.75,-1.35) {$y''$};
+
+    \node at (3.15,-1.35) {$-$};
+
+    \node at (5.25,-1.35) {$-$};
+
+    \node at (6.30,-1.35) {$0$};
+
+    \node at (7.35,-1.35) {$+$};
+
+    \draw[blue!60!black] (0,-1.80)--(9.00,-1.80);
+
+    \node at (0.75,-2.90) {$y$};
+
+    \node[inner sep=2pt] (r1p0) at (2.10,-2.15) {$2$};
+
+    \node[inner sep=2pt,anchor=east] (r1p1L) at (4.10,-3.65) {$-4$};
+
+    \node[inner sep=2pt,anchor=west] (r1p1R) at (4.30,-2.15) {$+\infty$};
+
+    \node[inner sep=2pt] (r1p2) at (6.30,-3.65) {$-2$};
+
+    \node[inner sep=2pt] (r1p3) at (8.40,-2.15) {$+\infty$};
+
+    \draw[->,blue!80!black,shorten <=3pt,shorten >=3pt] (r1p0) -- (r1p1L);
+
+    \draw[->,blue!80!black,shorten <=3pt,shorten >=3pt] (r1p1R) -- (r1p2);
+
+    \draw[->,blue!80!black,shorten <=3pt,shorten >=3pt] (r1p2) -- (r1p3);
+
+    \draw[blue!60!black] (4.15,-0.90)--(4.15,-4.00);
+
+    \draw[blue!60!black] (4.25,-0.90)--(4.25,-4.00);
+
+    \end{tikzpicture}
+
+    '
+vt: 2.337:00800000000000000000000000800000003400003300000000800000008a00005800000022922222229a222279222232aacaaaaaaaccaaaaaaaaaaaa00800000008800000000000000800000008800000000000000800000008800000000000000800000008800000000000088b8888888bb88888888888866a6666666aa66666666666600800000008800000000000000800000008800000000000000800000008801000000000000803800008806700000b40000800d00008800c00000e20000800830008800a100038000008002800088005700083000008000d00088000d000d00000080008500880009204800000080002b00880004a09200000080000f10880000f0d00000008000061088000081400000008000000088000000000000

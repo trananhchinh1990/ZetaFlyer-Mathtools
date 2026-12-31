@@ -1,0 +1,54 @@
+dhash: 0a123924581c5231b368619a61b0e134ab60aa4886c8dd80cb406c40b8005200
+ti_le: 1.178
+muc:
+- de: 3a30137a4205
+  de2: a1f6991592a9
+  nguon: C13HP FIG014
+  duyet: duyet hinh, chon A cho cau lang tru
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[>=Stealth,font=\footnotesize,line width=0.6pt,line join=round]
+
+    \begin{scope}[blue!50!black]
+
+    \coordinate (a) at (1.900,5.050);
+
+    \coordinate (b) at (5.838,5.062);
+
+    \coordinate (c) at (3.575,3.375);
+
+    \coordinate (A) at (0.000,1.688);
+
+    \coordinate (B) at (3.925,1.688);
+
+    \coordinate (C) at (1.637,0.000);
+
+    \coordinate (H) at (1.900,1.125);
+
+    \coordinate (K) at (0.562,1.100);
+
+    \coordinate (N) at (0.825,0.850);
+
+    \coordinate (M) at (2.788,0.850);
+
+    \coordinate (T) at (1.038,2.513);
+
+
+    \draw (a)--(b)--(c)--cycle (a)--(A)--(C)--(B)--(b) (c)--(C) (a)--(K);
+
+    \draw[dashed] (A)--(B) (a)--(H) (A)--(M) (B)--(N) (K)--(H)--(T);
+
+    \foreach \p in {A,B,C,a,b,c,H,K,N,M,T} \fill[black] (\p) circle(1.3pt);
+
+    \node[above] at (a){$A''$}; \node[right] at (b){$B''$}; \node[right=2pt] at (c){$C''$};
+
+    \node[left] at (A){$A$}; \node[right] at (B){$B$}; \node[below] at (C){$C$}; \node[inner sep=1pt] at ($(H)+(-0.07,-0.41)$){$H$}; \node[below right=-1pt] at (M){$M$};
+
+    \node[inner sep=0.5pt] at ($(K)+(-0.27,-0.06)$){$K$}; \node[inner sep=0.5pt] at ($(N)+(-0.14,-0.3)$){$N$}; \node[left] at (T){$I$};
+
+    \end{scope}
+
+    \end{tikzpicture}
+
+    '
+vt: 1.124:0000000d88888888888888880000000dd3222221000001bd0000006c4c10000000001cc6000000d804c000000003d4d0000006f2005b0000004d285000000de00007900006c11d0000006a800000a600aa0085000000d85000000b5b6001d00000067d00000000f400085000000d1a0000000590001d00000067760000000c100085000000d0b1000000590001c000000670d0000000c100085000000d068000000580001c00000067092000000c100095000000d00d000000580002c0000000d248000000d2003d400000003d850000058004d20000000004f000000d106c1000000000006b0000680aa0000000000000098000d1b70000000000000000b506ad4000000000000000000c4ed300000000000000000001dc1000000000000000
