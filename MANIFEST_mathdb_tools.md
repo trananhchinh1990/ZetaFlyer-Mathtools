@@ -1,4 +1,4 @@
-# mathdb_tools_2026-12-31b
+# mathdb_tools_2026-12-31c
 
 > **Bản chuẩn: repo GitHub `trananhchinh1990/ZetaFlyer-Mathtools`, nhánh `main`. Khi gửi zip: luôn CẢ BỘ, không bao giờ zip chỉ gồm file cập nhật** (SKILL mục 0).
 
@@ -15,6 +15,8 @@ Mỗi lần sửa: tăng chữ cuối (…25e → …25f) ở dòng đầu file 
 Zip (chỉ khi người dùng yêu cầu hoặc không push được): `git archive --prefix=mathdb_tools_<ngày><chữ>/ -o mathdb_tools_<ngày><chữ>.zip HEAD` — luôn cả bộ.
 
 ## Nhật ký (chi tiết: `CHANGELOG.md`)
+
+31c (2026-12-31): rà soát `moodle_xml.py`: đọc thẳng LaTeX tự soạn, sửa lỗi hỏng công thức, thiếu hình / bỏ câu thì chặn; chi tiết CHANGELOG.
 
 31b (2026-12-31): xuất Moodle XML (`moodle_xml.py`, mẫu `mau/moodle_mau.xml`) từ gói MathDB, chỉ khi người dùng yêu cầu; chi tiết CHANGELOG.
 

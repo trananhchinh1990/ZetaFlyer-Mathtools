@@ -127,7 +127,7 @@ Dòng `TÓM TẮT:` của onepass · số câu theo loại · đáp án điền 
 trạng thái từng hình (đường vẽ, đạt / để ảnh + lý do) · chỗ công cụ vướng (một dòng mỗi chỗ: hiện tượng | lệnh | đã làm | đề xuất).
 
 ## 7. Xuất Moodle XML — CHỈ khi người dùng yêu cầu ("đưa đề lên Moodle", "xuất XML")
-Nguồn Word/PDF/ảnh: chạy onepass tới gói đạt (mã 0) → `python3 tools/moodle_xml.py OUT/<tên>_V2/main.tex -o DE.xml [--id 'L12.C5.*'] [--ten Q]`. Nguồn là LaTeX khác (lớp zetafly…): chép từng câu thành gói MathDB hoặc gọi `build_quiz` (docstring đầu file), không tự viết XML.
-- Máy tự in số câu theo loại, `CHÚ Ý` và `KIỂM XML: n LỖI, m CẢNH BÁO`. LỖI > 0 → sửa nguồn (câu ghi ở dòng báo), chạy lại. CẢNH BÁO `đáp án … không phải số thuần` → TLN có đáp án chữ/biểu thức: hỏi người dùng (shortanswer chỉ so khớp chữ).
+Nguồn Word/PDF/ảnh: chạy onepass tới gói đạt (mã 0) → `python3 tools/moodle_xml.py OUT/<tên>_V2/main.tex -o DE.xml [--id 'L12.C5.*'] [--ten Q]`. Phải qua cửa người dùng duyệt hình trước như mọi gói. Nguồn là LaTeX tự soạn (zetafly, ex_test): chạy thẳng `moodle_xml.py main.tex -o DE.xml`, không qua onepass. Hình to/nhỏ: `--ti-le-anh` (mặc định 0.7).
+- Máy tự in số câu theo loại, `CHÚ Ý` và `KIỂM XML: n LỖI, m CẢNH BÁO`. LỖI > 0 (mã 1: thiếu hình, câu bị bỏ, LaTeX sót) → KHÔNG giao, sửa nguồn (câu ghi ở dòng báo), chạy lại. CẢNH BÁO `đáp án … không phải số thuần` → TLN có đáp án chữ/biểu thức: hỏi người dùng (shortanswer chỉ so khớp chữ).
 - Câu bị bỏ (không tách đủ 4 phương án/ý, thiếu đáp án, tự luận) máy liệt kê: báo người dùng, không tự thêm.
 - File người dùng đưa sẵn: `python3 tools/moodle_xml.py --kiem FILE.xml` (mẫu chuẩn: `tools/mau/moodle_mau.xml`). Chỉ giao XML + một dòng số câu theo loại; không giải thích cú pháp.
