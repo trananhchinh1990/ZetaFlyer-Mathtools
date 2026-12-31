@@ -1,0 +1,73 @@
+dhash: 1800981068108a4cbb64b264aa24ba64ab26abe6bb64bb64b264bb6c32613041
+ti_le: 2.652
+muc:
+- de: 6df44760fd43
+  de2: 9ce2f5d86101
+  nguon: TPHP FIG026
+  duyet: duyet hinh, hoàn thiện rồi push lên zetafly đi
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[x=1.15cm,y=1.35cm,>=Stealth,font=\footnotesize,line width=0.5pt]
+
+    \draw[->] (-3.6,0)--(8.6,0); \node[below] at (-3.6,0){$x$}; \node[below] at (8.6,0){$y$};
+
+    \draw[->] (0,0)--(0,3.9) node[right]{$z$};
+
+    \draw (-3,0)--(-3,3)--(8,3)--(8,0);
+
+    \draw (1.3,0)--(1.3,3); \fill (1.3,0) circle(1.1pt) (1.3,3) circle(1.1pt);
+
+    \draw (2.1,0)--(2.1,3); \fill (2.1,0) circle(1.1pt) (2.1,3) circle(1.1pt);
+
+    \draw (2.9,0)--(2.9,3); \fill (2.9,0) circle(1.1pt) (2.9,3) circle(1.1pt);
+
+    \draw (3.7,0)--(3.7,3); \fill (3.7,0) circle(1.1pt) (3.7,3) circle(1.1pt);
+
+    \draw (4.9,0)--(4.9,3); \fill (4.9,0) circle(1.1pt) (4.9,3) circle(1.1pt);
+
+    \draw[dashed] (-1,0)--(-1,2.5) (5.4,0)--(5.4,2.5);
+
+    \draw (-1,2.5)--(5.4,2.5); \draw[blue!80!black,line width=0.8pt] (-1,2.5)--(5.4,1);
+
+    \draw[red!70!black,dashed] (-1,2.5)--(0,2.47)--(1.3,2.26)--(2.1,2.09)--(2.9,1.91)--(3.7,1.70)--(4.9,1.37)--(5.4,1);
+
+    \fill[blue!80!black] (0,2.266) circle(1.3pt); \node[below left,inner sep=1.5pt] at (0,2.266){$O''$};
+
+    \fill[blue!80!black] (1.3,1.961) circle(1.3pt); \node[below left,inner sep=1.5pt] at (1.3,1.961){$N$};
+
+    \fill[blue!80!black] (2.1,1.773) circle(1.3pt); \node[below left,inner sep=1.5pt] at (2.1,1.773){$I$};
+
+    \fill[blue!80!black] (2.9,1.586) circle(1.3pt); \node[below left,inner sep=1.5pt] at (2.9,1.586){$J$};
+
+    \fill[blue!80!black] (4.9,1.117) circle(1.3pt); \node[below left,inner sep=1.5pt] at (4.9,1.117){$Q$};
+
+    \fill (-1,0) circle(1.1pt); \node[below,inner sep=3pt] at (-1,0){$M$};
+
+    \fill (0,0) circle(1.1pt); \node[below,inner sep=3pt] at (0,0){$O$};
+
+    \fill (1.3,0) circle(1.1pt); \node[below,inner sep=3pt] at (1.3,0){$N''$};
+
+    \fill (2.1,0) circle(1.1pt); \node[below,inner sep=3pt] at (2.1,0){$I''$};
+
+    \fill (2.9,0) circle(1.1pt); \node[below,inner sep=3pt] at (2.9,0){$J''$};
+
+    \fill (3.7,0) circle(1.1pt); \node[below,inner sep=3pt] at (3.7,0){$P''$};
+
+    \fill (4.9,0) circle(1.1pt); \node[below,inner sep=3pt] at (4.9,0){$Q''$};
+
+    \fill (5.4,0) circle(1.1pt); \node[below,inner sep=3pt] at (5.4,0){$K$};
+
+    \fill (-1,2.5) circle(1.3pt) (5.4,1) circle(1.3pt) (5.4,2.5) circle(1.3pt) (-3,0) circle(1.1pt) (-3,3) circle(1.1pt) (8,0) circle(1.1pt) (8,3) circle(1.1pt) (0,3) circle(1.1pt);
+
+    \node[left] at (-1,2.5){$A$}; \node[right] at (5.4,2.5){$H$}; \node[right] at (5.4,1){$B$};
+
+    \node[above] at (-1.8,3){$3\,$m}; \node[above] at (6.8,3){$3\,$m}; \node[left] at (-3,1.5){$3\,$m}; \node[right] at (8,1.5){$3\,$m};
+
+    \node[left] at (-1,1.3){$2{,}5\,$m}; \node[right] at (5.4,1.75){$1{,}5\,$m}; \node[right] at (5.4,0.5){$1\,$m}; \node[above] at (-0.5,0){$1\,$m};
+
+    \fill[blue!80!black] (3.7,1.398) circle(1.3pt); \node[above right,inner sep=1.5pt] at (3.7,1.398){${P}$};
+
+    \end{tikzpicture}
+
+    '
+vt: 3.189:00000009000000000000000000000007000000000000000000000003000000000000000000000003000000000000000000000003000000000000000007a9999d99dbb88c8999a8000800000600b350380000140008000768669676697000020008000cff88888889d00002000800006f10000004a000020008000008c1000004a0000200080000034c400004a00002000800000302f50005a000020008000003004c800fa0000200080000030002d505a00002000800000300000b84a0000200080000030000008db00002000800000300000009e0000200080000030000000450000200080000030000000400000200080000030000000400000200080000030000000400000200080000030060100480000500ffffffffffffffffffffffff

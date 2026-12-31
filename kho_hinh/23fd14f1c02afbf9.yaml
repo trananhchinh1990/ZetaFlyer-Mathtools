@@ -1,0 +1,43 @@
+dhash: 44008802d836dab6d83458346a35e820a8383230323250305ab4182010105200
+ti_le: 1.555
+muc:
+- de: 3199391be643
+  de2: 3199391be643
+  nguon: TPHP FIG023
+  duyet: duyet hinh, hoàn thiện rồi push lên zetafly đi
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[line width=0.6pt]
+
+    \coordinate (M) at (0.940,-19.360);
+
+    \coordinate (N) at (7.560,-19.360);
+
+    \coordinate (P) at (5.920,-22.680);
+
+    \coordinate (Q) at (2.600,-22.680);
+
+    \coordinate (H) at (2.600,-19.360);
+
+    \coordinate (K) at (5.920,-19.360);
+
+    \coordinate (Mp) at (1.640,-20.760);
+
+    \coordinate (Np) at (6.860,-20.760);
+
+    \coordinate (Hp) at (2.600,-20.760);
+
+    \coordinate (Kp) at (5.920,-20.760);
+
+    \draw (M)--(N)--(P)--(Q)--cycle (Mp)--(Np) (H)--(Q) (K)--(P);
+
+    \foreach \p in {M,N,P,Q,H,K,Mp,Np,Hp,Kp} \fill[blue!60!black] (\p) circle(1.3pt);
+
+    \node[above] at (M){$M$}; \node[above] at (N){$N$}; \node[above] at (H){$H$}; \node[below right] at (P){$P$}; \node[below left] at (Q){$Q$};
+
+    \node[left] at (Mp){$M''$}; \node[right] at (Np){$N''$}; \node[below right] at (Hp){$H''$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.945:fcccceecccccccccceeccccfe0000380000000000830000d8300028000000000082000386800028000000000082000860b00028000000000082000b00d00028000000000082000d008400280000000000820048005800280000000000820085000b002800000000008200b0000d767a6666666666a767c0000bb89b8888888888b98b900005802800000000008208400000c0280000000000820c000000c0280000000000820b0000008528000000000082580000004828000000000082830000000d28000000000082d00000000b28000000000082a000000008780000000000878000000003a800000000008a2000000000e800000000008e0000000000a800000000008a00000000008800000000008800000000007ecccccccccce700000

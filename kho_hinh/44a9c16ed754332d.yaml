@@ -1,0 +1,51 @@
+dhash: b31c7168a6196d15c1e4ca644b6449b449966ab66c9668d66bb4279564b86198
+ti_le: 1.404
+muc:
+- de: 064ea021a19b
+  de2: 004aadf47c03
+  nguon: TPHP FIG012
+  duyet: duyet hinh, hoàn thiện rồi push lên zetafly đi
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[line width=0.6pt]
+
+    \coordinate (A) at (11.956,-3.844);
+
+    \coordinate (B) at (15.733,-3.844);
+
+    \coordinate (C) at (14.822,-5.089);
+
+    \coordinate (D) at (11.022,-5.089);
+
+    \coordinate (Ap) at (11.356,-0.689);
+
+    \coordinate (Bp) at (15.111,-0.689);
+
+    \coordinate (Cp) at (14.178,-1.956);
+
+    \coordinate (Dp) at (10.400,-1.956);
+
+    \coordinate (I) at (13.378,-4.467);
+
+    \coordinate (Ip) at (12.767,-1.322);
+
+    \coordinate (O) at (13.071,-2.893);
+
+    \tikzset{every path/.style={draw=blue!80!black}}
+
+    \draw (D)--(C)--(B)--(Bp)--(Ap)--(Dp)--cycle (C)--(Cp) (Dp)--(Cp)--(Bp) (Ap)--(Cp) (Bp)--(Dp);
+
+    \draw[dashed] (D)--(A)--(B) (A)--(Ap) (A)--(C) (B)--(D) (I)--(Ip) (A)--(Cp) (Ap)--(C);
+
+    \foreach \p in {A,B,C,D,Ap,Bp,Cp,Dp,I,Ip,O} \fill (\p) circle(1.3pt);
+
+    \node[left=2pt] at (A){$A$}; \node[right] at (B){$B$}; \node[right] at (C){$C$}; \node[left] at (D){$D$};
+
+    \node[left] at (Ap){$A''$}; \node[right] at (Bp){$B''$}; \node[right] at (Cp){$C''$}; \node[left] at (Dp){$D''$};
+
+    \node[below=3pt] at (I){$I$}; \node[above=3pt] at (Ip){$I''$}; \node[right=4pt] at (O){$O$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.206:0001ffbbbbbbbbbbbbdff800000b56c5000000038d87c80000490007d50048d8300c290000c000001dfd820000670c0009500069d859b20001c00b003b06ad7800002b910a400810ccec6a556555559e99000760e8888888998b8888b6000380d000000000020000570000808000000000000000180000d083000000000000000b0000b057000000000000000c0000811800000000000000080000750b00000000000000084000380c000000000000000570000809000000000000000180000c083000000000000000b0000d067000000000000000c0002c0180000000000000009500a300a00000000000000083049000d000000000000000570c000090000000000000001895000083000000000000000cb000008dbbbbbbbbbbbbbbdf2000

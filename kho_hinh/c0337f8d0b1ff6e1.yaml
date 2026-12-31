@@ -1,0 +1,38 @@
+dhash: 008005200b2006500d402b205230361a6608c424d51c6430a5c27b0808002800
+ti_le: 1.218
+muc:
+- de: 4e93f79c611a
+  de2: 25f32e66b517
+  nguon: TPHP FIG017
+  duyet: duyet hinh, hoàn thiện rồi push lên zetafly đi
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[line width=0.6pt]
+
+    \coordinate (S) at (25.500,-8.675);
+
+    \coordinate (B) at (22.125,-12.450);
+
+    \coordinate (C) at (28.825,-12.450);
+
+    \coordinate (A) at (24.050,-15.300);
+
+    \coordinate (H) at (25.475,-12.450);
+
+    \draw (S)--(B)--(A)--(C)--cycle (S)--(A);
+
+    \draw[dashed] (B)--(C) (S)--(H);
+
+    \node[above] at (S){$S$}; \node[left] at (B){$B$}; \node[right] at (C){$C$}; \node[below] at (A){$A$};
+
+    \node[below right] at ($(A)!0.5!(C)$){$a$};
+
+
+    \node[below left] at ($(A)!0.5!(B)$){$a$}; \node[above right] at (H){$H$};
+
+    \foreach \p in {S,A,B,C,H} \fill (\p) circle(1.2pt);
+
+    \end{tikzpicture}
+
+    '
+vt: 1.176:00000000000bd0000000000000000000006e8a00000000000000000003cc095000000000000000001c1b00c30000000000000000b438002c000000000000000770850004a00000000000004b0090000095000000000001c100d000000c20000000000c400090000002c000000000770005800000005a00000004b00008300000000a5000001c10000b0000000000c20000c300000c00000000003c000860000028000000000005904a00000076000000000000a4f0000000840000000000000ed2000000d2000000000006d82c100000900000000006d80004b000058000000008d70000005a000830000018c50000000008700a000029c5000000000000b40d003ab4000000000000000c584ba3000000000000000001df9200000000000000

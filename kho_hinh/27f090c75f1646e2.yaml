@@ -1,0 +1,45 @@
+dhash: 1801b403e0035a06d216b20eaa0cc918895a8950cd34cd34d2b9d4b268a46868
+ti_le: 1.246
+muc:
+- de: 3199391be643
+  de2: 3199391be643
+  nguon: TPHP FIG021
+  duyet: duyet hinh, hoàn thiện rồi push lên zetafly đi
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[line width=0.8pt]
+
+    \coordinate (a) at (18.540,-12.640);
+
+    \coordinate (b) at (23.260,-12.640);
+
+    \coordinate (c) at (21.920,-14.660);
+
+    \coordinate (d) at (17.220,-14.660);
+
+    \coordinate (e) at (19.220,-16.000);
+
+    \coordinate (f) at (22.600,-16.000);
+
+    \coordinate (g) at (21.240,-17.340);
+
+    \coordinate (h) at (17.880,-17.340);
+
+    \coordinate (p) at (18.740,-13.560);
+
+    \coordinate (q) at (23.100,-13.560);
+
+    \coordinate (r) at (21.720,-15.500);
+
+    \coordinate (s) at (17.440,-15.500);
+
+    \fill[cyan!35] (s)--(r)--(g)--(h)--cycle; \fill[cyan!45] (r)--(q)--(f)--(g)--cycle; \fill[cyan!18] (p)--(q)--(r)--(s)--cycle;
+
+    \draw (p)--(q)--(r)--(s)--cycle;
+
+    \draw (a)--(b)--(c)--(d)--cycle (e)--(f)--(g)--(h)--cycle (a)--(e) (b)--(f) (c)--(g) (d)--(h);
+
+    \end{tikzpicture}
+
+    '
+vt: 1.283:00004f88888888888888888f0000cd00000000000000004f0005981000000000000000cf000c1850000000000000049c005806b88888888888888c9800d00b8111111111111169b806804ac0000000000000d5f50d00c2e00000000000068cb16705909000000000000d59c0d00d1083000000000068d1e0c8ccaaccaaaaaaaaaaf68090a0d000380000000000de0480e670000a0000000002f607709d00000e0000000007d008208ffffeefeeeeeeedcd500b0058000008200000000d000e000a000008a88888888f888b000e00000c888888889b88d6000a0000a6000000007705b000085006a000000000833c000005804c0000000000c1d200000091d20000000000eb40000000ec400000000001e800000000ad88888888888ac0000000

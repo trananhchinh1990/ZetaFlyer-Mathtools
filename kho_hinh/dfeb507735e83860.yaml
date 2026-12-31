@@ -1,0 +1,47 @@
+dhash: 05000b20060016402e681a205430ac1a6808dd24d51c7430e5c0730018002800
+ti_le: 1.33
+muc:
+- de: 4e93f79c611a
+  de2: 25f32e66b517
+  nguon: TPHP FIG018
+  duyet: duyet hinh, hoàn thiện rồi push lên zetafly đi
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[line width=0.6pt]
+
+    \coordinate (S) at (25.500,-8.675);
+
+    \coordinate (B) at (22.125,-12.450);
+
+    \coordinate (C) at (28.825,-12.450);
+
+    \coordinate (A) at (24.050,-15.300);
+
+    \coordinate (H) at (25.475,-12.450);
+
+    \coordinate (D) at ($(A)!0.5!(B)$); \coordinate (E) at ($(S)!0.8!(D)$);
+
+
+    \draw (S)--(B)--(A)--(C)--cycle (S)--(A);
+
+    \draw[dashed] (B)--(C) (S)--(H);
+
+    \node[above] at (S){$S$}; \node[left] at (B){$B$}; \node[right] at (C){$C$}; \node[below] at (A){$A$};
+
+    \node[below right] at ($(A)!0.5!(C)$){$a$};
+
+
+    \node[below left] at ($(A)!0.22!(B)$){$a$}; \node[above right] at (H){$H$};
+
+    \draw (S)--(D); \draw[dashed] (H)--(D) (H)--(E);
+
+    \draw ($(E)!0.18cm!(H)$)--($($(E)!0.18cm!(H)$)+($(E)!0.18cm!(S)$)-(E)$)--($(E)!0.18cm!(S)$);
+
+    \node[below left,inner sep=1.5pt] at (D){$D$}; \node[left=2.5pt,yshift=-1.5pt] at (E){$E$};
+
+    \foreach \p in {S,A,B,C,H,D,E} \fill (\p) circle(1.2pt);
+
+    \end{tikzpicture}
+
+    '
+vt: 1.175:00000000000bd0000000000000000000006f7a00000000000000000004ff095000000000000000001ccb00c30000000000000000b6c8002c000000000000000779a50005a00000000000004b1c900000a5000000000001c175d000000c20000000000c40d180000002c000000000860586700000005a00000004b00618200000000a4000002c00290c0000000000c20000c300930b00000000003c00096000c028000000000005904a00075075000000000000a4f0001d00940000000000000ed2005800d2000000000006d82c10b102b00000000007d70004c290068000000018d60000005e000830000018c50000000008700b000029c5000000000000b50c003aa4000000000000000c684b92000000000000000001df9100000000000000
