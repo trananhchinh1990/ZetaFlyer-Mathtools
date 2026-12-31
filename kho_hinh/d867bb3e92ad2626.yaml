@@ -1,0 +1,29 @@
+dhash: 12000e001b48a3604b10d73a8c888acd9bd99a5c8888d6284a5a623032601e00
+ti_le: 1.168
+muc:
+- de: 9cc1991d337d
+  de2: ee0c201e23d8
+  nguon: CHL FIG016
+  duyet: ok, duyet hinh
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[x=1.8mm,y=1.8mm,>=Stealth,font=\footnotesize,line width=0.6pt,line join=round]
+
+    \coordinate (O) at (0,0); \coordinate (A) at (20,0); \coordinate (B) at (0,20); \coordinate (E) at (0,1.8); \coordinate (M) at (5.864,1.272);
+
+    \draw[green!45!black,line width=1pt] (O) circle(20); \draw[green!45!black,line width=1pt] (O) circle(6);
+
+    \draw[->,red] (-24,0)--(27,0) node[above left]{$x$}; \draw[->,red] (0,-22)--(0,25) node[below right]{$y$};
+
+    \draw[blue!55!black,line width=0.9pt] (B)--(M)--(A) (E)--(M)--(O);
+
+    \foreach \p in {O,A,B,E} \fill[black] (\p) circle(1.4pt);
+
+    \fill[red] (M) circle(1.8pt);
+
+    \node[below left] at (O){$O$}; \node[below right] at (A){$A$}; \node[above left] at (B){$B$}; \node[above left=0pt] at (E){$E$}; \node[above right=1pt] at (M){$M$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.179:00000000005800000000000000000000006900000000000000000007d99c8d8100000000000004c6004e005c4000000000004c10004f5000b50000000003c000004990000b400000000c20000047c00001c0000000570000004766000067000000c0000006bc7b00000c000001900000b7476f10000820000670000670470580000570000830000d005b85f0000180003933333b337cdfeeea88a3366a66666c669b66b66667b6680830000d004700d00000800006700006604705800005700001900000b7476c000008200000c0000006bc7000000c0000005700000047000000570000000c10000047000001c000000003c000004700000b40000000004b1000470000b5000000000004c50047005c4000000000000008d89b8d8100000000

@@ -1,0 +1,40 @@
+dhash: 070018c0303064584328d69c8cc489448b4c8958d584cf0d6858603018e02f00
+ti_le: 1.161
+muc:
+- de: c7c7c0776e83
+  de2: 3a0f11dec09f
+  nguon: CHL FIG013
+  duyet: ok, duyet hinh
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[>=Stealth,font=\footnotesize,line width=0.6pt,line join=round]
+
+    \coordinate (A1) at (-2.222,-2.015);
+
+    \coordinate (B1) at (2.982,-0.324);
+
+    \coordinate (a) at (-1.142,-1.664);
+
+    \coordinate (b) at (2.330,-0.536);
+
+    \coordinate (T) at (0.380,-1.170);
+
+    \coordinate (L0) at (-2.698,-2.170);
+
+    \coordinate (L1) at (3.506,-0.154);
+
+
+    \coordinate (O) at (0,0);
+
+    \draw (0,0) circle(3.0); \draw (0,0) circle(1.230);
+
+    \draw (L0)--(L1); \draw (0,0)--(T);
+
+    \foreach \p in {O,A1,B1,a,b,T} \fill[blue!70!black] (\p) circle(1.6pt);
+
+    \node[above right] at (O){$O$}; \node[inner sep=1pt] at ($(A1)+(-0.1,-0.4)$){$A_1$}; \node[inner sep=1pt] at ($(B1)+(0.22,-0.26)$){$B_1$}; \node[above] at (a){$A''$}; \node[above] at (b){$B$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.077:00000039d8888ca50000000000001b9200000018c30000000004c400000000002c500000003c10000000000000b5000000c1000000000000000c300009400000000000000002c0001b0000000056100000008500850000009c87ab1000001b00d000000a600004c000000a00900000490000005700000840800000810000000d00000580800000c00026000a00000280800000c0005e000a0000028580000082000b000d00047bd79000003a00085076059fb950d0000008800285f9d8200a00840000006d88fe8300001b001b00000038e8800000008500094002cf840000000001c00001c8d97300000000000b30000dae10000000000000b500000004c300000000001b50000000001b9200000018d400000000000049d8888bb500000000

@@ -1,0 +1,33 @@
+dhash: 02004a00220032001a0008000e8006400b200780038002c80264027022312a34
+ti_le: 1.591
+muc:
+- de: aea652a201a1
+  de2: e7156ca1321d
+  nguon: CHL FIG015
+  duyet: ok, duyet hinh
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[x=0.9mm,y=0.9mm,>=Stealth,font=\footnotesize,line width=0.6pt,line join=round]
+
+    \fill[brown!55] (50,30)--(50,37.5)--(100,0)--(80,0)--cycle;
+
+    \draw[->] (-6,0)--(116,0) node[above]{$x$}; \draw[->] (0,-6)--(0,77) node[right]{$y$};
+
+    \foreach \x in {10,20,30,40,60,70,90,110} \draw (\x,0.8)--(\x,-0.8) node[below]{\scriptsize$\x$};
+
+    \foreach \y in {10,20,30,40,50,60,70} \draw (0.8,\y)--(-0.8,\y) node[left]{\scriptsize$\y$};
+
+    \draw (50,-6)--(50,74) (6,74)--(86,-6) (4/3,74)--(108,-6);
+
+    \node[below left] at (50,0){\scriptsize$50$}; \node[below left] at (80,0){\scriptsize$80$}; \node[below left] at (100,0){\scriptsize$100$};
+
+    \node[below left] at (0,0){$O$};
+
+    \foreach \p in {(50,30),(50,37.5),(100,0),(80,0)} \fill \p circle(1.4pt);
+
+    \node[left,inner sep=2.5pt] at (50,29){$A$}; \node[above right,inner sep=2pt] at (50,37.5){$B$}; \node[above right,inner sep=2pt] at (100,0){$C$}; \node[above right,inner sep=2pt] at (80,0){$D$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.592:19d500000021000000000000043d100000210000000000000405a000002100000000000004007400002100000000000004000b200021000000000000040002c100210000000000000400007b00210000000000000400000b802100000000000004000004a5210000000000000400000088610000000000000400000019e40000000000000400000005ad1000000000000400000000bfc0000000000004000000004ffb0000000000040000000029ff8000000000040000000021dff5000000000500000000214fff400000000400000000210affe200000004000000002101fffc000000040000000021005fffb00000040000000021000cfff800000700000000210002ffff50006b66666666976666bdbad97b04000000004200004a003a10

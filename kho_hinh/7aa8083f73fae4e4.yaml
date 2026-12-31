@@ -1,0 +1,31 @@
+dhash: d2eab3ce926ad26a924ad24ad24af24a525ad2da92da9892b492949a321a125a
+ti_le: 1.164
+muc:
+- de: b7acaa062edd
+  de2: f55122f5b7de
+  nguon: CHL FIG007
+  duyet: ok, duyet hinh
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[x=1cm,y=0.85cm,>=Stealth,font=\footnotesize,line width=0.6pt,line join=round]
+
+    \draw[gray!30,line width=0.3pt] (-1.6,-2.4) grid[step=0.5] (4,3.5);
+
+    \draw[->] (-1.7,0)--(4.3,0) node[above left]{$x$}; \draw[->] (0,-2.5)--(0,3.7) node[below left]{$y$};
+
+    \foreach \x in {-1,1,2,3,4} \draw (\x,2pt)--(\x,-2pt);
+
+    \foreach \y in {-2,-1,1,2,3} \draw (2pt,\y)--(-2pt,\y) node[left]{$\y$};
+
+    \node[below right,inner sep=2pt] at (-1,0){$-1$}; \node[below] at (1,0){$1$}; \node[below right=-1pt] at (2,0){$2$}; \node[below] at (3,0){$3$}; \node[below] at (4,0){$4$};
+
+    \node[below left,inner sep=1.5pt] at (0,0){$O$};
+
+    \draw[green!45!black,line width=1.1pt] plot[domain=-1.43:2.42,samples=200](\x,{0.996*(\x+1)*(\x)*(\x-2)});
+
+    \node[fill=white,inner sep=1pt] at (1.55,3.05){$y=f''(x)$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.139:000000750000000080000000000000a800000000a00000000000008400000000e00000000000008400000000d0000000000000840000000090000000000000840000000180000000000000840000000480000000000000840000000770000000000000840000000830000000000000840000000800000000000000840000000c00000000000183840000000d00000000000b6cb40000000900000000004901f4000000480000003288d988cc888888cc888888cc00e0008e00000085000000000280008b600000d00000000007700084d00000b0000000000820008485000580000000000c0000841c000830000000000d00008408500d00000000001800008400c286000000000048000084003a800000000000860000840000000000000000

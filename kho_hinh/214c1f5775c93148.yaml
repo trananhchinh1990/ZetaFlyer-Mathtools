@@ -1,0 +1,56 @@
+dhash: 0a00190c281a1b68118a31903530653066206660c4c0cd206d00192028000400
+ti_le: 1.06
+muc:
+- de: b422bdfa92e4
+  de2: 6adac763f519
+  nguon: CHL FIG010
+  duyet: ok, duyet hinh
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[>=Stealth,font=\footnotesize,line width=0.6pt,line join=round]
+
+    \coordinate (a) at (1.758,5.542);
+
+    \coordinate (b) at (5.533,5.542);
+
+    \coordinate (c) at (3.275,4.033);
+
+    \coordinate (A) at (0.000,1.517);
+
+    \coordinate (B) at (3.775,1.517);
+
+    \coordinate (C) at (1.508,0.000);
+
+    \coordinate (H) at (1.758,1.008);
+
+    \coordinate (M) at (2.642,0.758);
+
+    \coordinate (N) at (0.750,0.758);
+
+    \coordinate (E) at (0.458,1.058);
+
+    \coordinate (T) at (0.708,1.942);
+
+
+    \draw (a)--(b)--(c)--cycle (a)--(A)--(C)--(B)--(b) (c)--(C) (a)--(E);
+
+    \draw[dashed] (A)--(B) (a)--(H) (A)--(M) (B)--(N) (E)--(H) (T)--(H);
+
+    \coordinate (p) at ($(T)!4.5pt!(a)$); \coordinate (q) at ($(T)!4.5pt!(H)$); \draw (p)--($(p)+(q)-(T)$)--(q);
+
+    \coordinate (p) at ($(E)!4.5pt!(H)$); \coordinate (q) at ($(E)!4.5pt!(C)$); \draw (p)--($(p)+(q)-(E)$)--(q);
+
+    \coordinate (p) at ($(H)!4.5pt!(a)$); \coordinate (q) at ($(H)!4.5pt!(B)$); \draw (p)--($(p)+(q)-(H)$)--(q);
+
+    \foreach \p in {A,B,C,a,b,c,H,M,N,E} \fill[black] (\p) circle(1.3pt);
+
+    \node[left] at (a){$A''$}; \node[below right=-1pt] at (b){$B''$}; \node[right=2pt] at (c){$C''$};
+
+    \node[left] at (A){$A$}; \node[below right=-1pt] at (B){$B$}; \node[below] at (C){$C$}; \node[inner sep=0.5pt] at ($(H)+(-0.13,-0.27)$){$H$}; \node[below right=-1pt] at (M){$M$};
+
+    \node[below left=-2pt] at (N){$N$}; \node[inner sep=1pt] at ($(E)+(-0.28,-0.08)$){$E$}; \node[left] at (T){$T$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.000:0000000dd8888888888888cf0000002b7700000000001ba800000097076000000005b392000001f20076000001a701a0000008d0000760004b30084000000d800000761a70000b0000005d4000000dc3000066000000bb00000009200000b00000038a0000001a0000047000000a660000007400000a1000001981000000b000002900000083b000000660000082000000b28000000b000000b000000658300000380000075000000c0c100000a100000c000000570f60000190000057000000c068100008300000b0000000fd9400000c20000e900000006dc20001a50004b400000000a7ec0002e000990000000000004f300f806f4000000000000002b10e299000000000000000002b3cb400000000000000000002fa0000000000000000

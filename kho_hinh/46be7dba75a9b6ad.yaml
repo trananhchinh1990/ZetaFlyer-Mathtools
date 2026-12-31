@@ -1,0 +1,42 @@
+dhash: 28022c2c181ca034ccc4d4c4c4d4d4d4d4d4d6d4d6d4ccccd0d884e0c9480060
+ti_le: 1.573
+muc:
+- de: 9e88ec6a50e3
+  de2: ea68bdf7c33b
+  nguon: CHL FIG008
+  duyet: ok, duyet hinh
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[>=Stealth,font=\footnotesize,line width=0.6pt,line join=round]
+
+    \coordinate (A) at (0.000,2.450);
+
+    \coordinate (B) at (1.680,3.180);
+
+    \coordinate (C) at (4.780,3.180);
+
+    \coordinate (D) at (3.080,2.450);
+
+    \coordinate (a) at (0.000,0.000);
+
+    \coordinate (b) at (1.680,0.730);
+
+    \coordinate (c) at (4.780,0.730);
+
+    \coordinate (d) at (3.080,0.000);
+
+
+    \draw[line width=0.9pt] (A)--(B)--(C)--(D)--cycle (A)--(a)--(d)--(D) (d)--(c)--(C);
+
+    \draw[dashed] (b)--(B) (b)--(a) (b)--(c);
+
+    \foreach \p in {A,B,C,D,a,b,c,d} \fill[black] (\p) circle(1.3pt);
+
+    \node[above left=-1pt] at (A){$A$}; \node[above left=-1pt] at (B){$B$}; \node[right] at (C){$C$}; \node[below right=-1pt] at (D){$D$};
+
+    \node[left] at (a){$A''$}; \node[above right=-1pt] at (b){$B''$}; \node[right] at (c){$C''$}; \node[below,inner sep=2.5pt] at (d){$D''$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.492:0000001af8888888888888ef000005e71000000000003cb90001bc20000000000008e508006f60000000000004ca10082cb20000100000009d400008ffccccccfccccccf90000008800000000000000f00000008800000000000000f00000008800000000000000f00000008800000000000000f00000008800000000000000f00000008800000000000000f00000008800000000000000f00000008800000000000000f00000008800000000000000f00000008800000000000000f00000008800000000000000f00000008800000000000000f00000008800000000000002f0000006f800000000000000f00002bc2800000000000000f0006f600800000000000000f03cb1000800000000000000f8e500000daaaaaaaaaaaaaafa1000000
