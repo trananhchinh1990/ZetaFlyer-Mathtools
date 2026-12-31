@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 r"""moodle_xml.py — [31b] đề thi (gói MathDB main.tex) -> file Moodle XML đúng cú pháp mẫu `mau/moodle_mau.xml`. CHỈ chạy khi người dùng yêu cầu.
 
-  python3 moodle_xml.py GOI/main.tex -o DE.xml [--id 'L12.C5.*'] [--ten Q] [--dpi 150] [--khong-hinh]
+  python3 moodle_xml.py GOI/main.tex -o DE.xml [--id 'L12.C5.*'] [--ten Q] [--dpi 200] [--ti-le-anh 0.7] [--khong-hinh]
   python3 moodle_xml.py --selftest               # mẫu sạch + khung thẻ máy sinh = khung mẫu (chạy sau MỖI lần sửa file này)
   python3 moodle_xml.py --kiem DE.xml            # kiểm file XML (cả file người dùng đưa): mã thoát 0 = sạch, 1 = có LỖI
 
@@ -77,8 +77,8 @@ def toan(c, kieu):
 
 class Ngu:
     """ngữ cảnh một lần chuyển: gói, hình, cảnh báo"""
-    def __init__(self, goi, dpi=150, hinh=True, main=None):
-        self.goi = pathlib.Path(goi); self.dpi = dpi; self.hinh = hinh; self.n_anh = 0; self.canh_bao = []
+    def __init__(self, goi, dpi=200, hinh=True, main=None, ti_le=0.7):
+        self.goi = pathlib.Path(goi); self.dpi = dpi; self.ti_le = ti_le; self.hinh = hinh; self.n_anh = 0; self.canh_bao = []
         m = pathlib.Path(main) if main else self.goi / 'main.tex'
         t = m.read_text(encoding='utf-8') if m.exists() else ''
         self.pre = t.split('\\begin{document}')[0]
@@ -92,7 +92,9 @@ class Ngu:
             self.canh_bao.append(f'HÌNH {tep}: không dựng được ({str(e)[:120]})'); return ''
         self.n_anh += 1
         b = base64.b64encode(png).decode()
-        return f'<img alt="Ảnh minh họa {self.n_anh}" src="data:image/png;base64,{b}" style="{IMG_STYLE}" />'
+        from PIL import Image
+        w = round(Image.open(io.BytesIO(png)).width * 150 / self.dpi * self.ti_le)   # cỡ hiển thị: 70% cỡ ảnh 150 dpi, ảnh vẫn nét vì dựng ở dpi cao
+        return f'<img alt="Ảnh minh họa {self.n_anh}" src="data:image/png;base64,{b}" style="width:{w}px;{IMG_STYLE}" />'
 
     def _png(self, ten, tep):
         k = (ten, tep)
@@ -393,7 +395,7 @@ def main(a):
     f = pathlib.Path(a[0]); f = f / 'main.tex' if f.is_dir() else f
     o = pathlib.Path(a[a.index('-o') + 1]) if '-o' in a else f.with_suffix('.xml')
     val = lambda k, d: a[a.index(k) + 1] if k in a else d
-    ngu = Ngu(f.parent, dpi=int(val('--dpi', 150)), hinh='--khong-hinh' not in a, main=f)
+    ngu = Ngu(f.parent, dpi=int(val('--dpi', 200)), ti_le=float(val('--ti-le-anh', 0.7)), hinh='--khong-hinh' not in a, main=f)
     cau = doc_goi(f, val('--id', '*'))
     if not cau: print('LỖI moodle_xml: không có câu nào khớp'); return 1
     xml, ghi = build_quiz(cau, ngu, val('--ten', 'Q')); o.write_text(xml, encoding='utf-8')

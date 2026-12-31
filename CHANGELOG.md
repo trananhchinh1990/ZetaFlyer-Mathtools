@@ -1,6 +1,7 @@
 # CHANGELOG — mathdb_tools
 
 ## 31b (2026-12-31)
+- (31b, sau) ảnh nhúng dựng 200 dpi, hiển thị `width` = 70% cỡ ảnh 150 dpi (`--ti-le-anh`, `--dpi`) vì người dùng thấy hình trên Moodle hơi to.
 - xuất Moodle XML (người dùng đưa file mẫu `Mathtype_moodle_fixed_matrix_strict_clean_no_question_labels.xml` và yêu cầu: khi họ nói, biến đề từ Word, LaTeX, PDF… thành XML đúng cú pháp đó). `moodle_xml.py` mới: gói MathDB `main.tex` (đọc bằng `doc_cau`, nên mọi nguồn đã qua onepass đều dùng được) -> `multichoice` (TN 4 phương án), `matrix` (Đúng/Sai, cột True/False, `weights-of-row` 1,0 | 0,1), `shortanswer` (TLN, số thập phân có cả `5,69` và `5.69`); tên câu Q01…, đề không nhãn "Câu N"; lời giải -> `generalfeedback` (matrix mở bằng bảng "a) Đúng …", TLN mở bằng "Đáp án: …"); công thức `\( \)` giữ nguyên, `align*` -> `aligned`, `\vec`/`\mdbv` -> `\overrightarrow`; hình TikZ / `\includegraphics` -> PNG base64 trong `<div class="media-block">`; `tabular` -> `<table class="docx-table" data-table="1">`. Lệnh LaTeX còn sót ngoài công thức, lệnh lạ trong công thức, đáp án TLN không phải số thuần -> cảnh báo (không đoán). `--kiem FILE.xml` kiểm cả file người dùng đưa (XML đọc được, `\(`/`\)`, `\left`/`\right`, ngoặc nhóm, đúng 1 fraction=100, 4 hàng matrix, bảng đáp án ở lời giải khớp weights, ảnh base64, tên câu trùng); `--selftest`: mẫu sạch + khung thẻ máy sinh trùng khung mẫu từng loại. `mau/moodle_mau.xml` = mẫu 22 câu (ảnh thay bằng ảnh 8x8). Chưa thêm ca vào kiemthu (sửa `kiemthu.py` cần người dùng duyệt, KHÓA CHUẨN).
 
 ## 31a (2026-12-31)
