@@ -1,0 +1,1190 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<quiz>
+  <question type="multichoice">
+    <name>
+      <text><![CDATA[Q01]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Trong không gian với hệ trục tọa độ \(Oxyz\) , cho ba điểm không thẳng hàng \(A\left( { - 12;10; - 2} \right)\) , \(B\left( { - 4;6;9} \right)\) và \(E\left( {6; - 6;4} \right)\) . Để tứ giác \(ABEF\) là hình bình hành thì tọa độ điểm \(F\) là</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[
+<p>Gọi điểm \(F\left( {a;b;c} \right) \Rightarrow \overrightarrow {FE} \left( {6 - a; - 6 - b;4 - c} \right)\) ; \(\overrightarrow {AB} \left( {8; - 4;11} \right)\) .</p>
+<p>Tứ giác \(ABFE\) là hình bình hành \(\overrightarrow {AB} = \overrightarrow {FE} \Leftrightarrow \left\{ \begin{array}{l}6 - a = 8\\ - 6 - b = - 4\\4 - c = 11\end{array} \right. \Leftrightarrow \left\{ \begin{array}{l}a = - 2\\b = - 2\\c = - 7\end{array} \right. \Rightarrow F\left( { - 2; - 2; - 7} \right)\) .</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>0</shuffleanswers>
+    <answernumbering>none</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(\left( { - 14;10; - 15} \right)\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(\left( { - 10;10;11} \right)\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(\left( { - 22;22;3} \right)\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[\(\left( { - 2; - 2; - 7} \right)\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text><![CDATA[Q02]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Đồ thị có hình vẽ dưới đây là của hàm số nào</p>
+<div class="media-block"><img alt="Ảnh minh họa 1" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAF0lEQVR4XmP8//8/AzbAhFWUgWGQSgAAVtQDDc7bz2EAAAAASUVORK5CYII=" style="max-width:100%;height:auto;display:block;margin:10px auto;" /></div>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[
+<p>Đồ thị hàm số đã cho có tiệm cận đứng là: \(x = - 1\) ; tiệm cân ngang là: \(y = - 1\) . Loại đáp án D.</p>
+<p>Đồ thị đi qua điểm \(A\left( {1;0} \right),B\left( {0;1} \right)\) . Loại đáp án A và B.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>0</shuffleanswers>
+    <answernumbering>none</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(y = \frac{{ - x + 2}}{{x + 1}}\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(y = \frac{{ - x}}{{x + 1}}\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[\(y = \frac{{ - x + 1}}{{x + 1}}\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(y = \frac{{ - 2x + 1}}{{2x + 1}}\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text><![CDATA[Q03]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Công bội của cấp số nhân \(\left( {{u_n}} \right)\) biết \({u_3} = 4\) và \({u_4} = 8\) là</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[
+<p>Ta có: \(q = \frac{{{u_4}}}{{{u_3}}} = \frac{8}{4} = 2\) .</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>0</shuffleanswers>
+    <answernumbering>none</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(q = - 4\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[\(q = 2\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(q = \frac{1}{2}\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(q = 4\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text><![CDATA[Q04]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Tập nghiệm của bất phương trình \({\log _{0,5}}\left( {x - 1} \right) &gt; 1\) là</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[
+<p>Ta có: \({\log _{0,5}}\left( {x - 1} \right) &gt; 1 \Leftrightarrow \left\{ \begin{array}{l}x - 1 &gt; 0\\x - 1 &lt; \frac{1}{2}\end{array} \right. \Leftrightarrow \left\{ \begin{array}{l}x &gt; 1\\x &lt; \frac{3}{2}\end{array} \right. \Leftrightarrow 1 &lt; x &lt; \frac{3}{2}\) .</p>
+<p>Vậy tập nghiệm của bất phương trình là \(\left( {1;\frac{3}{2}} \right)\) .</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>0</shuffleanswers>
+    <answernumbering>none</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(\left( { - \infty ; - \frac{3}{2}} \right)\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(\left[ {1;\frac{3}{2}} \right)\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[\(\left( {1;\frac{3}{2}} \right)\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(\left( {\frac{3}{2}; + \infty } \right)\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text><![CDATA[Q05]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Cho hàm số \(y = f\left( x \right)\) có đồ thị như hình vẽ bên dưới. Hàm số đã cho đạt giá trị nhỏ nhất trên đoạn \(\left[ { - 1;1} \right]\) tại</p>
+<div class="media-block"><img alt="Ảnh minh họa 2" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAF0lEQVR4XmP8//8/AzbAhFWUgWGQSgAAVtQDDc7bz2EAAAAASUVORK5CYII=" style="max-width:100%;height:auto;display:block;margin:10px auto;" /></div>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[
+<p>Chọn A</p>
+<p>Dựa vào đồ thị hàm số \(y = f\left( x \right)\) , ta thấy hàm số \(y = f\left( x \right)\) đồng biến trên đoạn \(\left[ { - 1;1} \right]\) nên hàm số đạt giá trị nhỏ nhất trên đoạn \(\left[ { - 1;1} \right]\) tại \(x = - 1\) .</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>0</shuffleanswers>
+    <answernumbering>none</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[\(x = - 1\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(x = 0\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(x = - 4\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(x = 1\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text><![CDATA[Q06]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Cho hình chóp \(S.ABC\) có \(SA \bot \left( {ABC} \right)\) , \(SA = \frac{{3a}}{2}\) và đáy \(ABC\) là tam giác đều cạnh \(a\) . Tính số đo của góc nhị diện \(\left[ {S,BC,A} \right]\) .</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[
+<p>Chọn D</p>
+<div class="media-block"><img alt="Ảnh minh họa 3" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAF0lEQVR4XmP8//8/AzbAhFWUgWGQSgAAVtQDDc7bz2EAAAAASUVORK5CYII=" style="max-width:100%;height:auto;display:block;margin:10px auto;" /></div>
+<p>Gọi \(M\) là trung điểm của \(BC\) .</p>
+<p>Ta có \(\left\{ \begin{array}{l}BC \bot AM\\BC \bot SA\end{array} \right. \Rightarrow BC \bot \left( {SAM} \right) \Rightarrow BC \bot SM\) .</p>
+<p>Khi đó \(\left\{ \begin{array}{l}\left( {SBC} \right) \cap \left( {ABC} \right) = BC\\SM \subset \left( {SBC} \right):SM \bot BC\\AM \subset \left( {ABC} \right):AM \bot BC\end{array} \right. \Rightarrow \left[ {S,BC,A} \right] = \left( {SM,AM} \right) = \widehat {SMA}\) .</p>
+<p>Xét \(\Delta SAM\,\,\left( {\widehat A = 90^\circ } \right)\) , ta có \(\tan \widehat {SMA} = \frac{{SA}}{{AM}} = \frac{{\frac{{3a}}{2}}}{{\frac{{a\sqrt 3 }}{2}}} = \sqrt 3 \) \( \Rightarrow \widehat {SMA} = 60^\circ \)</p>
+<p>Vậy số đo của góc nhị diện \(\left[ {S,BC,A} \right]\) là \(60^\circ \) .</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>0</shuffleanswers>
+    <answernumbering>none</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(30^\circ \) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(90^\circ \) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(120^\circ \) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[\(60^\circ \) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text><![CDATA[Q07]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Cho hàm số \(y = f\left( x \right)\) có bảng biến thiên như hình vẽ bên dưới.</p>
+<div class="media-block"><img alt="Ảnh minh họa 4" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAF0lEQVR4XmP8//8/AzbAhFWUgWGQSgAAVtQDDc7bz2EAAAAASUVORK5CYII=" style="max-width:100%;height:auto;display:block;margin:10px auto;" /></div>
+<p>Hỏi đồ thị hàm số \(y = f\left( x \right)\) có tổng số bao nhiêu đường tiệm cận đứng và ngang ?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[
+<p>Chọn A</p>
+<p>Ta có \(\mathop {\lim }\limits_{x \to {1^ + }} f\left( x \right) = - \infty ;\,\mathop {\lim }\limits_{x \to {1^ - }} f\left( x \right) = + \infty \) nên đồ thị hàm số đã cho có một đường tiệm cận đứng là \(x = 1\) .</p>
+<p>Lại có \(\mathop {\lim }\limits_{x \to - \infty } f\left( x \right) = - 1;\,\mathop {\lim }\limits_{x \to + \infty } f\left( x \right) = - \infty \) nên đồ thị hàm số đã cho có một đường tiệm cận ngang là \(y = - 1\) .</p>
+<p>Vậy đồ thị hàm số \(y = f\left( x \right)\) có tổng số đường tiệm cận đứng và ngang là \(2\) .</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>0</shuffleanswers>
+    <answernumbering>none</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[\(2\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(0\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(1\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(3\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text><![CDATA[Q08]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Hai khẩu pháo cao xạ cùng bắn độc lập vào một mục tiêu. Xác suất bắn trúng mục tiêu của hai khẩu pháo cao xạ lần lượt là \(\frac{1}{4}\) và \(\frac{1}{3}\) . Xác suất để mục tiêu bị trúng đạn là</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[
+<p>Chọn A</p>
+<p>Gọi biến cố \({A_1}\) : “Khẩu pháo cao xạ thứ nhất bắn trúng mục tiêu”. Suy ra \(P\left( {{A_1}} \right) = \frac{1}{4}\) .</p>
+<p>Biến cố \({A_2}\) : “Khẩu pháo cao xạ thứ hai bắn trúng mục tiêu”. Suy ra \(P\left( {{A_2}} \right) = \frac{1}{3}\) .</p>
+<p>Và biến cố \(A\) : “Mục tiêu bị trúng đạn”; biến cố \(\overline A \) : “Mục tiêu không bị trúng đạn”.</p>
+<p>Vì \({A_1},\,{A_2}\) độc lập nên ta có \(\overline A = {\overline A _1}\overline {{A_2}} \Rightarrow P\left( {\overline A } \right) = P\left( {{{\overline A }_1}\overline {{A_2}} } \right) = P\left( {{{\overline A }_1}} \right) \cdot P\left( {{{\overline A }_2}} \right)\) .</p>
+<p>Suy ra \(P\left( {\overline A } \right) = \left( {1 - \frac{1}{4}} \right) \cdot \left( {1 - \frac{1}{3}} \right) = \frac{3}{4} \cdot \frac{2}{3} = \frac{1}{2}\) .</p>
+<p>Vậy \(P\left( A \right) = 1 - P\left( {\overline A } \right) = 1 - \frac{1}{2} = \frac{1}{2}\) .</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>0</shuffleanswers>
+    <answernumbering>none</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[\(\frac{1}{2}\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(\frac{7}{{12}}\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(\frac{5}{{12}}\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(\frac{1}{4}\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text><![CDATA[Q09]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Phương trình \(\sin x = - 1\) có nghiệm là:</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[
+<p>Ta có: \(\sin x = - 1\) \( \Leftrightarrow x = - \frac{\pi }{2} + k2\pi ,k \in \mathbb{Z}\) .</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>0</shuffleanswers>
+    <answernumbering>none</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(x = \frac{\pi }{2} + k2\pi ,k \in \mathbb{Z}\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(x = \pi + k2\pi ,k \in \mathbb{Z}\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(x = k\pi ,k \in \mathbb{Z}\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[\(x = - \frac{\pi }{2} + k2\pi ,k \in \mathbb{Z}\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text><![CDATA[Q10]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Khảo sát thu nhập theo tháng của người lao động ở một công ty thu được mẫu số liệu ghép nhóm như trong bảng sau:</p>
+<div class="media-block"><img alt="Ảnh minh họa 5" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAF0lEQVR4XmP8//8/AzbAhFWUgWGQSgAAVtQDDc7bz2EAAAAASUVORK5CYII=" style="max-width:100%;height:auto;display:block;margin:10px auto;" /></div>
+<p>Tính mức thu nhập trung bình của người lao động ở công ty trên (đơn vị: triệu đồng).</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[
+<p>Mức thu nhập trung bình của người lao động ở công ty trên là:</p>
+<p>\(\bar x = \frac{{{x_1}.{n_1} + {x_2}.{n_2} + {x_3}.{n_3} + {x_4}.{n_4} + {x_5}.{n_5}}}{N} = \frac{{6,5.30 + 9,5.55 + 12,5.45 + 15,5.30 + 18,5.20}}{{30 + 55 + 45 + 30 + 20}} = \frac{{47}}{4} = 11,75\) (triệu đồng).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>0</shuffleanswers>
+    <answernumbering>none</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(10,5\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[\(11,75\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(12,5\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(11\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text><![CDATA[Q11]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Cho hàm số \(y = f\left( x \right)\) có bảng biến thiên như sau:</p>
+<div class="media-block"><img alt="Ảnh minh họa 6" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAF0lEQVR4XmP8//8/AzbAhFWUgWGQSgAAVtQDDc7bz2EAAAAASUVORK5CYII=" style="max-width:100%;height:auto;display:block;margin:10px auto;" /></div>
+<p>Hàm số \(y = f\left( x \right)\) đạt cực tiểu tại điểm:</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[
+<p>Dựa vào bảng biến thiên của hàm số \(y = f\left( x \right)\) , ta thấy hàm số xác định tại \(x = 3\) ,</p>
+<p>\(f'\left( x \right) &lt; 0,\forall x \in \left( {0;3} \right)\) và \(f'\left( x \right) &gt; 0,\forall x \in \left( {3; + \infty } \right)\) .</p>
+<p>Do đó, hàm số \(y = f\left( x \right)\) đạt cực tiểu tại điểm \(x = 3\) .</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>0</shuffleanswers>
+    <answernumbering>none</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(y = 0\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(x = - 4\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(y = - 4\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[\(x = 3\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text><![CDATA[Q12]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Trong không gian \(Oxyz\) , cho điểm \(A\left( {1;0;1} \right)\) . Tìm toạ độ điểm \(C\) thoả mãn \(\overrightarrow {AC} = \left( {3;3;0} \right)\) ?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[
+<p>Giả sử điểm \(C\left( {x;y;z} \right)\) , ta có: \(\overrightarrow {AC} = \left( {x - 1;y;z - 1} \right)\) .</p>
+<p>\(\overrightarrow {AC} = \left( {3;3;0} \right) \Leftrightarrow \left\{ \begin{array}{l}x - 1 = 3\\y = 3\\z - 1 = 0\end{array} \right. \Leftrightarrow \left\{ \begin{array}{l}x = 4\\y = 3\\z = 1\end{array} \right.\) .</p>
+<p>Vậy \(C\left( {4;3;1} \right)\) .</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>0</shuffleanswers>
+    <answernumbering>none</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(C\left( {2;3;1} \right)\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(C\left( {3;3;0} \right)\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[\(C\left( { - 3; - 3; - 1} \right)\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[\(C\left( {4;3;1} \right)\) .]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+  </question>
+  <question type="matrix">
+    <name>
+      <text><![CDATA[Q13]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Cho hình vuông \(ABCD\) có cạnh bằng \(4\) . Lấy \(H,K\) lần lượt trên các cạnh \(AB,AD\) sao cho \(BH = 3HA,{\rm{ }}AK = 3KD\) . Trên đường thẳng vuông góc với mặt phẳng \(\left( {ABCD} \right)\) tại \(H\) lấy điểm \(S\) sao cho \(\widehat {SBH} = {30^\circ}\) . Xét tính đúng sai các khẳng định sau:</p>
+<div class="media-block"><img alt="Ảnh minh họa 7" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAF0lEQVR4XmP8//8/AzbAhFWUgWGQSgAAVtQDDc7bz2EAAAAASUVORK5CYII=" style="max-width:100%;height:auto;display:block;margin:10px auto;" /></div>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[
+<div class="media-block"><img alt="Ảnh minh họa 8" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAF0lEQVR4XmP8//8/AzbAhFWUgWGQSgAAVtQDDc7bz2EAAAAASUVORK5CYII=" style="max-width:100%;height:auto;display:block;margin:10px auto;" /><img alt="Ảnh minh họa 9" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAF0lEQVR4XmP8//8/AzbAhFWUgWGQSgAAVtQDDc7bz2EAAAAASUVORK5CYII=" style="max-width:100%;height:auto;display:block;margin:10px auto;" /></div>
+<p>Ta có \(HB = 3,SH \bot \left( {ABCD} \right),\widehat {SBH} = {30^\circ} \Rightarrow \tan \widehat {SBH} = \frac{{SH}}{{HB}} \Rightarrow SH = 3.\tan {30^\circ} = \sqrt 3 \) .</p>
+<p>a) \({V_{S.ABCD}} = \frac{1}{3}.SH.{S_{ABCD}} = \frac{1}{3}.\sqrt 3 {.4^2} = \frac{{16\sqrt 3 }}{3}\) .</p>
+<p>Suy ra a) đúng</p>
+<p>b) Vì \(AB//CD \Rightarrow AB//\left( {SCD} \right)\) .</p>
+<p>Ta có: \(d\left( {AB;SD} \right) = d\left( {AB;\left( {SCD} \right)} \right) = d\left( {H;\left( {SCD} \right)} \right)\) .</p>
+<p>Kẻ \(HM \bot CD \Rightarrow MC = 3.DM;{\rm{ }}HM = AD = 4.\)</p>
+<p>Kẻ \(HI \bot SM,{\rm{ }}\left( 1 \right)\)</p>
+<p>Khi đó \(\left\{ \begin{array}{l}CD \bot HM\\CD \bot SH\end{array} \right. \Rightarrow CD \bot \left( {SHM} \right) \Rightarrow CD \bot HI,{\rm{ }}\left( 2 \right)\) .</p>
+<p>Từ \(\left( 1 \right),\left( 2 \right) \Rightarrow HI \bot \left( {SCD} \right) \Rightarrow HI = d\left( {H;\left( {SCD} \right)} \right).\)</p>
+<p>Trong tam giác vuông \(SHM\) ta có: \(HI = \frac{{SH.HM}}{{\sqrt {S{H^2} + H{M^2}} }} = \frac{{\sqrt 3 .4}}{{\sqrt {3 + 16} }} = \frac{{4\sqrt {57} }}{{19}}.\)</p>
+<p>Suy ra b) đúng</p>
+<p>c) đúng</p>
+<p>d) Ta có \(\Delta ABK = \Delta BCH \Rightarrow \widehat {{B_2}} = \widehat {{C_1}}\) .</p>
+<p>Mà \(\widehat {{B_2}} + \widehat {{B_1}} = {90^\circ} \Rightarrow \widehat {{B_1}} + \widehat {{C_1}} = {90^\circ}\) , hay \(BK \bot CH\) tại \(E\) .</p>
+<p>Trong tam giác vuông \(BCH\) , có đường cao \(BE\) , suy ra \(BE = \frac{{BH.BC}}{{HC}} = \frac{{3.4}}{{\sqrt {{3^2} + {4^2}} }} = 2,4\) ,</p>
+<p>\(HE = \frac{{B{H^2}}}{{HC}} = 1,8.\)</p>
+<p>Kẻ \(EG \bot AB \Rightarrow EG//BC \Rightarrow \left( {\widehat {SE;BC}} \right) = \left( {\widehat {SE;EG}} \right) = \widehat {SEG}.\)</p>
+<p>Ta có: \(GE = \frac{{BE.HE}}{{BH}} = 1,44 \Rightarrow H{G^2} = H{E^2} - G{E^2} = \frac{{729}}{{625}}\) .</p>
+<p>Trong tam giác vuông \(SHG\) có: \(S{G^2} = S{H^2} + H{G^2} = 3 + \frac{{729}}{{625}} = \frac{{2604}}{{625}}\) .</p>
+<p>Trong tam giác vuông \(SHE\) có: \(SE = \sqrt {S{H^2} + H{E^2}} = \sqrt {3 + {{\left( {1,8} \right)}^2}} = \frac{{2\sqrt {39} }}{5}.\)</p>
+<p>Áp dụng định lý cosin trong tam giác \(SGE\) có:</p>
+<p>\(cos\left( {\widehat {SEG}} \right) = \frac{{S{E^2} + G{E^2} - S{G^2}}}{{2.SE.GE}} = \frac{{18}}{{5\sqrt {39} }} \Rightarrow m = 18,n = 5\) .</p>
+<p>\( \Rightarrow T = 2m - n = 31.\) Suy ra d) đúng.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <use_dnd_ui>0</use_dnd_ui>
+    <row>
+      <shorttext><![CDATA[<p>a) Thể tích của khối chóp \(S.ABC\) bằng \(\frac{{16\sqrt 3 }}{3}.\)</p>]]></shorttext>
+      <description format="html">
+        <text/>
+      </description>
+      <feedback format="html">
+        <text/>
+      </feedback>
+    </row>
+    <row>
+      <shorttext><![CDATA[<p>b) Khoảng cách giữa \(AB\) và \(SD\) bằng \(\frac{{4\sqrt {57} }}{{19}}.\)</p>]]></shorttext>
+      <description format="html">
+        <text/>
+      </description>
+      <feedback format="html">
+        <text/>
+      </feedback>
+    </row>
+    <row>
+      <shorttext><![CDATA[<p>c) \(SH = \sqrt 3 .\)</p>]]></shorttext>
+      <description format="html">
+        <text/>
+      </description>
+      <feedback format="html">
+        <text/>
+      </feedback>
+    </row>
+    <row>
+      <shorttext><![CDATA[<p>d) Gọi \(E\) là giao điểm của \(CH\) và \(BK\) , cosin của góc giữa hai đường thẳng \(SE\) và \(BC\) bằng \(\frac{m}{{n\sqrt {39} }}\) , với \(m \in \mathbb{Z},{\rm{ }}n \in {\mathbb{N}^*},{\rm{ }}\frac{m}{n}\) là phân số tối giản. Giá trị của biểu thức \(T = 2m - n = 31.\)</p>]]></shorttext>
+      <description format="html">
+        <text/>
+      </description>
+      <feedback format="html">
+        <text/>
+      </feedback>
+    </row>
+    <col>
+      <shorttext>True</shorttext>
+      <description format="html">
+        <text/>
+      </description>
+      <feedback format="html">
+        <text/>
+      </feedback>
+    </col>
+    <col>
+      <shorttext>False</shorttext>
+      <description format="html">
+        <text/>
+      </description>
+      <feedback format="html">
+        <text/>
+      </feedback>
+    </col>
+    <weights-of-row>
+      <weight-of-col>1</weight-of-col>
+      <weight-of-col>0</weight-of-col>
+    </weights-of-row>
+    <weights-of-row>
+      <weight-of-col>1</weight-of-col>
+      <weight-of-col>0</weight-of-col>
+    </weights-of-row>
+    <weights-of-row>
+      <weight-of-col>1</weight-of-col>
+      <weight-of-col>0</weight-of-col>
+    </weights-of-row>
+    <weights-of-row>
+      <weight-of-col>1</weight-of-col>
+      <weight-of-col>0</weight-of-col>
+    </weights-of-row>
+    <grademethod>standard</grademethod>
+    <shuffleanswers>0</shuffleanswers>
+    <multiple>0</multiple>
+    <renderer>matrix</renderer>
+  </question>
+  <question type="matrix">
+    <name>
+      <text><![CDATA[Q14]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Trong không gian, xét hệ tọa độ \(Oxyz\) có gốc \(O\) trùng với vị trí một giàn khoan trên biển, mặt phẳng \(\left( {Oxy} \right)\) trùng với mặt biển (được coi như là một mặt phẳng) với tia \(Ox\) hướng về phía nam, tia \(Oy\) hướng về phía đông, tia \(Oz\) hướng thẳng lên trời (tham khảo hình vẽ). Đơn vị đo trong không gian \(Oxyz\) lấy theo kilômét. Một chiếc rađar đặt tại \(O\) có phạm vi theo dõi \(30{\rm{ }}km\) . Một chiếc tàu thám hiểm tại vị trí \(A\) có độ sâu \(10{\rm{ }}km\) so với mặt nước biển, cách \(O{\rm{ 25 }}km\) về phía nam và \({\rm{15 }}km\) về phía tây. Một tàu đánh cá tại vị trí \(B\left( { - 20;15;0} \right)\) .</p>
+<div class="media-block"><img alt="Ảnh minh họa 10" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAF0lEQVR4XmP8//8/AzbAhFWUgWGQSgAAVtQDDc7bz2EAAAAASUVORK5CYII=" style="max-width:100%;height:auto;display:block;margin:10px auto;" /></div>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[
+<p>Đáp án: Đ-Đ-S-Đ</p>
+<p>Gốc \(O\left( {0;0;0} \right)\) : vị trí radar, mặt biển là mặt phẳng \(\left( {Oxy} \right)\) .</p>
+<p>\(Ox\) : hướng nam</p>
+<p>\(Oy\) : hướng đông</p>
+<p>\(Oz\) : hướng lên trời</p>
+<p>Phạm vi radar: Bán kính \(R = 30{\rm{ }}km\)</p>
+<p>a) Đúng.</p>
+<p>Một chiếc tàu của cảnh sát biển đang tuần tra trên biển di chuyển đến vị trí \(C\) cách \(O{\rm{ 15 }}km\) về phía nam. Do đó \(C\left( {15;y;0} \right)\) .</p>
+<p>Suy ra: \(\overrightarrow {OC} = \left( {15;y;0} \right) \Rightarrow OC = \sqrt {{{15}^2} + {y^2}} \)</p>
+<p>Để tàu cảnh sát biển trong phạm vi theo dõi của radar thì \(OC \le \mathbb{R}\)</p>
+<p>\( \Leftrightarrow \sqrt {{{15}^2} + {y^2}} \le 30 \Leftrightarrow {y^2} \le 900 - 225 \Leftrightarrow {y^2} \le 675 \Rightarrow \left| y \right| \le 15\sqrt 3 \)</p>
+<p>Vậy tàu cảnh sát biển cần di chuyển về phía đông cách \(O\) tối đa \({\rm{15}}\sqrt 3 {\rm{ }}km\) .</p>
+<p>b) Đúng.</p>
+<p>Một tàu đánh cá tại vị trí \(B\left( { - 20;15;0} \right)\) .</p>
+<p>Suy ra: \(\overrightarrow {OB} = \left( { - 20;15;0} \right) \Rightarrow OB = \sqrt {{{\left( { - 20} \right)}^2} + {{15}^2} + {0^2}} = 25 &lt; 30\)</p>
+<p>Vậy radar phát hiện ra tàu đánh cá tại vị trí \(B\)</p>
+<p>c) Sai.</p>
+<p>Tàu thám hiểm tại vị trí \(A\) có độ sâu \(10{\rm{ }}km\) so với mặt nước biển, cách \(O{\rm{ 25 }}km\) về phía nam và \({\rm{15 }}km\) về phía tây. Do đó \(A\left( {25; - 15; - 10} \right)\)</p>
+<p>Suy ra: \(\overrightarrow {OA} = \left( {25; - 15; - 10} \right) \Rightarrow OA = \sqrt {{{\left( {25} \right)}^2} + {{\left( { - 15} \right)}^2} + {{\left( { - 10} \right)}^2}} = 5\sqrt {38} \)</p>
+<p>d) Đúng.</p>
+<p>\(\overrightarrow {OA} = \left( {25; - 15; - 10} \right) \Rightarrow OA = \sqrt {{{\left( {25} \right)}^2} + {{\left( { - 15} \right)}^2} + {{\left( { - 10} \right)}^2}} = 5\sqrt {38} \approx 30,8 &gt; 30\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <use_dnd_ui>0</use_dnd_ui>
+    <row>
+      <shorttext><![CDATA[<p>a) Một chiếc tàu của cảnh sát biển đang tuần tra trên biển di chuyển đến vị trí \(C\) cách \(O{\rm{ 15 }}km\) về phía nam. Để tàu cảnh sát biển trong phạm vi theo dõi của radar thì tàu cảnh sát biển cần di chuyển về phía đông cách \(O\) tối đa \({\rm{15}}\sqrt 3 {\rm{ }}km\) .</p>]]></shorttext>
+      <description format="html">
+        <text/>
+      </description>
+      <feedback format="html">
+        <text/>
+      </feedback>
+    </row>
+    <row>
+      <shorttext><![CDATA[<p>b) Radar phát hiện ra tàu đánh cá tại vị trí \(B\) .</p>]]></shorttext>
+      <description format="html">
+        <text/>
+      </description>
+      <feedback format="html">
+        <text/>
+      </feedback>
+    </row>
+    <row>
+      <shorttext><![CDATA[<p>c) Khoảng cách từ chiếc tàu thám hiểm đến radar bằng \(3\sqrt {58} {\rm{ }}km\) .</p>]]></shorttext>
+      <description format="html">
+        <text/>
+      </description>
+      <feedback format="html">
+        <text/>
+      </feedback>
+    </row>
+    <row>
+      <shorttext><![CDATA[<p>d) Radar không phát hiện được tàu thám hiểm đặt tải vị trí \(A\) .</p>]]></shorttext>
+      <description format="html">
+        <text/>
+      </description>
+      <feedback format="html">
+        <text/>
+      </feedback>
+    </row>
+    <col>
+      <shorttext>True</shorttext>
+      <description format="html">
+        <text/>
+      </description>
+      <feedback format="html">
+        <text/>
+      </feedback>
+    </col>
+    <col>
+      <shorttext>False</shorttext>
+      <description format="html">
+        <text/>
+      </description>
+      <feedback format="html">
+        <text/>
+      </feedback>
+    </col>
+    <weights-of-row>
+      <weight-of-col>1</weight-of-col>
+      <weight-of-col>0</weight-of-col>
+    </weights-of-row>
+    <weights-of-row>
+      <weight-of-col>1</weight-of-col>
+      <weight-of-col>0</weight-of-col>
+    </weights-of-row>
+    <weights-of-row>
+      <weight-of-col>0</weight-of-col>
+      <weight-of-col>1</weight-of-col>
+    </weights-of-row>
+    <weights-of-row>
+      <weight-of-col>1</weight-of-col>
+      <weight-of-col>0</weight-of-col>
+    </weights-of-row>
+    <grademethod>standard</grademethod>
+    <shuffleanswers>0</shuffleanswers>
+    <multiple>0</multiple>
+    <renderer>matrix</renderer>
+  </question>
+  <question type="matrix">
+    <name>
+      <text><![CDATA[Q15]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Cho hàm số \(y = f\left( x \right) = \frac{{2{x^2} - 5x + 9}}{{x - 5}}\) . Các mệnh đề sau đúng hay sai?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[
+<p>a) Khẳng định là Đúng. Vì đồ thị hàm số cắt trục tung tại điểm có tung độ bằng \(f\left( 0 \right) = - \frac{9}{5}\) .</p>
+<p>b) Khẳng định là Sai vì hàm số không xác định tại vị trí \(x = 5\) .</p>
+<p>c) Khẳng định là Sai.</p>
+<p>Giả sử điểm \(M\) trên đồ thị có tọa độ là \(M\left( {x;\frac{{2{x^2} - 5x + 9}}{{x - 5}}} \right)\) với \(x \ne 5\) .</p>
+<p>Điểm \(M\) cách đều hai trục tọa độ nghĩa là</p>
+<p>\(\begin{array}{l}\left| x \right| = \left| {\frac{{2{x^2} - 5x + 9}}{{x - 5}}} \right| \Leftrightarrow \left| {{x^2} - 5x} \right| = \left| {2{x^2} - 5x + 9} \right|\\ \Leftrightarrow \left[ \begin{array}{l}{x^2} - 5x = 2{x^2} - 5x + 9\\{x^2} - 5x = - 2{x^2} + 5x - 9\end{array} \right. \Leftrightarrow \left[ \begin{array}{l}{x^2} + 9 = 0\\3{x^2} - 10x + 9 = 0\end{array} \right. \Leftrightarrow x \in \emptyset \end{array}\)</p>
+<p>Vậy không có điểm nào thỏa mãn.</p>
+<p>d) Khẳng định là Sai. Đồ thị hàm số có đường tiệm cận đứng là \(x = 5\) .</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <use_dnd_ui>0</use_dnd_ui>
+    <row>
+      <shorttext><![CDATA[<p>a) Đồ thị hàm số cắt trục tung tại điểm có tung độ bằng \( - \frac{9}{5}\) .</p>]]></shorttext>
+      <description format="html">
+        <text/>
+      </description>
+      <feedback format="html">
+        <text/>
+      </feedback>
+    </row>
+    <row>
+      <shorttext><![CDATA[<p>b) Hàm số nghịch biến trên khoảng \(\left( {1;9} \right)\) .</p>]]></shorttext>
+      <description format="html">
+        <text/>
+      </description>
+      <feedback format="html">
+        <text/>
+      </feedback>
+    </row>
+    <row>
+      <shorttext><![CDATA[<p>c) Có đúng một điểm trên đồ thị hàm số cách đều hai trục tọa độ.</p>]]></shorttext>
+      <description format="html">
+        <text/>
+      </description>
+      <feedback format="html">
+        <text/>
+      </feedback>
+    </row>
+    <row>
+      <shorttext><![CDATA[<p>d) Đồ thị hàm số có đường tiệm cận đứng là \(y = 5\) .</p>]]></shorttext>
+      <description format="html">
+        <text/>
+      </description>
+      <feedback format="html">
+        <text/>
+      </feedback>
+    </row>
+    <col>
+      <shorttext>True</shorttext>
+      <description format="html">
+        <text/>
+      </description>
+      <feedback format="html">
+        <text/>
+      </feedback>
+    </col>
+    <col>
+      <shorttext>False</shorttext>
+      <description format="html">
+        <text/>
+      </description>
+      <feedback format="html">
+        <text/>
+      </feedback>
+    </col>
+    <weights-of-row>
+      <weight-of-col>1</weight-of-col>
+      <weight-of-col>0</weight-of-col>
+    </weights-of-row>
+    <weights-of-row>
+      <weight-of-col>0</weight-of-col>
+      <weight-of-col>1</weight-of-col>
+    </weights-of-row>
+    <weights-of-row>
+      <weight-of-col>0</weight-of-col>
+      <weight-of-col>1</weight-of-col>
+    </weights-of-row>
+    <weights-of-row>
+      <weight-of-col>0</weight-of-col>
+      <weight-of-col>1</weight-of-col>
+    </weights-of-row>
+    <grademethod>standard</grademethod>
+    <shuffleanswers>0</shuffleanswers>
+    <multiple>0</multiple>
+    <renderer>matrix</renderer>
+  </question>
+  <question type="matrix">
+    <name>
+      <text><![CDATA[Q16]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Cho phương trình \(\cos \left( {4x - \frac{{3\pi }}{8}} \right) = - 1\) . Xét tính đúng, sai của các mệnh đề sau:</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[
+<div class="media-block"><table class="docx-table" data-table="1"><tbody><tr><td>a) Đúng</td><td>b) Đúng</td><td>c) Sai</td><td>d) Sai</td></tr></tbody></table></div>
+<p>a) Đúng.</p>
+<p>Thay \(x = \frac{{11\pi }}{{32}}\) vào phương trình, ta được: \(\cos \left( {4.\frac{{11\pi }}{{32}} - \frac{{3\pi }}{8}} \right) = \cos \left( \pi \right) = - 1\) .</p>
+<p>Vậy \(x = \frac{{11\pi }}{{32}}\) là một nghiệm của phương trình đã cho.</p>
+<p>b) Đúng.</p>
+<p>Ta có:</p>
+<p>\(\cos \left( {4x - \frac{{3\pi }}{8}} \right) = - 1\) \(\Leftrightarrow 4x - \frac{{3\pi }}{8} = \pi + k2\pi\) \(\Leftrightarrow 4x = \frac{{11\pi }}{8} + k2\pi\) \(\Leftrightarrow x = \frac{{11\pi }}{{32}} + \frac{{k\pi }}{2}\,\,\,\left( {k \in \mathbb{Z}} \right)\) .</p>
+<p>Áp dụng công thức nghiệm: \(x = \alpha + \frac{{k2\pi }}{n}\) với \(n\) là số điểm biểu diễn trên đường tròn lượng giác, ta có: \(\Leftrightarrow x = \frac{{11\pi }}{{32}} + \frac{{k\pi }}{2} = \frac{{11\pi }}{{32}} + \frac{{k2\pi }}{4}\) . Suy ra \(n = 4\) .</p>
+<p>Vậy tất cả nghiệm của phương trình đã cho được biểu diễn bởi 4 điểm trên đường tròn lượng giác.</p>
+<p>c) Sai.</p>
+<p>Xét \(x = \frac{{11\pi }}{{32}} + \frac{{k\pi }}{2} &gt; 0\) \(\Leftrightarrow \frac{{k\pi }}{2} &gt; - \frac{{11\pi }}{{32}}\) \(\Leftrightarrow k &gt; - \frac{{11}}{{16}}\) mà \(k \in \mathbb{Z} \Rightarrow\) nghiệm dương nhỏ nhất ứng với \(k = 0\) .</p>
+<p>Nghiệm dương nhỏ nhất là \(\frac{{11\pi }}{{32}} + \frac{{0.\pi }}{2} = \frac{{11\pi }}{{32}}\) .</p>
+<p>Xét \(x = \frac{{11\pi }}{{32}} + \frac{{k\pi }}{2} &lt; 0\) \(\Leftrightarrow \frac{{k\pi }}{2} &lt; - \frac{{11\pi }}{{32}}\) \(\Leftrightarrow k &lt; - \frac{{11}}{{16}}\) mà \(k \in \mathbb{Z} \Rightarrow\) nghiệm âm lớn nhất ứng với \(k = - 1\) .</p>
+<p>Nghiệm âm lớn nhất là \(\frac{{11\pi }}{{32}} + \frac{{\left( { - 1} \right).\pi }}{2} = - \frac{{5\pi }}{{32}}\) .</p>
+<p>Tổng nghiệm dương nhỏ nhất và nghiệm âm lớn nhất của phương trình bằng \(\frac{{11\pi }}{{32}} - \frac{{5\pi }}{{32}} = \frac{{3\pi }}{{16}}\) .</p>
+<p>d) Sai.</p>
+<p>Do \(x \in \left( {\frac{\pi }{4};\frac{{19\pi }}{2}} \right)\) \(\Leftrightarrow \frac{\pi }{4} &lt; x &lt; \frac{{19\pi }}{2}\) \(\Leftrightarrow \frac{\pi }{4} &lt; \frac{{11\pi }}{{32}} + \frac{{k\pi }}{2} &lt; \frac{{19\pi }}{2}\) \(\Leftrightarrow \frac{1}{4} &lt; \frac{{11}}{{32}} + \frac{k}{2} &lt; \frac{{19}}{2}\) \(\Leftrightarrow - \frac{3}{{32}} &lt; \frac{k}{2} &lt; \frac{{293}}{{32}}\) \(\Leftrightarrow - \frac{3}{{16}} &lt; k &lt; \frac{{293}}{{16}},k \in \mathbb{Z}\) \(\Leftrightarrow k \in \left\{ {0;1;2;...;17;18} \right\}\) .</p>
+<p>Thay các giá trị của \(k\) vào \(x = \frac{{11\pi }}{{32}} + \frac{{k\pi }}{2}\) ta được tập hợp các nghiệm trên khoảng \(\left( {\frac{\pi }{4};\frac{{19\pi }}{2}} \right)\) : \(x \in \left\{ {\frac{{11\pi }}{{32}};\frac{{11\pi }}{{32}} + \frac{\pi }{2};\frac{{11\pi }}{{32}} + \frac{{2\pi }}{2};...;\frac{{11\pi }}{{32}} + \frac{{17\pi }}{2};\frac{{11\pi }}{{32}} + \frac{{18\pi }}{2}} \right\}\) .</p>
+<p>Tính tổng các nghiệm có 2 cách:</p>
+<p>Cách 1: Bấm máy \(\sum\limits_{k = 0}^{18} {\left( {\frac{{11\pi }}{{32}} + \frac{{k\pi }}{2}} \right)} = \frac{{2945\pi }}{{32}}\) .</p>
+<p>Cách 2: Tính: \(\frac{{11\pi }}{{32}} + \left( {\frac{{11\pi }}{{32}} + \frac{\pi }{2}} \right) + \left( {\frac{{11\pi }}{{32}} + \frac{{2\pi }}{2}} \right) + ... + \left( {\frac{{11\pi }}{{32}} + \frac{{17\pi }}{2}} \right) + \left( {\frac{{11\pi }}{{32}} + \frac{{18\pi }}{2}} \right)\)</p>
+<p>Coi mỗi nghiệm là 1 số hạng trong cấp số cộng với \({x_1} = \frac{{11\pi }}{{32}}\) , công sai \(d = \frac{\pi }{2}\) .</p>
+<p>Do \(k \in \left\{ {0;1;2;...;17;18} \right\}\) nên số số hạng \(n = 19\) .</p>
+<p>Tổng các nghiệm là: \(S = \frac{{\left( {{x_1} + {x_{19}}} \right).n}}{2} = \frac{{\left( {\frac{{11\pi }}{{32}} + \frac{{11\pi }}{{32}} + \frac{{18\pi }}{2}} \right).19}}{2} = \frac{{2945\pi }}{{32}}\) .</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <use_dnd_ui>0</use_dnd_ui>
+    <row>
+      <shorttext><![CDATA[<p>a) \(x = \frac{{11\pi }}{{32}}\) là một nghiệm của phương trình đã cho.</p>]]></shorttext>
+      <description format="html">
+        <text/>
+      </description>
+      <feedback format="html">
+        <text/>
+      </feedback>
+    </row>
+    <row>
+      <shorttext><![CDATA[<p>b) Tất cả nghiệm của phương trình đã cho được biểu diễn bởi 4 điểm trên đường tròn lượng giác.</p>]]></shorttext>
+      <description format="html">
+        <text/>
+      </description>
+      <feedback format="html">
+        <text/>
+      </feedback>
+    </row>
+    <row>
+      <shorttext><![CDATA[<p>c) Tổng nghiệm dương nhỏ nhất và nghiệm âm lớn nhất của phương trình bằng \(\frac{{3\pi }}{4}\) .</p>]]></shorttext>
+      <description format="html">
+        <text/>
+      </description>
+      <feedback format="html">
+        <text/>
+      </feedback>
+    </row>
+    <row>
+      <shorttext><![CDATA[<p>d) Tổng các nghiệm trên khoảng \(\left( {\frac{\pi }{4};\frac{{19\pi }}{2}} \right)\) của phương trình đã cho là \(\frac{{6061\,\pi }}{{32}}\) .</p>]]></shorttext>
+      <description format="html">
+        <text/>
+      </description>
+      <feedback format="html">
+        <text/>
+      </feedback>
+    </row>
+    <col>
+      <shorttext>True</shorttext>
+      <description format="html">
+        <text/>
+      </description>
+      <feedback format="html">
+        <text/>
+      </feedback>
+    </col>
+    <col>
+      <shorttext>False</shorttext>
+      <description format="html">
+        <text/>
+      </description>
+      <feedback format="html">
+        <text/>
+      </feedback>
+    </col>
+    <weights-of-row>
+      <weight-of-col>1</weight-of-col>
+      <weight-of-col>0</weight-of-col>
+    </weights-of-row>
+    <weights-of-row>
+      <weight-of-col>1</weight-of-col>
+      <weight-of-col>0</weight-of-col>
+    </weights-of-row>
+    <weights-of-row>
+      <weight-of-col>0</weight-of-col>
+      <weight-of-col>1</weight-of-col>
+    </weights-of-row>
+    <weights-of-row>
+      <weight-of-col>0</weight-of-col>
+      <weight-of-col>1</weight-of-col>
+    </weights-of-row>
+    <grademethod>standard</grademethod>
+    <shuffleanswers>0</shuffleanswers>
+    <multiple>0</multiple>
+    <renderer>matrix</renderer>
+  </question>
+  <question type="shortanswer">
+    <name>
+      <text><![CDATA[Q17]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Cho hình chóp \(S.ABCD\) có đáy \(ABCD\) là hình thoi cạnh bằng 1 đơn vị, \(\widehat {BAD} = {60^\circ }\) . Tam giác \(SAB\) vuông cân tại \(S\) và nằm trong mặt phẳng vuông góc với đáy. Biết khoảng cách từ \(AB\) đến \(SC\) bằng \(\frac{{\sqrt a }}{b}\) ( \(a,b \in {\mathbb{Z}^ + }\) ); ( \(\frac{a}{b}\) là phân số tối giản). Tính tổng \(a + b\) ?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[
+<p>Trả lời: 7</p>
+<div class="media-block"><img alt="Ảnh minh họa 11" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAF0lEQVR4XmP8//8/AzbAhFWUgWGQSgAAVtQDDc7bz2EAAAAASUVORK5CYII=" style="max-width:100%;height:auto;display:block;margin:10px auto;" /></div>
+<p>Gọi \(H\) là trung điểm cạnh AB. Do tam giác \(SAB\) vuông cân nên \(SH \bot AB\) và \(SH = \frac{1}{2}AB = \frac{1}{2}\) .</p>
+<p>Do tam giác \(SAB\) nằm trong mặt phẳng vuông góc với đáy, mà \(SH \bot AB\) nên \(SH \bot \left( {ABCD} \right)\) .</p>
+<p>Do \(ABCD\) là hình thoi, có \(\widehat {BAD} = {60^\circ }\) nên tam giác \(ABD\) đều. Suy ra \(DH \bot AB\) và \(DH = \frac{{\sqrt 3 }}{2}\) .</p>
+<p>Từ điểm \(H\) kẻ \(HK \bot SD\) .</p>
+<p>Do \(AB//CD\) nên \(d\left( {AB,SC} \right) = d\left( {AB,\left( {SCD} \right)} \right) = d\left( {H,\left( {SCD} \right)} \right)\) . (1)</p>
+<p>Vì \(AB//CD\) mà \(DH \bot AB\) nên \(CD \bot DH\) .</p>
+<p>Do \(CD \bot DH\) , \(CD \bot SH\) (vì \(SH \bot \left( {ABCD} \right)\) ), mà \(SH\) cắt \(DH\) tại \(H\) nên \(HK \bot \left( {SCD} \right)\) (2)</p>
+<p>Từ (1) và (2) suy ra \(d\left( {AB,SC} \right) = d\left( {AB,\left( {SCD} \right)} \right) = d\left( {H,\left( {SCD} \right)} \right) = HK\) .</p>
+<p>Xét tam giác \(SHD\) vuông tại \(H\) có \(HK\) là đường cao hạ từ \(H\) nên \(HK = \frac{{SH.HD}}{{\sqrt {S{H^2} + H{D^2}} }} = \frac{{\sqrt 3 }}{4}\) .</p>
+<p>Suy ra \(a = 3,\,b = 4\) . Do đó \(a + b = 7\) .</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <usecase>0</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text><![CDATA[7]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+  </question>
+  <question type="shortanswer">
+    <name>
+      <text><![CDATA[Q18]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Một doanh nghiệp sản xuất độc quyền một loại sản phẩm. Giả sử khi sản xuất và bán hết \(x\) sản phẩm ( \(0 &lt; x \le 2500\) ), tổng số tiền doanh nghiệp thu được là \(f(x) = 2006x - {x^2}\) (đơn vị: nghìn đồng) và tổng chi phí là \(g(x) = {x^2} + 1438x - 1209\) (đơn vị: nghìn đồng). Giả sử mức thuế phụ thu trên một đơn vị sản phẩm bán được là \(t\) (nghìn đồng) ( \(0 &lt; t &lt; 320\) ) . Giá trị của \(t\) bằng bao nhiêu nghìn đồng để nhà nước nhận được số tiền thuế phụ thu lớn nhất và doanh nghiệp cũng nhận được lợi nhuận lớn nhất theo mức thuế phụ thu đó?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[
+<p>Đáp án: 284</p>
+<p>Tìm sản lượng \(x\) để doanh nghiệp đạt lợi nhuận lớn nhất.</p>
+<p>Hàm lợi nhuận của doanh nghiệp ( \(\pi (x)\) ) bằng Doanh thu trừ đi Tổng chi phí (bao gồm chi phí sản xuất và thuế).</p>
+<p>\(\pi (x) = f(x) - g(x) - t \cdot x\)</p>
+<p>Thay các hàm số vào:</p>
+<p>\(\pi (x) = (2006x - {x^2}) - ({x^2} + 1438x - 1209) - tx\)</p>
+<p>\(\pi (x) = - 2{x^2} + (568 - t)x + 1209\)</p>
+<p>Để lợi nhuận đạt giá trị lớn nhất thì \(x = \frac{{568 - t}}{4}\quad (*)\) - hoành độ đỉnh parabol.</p>
+<p>Đây là mức sản lượng mà doanh nghiệp sẽ lựa chọn để tối đa hóa lợi nhuận của họ ứng với mỗi mức thuế \(t\) .</p>
+<p>Tìm mức thuế \(t\) để nhà nước thu được tiền thuế lớn nhất</p>
+<p>Gọi \(T(t)\) là tổng số tiền thuế nhà nước thu được, thì \(T(t) = t \cdot x\)</p>
+<p>Thay giá trị \(x\) từ phương trình \((*)\) ở trên vào:</p>
+<p>\(T(t) = t \cdot \left( {\frac{{568 - t}}{4}} \right)\)</p>
+<p>\(T(t) = \frac{1}{4}(568t - {t^2})\)</p>
+<p>Để tìm mức thuế \(t\) sao cho tổng thu thuế là lớn nhất, ta tìm hoành độ đỉnh parabol tương ứng, khi đó tìm được \(t = 284\) (thỏa mãn điều kiện \(0 &lt; t &lt; 320\) )</p>
+<p>Kết luận:</p>
+<p>Giá trị của \(t\) để nhà nước nhận được số tiền thuế lớn nhất (trong khi doanh nghiệp vẫn tối ưu hóa lợi nhuận của họ) là 284 nghìn đồng.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <usecase>0</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text><![CDATA[284]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+  </question>
+  <question type="shortanswer">
+    <name>
+      <text><![CDATA[Q19]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Trong năm đầu tiên đi làm, anh Huy được nhận lương là \(10\) triệu đồng mỗi tháng. Cứ hết một năm, anh Huy lại được tăng lương, mỗi tháng năm sau tăng \(12\% \) so với mỗi tháng năm trước. Kể từ năm thứ 2 mỗi khi lĩnh lương anh Huy đều cất đi phần lương tăng so với năm ngay trước để tiết kiệm mua ô tô. Hỏi tính từ khi đi làm sau ít nhất bao nhiêu năm thì anh Huy mua được ô tô giá \(500\) triệu biết rằng anh Huy được gia đình hỗ trợ \(32\% \) giá trị chiếc xe.</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[
+<p>Gia đình hỗ trợ anh huy số tiền là: \(500\, \cdot 32\% = 160\) triệu.</p>
+<p>Số tiền anh Huy phải trả để mua ô tô là: \(500 - 160 = 340\) triệu.</p>
+<p>Kể từ năm thứ 2 mỗi khi lĩnh lương anh Huy đều cất đi phần lương tăng so với năm ngay trước để tiết kiệm mua ô tô.</p>
+<p>Mỗi tháng anh Huy nhận lương 10 triệu nên năm đầu anh huy nhận \(120\) triệu.</p>
+<p>Số tiền anh Huy tiết kiệm được ở năm thứ 2 là: \(120\, \cdot 12\% \)</p>
+<p>Số tiền anh Huy tiết kiệm được ở năm thứ 3 là: \(120\, \cdot \left( {1 + 12\% } \right) \cdot 12\% \)</p>
+<p>Số tiền anh Huy tiết kiệm được ở năm thứ 4 là: \(120\, \cdot {\left( {1 + 12\% } \right)^2} \cdot 12\% \)</p>
+<p>…</p>
+<p>Số tiền anh Huy tiết kiệm được ở năm thứ \(n\) là: \(120\, \cdot {\left( {1 + 12\% } \right)^{n - 2}} \cdot 12\% \)</p>
+<p>Sau \(n\) năm, tổng số tiền anh Huy tiết kiệm được là:</p>
+<p>\(\begin{array}{l}120\, \cdot 12\% \left[ {1 + \left( {1 + 12\% } \right) + {{\left( {1 + 12\% } \right)}^2}... + {{\left( {1 + 12\% } \right)}^{n - 2}}} \right]\\ = 120\, \cdot 12\% \cdot \frac{{{{\left( {1 + 12\% } \right)}^{n - 1}} - 1}}{{12\% }} = 120 \cdot \left[ {{{\left( {1 + 12\% } \right)}^{n - 1}} - 1} \right]\end{array}\)</p>
+<p>Để anh Huy mua được xe thì:</p>
+<p>\(\begin{array}{l}120 \cdot \left[ {{{\left( {1 + 12\% } \right)}^{n - 1}} - 1} \right] \ge {\rm{340}} \Leftrightarrow {\left( {1 + 12\% } \right)^{n - 1}} \ge \frac{{23}}{6}\\ \Leftrightarrow n - 1 \ge {\log _{1,12}}\left( {\frac{{23}}{6}} \right) \Leftrightarrow n \ge {\log _{1,12}}\left( {\frac{{23}}{6}} \right) + 1 \approx 12,86.\end{array}\)</p>
+<p>Vậy sau 13 năm thì anh Huy mua được ô tô.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <usecase>0</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text><![CDATA[13]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+  </question>
+  <question type="shortanswer">
+    <name>
+      <text><![CDATA[Q20]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Hai chiếc flycam được điều khiển cùng bay lên tại một địa điểm trên mặt đất. Sau một thời gian bay, chiếc flycam thứ nhất cách điểm xuất phát về phía Bắc \(20\) (m) và về phía Tây \(10\) (m), đồng thời cách mặt đất \(0,7\) (m). Chiếc flycam thứ hai cách điểm xuất phát về phía Nam \(30\) (m) và về phía Đông \(25\) (m), đồng thời cách mặt đất \(1\) (m). Trên mặt đất, người ta xác định một vị trí sao cho tổng khoảng cách từ đó đến hai chiếc flycam ngắn nhất. Tính khoảng cách (m) từ điểm xuất phát đến vị trí vừa xác định được (Kết quả làm tròn đến hàng phần trăm).</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[
+<p>Đáp án: 4,45</p>
+<p>Chọn hệ trục tọa độ \(Oxyz\) như hình vẽ, với gốc tọa độ \(O\) đặt tại điểm xuất phát của hai chiếc flycam, mặt phẳng \(\left( {Oxy} \right)\) trùng với mặt đất, trục \(Ox\) hướng về phía Nam, trục \(Oy\) hướng về phía Đông, trục \(Oz\) hướng thẳng đứng lên trời, đơn vị trên mỗi trục là 1 mét.</p>
+<div class="media-block"><img alt="Ảnh minh họa 12" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAF0lEQVR4XmP8//8/AzbAhFWUgWGQSgAAVtQDDc7bz2EAAAAASUVORK5CYII=" style="max-width:100%;height:auto;display:block;margin:10px auto;" /></div>
+<p>Chiếc flycam thứ nhất cách điểm xuất phát về phía Bắc \(20\) (m) và về phía Tây \(10\) (m), đồng thời cách mặt đất \(0,7\) (m) nên tọa độ vị trí chiếc flycam thứ nhất là \(A\left( { - \,20\,\,;\, - 10\,\,;\,\,0,7} \right)\) .</p>
+<p>Chiếc flycam thứ hai cách điểm xuất phát về phía Nam \(30\) (m) và về phía Đông \(25\) (m), đồng thời cách mặt đất \(1\) (m) nên tọa độ vị trí chiếc flycam thứ hai là \(B\left( {30\,\,;\,\,25\,\,;\,\,1} \right)\) .</p>
+<p>Ta cần xác định vị trí \(M\) trên mặt đất (điểm \(M\) thuộc mặt phẳng \(\left( {Oxy} \right)\) ) sao cho tổng khoảng cách \(T = MA + MB\) nhỏ nhất.</p>
+<p>Gọi điểm \(M\left( {x\,\,;\,\,y\,\,;\,\,0} \right) \in \left( {Oxy} \right)\) .</p>
+<p>Gọi \(A'\) là điểm đối xứng với \(A\left( { - \,20\,\,;\, - 10\,\,;\,\,0,7} \right)\) qua mặt phẳng \(\left( {Oxy} \right)\) .</p>
+<p>\(\Rightarrow A'\left( { - \,20\,\,;\, - 10\,\,;\,\, - 0,7} \right)\) .</p>
+<p>Khi đó: \(T = MA + MB = MA' + MB \ge A'B = \sqrt {{{\left( {30 + 20} \right)}^2} + {{\left( {25 + 10} \right)}^2} + {{\left( {1 + 0,7} \right)}^2}} = \sqrt {3727,89}\) .</p>
+<p>Khi \(T = MA + MB\) đạt giá trị nhỏ nhất thì 3 điểm \(A',M,B\) thẳng hàng</p>
+<p>\(\Rightarrow\) Hai vectơ \(\overrightarrow {A'M} = \left( {x + \,20\,\,;\,\,y + 10\,\,;\,\,0,7} \right)\) và \(\overrightarrow {A'B} = \left( {50\,\,;\,\,35\,\,;\,\,1,7} \right)\) cùng phương.</p>
+<p>\(\Rightarrow \left\{ \begin{array}{l}x + 20 = k.50\\y + 10 = k.35\\\,\,\,0,7\,\,\,\, = k.1,7\end{array} \right.\) \(\Rightarrow \left\{ \begin{array}{l}x = \frac{{10}}{{17}}\\y = \frac{{75}}{{17}}\\k = \,\,\frac{7}{{17}}\end{array} \right.\) . Suy ra: \(M\left( {\frac{{10}}{{17}}\,\,;\,\,\frac{{75}}{{17}}\,\,;\,\,0} \right)\) .</p>
+<p>Khoảng cách từ điểm xuất phát đến vị trí \(M\) là:</p>
+<p>\(d = OM = \sqrt {{{\left( {\frac{{10}}{{17}}} \right)}^2} + {{\left( {\frac{{75}}{{17}}} \right)}^2} + {0^2}} = \frac{{5\,\sqrt {229} }}{{17}} \approx 4,45\,\,\left( {\rm{m}} \right)\) .</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <usecase>0</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text><![CDATA[4,45]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text><![CDATA[4.45]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+  </question>
+  <question type="shortanswer">
+    <name>
+      <text><![CDATA[Q21]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Một đa giác đều có \(20\) đỉnh, tất cả các cạnh của đa giác sơn màu xanh và tất cả các đường chéo của đa giác đó sơn màu đỏ. Gọi \(X\) là tập hợp tất cả các tam giác có ba đỉnh là các đỉnh của đa giác đều trên. Người ta chọn ngẫu nhiên từ \(X\) một tam giác. Xác suất để chọn được tam giác có ba cạnh cùng màu là \(\frac{a}{b}\) \((a \in \mathbb{N},\;b \in {\mathbb{N}^*}\) và \(\frac{a}{b}\) là phân số tối giản). Khi đó \(a + b\) bằng bao nhiêu?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[
+<p>Không gian mẫu: \(n\left( \Omega \right) = C_{20}^3 = 1140.\)</p>
+<p>Gọi biến cố \(A\) : “chọn được tam giác có ba cạnh cùng màu từ tập \(X\) ”</p>
+<p>Do tam giác có ba cạnh cùng màu nên ba cạnh là đường chéo của đa giác đều 20 đỉnh</p>
+<p>(cùng màu đỏ)</p>
+<p>Giả sử đa giác đều có 20 đỉnh là \({A_1}{A_2}{A_3}...{A_{19}}{A_{20}}\)</p>
+<p>Chọn một đỉnh từ 20 đỉnh ta có \(C_{20}^1\) . Ta còn 19 đỉnh</p>
+<p>Nếu chọn \({A_1}\) thì ta phải loại \({A_2}\) và \({A_{20}}\) . Khi đó ta còn 17 đỉnh còn lại.</p>
+<p>Ta sẽ chọn 2 đỉnh từ 17 đỉnh còn lại với điều kiện 2 đỉnh này không liền kề nhau nên có \(C_{16}^2\) cách chọn</p>
+<p>Sau đó ta lần lượt chọn đỉnh ban đầu là \({A_2},{A_3},...,{A_{19}},{A_{20}}\)</p>
+<p>Trong quá trình chọn đỉnh sẽ có 3 trường hợp bị lặp lại.</p>
+<p>Khi đó: \(n\left( A \right) = \frac{{C_{20}^1.C_{16}^2}}{3} = 800\)</p>
+<p>Vậy: \(P\left( A \right) = \frac{{n\left( A \right)}}{{n\left( \Omega \right)}} = \frac{{800}}{{1140}} = \frac{{40}}{{57}}\) \( \Rightarrow a = 40,\;b = 57 \Rightarrow a + b = 40 + 57 = 97.\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <usecase>0</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text><![CDATA[97]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+  </question>
+  <question type="shortanswer">
+    <name>
+      <text><![CDATA[Q22]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Một nguồn âm đẳng hướng đặt tại điểm \(O\) có công suất truyền âm không đổi.Mức cường độ âm tại điểm \(M\) cách \(O\) một khoảng \(R\) được tính bởi công thức \({L_M} = \log \frac{k}{{{R^2}}}\) (Ben) với k là hằng số. Biết điểm \(O\) thuộc đoạn thẳng \(AB\) và mức cường độ âm tại \(A\) và \(B\) lần lượt là \({L_A} = 5\) (Ben) và \({L_B} = 7\) (Ben). Tính mức cường độ âm (Ben) tại trung điểm \(AB\) (kết quả làm tròn đến hàng phần trăm).</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[
+<p>Ta có \({L_A} &lt; {L_B} \Rightarrow OA &gt; OB\)</p>
+<p>Ta có \({L_A} = \log \frac{k}{{R_A^2}} = 5 \Rightarrow \frac{k}{{R_A^2}} = {10^5} \Rightarrow R_A^2 = \frac{k}{{{{10}^5}}} \Rightarrow {R_A} = \frac{{\sqrt k }}{{{{10}^{2,5}}}}.\)</p>
+<p>Tương tự ta có \({L_B} = \log \frac{k}{{R_B^2}} = 7 \Rightarrow \frac{k}{{R_B^2}} = {10^7} \Rightarrow R_B^2 = \frac{k}{{{{10}^7}}} \Rightarrow {R_B} = \frac{{\sqrt k }}{{{{10}^{3,5}}}}.\)</p>
+<p>Gọi \(I\) là trung điểm \(AB\) .</p>
+<p>\({R_I} = OI = OA - AI = {R_A} - \frac{{{R_A} + {R_B}}}{2} = \frac{{{R_A} - {R_B}}}{2} = \frac{{\sqrt k }}{2}\left( {\frac{1}{{{{10}^{2,5}}}} - \frac{1}{{{{10}^{3,5}}}}} \right)\) .</p>
+<p>\(\Rightarrow R_I^2 = \frac{k}{4}{\left( {\frac{1}{{{{10}^{2,5}}}} - \frac{1}{{{{10}^{3,5}}}}} \right)^2}\) .</p>
+<p>Mức cường độ âm tại trung điểm \(I\) của \(AB\) là</p>
+<p>\({L_I} = \log \frac{k}{{R_I^2}} = \log \frac{k}{{\frac{k}{4}{{\left( {\frac{1}{{{{10}^{2,5}}}} - \frac{1}{{{{10}^{3,5}}}}} \right)}^2}}} = \log \frac{4}{{{{\left( {\frac{1}{{{{10}^{2,5}}}} - \frac{1}{{{{10}^{3,5}}}}} \right)}^2}}} \approx 5,69\) .</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <usecase>0</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text><![CDATA[5,69]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text><![CDATA[5.69]]></text>
+      <feedback>
+        <text/>
+      </feedback>
+    </answer>
+  </question>
+</quiz>

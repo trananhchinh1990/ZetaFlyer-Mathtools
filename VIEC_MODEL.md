@@ -125,3 +125,9 @@ không tự đổi đáp án nhóm 2; không chép tay `old` vào fixes.yaml (d�
 ## 6. Báo cáo cuối
 Dòng `TÓM TẮT:` của onepass · số câu theo loại · đáp án điền tay (ID → giá trị → căn cứ) · danh sách A# · nhóm 2 kèm phương án A/B ·
 trạng thái từng hình (đường vẽ, đạt / để ảnh + lý do) · chỗ công cụ vướng (một dòng mỗi chỗ: hiện tượng | lệnh | đã làm | đề xuất).
+
+## 7. Xuất Moodle XML — CHỈ khi người dùng yêu cầu ("đưa đề lên Moodle", "xuất XML")
+Nguồn Word/PDF/ảnh: chạy onepass tới gói đạt (mã 0) → `python3 tools/moodle_xml.py OUT/<tên>_V2/main.tex -o DE.xml [--id 'L12.C5.*'] [--ten Q]`. Nguồn là LaTeX khác (lớp zetafly…): chép từng câu thành gói MathDB hoặc gọi `build_quiz` (docstring đầu file), không tự viết XML.
+- Máy tự in số câu theo loại, `CHÚ Ý` và `KIỂM XML: n LỖI, m CẢNH BÁO`. LỖI > 0 → sửa nguồn (câu ghi ở dòng báo), chạy lại. CẢNH BÁO `đáp án … không phải số thuần` → TLN có đáp án chữ/biểu thức: hỏi người dùng (shortanswer chỉ so khớp chữ).
+- Câu bị bỏ (không tách đủ 4 phương án/ý, thiếu đáp án, tự luận) máy liệt kê: báo người dùng, không tự thêm.
+- File người dùng đưa sẵn: `python3 tools/moodle_xml.py --kiem FILE.xml` (mẫu chuẩn: `tools/mau/moodle_mau.xml`). Chỉ giao XML + một dòng số câu theo loại; không giải thích cú pháp.

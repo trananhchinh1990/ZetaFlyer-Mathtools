@@ -1,4 +1,4 @@
-# MathDB tools — 2026-12-31 (31a)
+# MathDB tools — 2026-12-31 (31b)
 
 **Chuyển đề, mọi model: đọc `VIEC_MODEL.md` (2 trang) trước, chỉ mở SKILL/RUNBOOK/QUY_TAC khi thẻ trỏ tới.**
 
@@ -48,6 +48,7 @@ Mọi hình của gói MathDB đi qua `figflow.py` (cửa `gate` chặn khi còn
 | Vẽ tay (loại 11) | `tay.py` |
 | Ảnh minh họa | `vec_tikz.py` (loại 11 → TikZ vector) · `scene_icons.py` (icon + toán như gốc, R1–R9: `QUY_TAC_VE_HINH.md` 4.6) · `scene_tikz.py` · `imgprint.py` (+ `models/FSRCNN_x4.pb`) |
 | Record, kiểm, giao | `mathdb_convert.py` · `check_db.py` · `v3_compact.py` · `v3_slim.py` · `export_records.py` · `verify_formulas.py` · `pack.py` · `logcheck.py` · `choice_wrap.py` · `de_hoc_sinh.py` (bản đề không lời giải) · `kiem_de.py` (đề đúng toán) · `so_chep.py` (bản gõ đúng như bản gốc, cả ảnh quét) · `mathdb.sty` · `approved_features.json` |
+| **Xuất Moodle XML** (chỉ khi người dùng yêu cầu) | `moodle_xml.py GOI/main.tex -o DE.xml` (gói MathDB -> XML; `--kiem FILE.xml`; `--selftest`; mẫu `mau/moodle_mau.xml`; thẻ: `VIEC_MODEL.md` mục 7) |
 | Nhiều gói | `mathdb_index.py` · `mathdb_get.py` |
 | Đọc một câu (đề, phương án/ý, đáp án, mức độ, lời giải) | `doc_cau.py` — bộ đọc chung, công cụ mới đọc record thì dùng file này, không viết regex riêng |
 | Bản giao có cấu trúc (đáp án chỉ ở `%[answer]`) | `ban_giao.py` (pack tự gọi) |
