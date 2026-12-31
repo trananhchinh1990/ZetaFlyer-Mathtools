@@ -128,7 +128,7 @@ class Ngu:
 
 def bang(m, ngu, kho):
     """tabular -> <table class="docx-table" data-table="1">"""
-    t = m[2]
+    t = _lenh(m[2], 'mdo', lambda x: x.replace('\\\\', ' '))
     t = re.sub(r'\\(?:hline|toprule|midrule|bottomrule)(?![A-Za-z])|\\cline\{[^}]*\}', '', t)
     hang = [h for h in re.split(r'\\\\(?:\[[^\]]*\])?', t) if h.strip()]
     out = []
@@ -146,7 +146,7 @@ def bang(m, ngu, kho):
 
 _TEXT = [('textbf', lambda x: '<b>' + x + '</b>'), ('textit', lambda x: '<i>' + x + '</i>'), ('emph', lambda x: '<i>' + x + '</i>'),
          ('underline', lambda x: '<u>' + x + '</u>'), ('uline', lambda x: '<u>' + x + '</u>'), ('textsl', lambda x: '<i>' + x + '</i>'),
-         ('texttt', lambda x: x), ('textrm', lambda x: x), ('textsf', lambda x: x), ('mbox', lambda x: x), ('text', lambda x: x), ('mathrm', lambda x: x),
+         ('texttt', lambda x: x), ('textrm', lambda x: x), ('textsf', lambda x: x), ('mbox', lambda x: x), ('text', lambda x: x), ('mathrm', lambda x: x), ('mdo', lambda x: x),
          ('textsuperscript', lambda x: '<sup>' + x + '</sup>'), ('textsubscript', lambda x: '<sub>' + x + '</sub>')]
 _THAY = [(r'\\quad|\\qquad|\\,|\\;|\\:|\\ ', ' '), (r'\\textbullet(?![A-Za-z])\s*', '• '), (r'\\ldots|\\dots|\\textellipsis', '…'), (r'\\textdegree', '°'),
          (r'\\%', '%'), (r'\\_', '_'), (r'\\#', '#'), (r'\\\{', '{'), (r'\\\}', '}'), (r'\\backslash', '\\'), (r'---', '—'), (r'--', '–')]
@@ -186,7 +186,7 @@ def tex2html(s, ngu):
     def them(h): khoi.append(h); return f'\n\n{OB}{len(khoi) - 1}{CB}\n\n'
     s = re.sub(r'\\input\{([^}]*)\}', lambda m: them('<div class="media-block">' + ngu.anh('input', m[1]) + '</div>' if ngu.hinh else ''), s)
     s = re.sub(r'\\includegraphics(?:\[[^\]]*\])?\{([^}]*)\}', lambda m: them('<div class="media-block">' + ngu.anh('include', m[1]) + '</div>' if ngu.hinh else ''), s)
-    s = re.sub(r'\\begin\{(tabular\*?|longtable)\}(?:\{[^}]*\})?(.*?)\\end\{\1\}', lambda m: them(bang((None, m[1], m[2]), ngu, None)), s, flags=re.S)
+    s = re.sub(r'\\begin\{(tabular\*?|longtable|mdbang)\}(?:\{[^}]*\})?(.*?)\\end\{\1\}', lambda m: them(bang((None, m[1], m[2]), ngu, None)), s, flags=re.S)
     def ds(m):
         t = 'ul' if m[1] == 'itemize' else 'ol'
         return them(f'<{t}>' + ''.join('<li>' + ngu_inline(x.strip(), ngu, None) + '</li>' for x in re.split(r'\\item(?![A-Za-z])', m[2])[1:]) + f'</{t}>')
