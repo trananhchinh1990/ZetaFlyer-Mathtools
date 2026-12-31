@@ -1,0 +1,304 @@
+nguon: THTH
+so_hinh: 34
+tu_kho: 0
+loi:
+- hinh: FIG024
+  loai: net
+  loi: Fig 24,25 đoạn SA là hiện hay khuất?
+  truoc:
+    khai:
+      mau_hinh: oxyz
+      diem:
+        A:
+        - 0
+        - 6
+        - 5
+        C:
+        - 12
+        - 0
+        - 7
+        C':
+        - 0
+        - 0
+        - 7
+      canh: []
+      vecto: []
+      huong_truc:
+        x: duoi_trai
+        y: phai
+        z: len
+    tex: '\begin{tikzpicture}[>=Stealth,font=\footnotesize,line width=0.6pt]
+
+      \coordinate (p) at (0.150,-1.940);
+
+      \coordinate (q) at (1.810,-0.310);
+
+      \coordinate (r) at (1.810,-3.590);
+
+      \coordinate (s) at (0.150,-5.250);
+
+      \coordinate (u) at (5.100,-0.310);
+
+      \coordinate (v) at (5.100,-3.590);
+
+      \coordinate (t) at (3.440,-5.250);
+
+      \coordinate (O) at (1.810,-3.590);
+
+      \coordinate (z) at (1.810,0.000);
+
+      \coordinate (y) at (5.380,-3.590);
+
+      \coordinate (x) at (0.000,-5.400);
+
+      \coordinate (S) at (5.040,0.000);
+
+      \coordinate (A) at (4.620,-0.780);
+
+      \coordinate (B) at (2.500,-4.300);
+
+      \coordinate (C) at (0.410,-2.160);
+
+      \coordinate (a1) at (3.750,-1.770);
+
+      \coordinate (a2) at (3.240,-2.600);
+
+      \coordinate (b1) at (1.650,-3.130);
+
+      \coordinate (b2) at (0.960,-2.430);
+
+
+      \fill[gray!18] (p)--(q)--(r)--(s)--cycle; \fill[gray!18] (q)--(u)--(v)--(r)--cycle; \fill[gray!18] (s)--(r)--(v)--(t)--cycle;
+
+      \draw[->,line width=0.9pt] (O)--(z) node[left]{$z$}; \draw[->,line width=0.9pt] (O)--(y) node[below]{$y$}; \draw[->,line width=0.9pt] (O)--(x) node[below]{$x$};
+
+      \draw[cyan!75!blue,line width=0.9pt] (S)--(A)--(B)--(C);
+
+      \draw[cyan!75!blue,line width=0.9pt,->] (a1)--(a2); \draw[cyan!75!blue,line width=0.9pt,->] (b1)--(b2);
+
+      \begin{scope}[shift={(S)},rotate=55] \fill[gray!80] (0,-0.09)--(0.18,-0.17)--(0.66,-0.17)--(0.66,0.17)--(0.18,0.17)--(0,0.09)--cycle; \end{scope}
+
+      \foreach \p in {S,A,C} \filldraw[fill=white,draw=black] (\p) circle(1.5pt);
+
+      \fill[cyan!60!black] (B) circle(1.7pt);
+
+      \node[below right=-1pt] at (S){$S$}; \node[below right] at (A){$A$}; \node[below right] at (B){$B$}; \node[above right] at (C){$C$}; \node[above right=-1pt] at (O){$O$};
+
+      \end{tikzpicture}
+
+      '
+  sau:
+    tex: '\begin{tikzpicture}[>=Stealth,font=\footnotesize,line width=0.6pt]
+
+      \coordinate (p) at (0.150,-1.940);
+
+      \coordinate (q) at (1.810,-0.310);
+
+      \coordinate (r) at (1.810,-3.590);
+
+      \coordinate (s) at (0.150,-5.250);
+
+      \coordinate (u) at (5.100,-0.310);
+
+      \coordinate (v) at (5.100,-3.590);
+
+      \coordinate (t) at (3.440,-5.250);
+
+      \coordinate (O) at (1.810,-3.590);
+
+      \coordinate (z) at (1.810,0.000);
+
+      \coordinate (y) at (5.380,-3.590);
+
+      \coordinate (x) at (0.000,-5.400);
+
+      \coordinate (S) at (5.040,0.000);
+
+      \coordinate (w) at (4.873,-0.310);
+
+      \coordinate (A) at (4.620,-0.780);
+
+      \coordinate (B) at (2.500,-4.300);
+
+      \coordinate (C) at (0.410,-2.160);
+
+      \coordinate (a1) at (3.750,-1.770);
+
+      \coordinate (a2) at (3.240,-2.600);
+
+      \coordinate (b1) at (1.650,-3.130);
+
+      \coordinate (b2) at (0.960,-2.430);
+
+
+      \fill[gray!18] (p)--(q)--(r)--(s)--cycle; \fill[gray!18] (q)--(u)--(v)--(r)--cycle; \fill[gray!18] (s)--(r)--(v)--(t)--cycle;
+
+      \draw[->,line width=0.9pt] (O)--(z) node[left]{$z$}; \draw[->,line width=0.9pt] (O)--(y) node[below]{$y$}; \draw[->,line width=0.9pt] (O)--(x) node[below]{$x$};
+
+      \draw[cyan!75!blue,line width=0.9pt] (S)--(w) (A)--(B)--(C);
+
+      \draw[cyan!75!blue,line width=0.9pt,dash pattern=on 2.5pt off 1.8pt] (w)--(A);
+
+      \draw[cyan!75!blue,line width=0.9pt,->] (a1)--(a2); \draw[cyan!75!blue,line width=0.9pt,->] (b1)--(b2);
+
+      \begin{scope}[shift={(S)},rotate=55] \fill[gray!80] (0,-0.09)--(0.18,-0.17)--(0.66,-0.17)--(0.66,0.17)--(0.18,0.17)--(0,0.09)--cycle; \end{scope}
+
+      \foreach \p in {S,A,C} \filldraw[fill=white,draw=black] (\p) circle(1.5pt);
+
+      \fill[cyan!60!black] (B) circle(1.7pt);
+
+      \node[below right=-1pt] at (S){$S$}; \node[below right] at (A){$A$}; \node[below right] at (B){$B$}; \node[above right] at (C){$C$}; \node[above right=-1pt] at (O){$O$};
+
+      \end{tikzpicture}
+
+      '
+- hinh: FIG025
+  loai: net
+  loi: Fig 24,25 đoạn SA là hiện hay khuất?
+  truoc:
+    khai:
+      mau_hinh: oxyz
+      diem:
+        A:
+        - 0
+        - 6
+        - 5
+        C:
+        - 12
+        - 0
+        - 7
+        C':
+        - 0
+        - 0
+        - 7
+      canh: []
+      vecto: []
+      huong_truc:
+        x: duoi_trai
+        y: phai
+        z: len
+    tex: '\begin{tikzpicture}[>=Stealth,font=\footnotesize,line width=0.6pt]
+
+      \coordinate (p) at (0.150,-1.940);
+
+      \coordinate (q) at (1.810,-0.310);
+
+      \coordinate (r) at (1.810,-3.590);
+
+      \coordinate (s) at (0.150,-5.250);
+
+      \coordinate (u) at (5.100,-0.310);
+
+      \coordinate (v) at (5.100,-3.590);
+
+      \coordinate (t) at (3.440,-5.250);
+
+      \coordinate (O) at (1.810,-3.590);
+
+      \coordinate (z) at (1.810,0.000);
+
+      \coordinate (y) at (5.380,-3.590);
+
+      \coordinate (x) at (0.000,-5.400);
+
+      \coordinate (S) at (5.040,0.000);
+
+      \coordinate (A) at (4.620,-0.780);
+
+      \coordinate (B) at (2.500,-4.300);
+
+      \coordinate (C) at (0.410,-2.160);
+
+      \coordinate (a1) at (3.750,-1.770);
+
+      \coordinate (a2) at (3.240,-2.600);
+
+      \coordinate (b1) at (1.650,-3.130);
+
+      \coordinate (b2) at (0.960,-2.430);
+
+
+      \fill[gray!18] (p)--(q)--(r)--(s)--cycle; \fill[gray!18] (q)--(u)--(v)--(r)--cycle; \fill[gray!18] (s)--(r)--(v)--(t)--cycle;
+
+      \draw[->,line width=0.9pt] (O)--(z) node[left]{$z$}; \draw[->,line width=0.9pt] (O)--(y) node[below]{$y$}; \draw[->,line width=0.9pt] (O)--(x) node[below]{$x$};
+
+      \draw[cyan!75!blue,line width=0.9pt] (S)--(A)--(B)--(C);
+
+      \draw[cyan!75!blue,line width=0.9pt,->] (a1)--(a2); \draw[cyan!75!blue,line width=0.9pt,->] (b1)--(b2);
+
+      \begin{scope}[shift={(S)},rotate=55] \fill[gray!80] (0,-0.09)--(0.18,-0.17)--(0.66,-0.17)--(0.66,0.17)--(0.18,0.17)--(0,0.09)--cycle; \end{scope}
+
+      \foreach \p in {S,A,C} \filldraw[fill=white,draw=black] (\p) circle(1.5pt);
+
+      \fill[cyan!60!black] (B) circle(1.7pt);
+
+      \node[below right=-1pt] at (S){$S$}; \node[below right] at (A){$A$}; \node[below right] at (B){$B$}; \node[above right] at (C){$C$}; \node[above right=-1pt] at (O){$O$};
+
+      \end{tikzpicture}
+
+      '
+  sau:
+    tex: '\begin{tikzpicture}[>=Stealth,font=\footnotesize,line width=0.6pt]
+
+      \coordinate (p) at (0.150,-1.940);
+
+      \coordinate (q) at (1.810,-0.310);
+
+      \coordinate (r) at (1.810,-3.590);
+
+      \coordinate (s) at (0.150,-5.250);
+
+      \coordinate (u) at (5.100,-0.310);
+
+      \coordinate (v) at (5.100,-3.590);
+
+      \coordinate (t) at (3.440,-5.250);
+
+      \coordinate (O) at (1.810,-3.590);
+
+      \coordinate (z) at (1.810,0.000);
+
+      \coordinate (y) at (5.380,-3.590);
+
+      \coordinate (x) at (0.000,-5.400);
+
+      \coordinate (S) at (5.040,0.000);
+
+      \coordinate (w) at (4.873,-0.310);
+
+      \coordinate (A) at (4.620,-0.780);
+
+      \coordinate (B) at (2.500,-4.300);
+
+      \coordinate (C) at (0.410,-2.160);
+
+      \coordinate (a1) at (3.750,-1.770);
+
+      \coordinate (a2) at (3.240,-2.600);
+
+      \coordinate (b1) at (1.650,-3.130);
+
+      \coordinate (b2) at (0.960,-2.430);
+
+
+      \fill[gray!18] (p)--(q)--(r)--(s)--cycle; \fill[gray!18] (q)--(u)--(v)--(r)--cycle; \fill[gray!18] (s)--(r)--(v)--(t)--cycle;
+
+      \draw[->,line width=0.9pt] (O)--(z) node[left]{$z$}; \draw[->,line width=0.9pt] (O)--(y) node[below]{$y$}; \draw[->,line width=0.9pt] (O)--(x) node[below]{$x$};
+
+      \draw[cyan!75!blue,line width=0.9pt] (S)--(w) (A)--(B)--(C);
+
+      \draw[cyan!75!blue,line width=0.9pt,dash pattern=on 2.5pt off 1.8pt] (w)--(A);
+
+      \draw[cyan!75!blue,line width=0.9pt,->] (a1)--(a2); \draw[cyan!75!blue,line width=0.9pt,->] (b1)--(b2);
+
+      \begin{scope}[shift={(S)},rotate=55] \fill[gray!80] (0,-0.09)--(0.18,-0.17)--(0.66,-0.17)--(0.66,0.17)--(0.18,0.17)--(0,0.09)--cycle; \end{scope}
+
+      \foreach \p in {S,A,C} \filldraw[fill=white,draw=black] (\p) circle(1.5pt);
+
+      \fill[cyan!60!black] (B) circle(1.7pt);
+
+      \node[below right=-1pt] at (S){$S$}; \node[below right] at (A){$A$}; \node[below right] at (B){$B$}; \node[above right] at (C){$C$}; \node[above right=-1pt] at (O){$O$};
+
+      \end{tikzpicture}
+
+      '

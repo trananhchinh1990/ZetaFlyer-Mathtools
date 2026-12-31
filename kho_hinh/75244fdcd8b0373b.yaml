@@ -1,0 +1,38 @@
+dhash: 2403b11c2c7427046b0c6a0c42084608c618d65884109c308df06b0038100800
+ti_le: 1.217
+muc:
+- de: 18a5d5a03474
+  de2: 898a3edd72a1
+  nguon: THTH FIG014
+  duyet: duyet hinh, tiep tuc lam di
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[>=Stealth,font=\footnotesize,line width=0.6pt]
+
+    \coordinate (A1) at (1.190,0.000);
+
+    \coordinate (B1) at (2.962,-0.905);
+
+    \coordinate (C1) at (5.924,0.000);
+
+    \coordinate (A) at (0.000,-4.057);
+
+    \coordinate (B) at (1.781,-4.952);
+
+    \coordinate (C) at (4.743,-4.057);
+
+    \coordinate (M) at (2.371,-2.933);
+
+
+    \draw (A1)--(B1)--(C1)--cycle (A1)--(A)--(B)--(C)--(C1) (B)--(B1); \draw[dashed] (A)--(C);
+
+    \foreach \p in {A,B,C,A1,B1,C1,M} \fill[black] (\p) circle(1.3pt);
+
+    \node[above left=-2pt] at (A1){$A''$}; \node[below right=-1pt] at (B1){$B''$}; \node[above right=-2pt] at (C1){$C''$};
+
+    \node[left] at (A){$A$}; \node[below] at (B){$B$}; \node[right] at (C){$C$}; \node[right] at (M){$M$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.197:00008eb88888888888888cfe0000a199100000000028b61a0000a003b50000017b8200180002800006b206a84000007400074000001bc500000000900009000000081000000000b0000a0000000c000000000180001800000008000000000650007400000056000000000800009000000081000000000b0000b0000000b000000000180001800000009000000000650006500000057000000000800008000000081000000000c0000c0000000c000000000080001800000009000000000660006500000047000000000810008000000082000000000c0000c0000000b000000000080000e2000001b000000005c800001990000470000038a6000000004a500820018b710000000000006b2b06b8300000000000000001af9500000000000000

@@ -1,0 +1,50 @@
+dhash: 0440168016200e801ee03448e6306f30a508990cd9b84ca02c803a9018001080
+ti_le: 1.015
+muc:
+- de: c575afc73cc0
+  de2: 5e0e0520d06f
+  nguon: THTH FIG026
+  duyet: duyet hinh, tiep tuc lam di
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[>=Stealth,font=\footnotesize,line width=0.6pt]
+
+    \coordinate (S) at (2.538,0.000);
+
+    \coordinate (A) at (0.000,-4.025);
+
+    \coordinate (B) at (1.663,-6.562);
+
+    \coordinate (C) at (6.200,-4.025);
+
+    \coordinate (a) at (0.600,-3.087);
+
+    \coordinate (b) at (1.975,-4.250);
+
+    \coordinate (c) at (4.263,-1.925);
+
+    \coordinate (G) at (2.500,-3.025);
+
+    \coordinate (H) at (3.200,-3.025);
+
+    \coordinate (s) at (2.500,-4.975);
+
+    \coordinate (M) at (3.700,-5.438);
+
+
+    \draw (S)--(A)--(B)--(C)--(S)--(B) (S)--(M) (a)--(b)--(c);
+
+    \draw[dashed] (A)--(C) (A)--(M) (S)--(s) (a)--(c) (a)--(H);
+
+    \foreach \p in {S,A,B,C,a,b,c,G,H,s,M} \fill[red!80!black] (\p) circle(1.4pt);
+
+
+    \node[above] at (S){$S$}; \node[above left=-2pt] at (A){$A$}; \node[left] at (B){$B$}; \node[right] at (C){$C$}; \node[above left=-2pt] at (a){$A''$}; \node[left=3pt] at (b){$B''$}; \node[above right=-2pt]
+    at (c){$C''$};
+
+    \node[above right=-1pt] at (G){$G$}; \node[right=1pt] at (H){$H$}; \node[below=2pt] at (s){$S''$}; \node[below right=-2pt] at (M){$M$};
+
+    \end{tikzpicture}
+
+    '
+vt: 0.945:000000000aa0000000000000000000004fc800000000000000000001bbb67000000000000000000a3aa0770000000000000000480982066000000000000001b0183700750000000000000a30460900087000000000004700840c0006c50000000001b0008008207609400000000a3000c006676000a4000000570000b001d600000b400001f800009009f0000000b4000a36900180a5900000000b3047004b147b408300000000b3f00001ace50038000000002f8400000c60000a00000008b30b10000900000a000007c30002b0000c0000081006b400000066000900000565b5000000000c2018000005f6000000000001b0470004c720000000000000568403b910000000000000000aa2a910000000000000000001fa2000000000000000

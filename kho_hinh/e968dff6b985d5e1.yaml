@@ -1,0 +1,76 @@
+dhash: 0300071003080d3814f246e01fc0664087406643b7c10e200e4015c060c06040
+ti_le: 1.748
+muc:
+- de: 1e463a39006e
+  de2: 12e23fa63ee3
+  nguon: THTH FIG029
+  duyet: duyet hinh, tiep tuc lam di
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[>=Stealth,font=\footnotesize,line width=0.6pt]
+
+    \coordinate (E) at (0.000,-2.688);
+
+    \coordinate (N) at (3.250,-1.212);
+
+    \coordinate (P) at (3.600,-1.900);
+
+    \coordinate (D) at (3.413,-2.300);
+
+    \coordinate (M) at (5.400,-2.075);
+
+    \coordinate (C) at (6.062,-1.688);
+
+    \coordinate (F) at (7.037,-1.113);
+
+    \coordinate (O) at (4.112,-3.038);
+
+    \coordinate (A) at (3.425,-3.975);
+
+    \coordinate (Q) at (4.438,-3.700);
+
+    \coordinate (B) at (6.062,-3.337);
+
+    \coordinate (H) at (5.400,-4.713);
+
+    \coordinate (z) at (4.112,0.000);
+
+    \coordinate (y) at (9.113,-3.025);
+
+    \coordinate (x) at (1.238,-5.175);
+
+    \coordinate (n) at (3.725,-2.200);
+
+    \coordinate (xa) at (3.425,-3.550);
+
+    \coordinate (yb) at (6.062,-3.025);
+
+    \coordinate (zc) at (4.112,-2.138);
+
+
+    \fill[yellow!55!orange!50] (A)--(B)--(C)--(D)--cycle;
+
+    \draw[blue!40!black] (z)--(zc); \draw[->,blue!40!black] (zc)--(z); \draw[->,blue!40!black] (yb)--(y); \draw[->,blue!40!black] (xa)--(x);
+
+    \draw[dashed,blue!40!black] (O)--(zc) (O)--(yb) (O)--(xa);
+
+    \draw (A)--(B)--(C)--(D)--cycle (E)--(D)--(M)--(C)--(F)--(E) (M)--(H);
+
+    \draw[blue!40!black] (E)--(H)--(F);
+
+    \draw[blue!40!black] (N)--(n); \draw[blue!40!black,dashed] (n)--(Q);
+
+    \foreach \p in {E,N,P,D,M,C,F,A,Q,B,H} \fill[red] (\p) circle(1.7pt);
+
+
+    \node[left] at (z){}; \node[right] at (z){$z$}; \node[below] at (y){$y$}; \node[left] at (x){$x$};
+
+    \node[left] at (E){$E$}; \node[above left=-2pt] at (N){$N$}; \node[above,inner sep=3pt,xshift=3.5pt] at (P){$P$}; \node[below left=-1pt] at (D){$D$}; \node[below right=-1pt] at (M){$M$}; \node[below
+    right=-1pt] at (C){$C$}; \node[above right=-2pt] at (F){$F$};
+
+    \node[above right=-1pt] at (O){$O$}; \node[below left=-2pt] at (A){$A$}; \node[below right=-2pt] at (Q){$Q$}; \node[below right=-2pt] at (B){$B$}; \node[below] at (H){$H$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.763:00000000007400000000000000000000005300000000000000000000005300000000000000000000005300000000000000000000005300000070000000000000c05300028ed0000000000000645305b98c700000000000001869c719b6300000000000005fc639ff690000000000018c7a9dffff390000000005b988bfffffff4700000048efd9841fffffffa3000000fc4000001fffffffc000000008a100001fffffffd8888888004b40001fffffff9444444500009a001fffffff70000000000004b46ffffda9000000000000000bfffb4089000000000000001a6f50009700000000000000a301a800e300000000000006600004b3f00000000000003b0000001bc0000000000000a1000000004000000000000b30000000000000000000

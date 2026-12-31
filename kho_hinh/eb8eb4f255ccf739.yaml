@@ -1,0 +1,93 @@
+dhash: 0163004100c346cbc4f288ea8decc5e489e488d4c8d4c8ccc8c8d8e9c969a169
+ti_le: 2.305
+muc:
+- de: da540218430f
+  de2: 9149e833aad2
+  nguon: THTH FIG034
+  duyet: duyet hinh, tiep tuc lam di
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[>=Stealth,font=\footnotesize,line width=0.6pt,dummy/.style={}]
+
+    \coordinate (A) at (0.000,-1.253);
+
+    \coordinate (K) at (0.840,-1.253);
+
+    \coordinate (L) at (2.827,-1.253);
+
+    \coordinate (B) at (3.707,-1.253);
+
+    \coordinate (E) at (0.307,-2.200);
+
+    \coordinate (F) at (0.840,-2.200);
+
+    \coordinate (F2) at (2.827,-2.200);
+
+    \coordinate (E2) at (3.400,-2.200);
+
+    \coordinate (D) at (0.867,-3.933);
+
+    \coordinate (C) at (2.827,-3.933);
+
+    \coordinate (a) at (6.147,0.000);
+
+    \coordinate (b) at (9.800,0.000);
+
+    \coordinate (c) at (8.773,-1.853);
+
+    \coordinate (d) at (5.053,-1.853);
+
+    \coordinate (e) at (5.893,-4.267);
+
+    \coordinate (f) at (8.093,-4.267);
+
+    \coordinate (g) at (8.947,-2.627);
+
+    \coordinate (h) at (6.667,-2.627);
+
+    \coordinate (i) at (5.373,-2.733);
+
+    \coordinate (j) at (8.533,-2.733);
+
+    \coordinate (k) at (9.453,-1.000);
+
+    \coordinate (l) at (6.360,-1.000);
+
+    \coordinate (m) at (5.440,-1.160);
+
+    \coordinate (n) at (9.147,-1.160);
+
+    \coordinate (o) at (6.307,-3.427);
+
+    \coordinate (p) at (8.493,-3.427);
+
+
+    \fill[blue!20] (D)--($(D)!0.32!(E)$) arc(108:91:0.55)--cycle;
+
+    \draw (A)--(B)--(C)--(D)--cycle (K)--(D) (L)--(C); \draw[red] (E)--(E2);
+
+    \draw ($(K)+(-0.18,0)$)|-($(K)+(0,-0.18)$) ($(L)+(0.18,0)$)|-($(L)+(0,-0.18)$);
+
+    \foreach \p in {A,B,C,D,E,E2,K,L,F,F2} \fill[red] (\p) circle(1.1pt);
+
+
+    \node[left] at (A){$A$}; \node[above] at (K){$K$}; \node[right] at (B){$B$}; \node[left] at (E){$E$}; \node[above right=-1pt] at (F){$F$}; \node[below left=-1pt] at (D){$D$}; \node[below right=-1pt]
+    at (C){$C$};
+
+    \node[above] at ($(A)!0.5!(K)$){\scriptsize $10$}; \node[above] at ($(K)!0.5!(L)$){\scriptsize $20$}; \node[above] at ($(L)!0.5!(B)$){\scriptsize $10$}; \node[above] at ($(F)!0.5!(F2)$){\scriptsize
+    $20$}; \node[below] at ($(D)!0.5!(C)$){\scriptsize $20$};
+
+    \fill[brown!60] (l)--(k)--(g)--(f)--(e)--(i)--cycle;
+
+    \draw[blue!45!black,line width=0.9pt] (a)--(b)--(c)--(d)--cycle (d)--(e)--(f)--(c) (f)--(g)--(b) (i)--(j)--(k);
+
+    \draw[blue!45!black,line width=0.9pt,dashed] (a)--(h)--(g) (h)--(e) (i)--(l)--(k);
+
+    \draw[orange] (m)--(n)--(p); \draw[orange,dashed] (m)--(o)--(p);
+
+    \foreach \p in {m,n,o,p} \fill[blue!70] (\p) circle(1.2pt);
+
+    \end{tikzpicture}
+
+    '
+vt: 2.275:000000000000007a8888888b00000000000000900000000b00000000000000b00000000f00000000000002800000003c0000000000000740000000780000000000000a08a9aaaac83221113222000e8ffffffff7aa96668a8600383ffffffff2744000345200838ffffffff0812000317000b0bffffffff0814000328000fdffffffffc0715000538000b4ffffffff808ab779cb900098ffffffff804450005370008cffffffff701750005540006fffffffff300840005820002fffffffff000840005a00000ffffffffc000840005a00000ffffffff8000770005a00000bfffffff60007800058000008fffffff10005800057000008ffffffe00002a55586000004ffffff900000888882000000ffffff700000000000000000ffffff2000

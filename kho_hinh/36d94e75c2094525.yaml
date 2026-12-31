@@ -1,0 +1,37 @@
+dhash: 4000683071362836eabce8642de067246fa47de476e02430ec52c43644122030
+ti_le: 1.451
+muc:
+- de: 90147f01c7a8
+  de2: 9abfc8c78433
+  nguon: THTH FIG015
+  duyet: duyet hinh, tiep tuc lam di
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[x=1.6cm,y=1.6cm,>=Stealth,font=\footnotesize,line width=0.6pt]
+
+    \fill[gray!40] (0.625,1.6)--(1,1)--(2.56,1.6)--cycle; \fill[gray!75] (1,1)--(2.56,1.6)--(2.56,0.3906)--cycle;
+
+    \draw[->] (-0.6,0)--(3.6,0) node[below]{$x$}; \draw[->] (0,-0.35)--(0,2.5) node[left]{$y$};
+
+    \draw (-0.6,1.6)--(3.15,1.6) node[right,inner sep=1pt]{$y=t$}; \draw (2.56,-0.35)--(2.56,2.5);
+
+    \draw[dashed] (0,1)--(1,1)--(1,0);
+
+    \draw[line width=0.9pt] plot[domain=0.47:3.5,samples=120](\x,{1/\x});
+
+    \draw[line width=0.9pt] plot[domain=0:1.87,samples=120]({\x*\x},\x);
+
+    \draw (0.625,1.6)--(1,1)--(2.56,1.6) (1,1)--(2.56,0.3906);
+
+    \node[below left,inner sep=2pt] at (0.62,1.57){B}; \node[below right,inner sep=3pt] at (2.56,1.55){C};
+
+    \node[below,inner sep=6pt] at (0.9,1){A}; \node[below right,inner sep=3pt] at (2.56,0.37){D};
+
+    \node[below left,inner sep=2pt] at (0,0){O}; \node[below] at (1,0){$1$}; \node[left] at (0,1){$1$};
+
+    \node[right,inner sep=2pt] at (0.58,2.25){$y=\dfrac{1}{x}$}; \node[above] at (3.3,1.9){$y=\sqrt{x}$};
+
+    \end{tikzpicture}
+
+    '
+vt: 1.431:000900000000000003100000000800000000000003100000000802400000000003100000000802800000000003100000000800b0000000000310017d000800b0000000000314ab60888b88b88888888889df94000008003a00000007ef2000000008000e200006efff100000000800088004cfffff10000000080001f1afffffff100000000a00009fffffffff10000000080005ccffffffff1000000008007b01cdffffff10000000080690001bbcffff10000000084b0000005dceff1000000008c0000000005aff610000000e5000000000000688cecc000f00000000000003100000000a00000200000003100003888b88888888888889888889000800000000000003100000000800000000000003100000000800000000000003100000

@@ -1,0 +1,74 @@
+dhash: 03000100030003000300068004800da00d500b9018981756349264a044200400
+ti_le: 1.13
+muc:
+- de: dffd89bb71f9
+  de2: e6041938304d
+  nguon: THTH FIG023
+  duyet: duyet hinh, tiep tuc lam di
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[>=Stealth,font=\footnotesize,line width=0.6pt]
+
+    \coordinate (S) at (3.672,-1.500);
+
+    \coordinate (A) at (1.655,-6.586);
+
+    \coordinate (B) at (7.086,-6.534);
+
+    \coordinate (C) at (5.690,-8.621);
+
+    \coordinate (D) at (0.000,-8.638);
+
+    \coordinate (H) at (3.603,-7.569);
+
+    \coordinate (I) at (2.345,-7.948);
+
+    \coordinate (P) at (4.448,-7.983);
+
+    \coordinate (K) at (4.638,-7.569);
+
+    \coordinate (E) at (6.397,-7.569);
+
+    \coordinate (z) at (3.707,0.000);
+
+    \coordinate (y) at (8.897,-7.569);
+
+    \coordinate (x) at (2.034,-10.103);
+
+    \coordinate (q) at (2.810,-7.155);
+
+    \coordinate (r) at (4.793,-7.207);
+
+    \coordinate (a) at (2.379,-6.414);
+
+    \coordinate (b) at (4.397,-6.448);
+
+    \coordinate (c) at (4.741,-5.793);
+
+    \coordinate (d) at (2.810,-5.724);
+
+    \coordinate (M) at (4.552,-6.138);
+
+
+    \draw (S)--(B)--(C)--(D)--cycle (S)--(C);
+
+    \draw[dashed] (S)--(A)--(B) (A)--(D) (A)--(C) (B)--(D) (S)--(H);
+
+    \draw[dashed] (I)--(P)--(r)--(q)--cycle (a)--(b)--(c)--(d)--cycle (I)--(a) (P)--(b) (r)--(c) (q)--(d);
+
+    \draw[dashed,->] (S)--(z); \draw[dashed,->] (E)--(y); \draw[dashed] (H)--(E); \draw[dashed,->] (H)--(x);
+
+    \foreach \p in {A,B,C,D,S,H,I,P,K,E,M} \fill[red] (\p) circle(1pt);
+
+
+    \node[left] at (z){$z$}; \node[above] at (y){$y$}; \node[left] at (x){$x$};
+
+    \node[above left=-1pt] at (S){$S$}; \node[above left=-1pt] at (A){$A$}; \node[right] at (B){$B$}; \node[below] at (C){$C$}; \node[below left=-2pt] at (D){$D$};
+
+    \node[inner sep=1pt] at ($(H)+(-0.66,-0.02)$){$H$}; \node[below] at (I){$I$}; \node[below=1pt] at (P){$P$}; \node[below right,inner sep=2.5pt] at (K){$K$}; \node[below right=1pt] at (E){$E$}; \node[left=0pt]
+    at (M){$M$};
+
+    \end{tikzpicture}
+
+    '
+vt: 0.901:0000000000c0000000000000000000000010000000000000000000000000000000000000000000000990000000000000000000000160000000000000000000000111000000000000000000000102100000000000000000001101000000000000000000012000100000000000000000011000100000000000000000010000200000000000000000010000010000000000000000100000020000000000000001104010050000000000000014011024f6100000000000003a36668971344207b0000001101110002021100110000000000049912c410211111e0010000512516813089333330111111a0112e10103200000971000024001200360000000700000001000000470000000000000440000000000000000000000430000000000000000

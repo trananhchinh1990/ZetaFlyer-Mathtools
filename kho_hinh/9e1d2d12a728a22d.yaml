@@ -1,0 +1,46 @@
+dhash: 0c022902180650143684a6886c096c197a99ba50b2525ab2582459241d602d48
+ti_le: 1.396
+muc:
+- de: da540218430f
+  de2: 9149e833aad2
+  nguon: THTH FIG033
+  duyet: duyet hinh, tiep tuc lam di
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[>=Stealth,font=\footnotesize,line width=0.6pt]
+
+    \coordinate (a) at (0.708,0.000);
+
+    \coordinate (b) at (3.085,0.000);
+
+    \coordinate (c) at (2.415,-1.215);
+
+    \coordinate (d) at (0.000,-1.215);
+
+    \coordinate (e) at (0.550,-2.769);
+
+    \coordinate (f) at (1.981,-2.769);
+
+    \coordinate (g) at (2.523,-1.708);
+
+    \coordinate (h) at (1.065,-1.708);
+
+    \coordinate (i) at (0.196,-1.777);
+
+    \coordinate (j) at (2.269,-1.777);
+
+    \coordinate (k) at (2.865,-0.654);
+
+    \coordinate (l) at (0.846,-0.654);
+
+
+    \fill[brown!60] (l)--(k)--(g)--(f)--(e)--(i)--cycle;
+
+    \draw[blue!45!black,line width=0.9pt] (a)--(b)--(c)--(d)--cycle (d)--(e)--(f)--(c) (f)--(g)--(b) (i)--(j)--(k);
+
+    \draw[blue!45!black,line width=0.9pt,dashed] (a)--(h)--(g) (h)--(e) (i)--(l)--(k);
+
+    \end{tikzpicture}
+
+    '
+vt: 1.110:00000f88888888888888888e00008600000000000000003e0001d00000000000000000a90009500000000000000003f6002c00000000000000000af000a400799889988899988fb003b002ffffffffffffffff800b3009ffffffffffffffff204a002ffffffffffffffffe00c200affffffffffffffff800feeefffffffffffffffff500e00bfffffffffffffffff000924fffffffffffffffffa00058cfffffffffffffffff70000dffffffffffffffffff10000afffffffffffffffffb000006fffffffffffffffff4000000ffffffffffffffffc0000000bfffffffffffffff500000007ffffffffffffffd000000001ffffffffffffff6000000000cffffffffffffe00000000007ffffffffffff700000000001ffffffffffff00000000
