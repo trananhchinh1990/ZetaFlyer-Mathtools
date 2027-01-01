@@ -1,0 +1,117 @@
+dhash: 2c919324f4aaf5acb4e46cd2f5acb62d759275a0b625e8b4759ab72cf4aa71aa
+ti_le: 1.132
+muc:
+- de: 9451fdf38c68
+  de2: b38e57e71df0
+  nguon: L12_C6_CD18 FIG024
+  duyet: Ok duyet hinh
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[text={rgb,255:red,23;green,54;blue,93},line join=round,inner sep=0pt,scale=1.0,transform shape]
+
+    \node at (-0.45,0.3) {\scriptsize\bfseries Hàng};
+
+    \node at (0.4,0.3) {\footnotesize\bfseries 0};
+
+    \node at (1.2000000000000002,0.3) {\footnotesize\bfseries 1};
+
+    \node at (2.0,0.3) {\footnotesize\bfseries 2};
+
+    \node at (2.8000000000000003,0.3) {\footnotesize\bfseries 3};
+
+    \node at (-0.4,-0.4) {\footnotesize\bfseries 0};
+
+    \fill[fill={rgb,255:red,220;green,235;blue,250}] (0.0,0.0) rectangle (0.8,-0.8);
+
+    \node[text={rgb,255:red,198;green,40;blue,40}] at (0.4,-0.29000000000000004) {\fontspec{DejaVu Sans}\selectfont ♥};\node at (0.4,-0.62) {\tiny\bfseries Cơ};
+
+    \fill[fill={rgb,255:red,253;green,240;blue,191}] (0.8,0.0) rectangle (1.6,-0.8);
+
+    \node[text={rgb,255:red,198;green,40;blue,40}] at (1.2000000000000002,-0.29000000000000004) {\fontspec{DejaVu Sans}\selectfont ♦};\node at (1.2000000000000002,-0.62) {\tiny\bfseries Rô};
+
+    \fill[fill={rgb,255:red,240;green,225;blue,250}] (1.6,0.0) rectangle (2.4000000000000004,-0.8);
+
+    \node[text={rgb,255:red,23;green,54;blue,93}] at (2.0,-0.29000000000000004) {\fontspec{DejaVu Sans}\selectfont ♣};\node at (2.0,-0.62) {\tiny\bfseries Chuồn};
+
+    \fill[fill={rgb,255:red,221;green,242;blue,227}] (2.4000000000000004,0.0) rectangle (3.2,-0.8);
+
+    \node[text={rgb,255:red,23;green,54;blue,93}] at (2.8000000000000003,-0.29000000000000004) {\fontspec{DejaVu Sans}\selectfont ♠};\node at (2.8000000000000003,-0.62) {\tiny\bfseries Bích};
+
+    \node at (-0.4,-1.2000000000000002) {\footnotesize\bfseries 1};
+
+    \fill[fill={rgb,255:red,253;green,240;blue,191}] (0.0,-0.8) rectangle (0.8,-1.6);
+
+    \node[text={rgb,255:red,198;green,40;blue,40}] at (0.4,-1.09) {\fontspec{DejaVu Sans}\selectfont ♦};\node at (0.4,-1.4200000000000002) {\tiny\bfseries Rô};
+
+    \fill[fill={rgb,255:red,240;green,225;blue,250}] (0.8,-0.8) rectangle (1.6,-1.6);
+
+    \node[text={rgb,255:red,23;green,54;blue,93}] at (1.2000000000000002,-1.09) {\fontspec{DejaVu Sans}\selectfont ♣};\node at (1.2000000000000002,-1.4200000000000002) {\tiny\bfseries Chuồn};
+
+    \fill[fill={rgb,255:red,221;green,242;blue,227}] (1.6,-0.8) rectangle (2.4000000000000004,-1.6);
+
+    \node[text={rgb,255:red,23;green,54;blue,93}] at (2.0,-1.09) {\fontspec{DejaVu Sans}\selectfont ♠};\node at (2.0,-1.4200000000000002) {\tiny\bfseries Bích};
+
+    \fill[fill={rgb,255:red,220;green,235;blue,250}] (2.4000000000000004,-0.8) rectangle (3.2,-1.6);
+
+    \node[text={rgb,255:red,198;green,40;blue,40}] at (2.8000000000000003,-1.09) {\fontspec{DejaVu Sans}\selectfont ♥};\node at (2.8000000000000003,-1.4200000000000002) {\tiny\bfseries Cơ};
+
+    \node at (-0.4,-2.0) {\footnotesize\bfseries 2};
+
+    \fill[fill={rgb,255:red,240;green,225;blue,250}] (0.0,-1.6) rectangle (0.8,-2.4000000000000004);
+
+    \node[text={rgb,255:red,23;green,54;blue,93}] at (0.4,-1.89) {\fontspec{DejaVu Sans}\selectfont ♣};\node at (0.4,-2.22) {\tiny\bfseries Chuồn};
+
+    \fill[fill={rgb,255:red,221;green,242;blue,227}] (0.8,-1.6) rectangle (1.6,-2.4000000000000004);
+
+    \node[text={rgb,255:red,23;green,54;blue,93}] at (1.2000000000000002,-1.89) {\fontspec{DejaVu Sans}\selectfont ♠};\node at (1.2000000000000002,-2.22) {\tiny\bfseries Bích};
+
+    \fill[fill={rgb,255:red,220;green,235;blue,250}] (1.6,-1.6) rectangle (2.4000000000000004,-2.4000000000000004);
+
+    \node[text={rgb,255:red,198;green,40;blue,40}] at (2.0,-1.89) {\fontspec{DejaVu Sans}\selectfont ♥};\node at (2.0,-2.22) {\tiny\bfseries Cơ};
+
+    \fill[fill={rgb,255:red,253;green,240;blue,191}] (2.4000000000000004,-1.6) rectangle (3.2,-2.4000000000000004);
+
+    \node[text={rgb,255:red,198;green,40;blue,40}] at (2.8000000000000003,-1.89) {\fontspec{DejaVu Sans}\selectfont ♦};\node at (2.8000000000000003,-2.22) {\tiny\bfseries Rô};
+
+    \node at (-0.4,-2.8000000000000003) {\footnotesize\bfseries 3};
+
+    \fill[fill={rgb,255:red,221;green,242;blue,227}] (0.0,-2.4000000000000004) rectangle (0.8,-3.2);
+
+    \node[text={rgb,255:red,23;green,54;blue,93}] at (0.4,-2.6900000000000004) {\fontspec{DejaVu Sans}\selectfont ♠};\node at (0.4,-3.0200000000000005) {\tiny\bfseries Bích};
+
+    \fill[fill={rgb,255:red,220;green,235;blue,250}] (0.8,-2.4000000000000004) rectangle (1.6,-3.2);
+
+    \node[text={rgb,255:red,198;green,40;blue,40}] at (1.2000000000000002,-2.6900000000000004) {\fontspec{DejaVu Sans}\selectfont ♥};\node at (1.2000000000000002,-3.0200000000000005) {\tiny\bfseries Cơ};
+
+    \fill[fill={rgb,255:red,253;green,240;blue,191}] (1.6,-2.4000000000000004) rectangle (2.4000000000000004,-3.2);
+
+    \node[text={rgb,255:red,198;green,40;blue,40}] at (2.0,-2.6900000000000004) {\fontspec{DejaVu Sans}\selectfont ♦};\node at (2.0,-3.0200000000000005) {\tiny\bfseries Rô};
+
+    \fill[fill={rgb,255:red,240;green,225;blue,250}] (2.4000000000000004,-2.4000000000000004) rectangle (3.2,-3.2);
+
+    \node[text={rgb,255:red,23;green,54;blue,93}] at (2.8000000000000003,-2.6900000000000004) {\fontspec{DejaVu Sans}\selectfont ♣};\node at (2.8000000000000003,-3.0200000000000005) {\tiny\bfseries Chuồn};
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (0,0.0)--(3.2,0.0);
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (0,-0.8)--(3.2,-0.8);
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (0,-1.6)--(3.2,-1.6);
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (0,-2.4000000000000004)--(3.2,-2.4000000000000004);
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (0,-3.2)--(3.2,-3.2);
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (0.0,0)--(0.0,-3.2);
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (0.8,0)--(0.8,-3.2);
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (1.6,0)--(1.6,-3.2);
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (2.4000000000000004,0)--(2.4000000000000004,-3.2);
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (3.2,0)--(3.2,-3.2);
+
+    \end{tikzpicture}%
+
+    '
+vt: 1.130:b8888bb8888bb8888bb8888b800008800008800008800008800008800008800008800008800008800008800008800008800008800008800008800008b8888bb8888bb8888bb8888bb8888bb8888bb8888bb8888b800008800008800008800008800008800008800008800008800008800008800008800008800008800008800008800008b8888bb8888bb8888bb8888bb8888bb8888bb8888bb8888b800008800008800008800008800008800008800008800008800008800008800008800008800008800008800008800008b8888bb8888bb8888bb8888bb8888bb8888bb8888bb8888b800008800008800008800008800008800008800008800008800008800008800008800008800008800008800008800008b8888bb8888bb8888bb8888b

@@ -1,0 +1,81 @@
+dhash: 0000088d898cb676b232b222b2763276b232b232a2763276b232b322b2773232
+ti_le: 1.134
+muc:
+- de: d7d203955253
+  de2: 75e146c75811
+  nguon: L12_C6_CD18 FIG004
+  duyet: Ok duyet hinh
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[text={rgb,255:red,23;green,54;blue,93},line join=round,inner sep=0pt,scale=1.0,transform shape]
+
+    \node at (-0.45,0.3) {\scriptsize\bfseries Ngày};
+
+    \node at (0.4,0.3) {\footnotesize\bfseries 0};
+
+    \node at (1.2000000000000002,0.3) {\footnotesize\bfseries 1};
+
+    \node at (2.0,0.3) {\footnotesize\bfseries 2};
+
+    \node at (-0.4,-0.4) {\footnotesize\bfseries 0};
+
+    \fill[fill={rgb,255:red,220;green,235;blue,250}] (0.0,0.0) rectangle (0.8,-0.8);
+
+    \node at (0.4,-0.4) {\scriptsize\bfseries NV A};
+
+    \fill[fill={rgb,255:red,253;green,240;blue,191}] (0.8,0.0) rectangle (1.6,-0.8);
+
+    \node at (1.2000000000000002,-0.4) {\scriptsize\bfseries NV B};
+
+    \fill[fill={rgb,255:red,240;green,225;blue,250}] (1.6,0.0) rectangle (2.4000000000000004,-0.8);
+
+    \node at (2.0,-0.4) {\scriptsize\bfseries NV C};
+
+    \node at (-0.4,-1.2000000000000002) {\footnotesize\bfseries 1};
+
+    \fill[fill={rgb,255:red,253;green,240;blue,191}] (0.0,-0.8) rectangle (0.8,-1.6);
+
+    \node at (0.4,-1.2000000000000002) {\scriptsize\bfseries NV B};
+
+    \fill[fill={rgb,255:red,240;green,225;blue,250}] (0.8,-0.8) rectangle (1.6,-1.6);
+
+    \node at (1.2000000000000002,-1.2000000000000002) {\scriptsize\bfseries NV C};
+
+    \fill[fill={rgb,255:red,220;green,235;blue,250}] (1.6,-0.8) rectangle (2.4000000000000004,-1.6);
+
+    \node at (2.0,-1.2000000000000002) {\scriptsize\bfseries NV A};
+
+    \node at (-0.4,-2.0) {\footnotesize\bfseries 2};
+
+    \fill[fill={rgb,255:red,240;green,225;blue,250}] (0.0,-1.6) rectangle (0.8,-2.4000000000000004);
+
+    \node at (0.4,-2.0) {\scriptsize\bfseries NV C};
+
+    \fill[fill={rgb,255:red,220;green,235;blue,250}] (0.8,-1.6) rectangle (1.6,-2.4000000000000004);
+
+    \node at (1.2000000000000002,-2.0) {\scriptsize\bfseries NV A};
+
+    \fill[fill={rgb,255:red,253;green,240;blue,191}] (1.6,-1.6) rectangle (2.4000000000000004,-2.4000000000000004);
+
+    \node at (2.0,-2.0) {\scriptsize\bfseries NV B};
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (0,0.0)--(2.4000000000000004,0.0);
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (0,-0.8)--(2.4000000000000004,-0.8);
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (0,-1.6)--(2.4000000000000004,-1.6);
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (0,-2.4000000000000004)--(2.4000000000000004,-2.4000000000000004);
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (0.0,0)--(0.0,-2.4000000000000004);
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (0.8,0)--(0.8,-2.4000000000000004);
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (1.6,0)--(1.6,-2.4000000000000004);
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (2.4000000000000004,0)--(2.4000000000000004,-2.4000000000000004);
+
+    \end{tikzpicture}%
+
+    '
+vt: 1.132:d999999cc999999cc999999d900000088000000880000009c4645008a4655008b4644009ffedb008ffeea008fffd9009ff9f6008ff8f5008fd9f2009c4440008b4450008b3340009900000088000000880000009c888888bb888888bb888888cc888888bb888888bb888888c900000088000000880000009d5757008b5755008b5756009ffedb008fffd9008ffed9009ff9f5008fe8f3008fe8f4009c3330008b2230008b2340009900000088000000880000009c888888bb888888bb888888cc888888bb888888bb888888c900000088000000880000009c5846008b6856008b6856009ffed9008ffdda008ffed9009ff8f3008ff8f5008ff8f3009c2330008b3330008b3330009900000088000000880000009ebbbbbbddbbbbbbddbbbbbbe

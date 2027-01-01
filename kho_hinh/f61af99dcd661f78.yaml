@@ -1,0 +1,126 @@
+dhash: 24919224962c70a4b264f4ac6c9af26cb66c6c9a75e4b264f4a17c9a1ca023c2
+ti_le: 1.239
+muc:
+- de: 0149082651b4
+  de2: 1a0cc1d7649b
+  nguon: L12_C6_CD18 FIG040
+  duyet: Ok duyet hinh
+  loai: tex
+  duong: tay
+  tex: '\begin{tikzpicture}[text={rgb,255:red,23;green,54;blue,93},line join=round,inner sep=0pt,scale=1.0,transform shape]
+
+    \node at (-0.45,0.3) {\scriptsize\bfseries Hàng};
+
+    \node at (0.4,0.3) {\footnotesize\bfseries 0};
+
+    \node at (1.2000000000000002,0.3) {\footnotesize\bfseries 1};
+
+    \node at (2.0,0.3) {\footnotesize\bfseries 2};
+
+    \node at (2.8000000000000003,0.3) {\footnotesize\bfseries 3};
+
+    \node at (-0.4,-0.4) {\footnotesize\bfseries 0};
+
+    \fill[fill={rgb,255:red,220;green,235;blue,250}] (0.0,0.0) rectangle (0.8,-0.8);
+
+    \filldraw[fill={rgb,255:red,21;green,101;blue,192},draw={rgb,255:red,15;green,75;blue,144},line width=0.4pt] (0.26,-0.43000000000000005) rectangle (0.54,-0.15000000000000002);
+
+    \node at (0.4,-0.62) {\scriptsize\bfseries V};
+
+    \fill[fill={rgb,255:red,253;green,240;blue,191}] (0.8,0.0) rectangle (1.6,-0.8);
+
+    \filldraw[fill={rgb,255:red,230;green,168;blue,23},draw={rgb,255:red,172;green,126;blue,17},line width=0.4pt] (1.2000000000000002,-0.29000000000000004) circle (0.16);
+
+    \node at (1.2000000000000002,-0.62) {\scriptsize\bfseries C};
+
+    \fill[fill={rgb,255:red,240;green,225;blue,250}] (1.6,0.0) rectangle (2.4000000000000004,-0.8);
+
+    \filldraw[fill={rgb,255:red,142;green,68;blue,173},draw={rgb,255:red,106;green,51;blue,129},line width=0.4pt] (2.0,-0.11000000000000004)--(2.17,-0.29000000000000004)--(2.0,-0.47000000000000003)--(1.83,-0.29000000000000004)--cycle;
+
+    \node at (2.0,-0.62) {\scriptsize\bfseries R};
+
+    \fill[fill={rgb,255:red,221;green,242;blue,227}] (2.4000000000000004,0.0) rectangle (3.2,-0.8);
+
+    \filldraw[fill={rgb,255:red,18;green,132;blue,79},draw={rgb,255:red,13;green,99;blue,59},line width=0.4pt] (2.8000000000000003,-0.11000000000000004)--(2.9800000000000004,-0.42000000000000004)--(2.62,-0.42000000000000004)--cycle;
+
+    \node at (2.8000000000000003,-0.62) {\scriptsize\bfseries T};
+
+    \node at (-0.4,-1.2000000000000002) {\footnotesize\bfseries 1};
+
+    \fill[fill={rgb,255:red,253;green,240;blue,191}] (0.0,-0.8) rectangle (0.8,-1.6);
+
+    \filldraw[fill={rgb,255:red,230;green,168;blue,23},draw={rgb,255:red,172;green,126;blue,17},line width=0.4pt] (0.4,-1.09) circle (0.16);
+
+    \node at (0.4,-1.4200000000000002) {\scriptsize\bfseries C};
+
+    \fill[fill={rgb,255:red,240;green,225;blue,250}] (0.8,-0.8) rectangle (1.6,-1.6);
+
+    \filldraw[fill={rgb,255:red,142;green,68;blue,173},draw={rgb,255:red,106;green,51;blue,129},line width=0.4pt] (1.2000000000000002,-0.9100000000000001)--(1.37,-1.09)--(1.2000000000000002,-1.27)--(1.0300000000000002,-1.09)--cycle;
+
+    \node at (1.2000000000000002,-1.4200000000000002) {\scriptsize\bfseries R};
+
+    \fill[fill={rgb,255:red,221;green,242;blue,227}] (1.6,-0.8) rectangle (2.4000000000000004,-1.6);
+
+    \filldraw[fill={rgb,255:red,18;green,132;blue,79},draw={rgb,255:red,13;green,99;blue,59},line width=0.4pt] (2.0,-0.9100000000000001)--(2.18,-1.2200000000000002)--(1.82,-1.2200000000000002)--cycle;
+
+    \node at (2.0,-1.4200000000000002) {\scriptsize\bfseries T};
+
+    \fill[fill={rgb,255:red,220;green,235;blue,250}] (2.4000000000000004,-0.8) rectangle (3.2,-1.6);
+
+    \filldraw[fill={rgb,255:red,21;green,101;blue,192},draw={rgb,255:red,15;green,75;blue,144},line width=0.4pt] (2.66,-1.23) rectangle (2.9400000000000004,-0.9500000000000001);
+
+    \node at (2.8000000000000003,-1.4200000000000002) {\scriptsize\bfseries V};
+
+    \node at (-0.4,-2.0) {\footnotesize\bfseries 2};
+
+    \fill[fill={rgb,255:red,240;green,225;blue,250}] (0.0,-1.6) rectangle (0.8,-2.4000000000000004);
+
+    \filldraw[fill={rgb,255:red,142;green,68;blue,173},draw={rgb,255:red,106;green,51;blue,129},line width=0.4pt] (0.4,-1.71)--(0.5700000000000001,-1.89)--(0.4,-2.07)--(0.23,-1.89)--cycle;
+
+    \node at (0.4,-2.22) {\scriptsize\bfseries R};
+
+    \fill[fill={rgb,255:red,221;green,242;blue,227}] (0.8,-1.6) rectangle (1.6,-2.4000000000000004);
+
+    \filldraw[fill={rgb,255:red,18;green,132;blue,79},draw={rgb,255:red,13;green,99;blue,59},line width=0.4pt] (1.2000000000000002,-1.71)--(1.3800000000000001,-2.02)--(1.0200000000000002,-2.02)--cycle;
+
+    \node at (1.2000000000000002,-2.22) {\scriptsize\bfseries T};
+
+    \fill[fill={rgb,255:red,220;green,235;blue,250}] (1.6,-1.6) rectangle (2.4000000000000004,-2.4000000000000004);
+
+    \filldraw[fill={rgb,255:red,21;green,101;blue,192},draw={rgb,255:red,15;green,75;blue,144},line width=0.4pt] (1.8599999999999999,-2.03) rectangle (2.14,-1.75);
+
+    \node at (2.0,-2.22) {\scriptsize\bfseries V};
+
+    \fill[fill={rgb,255:red,253;green,240;blue,191}] (2.4000000000000004,-1.6) rectangle (3.2,-2.4000000000000004);
+
+    \filldraw[fill={rgb,255:red,230;green,168;blue,23},draw={rgb,255:red,172;green,126;blue,17},line width=0.4pt] (2.8000000000000003,-1.89) circle (0.16);
+
+    \node at (2.8000000000000003,-2.22) {\scriptsize\bfseries C};
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (0,0.0)--(3.2,0.0);
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (0,-0.8)--(3.2,-0.8);
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (0,-1.6)--(3.2,-1.6);
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (0,-2.4000000000000004)--(3.2,-2.4000000000000004);
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (0.0,0)--(0.0,-2.4000000000000004);
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (0.8,0)--(0.8,-2.4000000000000004);
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (1.6,0)--(1.6,-2.4000000000000004);
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (2.4000000000000004,0)--(2.4000000000000004,-2.4000000000000004);
+
+    \draw[draw={rgb,255:red,23;green,54;blue,93},line width=0.8pt] (3.2,0)--(3.2,-2.4000000000000004);
+
+    \draw[->,draw={rgb,255:red,178;green,58;blue,54},line width=1pt] (0.15,-2.7)--(0.65,-2.7);\node[text={rgb,255:red,178;green,58;blue,54}] at (1.6,-2.7) {\scriptsize\bfseries Hai mép ghép};\draw[->,draw={rgb,255:red,178;green,58;blue,54},line
+    width=1pt] (3.0500000000000003,-2.7)--(2.5500000000000003,-2.7);
+
+    \node at (1.6,-3.1) {\footnotesize Cột cuối giáp cột đầu};
+
+    \end{tikzpicture}%
+
+    '
+vt: 1.325:c8888cc8888cc8998cc8a98c80000880000880cc0880980880000880000887ff6880ff0880000880000882ff2887ff68800008800008804408848848800008800008800008800008b8888bb8888bb8888bb8888bb8888bb8888bb8988bb8888b80000880cc0880980880000880000886ff7880ff0880000880000882ff2887ff68800008800008804408848848800008800008800008800008800008b8888bb8888bb8888bb8888bb8888bb8898bb8888bb8888b80bc0880890880000880000886ff7880ff0880000880000881ef3886ff78800008800008804408848848800008800008800008800008800008800008b8888bb8888bb8888bb8888b66666666666666666666666600166ab0000000000ba6610000188bc0000000000cb88100
