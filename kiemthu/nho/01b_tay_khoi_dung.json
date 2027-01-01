@@ -1,0 +1,6 @@
+{
+ "ham": "taylint",
+ "mo_ta": "[01b] hình chóp vẽ tay đúng: không báo",
+ "vao": "%[kiem: khoi S.ABCD]\n%[kiem: A B song_song D C]\n%[kiem: M trung_diem S C]\n\\begin{tikzpicture}\n\\coordinate (A) at (1.5,1.2); \\coordinate (B) at (0,0); \\coordinate (C) at (3.6,0); \\coordinate (D) at ($(A)+(C)-(B)$); \\coordinate (S) at (1.9,4); \\coordinate (M) at ($(S)!0.5!(C)$);\n\\draw (S)--(B)--(C)--(S)--(D)--(C);\n\\draw[dashed] (B)--(A)--(D) (S)--(A);\n\\node[left] at (A){$A$}; \\node[left] at (B){$B$}; \\node[right] at (C){$C$}; \\node[right] at (D){$D$}; \\node[above] at (S){$S$}; \\node[right] at (M){$M$};\n\\end{tikzpicture}",
+ "ra": []
+}

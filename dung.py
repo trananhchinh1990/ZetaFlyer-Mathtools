@@ -785,7 +785,7 @@ def cmd_goi_y(pkg, cfg, docx):
         ma, da, d = de[f]; k = kt.get(f, {})
         if r['kieu'] == 'ngoai': ngoai.append(f"{f} ({ma}{r['them']})"); ghi(f, None, r['note'], f'python3 tools/g0_dan.py {pkg} {f} --cfg {cfg}' if r.get('g0') else None); continue
         if r['kieu'] == 'anh': bo.append(f'{f}: loại 10 (hoặc 7/8/9) — ảnh chụp / tranh màu'); ghi(f, None, r['note']); continue
-        ghi(f, 'dung'); mau = r['mau']
+        ghi(f, 'dung'); mau = r['mau']; ghi_thu(cfg, f, mau)
         print(f'\n{f} · {ma} · in {k.get("rong_pt", "?")}×{k.get("cao_pt", "?")} pt · gợi ý mẫu: {mau}\n  ĐỀ: {d[:420]}')
         if mau == 'oxyz':   # [10a] máy điền sẵn tọa độ + khối từ đề (khoi_de.py); model chỉ xem lại
             import khoi_de; kh_, con_ = khoi_de.khung_oxyz(d, da or '')
@@ -842,6 +842,14 @@ def goc_sai(v, qa):
     return dict(goc_sai=str(v['goc_sai'])) if v.get('goc_sai') else {}
 
 
+def ghi_thu(cfg, f, mau, kq=None):
+    """[01b] CFG/thu_dung.yaml: hình nào máy thấy CÓ MẪU, đã thử dựng chưa, kết quả. loai_hinh đọc để chặn vẽ tay khi chưa thử."""
+    p = cfg / 'thu_dung.yaml'; d = (yaml.safe_load(p.read_text(encoding='utf-8')) or {}) if p.exists() else {}
+    cu = d.get(f) or {}; moi = {'mau': mau if mau != 'ngoai_mau' else cu.get('mau', mau), 'ket_qua': kq or cu.get('ket_qua')}
+    if moi == cu: return
+    d[f] = moi; p.write_text('# máy ghi (dung.py), không sửa tay: hình có mẫu dựng theo đề và kết quả lần thử cuối\n' + yaml.safe_dump(d, allow_unicode=True, sort_keys=True, width=200), encoding='utf-8')
+
+
 def cmd_ve(pkg, cfg, figs):
     import cfg_yaml; os.environ['MATHDB_CFG'] = str(cfg.resolve()); plan = cfg_yaml.doc(cfg / 'dung.yaml')
     kt = kich_thuoc(pkg, cfg); de = de_bai(pkg); kqs = {}; hong = []
@@ -849,7 +857,7 @@ def cmd_ve(pkg, cfg, figs):
         v = plan.get(f) or die(f'{f}: chưa khai trong dung.yaml'); QA.clear()
         if v.get('ke_thua') and not v.get('mau_hinh'): v['mau_hinh'] = 'phang'
         print(f'{f} [{v.get("mau_hinh")}]')
-        if v.get('mau_hinh') == 'ngoai_mau': print(f'  NGOÀI MẪU ({v.get("ly_do", "thiếu ly_do")}) -> chờ model mạnh/người dùng vẽ'); kqs[f] = dict(trang_thai='cho_ve', ly_do=v.get('ly_do')); continue
+        if v.get('mau_hinh') == 'ngoai_mau': print(f'  NGOÀI MẪU ({v.get("ly_do", "thiếu ly_do")}) -> chờ model mạnh/người dùng vẽ'); kqs[f] = dict(trang_thai='cho_ve', ly_do=v.get('ly_do')); ghi_thu(cfg, f, 'ngoai_mau', 'KHÔNG KHAI ĐƯỢC: ' + str(v['ly_do']) if v.get('ly_do') else None); continue
         if re.search(r'…|\["a", "b"\]|\["x", "y"\]', json.dumps(v, ensure_ascii=False)): die(f'{f}: dung.yaml còn chỗ chưa điền (dấu …, [a, b], [x, y]) — điền số liệu của ĐỀ')
         if v.get('mau_hinh') not in MAU: die(f'{f}: mau_hinh phải là {" | ".join(MAU)} | ngoai_mau')
         import kho_hinh; goc_v = v; v = {k: x for k, x in v.items() if k not in kho_hinh.PHU}   # [25c]
@@ -863,10 +871,12 @@ def cmd_ve(pkg, cfg, figs):
                 kqs[f] = dict(trang_thai='dat', mau=v['mau_hinh'], qa=list(QA), **dau(tex), **goc_sai(v, QA)); print(f'  ĐẠT (kho, đã duyệt) -> fig/{f}.tex'); continue
         if v['mau_hinh'] in ('phang', 'khoi_tron'):                                    # [24c] chạy lô: hình phang lỗi không dừng cả lô
             try: tex = mau_phang(pkg, f, v, kt, de)
-            except SystemExit as e: print(f'  CHƯA ĐẠT — {str(e).removeprefix("dung: ")}'); hong.append(f); kqs[f] = dict(trang_thai='loi', mau=v['mau_hinh'], qa=list(QA)); continue
-        else: tex = MAU[v['mau_hinh']](pkg, f, v, kt, de)
+            except SystemExit as e: print(f'  CHƯA ĐẠT — {str(e).removeprefix("dung: ")}'); hong.append(f); kqs[f] = dict(trang_thai='loi', mau=v['mau_hinh'], qa=list(QA)); ghi_thu(cfg, f, v['mau_hinh'], 'LỖI: ' + str(e)[:200]); continue
+        else:
+            try: tex = MAU[v['mau_hinh']](pkg, f, v, kt, de)
+            except SystemExit as e: ghi_thu(cfg, f, v['mau_hinh'], 'LỖI: ' + str(e)[:200]); raise      # khai sai cú pháp (lỗi khác) không tính là đã thử
         (pkg / 'fig').mkdir(exist_ok=True); (pkg / 'fig' / f'{f}.tex').write_text(tex, encoding='utf-8')
-        so_sanh(pkg, f, kt); kqs[f] = dict(trang_thai='dat', mau=v['mau_hinh'], qa=list(QA), **dau(tex), **goc_sai(v, QA)); print(f'  ĐẠT -> fig/{f}.tex · xem QA/dung/SO_SANH_{f}.png')
+        so_sanh(pkg, f, kt); kqs[f] = dict(trang_thai='dat', mau=v['mau_hinh'], qa=list(QA), **dau(tex), **goc_sai(v, QA)); ghi_thu(cfg, f, v['mau_hinh'], 'DỰNG ĐƯỢC'); print(f'  ĐẠT -> fig/{f}.tex · xem QA/dung/SO_SANH_{f}.png')
     (pkg / 'QA' / 'dung').mkdir(parents=True, exist_ok=True); kp = pkg / 'QA' / 'dung' / 'ket_qua.yaml'
     cu = (yaml.safe_load(kp.read_text(encoding='utf-8')) or {}) if kp.exists() else {}; cu.update(kqs)
     kp.write_text(yaml.safe_dump(cu, allow_unicode=True, sort_keys=True), encoding='utf-8')

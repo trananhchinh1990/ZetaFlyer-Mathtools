@@ -187,6 +187,12 @@ def quan_he(text, kh=None):
     t = _phang(text); qh, dung_, da = [], [], set()
     def them(r):
         if r not in qh: qh.append(r)
+    for m in re.finditer(r"((?:" + TEN + r"\s*(?:,|;|và)\s*)+" + TEN + r")\s+(?:lần\s+lượt\s+|theo\s+thứ\s+tự\s+)(?:là\s+)?trung\s+điểm\s+(?:của\s+)?(?:các\s+)?(?:đoạn\s+(?:thẳng\s+)?|cạnh\s+)?((?:" + TEN + r"){2}(?:\s*(?:,|;|và)\s*(?:" + TEN + r"){2})+)", t, re.I):
+        a_, b_ = _dinh(m.group(1)), _dinh(m.group(2))          # [01b] "M, N lần lượt là trung điểm của AB, CD": ghép từng cặp (trước: N bị ghép với AB)
+        for i, x in enumerate(a_[-(len(b_) // 2):] if len(b_) <= 2 * len(a_) else []):
+            them(f'{x} trung_diem {b_[2 * i]} {b_[2 * i + 1]}')
+            if x not in da: dung_.append({'ten': x, 'trung_diem': b_[2 * i:2 * i + 2]}); da.add(x)
+        t = t.replace(m.group(0), ' ' * len(m.group(0)))
     for m in re.finditer(_D1 + r"\s+(?:là|lần lượt là)\s+trung\s+điểm\s+(?:của\s+)?(?:đoạn\s+(?:thẳng\s+)?|cạnh\s+)?" + _DS, t, re.I):
         d = _dinh(m.group(2))
         if len(d) == 2:

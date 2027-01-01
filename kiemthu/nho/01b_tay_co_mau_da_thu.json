@@ -1,0 +1,20 @@
+{
+ "ham": "loai_cu",
+ "mo_ta": "[01b] đã thử, lý do riêng: cho qua kèm QA",
+ "vao": {
+  "f": "FIG001",
+  "plan": {
+   "cat": "tay",
+   "file": "tay/FIG001.tex",
+   "giu_loai_cu": "bản dựng thiếu tiệm cận xiên y = x + 1"
+  },
+  "dx": {
+   "thu": "DỰNG ĐƯỢC",
+   "mau": "do_thi"
+  }
+ },
+ "ra": [
+  "QA",
+  "FIG001 VẼ TAY DÙ CÓ MẪU `do_thi` (DỰNG ĐƯỢC): bản dựng thiếu tiệm cận xiên y = x + 1"
+ ]
+}

@@ -14,7 +14,7 @@ import re
 import sys
 
 T = pathlib.Path(__file__).resolve().parent
-DOCS = ['VIEC_MODEL.md', 'SKILL_LATEX_MATH_DATABASE_WORD_MATHTYPE_V3_2.md', 'RUNBOOK.md', 'QUY_TAC_VE_HINH.md', 'QUY_TAC_G0.md', 'CACHE_CONVERTER_MTEF.md']
+DOCS = ['VIEC_MODEL.md', 'SKILL_LATEX_MATH_DATABASE_WORD_MATHTYPE_V3_2.md', 'RUNBOOK.md', 'QUY_TAC_VE_HINH.md', 'QUY_TAC_HINH_TRA_CUU.md', 'QUY_TAC_G0.md', 'CACHE_CONVERTER_MTEF.md']
 DAI = 300
 _AI = r'(?:người dùng|ND)'
 _VIEC = r'(?:chốt|giao|chọn(?: [AB])?|yêu cầu|duyệt[^,;)]*|quy định|góp ý[^,;)]*)'

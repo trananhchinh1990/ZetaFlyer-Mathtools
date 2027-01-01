@@ -1,5 +1,14 @@
 # CHANGELOG — mathdb_tools
 
+## 01b (2027-01-01)
+Người dùng duyệt ("làm cả 3 luôn đi") sau khi rà đợt đề 8–16: 114 hình vẽ tay, 23 hình máy có khung mẫu mà không thử dựng, 53 hình dùng lý do chung "theo đúng bố cục hình gốc".
+- **Siết cửa vẽ tay.** `dung.py` ghi `CFG/thu_dung.yaml` (hình có mẫu, kết quả lần dựng cuối). `loai_hinh.tay_co_mau` + `danh_gia`: hình có mẫu mà chưa thử dựng → CHẶN; đã thử thì `giu_loai_cu` phải nói bản dựng hỏng ở đâu, một lý do dùng cho nhiều hình → CHẶN. PDF so sánh: trang đầu liệt kê hình có mẫu mà vẽ tay, kèm kết quả thử + lý do. Hình đã duyệt ở gói giao: chỉ QA.
+- **Kiểm toán hình vẽ tay: `tay_kiem.py` (mới).** Đọc tọa độ TikZ (calc, foreach đơn, plot, trục xiên 3D), kiểm hàm của đề, góc đường gióng, quan hệ (khoi_de tự đọc từ đề + `%[kiem: …]` trong file .tex), cạnh và nét khuất của khối lồi, hai nét gần trùng. Sai → CHẶN (`tay_cho_phep` như cũ). PDF ghi từng hình máy đã kiểm gì / chưa kiểm được.
+- Đo trên 114 hình đề 8–16: 21 bảng/BBT; 93 hình còn lại, chưa khai gì máy tự kiểm được một phần ở 42 hình. Lỗi gieo: đổi hàm 23/23, đảo liền/đứt cạnh khối 166/166, lệch điểm gióng 30/35 bị bắt. Báo trên hình đã duyệt: THTH FIG023 (đáy kim tự tháp lệch hình bình hành 6,4 pt: lỗi thật, do chép tọa độ đo trên ảnh), C13HP FIG015/016 (BS, BA lệch nhau 3,1°, như gốc).
+- `khoi_de.quan_he`: "M, N lần lượt là trung điểm của AB, CD" ghép đúng từng cặp (trước: N bị ghép với AB).
+- **Rút gọn quy tắc.** `QUY_TAC_VE_HINH.md` V6 còn ~8 KB, là file duy nhất phải đọc trước khi vẽ; chi tiết ngưỡng, loại 6–11, G22 chuyển sang `QUY_TAC_HINH_TRA_CUU.md` (bỏ phần trùng), chỉ mở đúng mục khi cần. SKILL 4.2, VIEC_MODEL 4, README, LOI_HAY_GAP sửa theo.
+- Giới hạn: hình minh họa, khối ghép, khối cong, vectơ không tọa độ: `tay_kiem` chưa kiểm được, PDF ghi rõ để nhìn kỹ. Hàm model khai trong `%[kiem: ham …]` máy không đối chiếu được với chữ của đề.
+
 ## 01a (2027-01-01)
 - `mau_kho.ten_nhan` (người dùng duyệt): đọc cả nhãn có hướng `\node[left] at (A){$A$}`; trước chỉ đọc nhãn đặt tại chỗ nên hình vẽ tay của đề 8–16 không nhận ra dạng, không được đưa làm mẫu. Kiểm thử +1 ca `01a_ten_nhan`.
 - Đo trên kho (đếm gần đúng, hình khối có ≥ 4 tên điểm và nét đứt): hình đề 8–16 nhận ra dạng 3/42 → 34/42, hình cũ 112/127 → 113/127; số hình bị cảnh báo nhãn xa không đổi.

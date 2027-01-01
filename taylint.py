@@ -11,6 +11,7 @@ Luật (máy CHẶN; bắt buộc giữ thì figplan `tay_cho_phep: {MÃ: "lý d
   DIEM_LECH_NET  [30a] chấm điểm nằm SÁT mà KHÔNG TRÊN đường thẳng / đường tròn (lệch 0,5–4,5 pt): điểm thuộc đường mà tọa độ gõ tay lệch
                  (L12_C5_1_1 FIG019: H, B lệch khỏi AB 3–4 pt vẫn được giao). Tính lại tọa độ điểm theo đề; điểm thật sự không thuộc đường -> `tay_cho_phep`.
   CO_CHU_TO      hình có trục số mà chưa đặt cỡ chữ nhỏ (`every node/.style={font=\\footnotesize}` hoặc font= từng nhãn) — số trục to hơn gốc.
+  (mã toán HAM_…, GIONG_…, QUAN_HE_…, NET_…: xem tay_kiem.py)
 """
 import re, sys, pathlib
 
@@ -64,8 +65,10 @@ def diem_lech(body, duoi=0.5, tren=4.5):
     return out
 
 
-def check(tex, allow=None, goc_co_mau=False):
+def check(tex, allow=None, goc_co_mau=False, toan=True):
     allow, out = allow or {}, []
+    if toan and '%[kiem:' in tex:                                        # [01b] có khai dữ kiện toán -> kiểm luôn (figflow gọi tay_kiem riêng kèm đề)
+        import tay_kiem; out += tay_kiem.kiem(tex)[0]
     body = re.sub(r'(?m)%.*$', '', tex)
     for m in re.finditer(r'\\(?:vec|overrightarrow)\s*\{?\s*([A-Za-z]|\\[A-Za-z]+)\s*\}?(?![A-Za-z])', body):
         out.append(('VEC_DAI_1_CHU', m.group(0), 'vectơ một chữ cái: dùng \\mdbv{%s} (mũi tên ngắn)' % m.group(1)))

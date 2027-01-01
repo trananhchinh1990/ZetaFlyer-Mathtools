@@ -1,4 +1,4 @@
-# RUNBOOK — 2027-01-01 (01a)
+# RUNBOOK — 2027-01-01 (01b)
 
 Quy tắc: SKILL. File này chỉ nói lệnh nào, theo thứ tự nào. Model chạy công cụ: thẻ `VIEC_MODEL.md` (2 trang) trước.
 
@@ -58,7 +58,7 @@ Sau khi chạy: xem PDF (bảng không tràn lề) và `QA/figflow/SO_SANH_*.png
 `python3 tools/run_all.py SRC.docx PRINT.pdf OUT --name <tên>_V1 [--config run.json]`
 Cửa chặn: `QA/REPORT.md` không còn CHẶN, 0 lỗi công thức, text-diff 0 thiếu. Hình vectơ tự tìm (`auto_stroke_box`) nằm sai thứ tự trang → khai `manual_boxes` (đo mực bằng ảnh trang); khung tay đã khai chặn khoảng trang cho các hình tự tìm kế bên. `run.json`: `manual_boxes`, `span_patches`, `"format_fix_rules": "ff.py"`.
 
-## 2. Vẽ lại (quy tắc: `QUY_TAC_VE_HINH.md`; chọn công cụ theo bảng mục 3, kiểm theo mục 6)
+## 2. Vẽ lại (quy tắc: `QUY_TAC_VE_HINH.md`; chọn công cụ theo bảng mục 3, kiểm theo mục 7)
 - Bảng: `tab_tex.py tables.py OUT/<gói>_V1 [--ocr]` — khai `header`, `rows`, tổng tần số n; máy kiểm tổng, tích lũy; xem `QA/BANG_GOC_VS_MOI.pdf`.
 - Biểu đồ cột: `hist_tikz.hist_src(bars=[(a, b, tần số)…], n=…)`; theo hạng mục: `hist_tikz.bars_src(cats, series, n, style='excel'|'sgk')`.
 - BBT: `bbt_tikz.table(xs, [sign(...), var(...)], fn=<hàm>)`. Đồ thị: `graph_tikz.graph_src(f, ...)` (`ymul=1000` khi trục ghi theo nghìn). Gọi trong `redraw.py`, khai ở `spec.yaml` (`redraw:`, `figure_corrections`, `fig_allow`).

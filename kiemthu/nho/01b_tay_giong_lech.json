@@ -1,0 +1,12 @@
+{
+ "ham": "taylint",
+ "mo_ta": "[01b] góc đường gióng không nằm trên đồ thị: GIONG_LECH",
+ "vao": "%[kiem: ham x^3-3x]\n\\begin{tikzpicture}[x=1cm,y=0.8cm]\n\\draw[->] (-2.5,0)--(2.5,0); \\draw[->] (0,-3)--(0,3);\n\\draw[dashed] (-1,0)--(-1,2.3)--(0,2.3);\n\\draw plot[domain=-2.1:2.1,samples=90](\\x,{(\\x)^3-3*\\x});\n\\end{tikzpicture}",
+ "ra": [
+  [
+   "GIONG_LECH",
+   "(-1.00; 2.30)",
+   "góc đường gióng không nằm trên đường nào của hình (cách 6.8 pt)"
+  ]
+ ]
+}

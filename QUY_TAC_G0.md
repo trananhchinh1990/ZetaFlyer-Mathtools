@@ -1,6 +1,6 @@
 # QUY TẮC G0 — hình minh họa toán 2D/3D · MathDB · 2026-12-03 (tools 03b)
 
-Tách từ `QUY_TAC_VE_HINH.md` (file gốc vượt cỡ đồng bộ project). Mọi tham chiếu "G0.n" / "QUY_TAC G0" trong công cụ và tài liệu trỏ về file này; G1–G19, phân loại, kiểm, báo cáo: `QUY_TAC_VE_HINH.md`. Đổi quy tắc → sửa thẳng file này, xóa dòng cũ.
+Tra cứu, chỉ mở khi hình đi đường G0. Mọi tham chiếu "G0.n" / "QUY_TAC G0" trong công cụ và tài liệu trỏ về file này; G1–G19, phân loại, kiểm, báo cáo: `QUY_TAC_VE_HINH.md`. Đổi quy tắc → sửa thẳng file này, xóa dòng cũ.
 
 G0 chỉ dùng cho hình NGOÀI MẪU của `dung.py` (hình có mẫu đi G20).
 - Thứ bậc như mọi hình (QUY_TAC_VE_HINH G13): **đúng đề > đọc được > bố cục theo gốc** — G0 là hướng dẫn BỐ CỤC;

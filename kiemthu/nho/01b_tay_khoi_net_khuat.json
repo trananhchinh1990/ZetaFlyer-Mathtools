@@ -1,0 +1,12 @@
+{
+ "ham": "taylint",
+ "mo_ta": "[01b] cạnh SA ở đỉnh khuất vẽ liền: NET_KHUAT",
+ "vao": "%[kiem: khoi S.ABCD]\n%[kiem: A B song_song D C]\n%[kiem: M trung_diem S C]\n\\begin{tikzpicture}\n\\coordinate (A) at (1.5,1.2); \\coordinate (B) at (0,0); \\coordinate (C) at (3.6,0); \\coordinate (D) at ($(A)+(C)-(B)$); \\coordinate (S) at (1.9,4); \\coordinate (M) at ($(S)!0.5!(C)$);\n\\draw (S)--(B)--(C)--(S)--(D)--(C) (S)--(A);\n\\draw[dashed] (B)--(A)--(D);\n\\node[left] at (A){$A$}; \\node[left] at (B){$B$}; \\node[right] at (C){$C$}; \\node[right] at (D){$D$}; \\node[above] at (S){$S$}; \\node[right] at (M){$M$};\n\\end{tikzpicture}",
+ "ra": [
+  [
+   "NET_KHUAT",
+   "A",
+   "đỉnh nằm trong viền thì mọi cạnh tại đó cùng thấy hoặc cùng khuất: AB đứt, DA đứt, SA liền"
+  ]
+ ]
+}

@@ -60,7 +60,7 @@ python3 tools/onepass.py SRC.docx PRINT.pdf OUT --code <mã> --dir CFG --prefix 
   dòng "Lời giải" căn giữa; ký tự Unicode toán (∽ ⇒ ∥ ⊥ …) → lệnh LaTeX. Luật trình bày riêng của file còn lại: `CFG/ff.py`
   (`RULES = [(cũ, mới, mã, số lần)]`, mẫu `tools/mau/ff_UD1B_example.py`) — onepass tự dùng.
 
-## 4. Hình (QUY_TAC_VE_HINH mục 0 và 3 — chỉ đọc khi cần)
+## 4. Hình (đọc `QUY_TAC_VE_HINH.md`, 2 trang, trước khi vẽ)
 Mỗi hình chỉ có MỘT trong 5 việc. Xét từ trên xuống, dòng đầu tiên khớp là việc của hình đó (22 đường vẽ trong QUY_TAC gói lại thành 5 việc này):
 
 | # | Máy đã ghi trong `CFG/figplan.yaml` | Model làm | Kết quả |
@@ -72,7 +72,9 @@ Mỗi hình chỉ có MỘT trong 5 việc. Xét từ trên xuống, dòng đầ
 | 2 | `cat: null`, goi_y "loại 2/4" (bảng, biểu đồ, BBT) | bảng: `CFG/tables.py` (`tab_tex`); BBT/biểu đồ: `redraw.py` + `spec.yaml` (RUNBOOK mục 2) | công cụ riêng, máy kiểm tổng/dấu |
 | 3 | `cat: null` + dòng `lenh:` | chạy đúng lệnh đó (`g0_dan.py`: máy tự ghi figplan, điền khung + điểm + nhãn từ đề; model đặt tên điểm đo, kiểm phần máy điền) | hình khối/vectơ ngoài mẫu |
 | 4 | `cat: null`, goi_y "ảnh chụp/tranh màu" | ảnh chụp: `{cat: 10, khong_yeu_to_toan: true}`; tranh màu phức tạp, lớp toán đọc rõ: `{cat: 10, giu_goc: "lý do"}` (loại 7/8/9 chỉ khi người dùng yêu cầu) | ảnh giữ màu + bản in xám |
-| 5 | `cat: null`, goi_y khác | `cat: tay` + `CFG/tay/FIG.tex` (mẫu `tools/mau/hinh_tay_example/`, QUY_TAC G21) | hình vẽ tay, máy kiểm nhãn |
+| 5 | `cat: null`, goi_y khác | `cat: tay` + `CFG/tay/FIG.tex` (mẫu `tools/mau/hinh_tay_example/`, QUY_TAC G21) | hình vẽ tay; máy kiểm nhãn + toán: khai dữ kiện đề bằng `%[kiem: ham …]`, `%[kiem: M chia A B 1/3]`, `%[kiem: khoi S.ABCD]` (đầu `tay_kiem.py`) |
+
+Bỏ mẫu (việc 1) để vẽ tay: chạy `dung.py ve` trước, rồi figplan `giu_loai_cu: "bản dựng của hình này hỏng ở đâu"`. Chưa thử, hoặc một lý do dùng cho nhiều hình → CHẶN. Khi gửi PDF, nói rõ số hình dựng / vẽ tay và hình nào bỏ mẫu.
 
 Lối thoát cuối — đã làm việc 3 hoặc 5 mà vẫn CHẶN: `{cat: 11, fallback: imgprint, ly_do: "…", da_thu: "<đường đã thử> — <dòng CHẶN cuối>"}`; hình để ảnh là mục CHỜ NGƯỜI DÙNG (A = vẽ lại phiên sau, B = giữ ảnh → `nguoi_dung_giu_anh: "<lời>"`).
 

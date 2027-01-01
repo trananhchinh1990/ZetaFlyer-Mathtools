@@ -1,4 +1,4 @@
-# MathDB tools — 2027-01-01 (01a)
+# MathDB tools — 2027-01-01 (01b)
 
 **Chuyển đề, mọi model: đọc `VIEC_MODEL.md` (2 trang) trước, chỉ mở SKILL/RUNBOOK/QUY_TAC khi thẻ trỏ tới.**
 
@@ -24,10 +24,10 @@ Cần (kiểm bằng `python3 tools/deps_check.py`): python3 (bắt buộc: pypd
 1. **BBT / bảng xét dấu / bảng số liệu / biểu đồ** → `bbt_tikz` · `tab_tex` · `hist_tikz` (loại 2–4, không qua `dung`).
 2. **Ảnh chụp thuần** (không yếu tố toán) → loại 10 (`imgprint`, chỉ làm sạch).
 3. **Có mẫu dựng theo đề** (hình học phẳng, trụ/nón/cầu, trục số, sơ đồ cây, Ven, đường tròn/elip/hypebol Oxy, đồ thị/miền tô, khối có thiết diện ⟂ Ox, vật tròn xoay, quay quanh Ox, lăng trụ/hộp/chóp/lều, nêm cắt trụ) → `cat: dung`: model khai số liệu của đề vào `CFG/dung.yaml`, máy dựng. Thứ bậc: **đúng đề > đọc được > bố cục theo gốc**.
-4. **Ngoài mẫu** → cùng thứ bậc **đúng đề > đọc được > bố cục theo gốc** (G13): hình khối/vectơ → `g0_dan.py` (G0); hình học nét theo điểm → loại 6 (`geo_tikz`); đồ thị/hình phẳng có ảnh gốc mà không có mẫu → `sgk`; ảnh có vật trong bộ icon → 7 (`scene_icons`); ảnh có hệ trục/điểm, vật ngoài bộ icon → 8 (`scene_tikz`); ảnh ghép chụp | sơ đồ → 9; sơ đồ/clipart còn lại → 11 (`tay`, `vec_tikz`). Bảng đầy đủ: QUY_TAC_VE_HINH mục 3.
+4. **Ngoài mẫu** → cùng thứ bậc **đúng đề > đọc được > bố cục theo gốc** (G13): hình khối/vectơ → `g0_dan.py` (G0); hình học nét theo điểm → loại 6 (`geo_tikz`); đồ thị/hình phẳng có ảnh gốc mà không có mẫu → `sgk`; ảnh có vật trong bộ icon → 7 (`scene_icons`); ảnh có hệ trục/điểm, vật ngoài bộ icon → 8 (`scene_tikz`); ảnh ghép chụp | sơ đồ → 9; sơ đồ/clipart còn lại → 11 (`tay`, `vec_tikz`). Bảng đầy đủ: QUY_TAC_HINH_TRA_CUU mục 3.
 5. **Hình minh họa kiến thức trong tài liệu học, sổ tay** (không phải hình của đề) → G22, lệnh vẽ `mau/hinh_tai_lieu.sty`; không qua figflow.
 
-Mọi hình của gói MathDB đi qua `figflow.py` (cửa `gate` chặn khi còn bước thiếu, và chặn hình có mẫu ở bước 3 mà đi đường ngoài mẫu — `loai_hinh.py`, trừ `giu_loai_cu: "lý do"` hoặc hình đã duyệt ở gói giao). Trạng thái từng đường: `python3 tools/loai_hinh.py bang`. Chi tiết: QUY_TAC_VE_HINH mục 0a, 0, 3.
+Mọi hình của gói MathDB đi qua `figflow.py` (cửa `gate` chặn khi còn bước thiếu, và chặn hình có mẫu ở bước 3 mà đi đường ngoài mẫu — `loai_hinh.py`, trừ `giu_loai_cu: "lý do"` hoặc hình đã duyệt ở gói giao). Trạng thái từng đường: `python3 tools/loai_hinh.py bang`. Quy tắc ngắn: `QUY_TAC_VE_HINH.md`; tra cứu: `QUY_TAC_HINH_TRA_CUU.md`. Hình có mẫu mà vẽ tay: phải thử dựng trước; hình vẽ tay được kiểm toán bằng `tay_kiem.py`.
 
 ## Công cụ
 | Việc | File |
@@ -46,7 +46,7 @@ Mọi hình của gói MathDB đi qua `figflow.py` (cửa `gate` chặn khi còn
 | Máy đo dùng chung | `khoi_td.py` · `tron_xoay.py` · `so_mau.py` · `ve_may.py` (đường CŨ loại 11 + `may:`, chỉ chạy lại gói đã giao) |
 | Hình học | `geo_tikz.py` · `geo_regularize.py` · `coord_check.py` · `dukien.py` (`GEO_TIKZ_AI_PLAYBOOK.md`, `GEO_TIKZ_SPEC_FORMAT.md`, `geo_tikz_toolkit/`) |
 | Vẽ tay (loại 11) | `tay.py` |
-| Ảnh minh họa | `vec_tikz.py` (loại 11 → TikZ vector) · `scene_icons.py` (icon + toán như gốc, R1–R9: `QUY_TAC_VE_HINH.md` 4.6) · `scene_tikz.py` · `imgprint.py` (+ `models/FSRCNN_x4.pb`) |
+| Ảnh minh họa | `vec_tikz.py` (loại 11 → TikZ vector) · `scene_icons.py` (icon + toán như gốc, R1–R9: `QUY_TAC_HINH_TRA_CUU.md` 4.6) · `scene_tikz.py` · `imgprint.py` (+ `models/FSRCNN_x4.pb`) |
 | Record, kiểm, giao | `mathdb_convert.py` · `check_db.py` · `v3_compact.py` · `v3_slim.py` · `export_records.py` · `verify_formulas.py` · `pack.py` · `logcheck.py` · `choice_wrap.py` · `de_hoc_sinh.py` (bản đề không lời giải) · `kiem_de.py` (đề đúng toán) · `so_chep.py` (bản gõ đúng như bản gốc, cả ảnh quét) · `mathdb.sty` · `approved_features.json` |
 | **Xuất Moodle XML** (chỉ khi người dùng yêu cầu) | `moodle_xml.py GOI/main.tex -o DE.xml` (gói MathDB -> XML; `--kiem FILE.xml`; `--selftest`; mẫu `mau/moodle_mau.xml`; thẻ: `VIEC_MODEL.md` mục 7) |
 | Nhiều gói | `mathdb_index.py` · `mathdb_get.py` |

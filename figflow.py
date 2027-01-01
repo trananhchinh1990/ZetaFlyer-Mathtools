@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-r"""figflow.py — quy trình CỨNG vẽ lại hình (QUY_TAC_VE_HINH.md mục 3, loại 6–11). Mỗi hình đi đúng các bước của loại
+r"""figflow.py — quy trình CỨNG vẽ lại hình (QUY_TAC_HINH_TRA_CUU.md mục 3, loại 6–11). Mỗi hình đi đúng các bước của loại
 của nó; máy ghi trạng thái; `gate` chặn giao gói khi còn bước bị bỏ, hình bị sửa sau khi kiểm, hoặc checklist chưa xong.
 
 Thứ tự lệnh (KHÔNG đảo):
@@ -538,6 +538,21 @@ def install_tex(pkg, f, src, note):
     set_main_ref(pkg, f, 'tex')
 
 
+def kiem_toan_tay(pkg, cfg, f, v, src, st):
+    """[01b] hình vẽ tay: máy kiểm hàm, điểm gióng, quan hệ của đề, nét khuất (tay_kiem). Sai -> CHẶN; hình đã duyệt ở gói giao -> chỉ cảnh báo."""
+    import tay_kiem, dung
+    try: de = (dung.de_bai(pkg).get(f) or ('', '', None))[2]
+    except Exception as e: de = None; print(f'  {f}: không đọc được đề để kiểm toán ({e})')
+    loi, da = tay_kiem.kiem(src.read_text(encoding='utf-8'), de); bo = v.get('tay_cho_phep') or {}
+    st.setdefault(f, {})['kiem_toan'] = {'da': da, 'bo': {k: str(bo[k]) for k in bo if any(k == e[0] for e in loi)}}
+    loi = [e for e in loi if e[0] not in bo]
+    if not loi: return
+    msg = '; '.join('%s %s (%s)' % e for e in loi); ck = cfg / 'CHECKLIST_duyet.yaml'
+    if ck.exists() and f in (yaml.safe_load(ck.read_text(encoding='utf-8')) or {}): print(f'CẢNH BÁO {f} (đã duyệt, giữ nguyên): {msg}'); return
+    step(st, f, 'tay', False, msg)
+    die(f'{f}: {msg} — sửa {src} hoặc khai dữ kiện của ĐỀ bằng dòng `%[kiem: …]` (cú pháp: đầu tay_kiem.py); máy báo nhầm: figplan `tay_cho_phep: {{MÃ: "lý do"}}`')
+
+
 def nhan_tex(pkg, f, v, st, he=1.0):
     """[14c] nhancheck cho hình TikZ không qua script figflow (vẽ tay `tay`, BBT/bảng loại 2–4): nhãn đè nét / dính nhau -> CHẶN."""
     import nhancheck as NC
@@ -903,10 +918,11 @@ def run_fig(pkg, cfg, f, v, st):
             if not (cfg / k).exists(): die(f'{f}: tay — thiếu file kèm {cfg / k}')
             shutil.copy(cfg / k, pkg / 'fig' / pathlib.Path(k).name)
         import taylint as TL   # [14f] kiểu trình bày hình vẽ tay (góp ý người dùng 4DE3)
-        te = TL.check(src.read_text(encoding='utf-8'), v.get('tay_cho_phep') or {}, goc_co_mau=goc_co_mau(pkg, f))   # [23b] gốc có màu -> bản vẽ tay phải có màu
+        te = TL.check(src.read_text(encoding='utf-8'), v.get('tay_cho_phep') or {}, goc_co_mau=goc_co_mau(pkg, f), toan=False)   # [23b] gốc có màu -> bản vẽ tay phải có màu
         if te:
             msg = '; '.join('%s %s (%s)' % e for e in te); step(st, f, 'tay', False, msg)
             die(f'{f}: {msg} — sửa {src} (QUY_TAC G21 mục trình bày); bắt buộc giữ: figplan `tay_cho_phep: {{MÃ: "lý do"}}`')
+        kiem_toan_tay(pkg, cfg, f, v, src, st)
         step(st, f, 'tay', True, f'{v["file"]} (loai_goc={v.get("loai_goc", "11")})')
         nhan_tex(pkg, f, v, st)
         set_main_ref(pkg, f, 'tex'); step(st, f, 'install')
@@ -1191,18 +1207,31 @@ def sosanh_pdf(pkg, out_pdf, figs=None):
     except Exception: stt = {}
     sys.path.insert(0, str(T)); import gocsai
     def tex_an(t): return re.sub(r'([_%&#$])', r'\\\1', str(t)).replace('°', r'\ensuremath{^\circ}').replace('≈', r'\ensuremath{\approx}').replace('→', r'\ensuremath{\to}')
-    b = []; sai = []
+    def chu(t): return tex_an(re.sub(r'[{}]', '', str(t).replace('\\', '/')).replace('^', '\x00').replace('~', ' ')).replace('\x00', r'\^{}')
+    b = []; sai = []; tay = {}                                            # [01b] nói rõ hình nào vẽ tay, máy đã kiểm gì, hình nào bỏ mẫu
+    try:
+        import loai_hinh; pl = {f: (stt.get(f) or {}).get('plan') or {} for f in stt if not f.startswith('_')}
+        tay = {f: f'có mẫu {m} ({k or "chưa thử dựng"}) nhưng vẽ tay: {l or "không ghi lý do"}' for f, m, k, l in loai_hinh.tay_co_mau(stt.get('_cfg') or pkg / 'cfg', pl)[1] if f in figs}
+    except Exception as e: print(f'sosanh: không lập được danh sách hình bỏ mẫu ({e})')
     for f in figs:
         k_ = kq.get(f) or {}; s_ = stt.get(f) or {}                    # [25f] MỌI đường vẽ: khai tay (dung.yaml / figplan `goc_sai`) hoặc QA máy nói gốc sai đề
         ld = gocsai.ly_do(list(s_.get('qa') or []) + list(k_.get('qa') or []), k_.get('goc_sai') or (s_.get('plan') or {}).get('goc_sai'))
         if ld: sai.append((f, ld))
         nhac = (r'\noindent\fcolorbox{red}{red!6}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\color{red}\textbf{HÌNH GỐC VẼ KHÔNG ĐÚNG, NÊN VẼ THEO NỘI DUNG TOÁN.}'
                 r'\par\footnotesize\color{black}' + ''.join(r'\textbullet~%s\par ' % tex_an(x) for x in ld) + r'}}\par\medskip') if ld else ''
+        kt_ = s_.get('kiem_toan')
+        if kt_ is not None and kt_.get('da') != ['bảng']:
+            nhac += r'\noindent{\footnotesize\color{%s}Vẽ tay. %s}\par\smallskip ' % (('black!60', 'Máy đã kiểm: ' + chu('; '.join(kt_['da'])) + '.') if kt_.get('da') else ('orange!80!black', r'\textbf{Máy chưa kiểm được phần toán của hình này, cần nhìn kỹ.}'))
+            if kt_.get('bo'): nhac += r'\noindent{\footnotesize\color{orange!80!black}Cho qua: %s}\par\smallskip ' % chu('; '.join(f'{k}: {x}' for k, x in kt_['bo'].items()))
+        if f in tay: nhac += r'\noindent{\footnotesize\color{orange!80!black}%s}\par\smallskip ' % chu(tay[f])
         new = (r'\resizebox{\linewidth}{!}{\input{fig/%s}}' % f) if (pkg / 'fig' / f'{f}.tex').exists() else \
               (r'\includegraphics[width=\linewidth]{fig/%s}' % anh_moi(pkg, f).name if anh_moi(pkg, f) else r'\textit{(chưa có hình mới)}')
         b += [r'\clearpage\noindent\textbf{%s} — %s\par\medskip' % (f, cau.get(f, '').replace('_', r'\_')) + nhac,
               r'\noindent\begin{minipage}[t]{0.47\textwidth}\centering\textit{ẢNH GỐC}\par\smallskip\includegraphics[width=\linewidth,height=0.7\textheight,keepaspectratio]{media/fig/%s}\end{minipage}\hfill' % goc[f].name,
               r'\begin{minipage}[t]{0.50\textwidth}\centering\textit{ẢNH MỚI}\par\smallskip %s\end{minipage}' % new]
+    if tay:
+        b = [r'\noindent\textbf{%d HÌNH CÓ MẪU NHƯNG VẼ TAY}\par\medskip' % len(tay)] + [r'\noindent\textbf{%s} — {\small %s}\par\smallskip ' % (f, chu(x)) for f, x in tay.items()] + [r'\bigskip '] + b
+        print(f'sosanh: {len(tay)} hình có mẫu nhưng vẽ tay (trang đầu): ' + ', '.join(tay))
     if sai:                                                              # [25f] trang đầu: danh sách hình gốc sai, đọc ngay
         tt = [r'\noindent{\color{red}\large\textbf{%d HÌNH GỐC VẼ KHÔNG ĐÚNG, NÊN VẼ THEO NỘI DUNG TOÁN}}\par\medskip' % len(sai)]
         tt += [r'\noindent\textbf{%s} — %s\par\smallskip{\small %s}\par\medskip' % (f, cau.get(f, '').replace('_', r'\_'), ''.join(r'\textbullet~%s\par ' % tex_an(x) for x in ld)) for f, ld in sai]

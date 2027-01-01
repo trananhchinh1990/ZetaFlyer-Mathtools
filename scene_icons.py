@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """scene_icons.py — ảnh minh họa: VẬT -> icon đơn giản, TOÁN (trục/vectơ/nhãn) -> vẽ như ảnh gốc.
-Quy tắc R1-R9: QUY_TAC_VE_HINH.md mục 4.6. Cắm vào scene_tikz.py (cùng thư mục).
+Quy tắc R1-R9: QUY_TAC_HINH_TRA_CUU.md mục 4.6. Cắm vào scene_tikz.py (cùng thư mục).
 
 Mục spec (chế độ px: tọa độ = pixel ảnh gốc, y hướng xuống):
   icon:   {name, at, size_px, heading_px: [[x0,y0],[x1,y1]], orig_heading: <độ>}      R3

@@ -1,0 +1,83 @@
+{
+ "ham": "quan_he",
+ "mo_ta": "[01b] M, N lần lượt là trung điểm: ghép đúng từng cặp",
+ "vao": "Cho hình chóp \\(S.ABCD\\). Gọi \\(M, \\,N\\) lần lượt là trung điểm của \\(SA, \\,SB\\).",
+ "ra": {
+  "qh": [
+   "M trung_diem S A",
+   "N trung_diem S B"
+  ],
+  "dung": [
+   {
+    "ten": "M",
+    "trung_diem": [
+     "S",
+     "A"
+    ]
+   },
+   {
+    "ten": "N",
+    "trung_diem": [
+     "S",
+     "B"
+    ]
+   }
+  ],
+  "khung": {
+   "goc": "A",
+   "e1": [
+    "A",
+    "B",
+    1
+   ],
+   "e2": [
+    "A",
+    "D",
+    1
+   ],
+   "e3": [
+    "A",
+    "S",
+    1
+   ]
+  },
+  "diem": [
+   [
+    "A",
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    "B",
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   [
+    "D",
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   [
+    "S",
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    "C",
+    null
+   ]
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "ham": "loai_cu",
+ "mo_ta": "[01b] một lý do cho nhiều hình: CHẶN",
+ "vao": {
+  "f": "FIG001",
+  "plan": {
+   "cat": "tay",
+   "file": "tay/FIG001.tex",
+   "giu_loai_cu": "vẽ theo bố cục hình gốc"
+  },
+  "dx": {
+   "thu": "DỰNG ĐƯỢC",
+   "mau": "do_thi",
+   "chung": true
+  }
+ },
+ "ra": [
+  "CHAN",
+  "FIG001: LÝ DO CHUNG — `vẽ theo bố cục hình gốc` dùng cho nhiều hình; ghi riêng bản dựng của hình này hỏng ở đâu (nét, điểm, nhãn nào)"
+ ]
+}

@@ -70,6 +70,13 @@ def duong(v):
 def danh_gia(f, v, dx=None, duyet_cu=False):
     """-> (mức, thông báo): mức '' (đạt) | 'QA' | 'CHAN'.  dx = kết quả dung.de_xuat của hình (None nếu không xét)."""
     v = v or {}; d = duong(v); tt, thay, _ = BANG.get(d, ('chinh', None, ''))
+    if dx and 'thu' in dx:                                               # [01b] hình tay mà máy có mẫu: phải thử dựng, rồi nói bản dựng hỏng ở đâu
+        l, mau = str(v.get('giu_loai_cu') or '').strip(), dx['mau']
+        if not dx['thu']: return 'CHAN', (f'{f}: CHƯA THỬ MẪU — máy có mẫu `{mau}` mà hình đi thẳng đường vẽ tay. Điền CFG/dung.yaml rồi chạy `dung.py ve GOI {f} --cfg CFG`; '
+                                          f'đề không đủ dữ liệu để khai -> dung.yaml `{f}: {{mau_hinh: ngoai_mau, ly_do: "thiếu gì"}}` rồi chạy lệnh đó')
+        if len(l) < 15: return 'CHAN', f'{f}: đã thử mẫu `{mau}` ({dx["thu"]}) nhưng chưa nói vì sao bỏ: figplan `giu_loai_cu: "bản dựng hỏng ở đâu"`'
+        if dx.get('chung'): return 'CHAN', f'{f}: LÝ DO CHUNG — `{l}` dùng cho nhiều hình; ghi riêng bản dựng của hình này hỏng ở đâu (nét, điểm, nhãn nào)'
+        return 'QA', f'{f} VẼ TAY DÙ CÓ MẪU `{mau}` ({dx["thu"]}): {l}'
     if tt == 'cu': ly = f'đường {d} đã gỡ dần (thay bằng `{thay}`)'
     elif tt == 'ngoai_mau' and d in CU_KHI_CO_MAU and dx and dx.get('kieu') == 'dung' and dx.get('tu_khoa'):
         thay = f"cat: dung, mau_hinh: {dx['mau']}"; ly = f'hình có mẫu dựng theo đề `{dx["mau"]}` mà đang đi đường {d} (ngoài mẫu)'
@@ -78,6 +85,30 @@ def danh_gia(f, v, dx=None, duyet_cu=False):
     if duyet_cu: return 'QA', f'{f} QA {ly}; hình đã duyệt ở gói giao nên giữ — lần sửa hình tới chuyển sang `{thay}`'
     return 'CHAN', (f'{f}: LOẠI CŨ — {ly}. Đổi figplan thành `{thay}` rồi khai CFG/dung.yaml (`dung.py goi_y GOI --cfg CFG` in khung), '
                     f'hoặc giữ đường cũ có lý do: figplan `giu_loai_cu: "…"` (vd. đề không cho hàm, mẫu không dựng được)')
+
+
+def co_mau(cfg):
+    """[01b] hình máy thấy CÓ MẪU dựng theo đề -> {FIG: {mau, ket_qua}} (CFG/thu_dung.yaml do dung.py ghi + khung còn trong dung.yaml)"""
+    def doc(n): p = pathlib.Path(cfg) / n; return (yaml.safe_load(p.read_text(encoding='utf-8')) or {}) if p.exists() else {}
+    m = {f: {'mau': (v or {}).get('mau_hinh') or 'phang', 'ket_qua': None} for f, v in doc('dung.yaml').items() if re.fullmatch(r'FIG\d+', str(f))}
+    m.update(doc('thu_dung.yaml')); return m
+
+
+def tay_co_mau(cfg, plan, duyet=()):
+    """[01b] vẽ tay hình CÓ MẪU chỉ được khi đã thử dựng và nói rõ mẫu hỏng ở đâu (QUY_TAC G21) -> (errs, [(FIG, mẫu, kết quả thử, lý do)])"""
+    import tay_kiem; cfg = pathlib.Path(cfg); errs, ds, M = [], [], co_mau(cfg)
+    for f in sorted(M):
+        v = plan.get(f) or {}; p = cfg / str(v.get('file'))
+        if str(v.get('cat')) != 'tay' or not p.is_file() or tay_kiem.la_bang(p.read_text(encoding='utf-8')): continue       # bảng, BBT: có công cụ riêng
+        ds.append((f, M[f]['mau'], M[f].get('ket_qua'), str(v.get('giu_loai_cu') or '').strip()))
+    gon = lambda l: re.sub(r'\W+', ' ', l.lower()).strip()
+    dung_chung = collections.defaultdict(set)
+    for f, *_, l in ds: dung_chung[gon(l)].add(plan[f].get('file'))                                     # hình trùng (cùng file) được chung lý do
+    for f, mau, kq, l in ds:
+        if f in duyet: continue
+        muc, t = danh_gia(f, plan[f], {'thu': kq or '', 'mau': mau, 'chung': len(dung_chung[gon(l)]) > 1})
+        if muc == 'CHAN': errs.append(t)
+    return errs, ds
 
 
 def kiem(pkg, cfg, plan=None):
@@ -102,6 +133,8 @@ def kiem(pkg, cfg, plan=None):
         muc, s = danh_gia(f, v, dx, f in duyet)
         if muc == 'CHAN': errs.append(s)
         elif muc == 'QA': qas.append(s)
+    e2, ds = tay_co_mau(cfg, plan, duyet); errs += e2
+    qas += [f'{f} VẼ TAY DÙ CÓ MẪU `{m}` ({k or "chưa thử"}): {l or "không ghi lý do"}' for f, m, k, l in ds]
     return errs, qas
 
 

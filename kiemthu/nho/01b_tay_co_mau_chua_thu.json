@@ -1,0 +1,20 @@
+{
+ "ham": "loai_cu",
+ "mo_ta": "[01b] có mẫu mà chưa thử dựng: CHẶN dù có lý do",
+ "vao": {
+  "f": "FIG001",
+  "plan": {
+   "cat": "tay",
+   "file": "tay/FIG001.tex",
+   "giu_loai_cu": "vẽ theo bố cục hình gốc"
+  },
+  "dx": {
+   "thu": "",
+   "mau": "do_thi"
+  }
+ },
+ "ra": [
+  "CHAN",
+  "FIG001: CHƯA THỬ MẪU — máy có mẫu `do_thi` mà hình đi thẳng đường vẽ tay. Điền CFG/dung.yaml rồi chạy `dung.py ve GOI FIG001 --cfg CFG`; đề không đủ dữ liệu để khai -> dung.yaml `FIG001: {mau_hinh: ngoai_mau, ly_do: \"thiếu gì\"}` rồi chạy lệnh đó"
+ ]
+}
