@@ -92,7 +92,9 @@ def dang_de(d):
     return ''
 
 
-def ten_nhan(t): return {x for x, _ in doc(t)[2]}
+def ten_nhan(t):
+    """tên ghi trên hình, kể cả nhãn có hướng `\node[left] at (A){$A$}` ([01a]; `doc` bỏ loại này vì không biết chỗ chữ thật, nên `soi` chưa kiểm nhãn xa cho nó)"""
+    return {x for x, _ in doc(t)[2]} | {_goi(m[1]) for m in re.finditer(r'\\node\s*(?:\[(?:[^\[\]]|\[[^\]]*\])*\])?\s*at\s*\([^()]*\)\s*\{(.*?)\};', t)}
 
 
 def dang_hinh(m):

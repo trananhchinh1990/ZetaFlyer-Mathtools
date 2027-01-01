@@ -1,5 +1,10 @@
 # CHANGELOG — mathdb_tools
 
+## 01a (2027-01-01)
+- `mau_kho.ten_nhan` (người dùng duyệt): đọc cả nhãn có hướng `\node[left] at (A){$A$}`; trước chỉ đọc nhãn đặt tại chỗ nên hình vẽ tay của đề 8–16 không nhận ra dạng, không được đưa làm mẫu. Kiểm thử +1 ca `01a_ten_nhan`.
+- Đo trên kho (đếm gần đúng, hình khối có ≥ 4 tên điểm và nét đứt): hình đề 8–16 nhận ra dạng 3/42 → 34/42, hình cũ 112/127 → 113/127; số hình bị cảnh báo nhãn xa không đổi.
+- Chưa làm: `soi` (cảnh báo nhãn xa vật nó ghi) vẫn không kiểm được nhãn có hướng.
+
 ## 31c (2026-12-31)
 - cỡ hình trên Moodle: rộng 250–400 px tùy cỡ tự nhiên của hình (người dùng chốt), `--rong-anh A-B` thay `--ti-le-anh`.
 - rà soát `moodle_xml.py` (người dùng yêu cầu): (1) đọc thẳng LaTeX tự soạn `doc_tex` (zetafly, ex_test: `\choice`, `\choiceTF`, `\shortans`, `\True`, `\loigiai`, `\immini`, TikZ viết ngay trong đề, `\input` phần), tự nhận loại nguồn; trước phải viết script ngoài; (2) sửa sai nội dung: `\\&` trong hệ/cases mất một dấu `\`, `\\ ` ngoài công thức mất xuống dòng, chú thích `%` cuối dòng lọt vào đề, khung cột `p{…}` lọt vào ô bảng, `<` trong bảng/danh sách chưa thoát HTML; `\heva`, `\hoac` -> array; (3) thiếu hình hoặc bỏ câu: LỖI, mã thoát 1 (trước: mã 0); `--kiem` bắt khối hình rỗng và mọi lệnh LaTeX sót; (4) TLN: dấu trừ Unicode -> `-`, phân số -> `1/3`; (5) ảnh điểm (`\includegraphics`) không thu theo dpi, trần 480 px.

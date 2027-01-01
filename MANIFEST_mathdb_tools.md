@@ -1,4 +1,4 @@
-# mathdb_tools_2026-12-31c
+# mathdb_tools_2027-01-01a
 
 > **Bản chuẩn: repo GitHub `trananhchinh1990/ZetaFlyer-Mathtools`, nhánh `main`. Khi gửi zip: luôn CẢ BỘ, không bao giờ zip chỉ gồm file cập nhật** (SKILL mục 0).
 
@@ -15,6 +15,8 @@ Mỗi lần sửa: tăng chữ cuối (…25e → …25f) ở dòng đầu file 
 Zip (chỉ khi người dùng yêu cầu hoặc không push được): `git archive --prefix=mathdb_tools_<ngày><chữ>/ -o mathdb_tools_<ngày><chữ>.zip HEAD` — luôn cả bộ.
 
 ## Nhật ký (chi tiết: `CHANGELOG.md`)
+
+01a (2027-01-01): kho hình làm mẫu đọc được tên điểm ở nhãn có hướng (`\node[left] at (A){$A$}`), nhận ra dạng hình vẽ tay; +1 ca `01a_ten_nhan`; chi tiết CHANGELOG.
 
 31c (2026-12-31): rà soát `moodle_xml.py`: đọc thẳng LaTeX tự soạn, sửa lỗi hỏng công thức, thiếu hình / bỏ câu thì chặn; chi tiết CHANGELOG.
 
