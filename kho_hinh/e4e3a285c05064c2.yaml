@@ -4,69 +4,77 @@ muc:
 - de: dffd89bb71f9
   de2: e6041938304d
   nguon: THTH FIG023
-  duyet: duyet hinh, tiep tuc lam di
+  duyet: ok duyet hinh, gui lai toi de 12 va day lai len zetafly di
   loai: tex
   duong: tay
   tex: '\begin{tikzpicture}[>=Stealth,font=\footnotesize,line width=0.6pt]
 
-    \coordinate (S) at (3.672,-1.500);
+    \coordinate (H) at (0,0);
 
-    \coordinate (A) at (1.655,-6.586);
+    \coordinate (ex) at (-0.80,-1.06);
 
-    \coordinate (B) at (7.086,-6.534);
+    \coordinate (ey) at (2.80,0);
 
-    \coordinate (C) at (5.690,-8.621);
+    \coordinate (S) at (0,6.05);
 
-    \coordinate (D) at (0.000,-8.638);
+    \coordinate (A) at ($(H)-(ex)-(ey)$);
 
-    \coordinate (H) at (3.603,-7.569);
+    \coordinate (B) at ($(H)-(ex)+(ey)$);
 
-    \coordinate (I) at (2.345,-7.948);
+    \coordinate (C) at ($(H)+(ex)+(ey)$);
 
-    \coordinate (P) at (4.448,-7.983);
+    \coordinate (D) at ($(H)+(ex)-(ey)$);
 
-    \coordinate (K) at (4.638,-7.569);
+    \coordinate (E) at ($(B)!0.5!(C)$);
 
-    \coordinate (E) at (6.397,-7.569);
+    \coordinate (F) at ($(D)!0.5!(C)$);
 
-    \coordinate (z) at (3.707,0.000);
+    \coordinate (I) at ($(H)!0.42!(D)$);
 
-    \coordinate (y) at (8.897,-7.569);
+    \coordinate (P) at ($(H)!0.42!(C)$);
 
-    \coordinate (x) at (2.034,-10.103);
+    \coordinate (r) at ($(H)!0.42!(B)$);
 
-    \coordinate (q) at (2.810,-7.155);
+    \coordinate (q) at ($(H)!0.42!(A)$);
 
-    \coordinate (r) at (4.793,-7.207);
+    \coordinate (h) at (0,2.35);
 
-    \coordinate (a) at (2.379,-6.414);
+    \coordinate (a) at ($(I)+(h)$);
 
-    \coordinate (b) at (4.397,-6.448);
+    \coordinate (M) at ($(P)+(h)$);
 
-    \coordinate (c) at (4.741,-5.793);
+    \coordinate (c) at ($(r)+(h)$);
 
-    \coordinate (d) at (2.810,-5.724);
+    \coordinate (d) at ($(q)+(h)$);
 
-    \coordinate (M) at (4.552,-6.138);
+    \coordinate (K) at ($(P)!0.5!(r)$);
+
+    \coordinate (z) at (0,7.3);
+
+    \coordinate (y) at (5.1,0);
+
+    \coordinate (x) at ($(H)!1.9!(F)$);
 
 
     \draw (S)--(B)--(C)--(D)--cycle (S)--(C);
 
     \draw[dashed] (S)--(A)--(B) (A)--(D) (A)--(C) (B)--(D) (S)--(H);
 
-    \draw[dashed] (I)--(P)--(r)--(q)--cycle (a)--(b)--(c)--(d)--cycle (I)--(a) (P)--(b) (r)--(c) (q)--(d);
+    \draw[dashed] (I)--(P)--(r)--(q)--cycle (a)--(M)--(c)--(d)--cycle (I)--(a) (P)--(M) (r)--(c) (q)--(d);
 
-    \draw[dashed,->] (S)--(z); \draw[dashed,->] (E)--(y); \draw[dashed] (H)--(E); \draw[dashed,->] (H)--(x);
+    \draw[dashed] (H)--(E) (H)--(F);
+
+    \draw[->] (S)--(z); \draw[->] (E)--(y); \draw[->] (F)--(x);
 
     \foreach \p in {A,B,C,D,S,H,I,P,K,E,M} \fill[red] (\p) circle(1pt);
 
 
     \node[left] at (z){$z$}; \node[above] at (y){$y$}; \node[left] at (x){$x$};
 
-    \node[above left=-1pt] at (S){$S$}; \node[above left=-1pt] at (A){$A$}; \node[right] at (B){$B$}; \node[below] at (C){$C$}; \node[below left=-2pt] at (D){$D$};
+    \node[above left=-1pt] at (S){$S$}; \node[above left=-1pt] at (A){$A$}; \node[right] at (B){$B$}; \node[below right=-1pt] at (C){$C$}; \node[below left=-2pt] at (D){$D$};
 
-    \node[inner sep=1pt] at ($(H)+(-0.66,-0.02)$){$H$}; \node[below] at (I){$I$}; \node[below=1pt] at (P){$P$}; \node[below right,inner sep=2.5pt] at (K){$K$}; \node[below right=1pt] at (E){$E$}; \node[left=0pt]
-    at (M){$M$};
+    \node[inner sep=1pt] at ($(H)+(-0.58,0.06)$){$H$}; \node[below] at (I){$I$}; \node[below=1pt] at (P){$P$}; \node[below right,inner sep=2.5pt] at (K){$K$}; \node[below right=1pt] at (E){$E$}; \node[below
+    left=-1pt] at (M){$M$};
 
     \end{tikzpicture}
 
