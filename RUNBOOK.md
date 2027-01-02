@@ -1,4 +1,4 @@
-# RUNBOOK — 2027-01-01 (01b)
+# RUNBOOK — 2027-01-02 (02a)
 
 Quy tắc: SKILL. File này chỉ nói lệnh nào, theo thứ tự nào. Model chạy công cụ: thẻ `VIEC_MODEL.md` (2 trang) trước.
 

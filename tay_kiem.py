@@ -231,6 +231,7 @@ class Hinh:
         if k in self.N:
             p, co = self.N[k][0]
             if co or p in self.P.values(): return p
+            if k in self.P and abs(self.P[k] - p) <= 40: return self.P[k]          # [02a] nhãn dời khỏi điểm cùng tên: `at ($(H)+(-0.6,0)$){$H$}`
             g = [q for a, b, _ in self.seg for q in (a, b)] + self.cham
             q = min(g, key=lambda z: abs(z - p), default=None)
             return q if q is not None and abs(q - p) <= 16 else None

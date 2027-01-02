@@ -1,4 +1,4 @@
-# mathdb_tools_2027-01-01b
+# mathdb_tools_2027-01-02a
 
 > **Bản chuẩn: repo GitHub `trananhchinh1990/ZetaFlyer-Mathtools`, nhánh `main`. Khi gửi zip: luôn CẢ BỘ, không bao giờ zip chỉ gồm file cập nhật** (SKILL mục 0).
 
@@ -15,6 +15,8 @@ Mỗi lần sửa: tăng chữ cuối (…25e → …25f) ở dòng đầu file 
 Zip (chỉ khi người dùng yêu cầu hoặc không push được): `git archive --prefix=mathdb_tools_<ngày><chữ>/ -o mathdb_tools_<ngày><chữ>.zip HEAD` — luôn cả bộ.
 
 ## Nhật ký (chi tiết: `CHANGELOG.md`)
+
+02a (2027-01-02): `tay_kiem` đọc đúng nhãn đặt dời khỏi điểm; +1 ca.
 
 01b (2027-01-01): hình có mẫu phải thử dựng trước khi vẽ tay, PDF liệt kê hình bỏ mẫu; `tay_kiem.py` kiểm toán hình vẽ tay; quy tắc vẽ hình còn 2 trang + file tra cứu; +11 ca `01b_*`; chi tiết CHANGELOG.
 

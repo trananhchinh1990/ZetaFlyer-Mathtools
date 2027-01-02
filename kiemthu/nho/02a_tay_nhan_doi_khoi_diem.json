@@ -1,0 +1,6 @@
+{
+ "ham": "taylint",
+ "mo_ta": "[02a] nhãn dời khỏi điểm cùng tên: lấy tọa độ của điểm, không báo",
+ "vao": "%[kiem: H trung_diem A C]\n\\begin{tikzpicture}\n\\coordinate (A) at (0,0); \\coordinate (C) at (4,0); \\coordinate (H) at ($(A)!0.5!(C)$); \\coordinate (B) at (1.3,0.3);\n\\draw (A)--(C) (B)--(H);\n\\node[left] at (A){$A$}; \\node[right] at (C){$C$}; \\node[inner sep=1pt] at ($(H)+(-0.5,0.3)$){$H$};\n\\end{tikzpicture}",
+ "ra": []
+}

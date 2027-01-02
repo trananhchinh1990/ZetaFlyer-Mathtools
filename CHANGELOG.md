@@ -1,5 +1,8 @@
 # CHANGELOG — mathdb_tools
 
+## 02a (2027-01-02)
+- `tay_kiem`: nhãn đặt dời khỏi điểm cùng tên (`at ($(H)+(-0.6,0)$){$H$}`) → lấy tọa độ của điểm; trước lấy đầu nét gần nhãn nhất nên báo nhầm `QUAN_HE_SAI` (gặp khi vẽ lại THTH FIG023). Kiểm thử +1 ca `02a_tay_nhan_doi_khoi_diem`.
+
 ## 01b (2027-01-01)
 Người dùng duyệt ("làm cả 3 luôn đi") sau khi rà đợt đề 8–16: 114 hình vẽ tay, 23 hình máy có khung mẫu mà không thử dựng, 53 hình dùng lý do chung "theo đúng bố cục hình gốc".
 - **Siết cửa vẽ tay.** `dung.py` ghi `CFG/thu_dung.yaml` (hình có mẫu, kết quả lần dựng cuối). `loai_hinh.tay_co_mau` + `danh_gia`: hình có mẫu mà chưa thử dựng → CHẶN; đã thử thì `giu_loai_cu` phải nói bản dựng hỏng ở đâu, một lý do dùng cho nhiều hình → CHẶN. PDF so sánh: trang đầu liệt kê hình có mẫu mà vẽ tay, kèm kết quả thử + lý do. Hình đã duyệt ở gói giao: chỉ QA.
